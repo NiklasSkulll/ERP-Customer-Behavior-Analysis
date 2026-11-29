@@ -2,7 +2,7 @@
 
 # AI Tool Use Disclosure
 
-[![Claude Sonnet 4.6](https://img.shields.io/badge/Claude%20Sonnet%204.6-Anthropic%20model-%23352898?style=flat&labelColor=%2315934E)](https://www.anthropic.com/claude/sonnet)
+[![Claude Sonnet 4.6](https://img.shields.io/badge/Claude%20Sonnet%204.6-Anthropic%20model-%23352898?style=flat&labelColor=%2315934E)](https://www.anthropic.com/news/claude-sonnet-4-6)
 [![Consensus in ChatGPT](https://img.shields.io/badge/Consensus-Research%20tool-%23352898?style=flat&labelColor=%2315934E)](https://consensus.app/)
 [![GPT-5.5 Pro](https://img.shields.io/badge/GPT--5.5%20Pro-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-5.5-pro)
 [![GPT-5.6 Sol](https://img.shields.io/badge/GPT--5.6%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-5.6-sol)

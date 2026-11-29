@@ -20,12 +20,31 @@
 - [bibtex-Title: Adams2007BayesianOnlineChangepointDetection](#bibtex-title-adams2007bayesianonlinechangepointdetection)
 - [bibtex-Title: Killick2012OptimalChangepointDetection](#bibtex-title-killick2012optimalchangepointdetection)
 - [bibtex-Title: Truong2018RupturesChangePointDetection](#bibtex-title-truong2018ruptureschangepointdetection)
+- [bibtex-Title: VanHeesch2012FrameworkDocumentation](#bibtex-title-vanheesch2012frameworkdocumentation)
+- [bibtex-Title: IbmCRISPDMGuide](#bibtex-title-ibmcrispdmguide)
+- [bibtex-Title: Wickham2014TidyData](#bibtex-title-wickham2014tidydata)
+- [bibtex-Title: KapoorNarayanan2023LeakageMLScience](#bibtex-title-kapoornarayanan2023leakagemlscience)
+- [bibtex-Title: Kundisch2022TaxonomyDesigners](#bibtex-title-kundisch2022taxonomydesigners)
+- [bibtex-Title: Unterkalmsteiner2023TaxonomyQualityAttributes](#bibtex-title-unterkalmsteiner2023taxonomyqualityattributes)
+- [bibtex-Title: Nickerson2013TaxonomyDevelopment](#bibtex-title-nickerson2013taxonomydevelopment)
+- [bibtex-Title: Rudin2019InterpretableModels](#bibtex-title-rudin2019interpretablemodels)
+- [bibtex-Title: Gatt2018NaturalLanguageGeneration](#bibtex-title-gatt2018naturallanguagegeneration)
+- [bibtex-Title: Artstein2008InterCoderAgreement](#bibtex-title-artstein2008intercoderagreement)
+- [bibtex-Title: Morris2019SimulationStudies](#bibtex-title-morris2019simulationstudies)
+- [bibtex-Title: Chavelli2026TSBSEG](#bibtex-title-chavelli2026tsbseg)
+- [bibtex-Title: Opitz2024Metrics](#bibtex-title-opitz2024metrics)
+- [bibtex-Title: Song2024FineSurE](#bibtex-title-song2024finesure)
+- [bibtex-Title: Zhang2014MultiLabel](#bibtex-title-zhang2014multilabel)
+- [bibtex-Title: DFG2023GenerativeAIStatement](#bibtex-title-dfg2023generativeaistatement)
+- [bibtex-Title: HeckertFilliben2003NistSematechEDA](#bibtex-title-heckertfilliben2003nistsematecheda)
 
 ---
 
 ## bibtex-Title: GattermannItschert2022ProactiveCustomerRetention
 
 **Title: `Proactive customer retention management in a non-contractual B2B setting based on churn prediction with random forests`**
+
+**PDF:** `docs/literature/.literature-source-files/001_GattermannItschert2022ProactiveCustomerRetention.pdf`
 
 **Summary:**
 - **Topic:** Machine-learning-based prediction of partial customer churn and proactive retention management in a non-contractual B2B wholesale setting.
@@ -50,6 +69,8 @@
 
 **Title: `Selective review of offline change point detection methods`**
 
+**PDF:** `docs/literature/.literature-source-files/002_Truong2020SelectiveReviewChangePointDetection.pdf`
+
 **Summary:**
 - **Topic:** Selective review of offline methods for detecting multiple change points in univariate and multivariate time series.
 - **Goal:** Organize the change point detection literature into a practical framework that helps practitioners select and combine methods for a given retrospective segmentation task.
@@ -72,6 +93,8 @@
 ## bibtex-Title: Abbasimehr2022AnalyticalFrameworkDynamicSegmentation
 
 **Title: `An analytical framework based on the recency, frequency, and monetary model and time series clustering techniques for dynamic segmentation`**
+
+**PDF:** `docs/literature/.literature-source-files/003_Abbasimehr2022AnalyticalFrameworkDynamicSegmentation.pdf`
 
 **Summary:**
 - **Topic:** Dynamic B2B customer segmentation by representing transaction behavior as RFM time series and clustering customers with similar temporal patterns.
@@ -96,6 +119,8 @@
 
 **Title: `A dynamic customer segmentation approach by combining LRFMS and multivariate time series clustering`**
 
+**PDF:** `docs/literature/.literature-source-files/004_Wang2024DynamicCustomerSegmentation.pdf`
+
 **Summary:**
 - **Topic:** Dynamic segmentation of automotive-parts customers using multivariate customer-level time series and an extended LRFMS value model.
 - **Goal:** Improve dynamic customer segmentation by addressing the randomness of the traditional Recency indicator, incorporating customer satisfaction, and clustering several behavioral dimensions jointly rather than relying on univariate time series.
@@ -118,6 +143,8 @@
 ## bibtex-Title: Mirkovic2022CustomerChurnPrediction
 
 **Title: `Customer Churn Prediction in B2B Non-Contractual Business Settings Using Invoice Data`**
+
+**PDF:** `docs/literature/.literature-source-files/005_Mirkovic2022CustomerChurnPrediction.pdf`
 
 **Summary:**
 - **Topic:** Binary customer churn prediction in a non-contractual B2B setting using only invoice-level transaction data.
@@ -142,6 +169,8 @@
 
 **Title: `XAI for Churn Prediction in B2B Models: A Use Case in an Enterprise Software Company`**
 
+**PDF:** `docs/literature/.literature-source-files/006_MarinDiaz2022XAIChurnPrediction.pdf`
+
 **Summary:**
 - **Topic:** Explainable binary churn prediction for B2B software partners using CRM Contact Center interactions rather than purchase transactions.
 - **Goal:** Develop a model-independent methodological process for predicting partner abandonment and explaining black-box model decisions through global and local Explainable Artificial Intelligence techniques.
@@ -164,6 +193,8 @@
 ## bibtex-Title: Civitarese2026XBCDBehavioralChangeDetection
 
 **Title: `X-BCD: Explainable Sensor-Based Behavioral Change Detection in Smart Home Environments`**
+
+**PDF:** `docs/literature/.literature-source-files/007_Civitarese2026XBCDBehavioralChangeDetection.pdf`
 
 **Summary:**
 - **Topic:** Explainable, unsupervised detection and characterization of longitudinal behavioral changes from multimodal smart-home sensor data.
@@ -188,6 +219,8 @@
 
 **Title: `Bayesian Online Changepoint Detection`**
 
+**PDF:** `docs/literature/.literature-source-files/008_Adams2007BayesianOnlineChangepointDetection.pdf`
+
 **Summary:**
 - **Topic:** Online Bayesian detection of abrupt changes in the generative parameters of sequential data.
 - **Goal:** Derive an exact online inference algorithm for estimating the most recent changepoint and predicting the next observation using only data observed up to the current time.
@@ -210,6 +243,8 @@
 ## bibtex-Title: Killick2012OptimalChangepointDetection
 
 **Title: `Optimal detection of changepoints with a linear computational cost`**
+
+**PDF:** `docs/literature/.literature-source-files/009_Killick2012OptimalChangepointDetection.pdf`
 
 **Summary:**
 - **Topic:** Efficient exact detection of multiple changepoints in long ordered data sequences by minimizing a penalized segment-cost function.
@@ -234,6 +269,8 @@
 
 **Title: `ruptures: change point detection in Python`**
 
+**PDF:** `docs/literature/.literature-source-files/010_Truong2018RupturesChangePointDetection.pdf`
+
 **Summary:**
 - **Topic:** A Python library for offline multiple change point detection and segmentation of univariate or multivariate non-stationary signals.
 - **Goal:** Provide non-specialists with a fast, documented, consistent, and modular framework for exploring non-stationary signals and combining change point algorithms with different statistical models.
@@ -250,3 +287,423 @@
 - **Relevance to my research question:** `ruptures` provides a practical implementation framework for applying several offline change point methods to customer-level univariate or multivariate ERP time series. Its interchangeable cost functions could support detecting different statistical forms of purchase-behavior change, while its window-based and penalized methods enable comparison of alternative detection strategies.
 - **Limitation:** The paper does not study B2B customers, ERP transactions, purchase-behavior features, behavioral change typologies, detection delay, false-alarm performance, or feature-level explanations.
 - **Important distinction:** This is primarily a software-library paper about generic offline signal segmentation, not an empirical study of customer behavior, a classification of change types, or an explainable analysis of why a customer's purchasing behavior changed.
+
+---
+
+## bibtex-Title: VanHeesch2012FrameworkDocumentation
+
+**Title: `A documentation framework for architecture decisions`**
+
+**PDF:** `docs/literature/.literature-source-files/011_VanHeesch2012FrameworkDocumentation.pdf`
+
+**Summary:**
+- **Topic:** Documentation of software architecture decisions, architectural knowledge management, and communication of decision rationale.
+- **Goal:** Develop a documentation framework that addresses different stakeholder concerns and supports architecture understanding, reviews, and decision reuse.
+- **Method:** Development of a framework based on ISO/IEC/IEEE 42010, comprising four complementary viewpoints: Decision Detail, Decision Relationship, Decision Chronology, and Decision Stakeholder Involvement.
+- **Data and unit of analysis:** Industrial case study of the Sandnet software project, comprising 56 documented architecture decisions, two architects, and a documented project duration of 13 months.
+- **Evaluation:** Exploratory single-case embedded study using participant observation, focus groups, interviews, analysis of work artifacts, descriptive statistics, and qualitative analysis.
+- **Key finding:** Creating the three evaluated decision views, including decision elicitation, required 24 person-hours, corresponding to approximately 0.65% of the total development effort.
+- **Key finding:** The Decision Chronology viewpoint supported understanding changes over time, while the Decision Detail and Decision Relationship viewpoints supported understanding decision rationale and dependencies.
+- **Conclusion:** Complementary decision views can support stakeholder communication, technical architecture reviews, and the reuse of architecture decisions with reasonable documentation effort.
+- **Relevance classification:** Weakly relevant.
+- **Relevance to my research question:** The framework provides an indirect conceptual basis for documenting methodological decisions and presenting temporal changes in a structured, stakeholder-oriented manner.
+- **Limitation:** The Decision Stakeholder Involvement viewpoint was not empirically evaluated. Further case studies are required to establish external validity.
+- **Important distinction:** The paper investigates the documentation and evolution of software architecture decisions rather than automatic customer behavior change detection, purchase behavior classification, or feature-contribution analysis.
+- **Citation key note:** The citation key was extracted from the uploaded filename by removing the numerical prefix and file extension, as no separate BibTeX citation key was provided.
+
+---
+
+## bibtex-Title: IbmCRISPDMGuide
+
+**Title: `IBM SPSS Modeler CRISP-DM Guide`**
+
+**PDF:** `docs/literature/.literature-source-files/012_IbmCRISPDMGuide.pdf`
+
+**Summary:**
+- **Topic:** CRISP-DM (Cross-Industry Standard Process for Data Mining) as a standardized methodology and process model for conducting data mining projects.
+- **Goal:** Provide structured guidance for translating business objectives into data mining tasks, developing analytical models, evaluating results, and communicating findings.
+- **Method:** CRISP-DM comprises six phases: Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, and Deployment. The process is iterative, flexible, and adaptable to project-specific requirements.
+- **Business Understanding:** Defines business objectives, technical data mining goals, measurable success criteria, project requirements, assumptions, and constraints.
+- **Data Understanding:** Includes data collection, descriptive statistics, exploratory data analysis, hypothesis formulation, and identification of missing values, measurement errors, and coding inconsistencies.
+- **Data Preparation:** Includes data selection, cleaning, integration, aggregation, attribute derivation, normalization, and formatting. The guide estimates that data preparation typically accounts for 50–70% of a project's time and effort.
+- **Data and unit of analysis:** An illustrative e-retail scenario combines purchase data, product databases, customer databases, and Web logs for approximately 30,000 registered customers. Transactional and event-level records are aggregated into session-level and customer-level representations.
+- **Features or variables:** Illustrative customer behavior variables include purchase amounts, quantities ordered, items per purchase, total purchases per customer, session frequency, and customer activity.
+- **Modeling approach:** Encourages iterative comparison of multiple models, systematic parameter adjustment, and documentation of modeling assumptions. The e-retail example discusses two-step clustering, Kohonen networks, C5.0 rulesets, and sequence analysis.
+- **Evaluation:** Distinguishes technical model assessment from evaluation against business objectives. For supervised models, error rates are suggested; for unsupervised models, interpretability, deployability, and processing time are identified as possible evaluation criteria. Expert assessment is also encouraged.
+- **Interpretability and reproducibility:** Emphasizes documenting data transformations, model parameters, analytical decisions, and results, alongside evaluating whether findings are logically meaningful and understandable to business stakeholders.
+- **Practical relevance:** Deployment does not necessarily require productive system integration; communicating analytical findings to decision makers can also constitute deployment. Monitoring considerations include seasonal variation, model validity, accuracy thresholds, and changes in data.
+- **Relevance classification:** Methodologically relevant at the research-process level.
+- **Relevance to my research question:** CRISP-DM provides an overarching methodological framework for transforming ERP order data into customer-level purchase behavior profiles, iteratively comparing detection and classification approaches, documenting feature engineering decisions, and evaluating technical performance alongside business relevance and interpretability.
+- **Important distinction:** The document is a methodological guide rather than an empirical scientific study. Its examples are illustrative, and it does not provide specific algorithms or empirical validation for temporal purchase behavior change detection, change typologies, or feature-contribution analysis. The citation key is taken from the filename because no separate key was supplied.
+
+---
+
+## bibtex-Title: Wickham2014TidyData
+
+**Title: `Tidy Data`**
+
+**PDF:** `docs/literature/.literature-source-files/013_Wickham2014TidyData.pdf`
+
+**Summary:**
+- **Topic:** Standardized data structuring and data preparation to facilitate statistical analysis, data manipulation, visualization, and modeling.
+- **Goal:** Establish a consistent framework for organizing datasets according to their underlying semantics and developing compatible analytical tools.
+- **Method:** Defines three fundamental principles of tidy data: each variable forms a column, each observation forms a row, and each type of observational unit forms a separate table. These principles are closely related to Codd’s third normal form.
+- **Data preparation:** Identifies five common structural problems in messy datasets and demonstrates how melting, string splitting, and casting can resolve them.
+- **Data manipulation:** Defines four fundamental operations: Filter, Transform, Aggregate, and Sort. Group-wise operations and joins enable the construction and integration of analytical datasets across different observational units.
+- **Temporal data representation:** Demonstrates how regularly spaced observations stored across multiple columns can be transformed into a tidy structure with explicit temporal variables, facilitating longitudinal analysis.
+- **Data and unit of analysis:** An illustrative case study uses individual-level mortality data comprising 539,530 deaths in Mexico in 2008 and 55 variables. Individual records are aggregated by cause of death and hour of day.
+- **Detection approach:** Identifies unusual temporal patterns by calculating the mean squared deviation between group-specific hourly distributions and the overall hourly distribution. A robust linear model accounts for the relationship between sample size and deviation.
+- **Threshold selection:** The case study excludes groups with 50 or fewer observations and selects unusual temporal patterns using a residual threshold of 1.5, which the author explicitly describes as somewhat arbitrary.
+- **Descriptive interpretation:** Figure 4 (p. 20) visualizes unusual temporal profiles alongside the overall reference profile, enabling direct interpretation of deviations without establishing causal relationships.
+- **Conclusion:** Consistent data structures and compatible analytical tools simplify the transition between data manipulation, visualization, and modeling while reducing unnecessary data transformations.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** The tidy data framework provides a methodological foundation for aggregating ERP transactions into customer-period observations, representing purchase behavior dimensions as separate variables, integrating master and transaction data, and constructing consistent multivariate customer-level time series. The case study additionally illustrates a transferable distance-based profile comparison approach.
+- **Limitation:** The author acknowledges that the variance characteristics of the deviation estimator are unknown. Furthermore, the framework addresses data structuring rather than comprehensive data cleaning, and alternative representations may be more computationally efficient for certain multivariate methods.
+- **Important distinction:** The paper demonstrates the identification of unusual temporal profiles relative to an overall reference distribution, rather than detecting structural changes within individual longitudinal time series. It does not investigate B2B purchasing behavior, Change Point Detection, or feature-contribution analysis. The citation key is taken from the filename because no separate key was supplied.
+
+---
+
+## bibtex-Title: KapoorNarayanan2023LeakageMLScience
+
+**Title: `Leakage and the reproducibility crisis in machine-learning-based science`**
+
+**PDF:** `docs/literature/.literature-source-files/014_KapoorNarayanan2023LeakageMLScience.pdf`
+
+**Summary:**
+- **Topic:** Data leakage, methodological pitfalls, inflated model performance, and reproducibility issues in machine-learning-based scientific research.
+- **Goal:** Systematically investigate reproducibility failures caused by data leakage, develop a taxonomy of leakage types, and propose measures for detecting and preventing leakage.
+- **Method:** Cross-disciplinary literature survey, development of a leakage taxonomy, introduction of model info sheets, and an empirical reproducibility study in civil war prediction.
+- **Definition of data leakage:** Spurious relationships between independent variables and the target variable arising from data collection, sampling, or preprocessing strategies that lead to inflated estimates of model performance.
+- **Leakage taxonomy:** Defines eight types of leakage: no test set, preprocessing on training and test sets, feature selection on training and test sets, duplicates in datasets, illegitimate features, temporal leakage, nonindependence between training and test samples, and sampling bias in the test distribution.
+- **Temporal leakage:** When predicting future outcomes, training data must not contain information from periods after the test observations. Using future information during model development can produce misleading performance estimates.
+- **Nonindependence of observations:** Dependencies between training and test samples, including repeated observations of the same observational unit, can invalidate performance estimates depending on the scientific claim. The authors discuss block cross-validation as a potential mitigation strategy.
+- **Evaluation methodology:** Emphasizes clean train-test separation throughout preprocessing, modeling, and evaluation; legitimate feature selection; representative test distributions; appropriate evaluation metrics; and uncertainty quantification.
+- **Key finding:** A survey of 22 publications across 17 scientific fields identified data leakage collectively affecting at least 294 papers.
+- **Key finding:** In a reproducibility study of 12 civil war prediction papers, four contained leakage errors. After correction, the reported superiority of complex ML models over logistic regression (LR) largely disappeared. In one comparison, the AUC advantage of AdaBoost over LR decreased from 0.14 to 0.01 (Figure 3, p. 8).
+- **Reproducibility approach:** Introduces model info sheets containing 21 questions addressing three fundamental requirements: clean train-test separation, legitimacy of model features, and correspondence between the test distribution and the distribution of scientific interest.
+- **Conclusion:** Reliable scientific findings require more than computational reproducibility; they also require methodologically correct data analysis, transparent reporting, appropriate evaluation, and rigorous prevention of data leakage.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a methodological foundation for leakage-aware evaluation of customer-level ERP time series, particularly chronological separation of reference and observation periods, avoidance of future information in feature construction and threshold calibration for early detection, consideration of dependencies between repeated customer observations, and fair comparison of detection approaches against simpler baselines.
+- **Limitation and important distinction:** The literature survey represents a lower bound rather than a systematic estimate of leakage prevalence. Model info sheets cannot guarantee methodological correctness without computational reproducibility and sufficient expertise. The paper primarily investigates predictive modeling rather than retrospective Change Point Detection, purchase behavior change typologies, or feature-contribution analysis. The citation key is taken from the filename because no separate key was supplied.
+
+---
+
+## bibtex-Title: Kundisch2022TaxonomyDesigners
+
+**Title: `An Update for Taxonomy Designers: Methodological Guidance from Information Systems Research`**
+
+**PDF:** `docs/literature/.literature-source-files/015_Kundisch2022TaxonomyDesigners.pdf`
+
+**Summary:**
+- **Topic:** Systematic development, evaluation, and documentation of taxonomies in Information Systems (IS) research within the Design Science Research (DSR) paradigm.
+- **Goal:** Advance existing methodological guidance for taxonomy development and extend it with structured recommendations for taxonomy evaluation. The research question is: "How should taxonomies be built and evaluated?"
+- **Method:** Systematic analysis and coding of 164 taxonomy articles, identification of good practices and methodological gaps, iterative development of methodological recommendations, and evaluation through semi-structured expert interviews.
+- **Taxonomy design approach:** Introduces an Extended Taxonomy Design Process (ETDP) comprising 18 numbered steps and 26 Taxonomy Design Recommendations (TDR). The process extends Nickerson et al. (2013) and is organized into six DSR activities: problem identification and motivation, definition of solution objectives, design and development, demonstration, evaluation, and communication (Figure 1, p. 428).
+- **Meta-characteristic:** Defines the perspective from which a phenomenon is classified. All taxonomy dimensions and characteristics must relate to this meta-characteristic, which should be aligned with the intended purpose, target user groups, and evaluation goals.
+- **Classification approach:** Combines empirical-to-conceptual (inductive) and conceptual-to-empirical (deductive) iterations. The authors recommend conducting at least one iteration of each approach and prioritizing empirical-to-conceptual iterations for descriptive taxonomies.
+- **Empirical identification of characteristics:** Recommends considering qualitative techniques such as open coding, axial coding, selective coding, and card sorting, as well as quantitative techniques such as cluster analysis and text mining to identify characteristics and organize them into dimensions.
+- **Taxonomy structure and refinement:** Recommends mutually exclusive and collectively exhaustive characteristics within each dimension, with explicit justification for deviations. Taxonomies can be iteratively refined through adding, renaming, swapping, splitting, merging, promoting, demoting, and deleting elements.
+- **Evaluation:** Distinguishes objective ending conditions assessing formal validity, subjective ending conditions assessing applicability, and ex post evaluation assessing actual usefulness. Subjective conditions inherited from Nickerson et al. (2013) require taxonomies to be concise, robust, comprehensive, extendible, and explanatory.
+- **Evaluation design:** Recommends defining evaluation goals, methods, criteria, and corresponding target values or thresholds. Potential evaluation goals include describing, identifying, classifying, analyzing, and clustering objects. Independent evaluation participants and new objects are encouraged where possible.
+- **Key finding:** Of 160 articles developing taxonomies, 77% referenced Nickerson et al. (2013), but only 22% transparently documented the development process and 33% transparently presented the resulting taxonomy. Only 56 of the 164 analyzed articles (34%) evaluated a taxonomy.
+- **Key finding:** Among articles evaluating taxonomies, the most frequently used evaluation methods were illustrations involving real-world objects (58%), illustrations involving existing research (15%), and expert interviews (9%). The most common evaluation criteria were usefulness (59%), comprehensiveness (47%), and applicability (39%).
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a methodological foundation for systematically developing and evaluating a taxonomy of B2B purchase behavior changes by combining literature-derived behavioral dimensions with empirically observed ERP-based changes. Supports rule-based or clustering-based identification of characteristics, justified treatment of overlapping change types, transparent documentation of classification decisions, and evaluation of the taxonomy's usefulness for sales stakeholders.
+- **Limitation and important distinction:** The ETDP and TDR were evaluated through expert interviews regarding understandability and expected usefulness, but further evaluation in naturalistic settings is required. The paper does not investigate purchase behavior changes, temporal detection algorithms, or feature-contribution analysis directly; its contribution is domain-independent methodological guidance for taxonomy design. The citation key is taken from the filename because no separate key was supplied.
+
+---
+
+## bibtex-Title: Unterkalmsteiner2023TaxonomyQualityAttributes
+
+**Title: `A compendium and evaluation of taxonomy quality attributes`**
+
+**PDF:** `docs/literature/.literature-source-files/016_Unterkalmsteiner2023TaxonomyQualityAttributes.pdf`
+
+**Summary:**
+- **Topic:** Systematic evaluation of taxonomy quality through well-defined quality attributes and measurable evaluation criteria in Software Engineering and Information Systems research.
+- **Goal:** Consolidate overlapping definitions of taxonomy quality attributes, establish concrete measurements, and enable researchers and practitioners to evaluate and compare taxonomies for specific application purposes.
+- **Method:** Literature review of 324 publications, independent data extraction by two researchers, synthesis of overlapping quality attribute definitions through constant comparison, and comparative evaluation of six taxonomies from three domains: construction, cyber security, and economic activities.
+- **Quality attributes:** Defines seven non-overlapping taxonomy quality attributes: comprehensiveness, robustness, conciseness, extensibility, explanatory, mutual exclusiveness, and reliability. Distinguishes internal measurements based on taxonomy structure and documentation from external measurements based on actual taxonomy application.
+- **Comprehensiveness:** Describes the ability to classify all known objects within the intended domain. Proposed measurements include design process quality and the count of unclassified objects.
+- **Robustness:** Describes the ability to distinguish objects through semantically cohesive characteristics and distinct categories. Proposed measurements include the count of taxonomy constructs, semantic proximity and distance using word embeddings and doc2vec, and the count of misclassified objects.
+- **Conciseness:** Describes the ability to classify objects using the minimum necessary number of dimensions, categories, and characteristics. Proposed measurements include a human memory heuristic, the amount and hierarchical depth of constructs, and the count of unused constructs.
+- **Extensibility:** Describes the ability to add, modify, or remove dimensions, categories, and characteristics. Proposed measurements include documented extension points and the rate of change of the taxonomy.
+- **Explanatory:** Describes the ability to classify an object based on its characteristics or infer its characteristics from its classification. Proposed measurements include classification decision support and orientation efficiency and effectiveness, measured through decision time and correctness.
+- **Mutual exclusiveness:** Requires unique classification within each dimension. Proposed measurements include documented classification constraints and the identification of ambiguously classified objects.
+- **Reliability:** Describes the consistency of classification decisions. Proposed measurements include inter-rater reliability and intra-rater reliability using metrics such as Cohen's Kappa, Fleiss' Kappa, and Krippendorff's alpha.
+- **Evaluation and key finding:** The comparative evaluation uses internal measurements exclusively and demonstrates their usefulness for taxonomy selection. For example, Omniclass achieves higher robustness than Uniclass (0.79 versus 0.63) while maintaining identical conciseness (0.11). The authors generally observe a trade-off between robustness and conciseness, although exceptions exist (Table 5, p. 16).
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides concrete criteria for evaluating a taxonomy of ERP-derived purchase behavior changes, particularly classification coverage, distinguishability of change types, classification ambiguity, unnecessary categories, interpretability, and agreement between independent evaluators. The distinction between internal and external measurements supports both structural taxonomy assessment and empirical evaluation using detected behavioral changes and expert classifications.
+- **Limitation and important distinction:** External measurements were proposed but not empirically evaluated because of resource and domain knowledge requirements. No validated quality thresholds or causal relationships between internal measurements and external quality attributes are established. The proposed structural measurements primarily assume hierarchical taxonomies. The paper addresses taxonomy quality rather than temporal change detection or feature-contribution explainability. The citation key is taken from the filename because no separate key was supplied.
+
+---
+
+## bibtex-Title: Nickerson2013TaxonomyDevelopment
+
+**Title: `A method for taxonomy development and its application in information systems`**
+
+**PDF:** `docs/literature/.literature-source-files/017_Nickerson2013TaxonomyDevelopment.pdf`
+
+**Summary:**
+- **Topic:** Systematic taxonomy development for classifying objects within a domain of interest, grounded in the Design Science Research (DSR) paradigm.
+- **Goal:** Develop a rigorous, iterative taxonomy development method that replaces ad hoc classification approaches and produces useful taxonomies with conceptually and empirically justified dimensions and characteristics.
+- **Method:** Literature survey of 73 taxonomy-related publications published up to 2009, comprising 41 Information Systems (IS), 20 Computer Science (CS), and 12 business-related papers, followed by methodological development and demonstration through a taxonomy of mobile applications.
+- **Taxonomy definition:** Defines a taxonomy as a set of dimensions, each containing at least two mutually exclusive and collectively exhaustive characteristics. Every object must have exactly one characteristic within each dimension, allowing multidimensional classification.
+- **Meta-characteristic:** Establishes an overarching characteristic from which all taxonomy characteristics must logically follow. Its selection depends on the taxonomy's intended purpose, target users, and expected application, thereby reducing arbitrary feature and dimension selection.
+- **Taxonomy development approach:** Introduces a seven-step iterative method combining empirical-to-conceptual and conceptual-to-empirical approaches. The process begins by determining the meta-characteristic and ending conditions, followed by iterative taxonomy construction and refinement until all selected ending conditions are satisfied (Figure 1, p. 345).
+- **Empirical-to-conceptual approach:** Examines subsets of empirical objects, identifies common and discriminating characteristics, groups similar objects using statistical techniques such as cluster analysis or informal methods, and organizes characteristics into dimensions.
+- **Conceptual-to-empirical approach:** Derives dimensions and characteristics from existing theoretical foundations, domain knowledge, experience, and researcher judgment, followed by examination of empirical objects to assess their suitability.
+- **Objective ending conditions:** Proposes eight additional objective conditions alongside mutual exclusivity and collective exhaustiveness. These include representative object coverage, absence of unused characteristics, absence of newly added or reorganized dimensions and characteristics in the final iteration, and uniqueness of dimensions, characteristics, and characteristic combinations (Table 2, p. 344).
+- **Subjective ending conditions:** Defines five necessary quality attributes of a useful taxonomy: concise, robust, comprehensive, extendible, and explanatory. The authors acknowledge potential conflicts between conciseness and robustness and emphasize that these conditions are necessary but not necessarily sufficient for usefulness.
+- **Evaluation:** Demonstrates the proposed method through six iterations involving 15 mobile application examples. The resulting taxonomy contains seven dimensions: Temporal, Communication, Transaction, Access, Multiplicity, Location, and Identity. Its usefulness is assessed through classification of existing applications and identification of unoccupied characteristic combinations (Table 9, p. 352).
+- **Key finding:** Among the 73 surveyed publications, 24 used intuitive approaches, 27 used inductive approaches, 19 used deductive approaches, and three used other approaches. More than 40% (30 publications) did not explicitly identify their taxonomy development method, supporting the authors' motivation for systematic methodological guidance.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a foundational methodology for constructing an interpretable taxonomy of B2B purchase behavior changes by combining literature-derived dimensions with empirically observed ERP-based change patterns. Its multidimensional structure supports representing simultaneous changes across different purchase behavior dimensions, while its ending conditions provide criteria for evaluating classification coverage, distinguishability, conciseness, and explanatory value.
+- **Limitation and important distinction:** The method requires substantial researcher judgment, does not establish sufficient conditions for taxonomy usefulness, and is demonstrated in detail in only one application domain. Cluster analysis is discussed as a supporting technique rather than implemented in the demonstration. The paper provides a taxonomy development methodology, not an automatic temporal change detection or feature-contribution explanation algorithm. The citation key is taken from the filename because no separate key was supplied.
+
+---
+
+## bibtex-Title: Rudin2019InterpretableModels
+
+**Title: `Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead`**
+
+**PDF:** `docs/literature/.literature-source-files/018_Rudin2019InterpretableModels.pdf`
+
+**Summary:**
+- **Topic:** Inherently interpretable machine learning models as an alternative to black box models with posthoc explanations, particularly in high-stakes decision-making.
+- **Goal:** Challenge the assumed trade-off between predictive accuracy and interpretability, identify shortcomings of Explainable ML, and outline challenges in developing inherently interpretable models.
+- **Method:** Conceptual commentary supported by theoretical arguments, optimization formulations, and examples from criminal justice, healthcare, credit risk assessment, energy reliability, and computer vision.
+- **Explainability approach:** Inherently interpretable models expose their actual computations rather than relying on separate explanation models. Interpretability is domain-specific and can be achieved through sparsity, additivity, monotonicity, logical rules, or domain-specific structural constraints.
+- **Classification approach:** Discusses logical models, including Certifiably Optimal Rule Lists (CORELS), decision trees, and rule sets, as well as sparse scoring systems generated using RiskSLIM (Risk-Supersparse-Linear-Integer-Models).
+- **Global and local interpretability:** Distinguishes globally interpretable models from models that provide concise, locally interpretable explanations for individual decisions, even when the complete model is relatively complex.
+- **Reported finding:** The author argues that complex classifiers do not necessarily outperform simpler interpretable models when structured data contain meaningful features and appropriate preprocessing is applied.
+- **Reported finding:** A comparison presented in Table 1 shows that CORELS and COMPAS achieve similar true-positive, false-positive, true-negative, and false-negative rates on recidivism data, despite CORELS being substantially simpler and transparent.
+- **Conceptual argument:** The Rashomon Set describes a collection of reasonably accurate predictive models. The author hypothesizes that sufficiently large Rashomon Sets may contain models that are both accurate and interpretable.
+- **Conclusion:** Inherently interpretable models should be considered before deploying black box models with potentially misleading or incomplete posthoc explanations.
+- **Relevance classification:** Conceptually relevant.
+- **Relevance to my research question:** Provides a theoretical foundation for transparent, rule-based classification of purchase behavior changes using meaningful ERP-derived features and explanations that faithfully reflect the actual detection and classification logic.
+- **Limitation:** The author acknowledges that constructing interpretable models can require substantial computational effort, domain expertise, and computationally difficult constrained optimization.
+- **Important distinction:** Explaining a model's decision is not equivalent to explaining the real-world causes of an observed outcome. The paper does not investigate B2B purchase behavior, ERP time series, temporal change detection, or customer-specific change typologies; its relevance is primarily to the explainability and interpretability component of the thesis.
+
+---
+
+## bibtex-Title: Gatt2018NaturalLanguageGeneration
+
+**Title: `Survey of the State of the Art in Natural Language Generation: Core tasks, applications and evaluation`**
+
+**PDF:** `docs/literature/.literature-source-files/019_Gatt2018NaturalLanguageGeneration.pdf`
+
+**Summary:**
+- **Topic:** Natural Language Generation (NLG), particularly the automatic transformation of non-linguistic data into understandable natural language texts.
+- **Goal:** Provide a comprehensive overview of NLG research developments since 2000, covering core tasks, system architectures, data-driven methods, applications, and evaluation approaches.
+- **Method:** Literature survey synthesizing existing research on rule-based, statistical, and neural approaches to NLG, with particular emphasis on data-to-text generation.
+- **Data and unit of analysis:** Reviews applications that transform numerical data, database records, sensor measurements, and structured knowledge representations into textual reports, including financial reports, weather forecasts, and clinical summaries.
+- **Core tasks:** Identifies six fundamental NLG tasks: content determination, text structuring, sentence aggregation, lexicalisation, referring expression generation, and linguistic realisation.
+- **Generation approach:** Distinguishes three architectural categories: modular architectures, planning-based approaches, and integrated or global approaches.
+- **Temporal data processing:** Describes data abstraction and data interpretation as preprocessing stages for numerical inputs, including the identification of meaningful trends and events using signal processing techniques or fuzzy set theory.
+- **Template-based generation:** Discusses predefined text templates with variable placeholders as an approach that provides control over output quality, particularly in domains requiring limited linguistic variation.
+- **Evaluation:** Distinguishes intrinsic evaluation (correctness, readability, fluency, and semantic adequacy) from extrinsic evaluation (effectiveness in achieving application-specific objectives, such as supporting decision-making).
+- **Key finding:** The literature survey identifies a transition from hand-crafted, domain-specific rules towards statistical, data-driven, and integrated generation approaches.
+- **Conclusion:** The authors recommend combining multiple evaluation methods because human judgements, automatic metrics, and behavioural measures capture different dimensions of text quality and do not consistently correlate.
+- **Relevance classification:** Conceptually relevant.
+- **Relevance to my research question:** Provides a conceptual foundation for automatically translating detected purchase behavior changes, assigned change types, and quantified feature contributions into concise, understandable textual descriptions for sales personnel.
+- **Limitation:** Hand-crafted templates require substantial manual development and scale poorly when considerable linguistic variation is required. Modular generation architectures are also susceptible to error propagation.
+- **Important distinction:** The paper addresses the linguistic presentation of structured information rather than the detection, classification, or feature-contribution analysis of purchase behavior changes. It supports the communication layer of the thesis but does not empirically validate customer-level change detection using ERP data.
+
+---
+
+## bibtex-Title: Artstein2008InterCoderAgreement
+
+**Title: `Inter-Coder Agreement for Computational Linguistics`**
+
+**PDF:** `docs/literature/.literature-source-files/020_Artstein2008InterCoderAgreement.pdf`
+
+**Summary:**
+- **Topic:** Statistical measurement of inter-coder agreement and the reliability of manually annotated data.
+- **Goal:** Examine the mathematical foundations, underlying assumptions, applicability, and interpretation of agreement coefficients used in computational linguistics.
+- **Method:** Literature survey and mathematical comparison of agreement coefficients, supported by illustrative calculations and results from previous annotation studies.
+- **Evaluation metrics:** Discusses percentage agreement, Scott’s π, Cohen’s κ, Fleiss’s multi-π, Krippendorff’s α, and weighted Cohen’s κ.
+- **Chance correction:** Demonstrates why percentage agreement alone is insufficient, as observed agreement is influenced by the number of categories and their frequency distributions.
+- **Krippendorff’s α:** Supports multiple annotators, missing values, and different magnitudes of disagreement through configurable distance functions for nominal, ordinal, interval, and ratio scales.
+- **Key finding:** Scott’s π and Krippendorff’s α estimate expected agreement using pooled category distributions, whereas Cohen’s κ uses individual coder distributions. The authors demonstrate that differences between these approaches decrease as the number of annotators increases.
+- **Key finding:** Highly imbalanced category distributions can produce high observed agreement but low chance-corrected agreement. Reliable annotation requires agreement on rare categories rather than merely agreement on the dominant category.
+- **Quantitative finding:** In a previous anaphoric annotation study conducted by the authors with 18 coders, Krippendorff’s α varied depending on the selected distance metric: Jaccard (0.642), Passonneau (0.654), and Dice (0.691).
+- **Evaluation design:** Discusses independent annotation, predefined coding guidelines, explicit annotator selection criteria, confidence intervals, and confusion matrices as components of reproducible reliability assessment.
+- **Conclusion:** The authors recommend Krippendorff’s α when categories are not equally distinct, particularly for hierarchical classifications and set-valued annotations. They consider 0.8 a reasonable agreement threshold but reject its universal applicability.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a statistical foundation for expert-based validation of the proposed purchase behavior change taxonomy, particularly for assessing whether independent experts consistently assign detected changes to the same change types. Weighted agreement coefficients could accommodate partial agreement between overlapping or related change types.
+- **Limitation:** The interpretation of weighted agreement coefficients depends on the selected distance function and disagreement weights, reducing comparability across studies. Expert-based annotations may also have limited reproducibility across different annotator populations.
+- **Important distinction:** Inter-coder agreement measures annotation reliability rather than objective validity or machine-learning performance. Agreement among experts does not establish that a detected purchase behavior change is objectively correct. The paper does not investigate B2B customers, ERP data, or temporal purchase behavior changes.
+
+---
+
+## bibtex-Title: Morris2019SimulationStudies
+
+**Title: `Using simulation studies to evaluate statistical methods`**
+
+**PDF:** `docs/literature/.literature-source-files/021_Morris2019SimulationStudies.pdf`
+
+**Summary:**
+- **Topic:** Systematic design, execution, analysis, and reporting of simulation studies for evaluating statistical methods under controlled conditions.
+- **Goal:** Establish practical methodological guidance for conducting reproducible simulation studies and comparing statistical methods against known ground truth.
+- **Method:** Methodological tutorial combining statistical theory, a review of 100 articles containing simulation studies published in Volume 34 of _Statistics in Medicine_ (2015), and a worked illustrative simulation study.
+- **Evaluation framework:** Introduces ADEMP (Aims, Data-generating mechanisms, Estimands, Methods, Performance measures) as a structured framework for planning and reporting simulation studies.
+- **Data-generating mechanisms:** Distinguishes parametric simulation from resampling existing datasets. Discusses simple, realistic, and deliberately extreme scenarios for evaluating methodological performance and robustness.
+- **Experimental design:** Recommends varying multiple simulation factors through factorial designs to investigate interactions and identify conditions under which methods fail.
+- **Performance measures:** Discusses bias, empirical standard error (EmpSE), mean squared error (MSE), confidence interval coverage, Type I error rate, power, sensitivity, and specificity. Metric selection should correspond to the specific evaluation target.
+- **Method comparison:** Recommends applying competing methods to identical simulated datasets to reduce random variation in comparisons and ensure consistent evaluation conditions.
+- **Simulation uncertainty:** Emphasizes reporting Monte Carlo standard errors (SEs) and determining the number of simulation repetitions based on the desired precision of estimated performance measures.
+- **Reproducibility:** Recommends documenting data-generating mechanisms, storing random-number-generator states, checking simulated data characteristics, publishing simulation code, and investigating failed repetitions.
+- **Quantitative finding:** Of the 100 reviewed simulation studies, 97 used parametric data-generating models, three used resampling methods, and 93 did not report Monte Carlo SEs for estimated performance.
+- **Conclusion:** The authors identify insufficient transparency in simulation design and failure to quantify Monte Carlo uncertainty as two major shortcomings of existing simulation studies.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a methodological foundation for evaluating Change Point Detection and rolling-window profile comparison through synthetic change injection with known change types, magnitudes, and occurrence times. The ADEMP framework is transferable to structured evaluation of detection accuracy, detection delay, false-alarm rates, and robustness when naturally labeled ERP data are unavailable.
+- **Limitation:** Simulation results are specific to the selected data-generating mechanisms and experimental conditions. The paper does not investigate purchase behavior changes or customer-level time series; its contribution to the thesis concerns evaluation methodology rather than detection algorithms or change typologies.
+
+---
+
+## bibtex-Title: Chavelli2026TSBSEG
+
+**Title: `TSB-SEG: A Systematic Time-Series Segmentation Benchmark`**
+
+**PDF:** `docs/literature/.literature-source-files/022_Chavelli2026TSBSEG.pdf`
+
+**Summary:**
+- **Topic:** Systematic benchmarking of univariate and multivariate time-series segmentation methods, jointly evaluating Change Point Detection (CPD) and State Detection (SD).
+- **Goal:** Identify whether individual segmentation methods consistently outperform alternatives, investigate the relationship between CPD and SD performance, and derive practical guidelines for algorithm selection and hyperparameter tuning.
+- **Method:** Introduces TSB-SEG, a unified benchmark covering 26 algorithms, divided into a scalable main pool of 21 algorithms (15 CPD and 6 SD) and an extended-scope pool of five algorithms. All methods are integrated into the open-source library `tsseg`.
+- **Data and unit of analysis:** 592 labeled time series from eight heterogeneous datasets covering human activity recognition, industrial monitoring, healthcare, robotics, simulations, and biology. Series contain 240–56,251 observations, 0–78 change points, and 1–43 distinct states. Multivariate series contain 4–10 dimensions. PAMAP2 provides an additional scalability evaluation with nine series containing up to 447,000 observations.
+- **Detection approach:** Categorizes CPD methods by search procedure (profile and peaks, bottom-up, top-down, convex relaxation, optimal dynamic programming, Bayesian search) and homogeneity criterion (statistical models, distribution comparisons, subsequence shapes, learned representations). Evaluated methods include PELT, BinSeg, BottomUp, Window, DynP, ClaSP, and BOCD.
+- **Classification approach:** Distinguishes three SD approaches: state-sequence methods, segment-then-group methods, and window clustering. SD extends CPD by assigning identical state labels to structurally similar, potentially non-contiguous segments.
+- **Evaluation design:** Compares Default and Parameter-search configurations under Non-Guided conditions (unknown number of change points or states) and Guided conditions (ground-truth number provided). Statistical comparisons use two-sided Wilcoxon signed-rank tests with Holm correction.
+- **Evaluation metrics:** CPD is evaluated using F1-score with a 1% localization margin, Covering, Gaussian F1, and Bidirectional Covering (BiC). SD is evaluated using Adjusted Rand Index (ARI), Adjusted Mutual Information (AMI), temporally-weighted ARI (WARI), and State Matching Score (SMS). SMS distinguishes four interpretable error types: Delay, Transition, Isolation, and Missing.
+- **Key finding:** In Non-Guided CPD, PELT, BottomUp, and BinSeg form the statistically tied leading group, with mean tuned BiC scores of 0.68–0.69. ClaSP achieves 0.70 but performs less consistently across individual series. Figure 6 demonstrates PELT's favorable accuracy-runtime trade-off, achieving a BiC of 0.69 with a median runtime of 0.65 seconds, compared with approximately 18 seconds for ClaSP.
+- **Key finding:** CLaP achieves the highest mean tuned SMS for SD, with 0.63 under Non-Guided conditions and 0.71 under Guided conditions. Time2State and E2USD demonstrate greater robustness on complex multivariate series.
+- **Key finding:** CPD accuracy is a useful but imperfect proxy for SD accuracy. Approximately 34% of evaluated SD runs exhibit an absolute difference between SMS and BiC of at most 0.05. Correct change-point localization does not necessarily guarantee correct state identification, particularly when states recur.
+- **Conclusion:** No segmentation algorithm consistently dominates across datasets. PELT, BinSeg, and BottomUp provide strong general-purpose CPD performance, while dataset characteristics and hyperparameter selection substantially influence results. For most methods, tuning a single penalty, window-size, or threshold parameter captures most of the performance improvement.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides empirical justification for comparing PELT with window-based detection methods on multivariate ERP customer time series. The distinction between boundary detection and subsequent state classification supports separating purchase behavior change detection from change-type assignment. The segment-then-group approach also provides a methodological connection to clustering detected behavioral changes.
+- **Limitation and important distinction:** The benchmark focuses on offline segmentation, moderately multivariate data, and discrete changes; gradual transitions and mixed or hierarchical states are only partially addressed. Tuned scores are optimistic because hyperparameters are selected using evaluation labels. The paper does not investigate ERP purchase behavior, business-oriented change typologies, or feature-contribution explanations. Its Delay error category describes boundary localization errors rather than online detection delay.
+
+---
+
+## bibtex-Title: Opitz2024Metrics
+
+**Title: `A Closer Look at Classification Evaluation Metrics and a Critical Reflection of Common Evaluation Practice`**
+
+**PDF:** `docs/literature/.literature-source-files/023_Opitz2024Metrics.pdf`
+
+**Summary:**
+- **Topic:** Mathematical properties, interpretability, and appropriate selection of evaluation metrics for multi-class classification, particularly under imbalanced class distributions.
+- **Goal:** Clarify the properties of commonly used classification metrics, investigate whether they satisfy researchers' expectations, and provide guidance for transparent and justified metric selection.
+- **Method:** Mathematical analysis of confusion-matrix-based evaluation metrics, supported by formal proofs, illustrative examples, an empirical comparison of classification system rankings, and a review of 42 SemEval classification shared-task overview papers.
+- **Evaluation metrics:** Analyzes Accuracy (Micro F1), macro Recall, macro Precision, two variants of macro F1, weighted F1, Cohen’s Kappa, and Matthews Correlation Coefficient (MCC).
+- **Metric properties:** Defines five desirable properties: monotonicity (PI), class sensitivity (PII), class decomposability (PIII), prevalence invariance (PIV), and chance correction (PV).
+- **Prevalence calibration:** Introduces confusion matrix scaling that equalizes class prevalence while preserving relative within-class error distributions, thereby making evaluation metrics invariant to class prevalence.
+- **Key finding:** Macro Recall satisfies all five defined metric properties and provides strict chance correction with a baseline of 1/n for n classes. It is equivalent to Accuracy after prevalence calibration.
+- **Key finding:** Conventional macro F1, calculated as the arithmetic mean of class-wise F1 scores, is not prevalence-invariant. Consequently, unweighted averaging across classes does not necessarily ensure equal treatment of classes.
+- **Key finding:** Two different metrics are commonly called macro F1: the arithmetic mean of class-wise F1 scores and the harmonic mean of macro Precision and macro Recall. Their mathematical properties and interpretations differ, requiring explicit specification of the calculation formula.
+- **Key finding:** As summarized in Table 5, weighted F1, Cohen’s Kappa, and MCC violate monotonicity, meaning that additional classification errors can increase their scores under certain conditions. Accuracy and weighted F1 are strongly influenced by class prevalence.
+- **Quantitative finding:** Among the 42 reviewed shared-task papers, only 23.8% provide a metric formula, 10.9% provide a sensible justification for metric selection, and 73.8% provide no substantive justification or merely refer to established practice.
+- **Conclusion:** No universally optimal classification metric exists. The author recommends explicitly defining and justifying evaluation metrics, reporting complementary measures such as Accuracy and macro Recall, and presenting class-wise recall scores where appropriate.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a mathematical foundation for evaluating the automatic classification of purchase behavior changes into interpretable change types, particularly when individual change types occur with unequal frequencies. Supports the justified selection of macro Recall, macro F1, class-wise Precision and Recall, and confusion matrices to assess classification performance without obscuring performance on rare change types.
+- **Limitation and important distinction:** The analysis concerns multi-class classification against reference labels and does not account for complex phenomena such as domain shifts. It does not evaluate temporal change-point localization, detection delay, ERP data, or feature-contribution explanations. Its relevance is primarily to evaluating change-type classification rather than temporal change detection.
+
+---
+
+## bibtex-Title: Song2024FineSurE
+
+**Title: `FineSurE: Fine-grained Summarization Evaluation using LLMs`**
+
+**PDF:** `docs/literature/.literature-source-files/024_Song2024FineSurE.pdf`
+
+**Summary:**
+- **Topic:** Fine-grained, automated evaluation of text summarization using Large Language Models (LLMs).
+- **Goal:** Overcome the limitations of summary-level Likert-scale evaluations by introducing a multidimensional framework that identifies individual factual errors and missing key information.
+- **Method:** FineSurE combines sentence-level fact checking and keyfact-level alignment using LLMs, with GPT-4-turbo as the default evaluator.
+- **Data and unit of analysis:** FRANK (2,246 summaries from nine summarization systems) and REALSumm (2,500 summaries from 25 summarization systems), based on news articles with human annotations.
+- **Evaluation dimensions:** Faithfulness (proportion of factually correct sentences), completeness (proportion of covered keyfacts), and conciseness (proportion of sentences aligned with keyfacts).
+- **Classification approach:** Classification of factual errors into seven established types: out-of-context, entity, predicate, circumstance, grammatical, discourse link, and coreference errors, supplemented by the categories "other error" and "no error".
+- **Explainability approach:** Sentence-level error categorization with concise textual reasoning and explicit mapping between keyfacts and corresponding summary sentences, returned in structured JSON format.
+- **Evaluation:** Comparison against similarity-based, NLI-based, QA-based, and LLM-based evaluators, including ROUGE, BERTScore, BARTScore, SummaC-Conv, UniEval, QAFactEval, and G-Eval. Evaluation metrics include balanced accuracy (bAcc), Pearson correlation, Spearman correlation, and rank correlation.
+- **Key finding:** FineSurE (GPT-4) achieves 86.4% balanced accuracy for sentence-level factual error detection and 42.2% mean accuracy for error-type classification, compared with 29.1% for fine-tuned Bart-Large (Tables 1–2).
+- **Key finding:** FineSurE outperforms G-Eval in summary-level Pearson correlation with human judgments for completeness (0.688 vs. 0.314) and conciseness (0.505 vs. 0.314; Table 3).
+- **Conclusion:** Fine-grained fact checking and keyfact alignment provide more detailed assessments of summarization quality than conventional summary-level evaluation.
+- **Relevance classification:** Weakly relevant.
+- **Relevance to my research question:** Indirectly relevant to evaluating the faithfulness, completeness, and conciseness of automatically generated textual descriptions of detected purchase behavior changes, should LLM-based explanations be incorporated into the thesis.
+- **Limitation:** Evaluation is primarily restricted to the news domain; other domains may require domain-specific prompt adjustments. Accurate classification of individual factual error types remains challenging.
+- **Important distinction:** The paper evaluates textual summaries rather than temporal purchase behavior changes. It does not investigate ERP data, Change Point Detection, customer behavior typologies, or feature-contribution analysis. The citation key used above is derived from the uploaded filename because no separate BibTeX citation key was provided.
+
+---
+
+## bibtex-Title: Zhang2014MultiLabel
+
+**Title: `A Review on Multi-Label Learning Algorithms`**
+
+**PDF:** `docs/literature/.literature-source-files/025_Zhang2014MultiLabel.pdf`
+
+**Summary:**
+- **Topic:** Multi-label learning, where individual instances represented by feature vectors can simultaneously belong to multiple classes rather than a single mutually exclusive class.
+- **Goal:** Provide a comprehensive review of multi-label learning fundamentals, evaluation metrics, representative algorithms, label correlations, and related learning settings.
+- **Method:** Theoretical literature review of eight representative multi-label learning algorithms, comparing their underlying principles, computational complexity, label-correlation strategies, application domains, and optimization objectives.
+- **Classification framework:** Distinguishes between problem transformation methods, which convert multi-label problems into established learning problems, and algorithm adaptation methods, which modify existing algorithms to handle multi-label data directly (Section 3.1, Figure 2).
+- **Problem transformation methods:** Binary Relevance, Classifier Chains, Calibrated Label Ranking, and Random k-Labelsets.
+- **Algorithm adaptation methods:** Multi-Label k-Nearest Neighbor (ML-kNN), Multi-Label Decision Tree (ML-DT), Ranking Support Vector Machine (Rank-SVM), and Collective Multi-Label Classifier (CML).
+- **Label correlations:** Distinguishes first-order strategies that treat labels independently, second-order strategies that consider pairwise label relationships, and high-order strategies that model more complex dependencies at increased computational cost.
+- **Threshold calibration:** Relevant labels can be selected using fixed thresholds, thresholds learned from training examples, or rankings that determine the number of relevant labels assigned to an instance.
+- **Evaluation:** Distinguishes example-based and label-based metrics, including Subset Accuracy, Hamming Loss, Precision, Recall, F-measure, Ranking Loss, Average Precision, and macro-/micro-averaged AUC. Subset Accuracy requires an exact match of label sets, whereas Hamming Loss measures incorrectly classified instance-label pairs.
+- **Key insight:** Binary Relevance offers a computationally efficient and straightforward classification approach but ignores dependencies between labels. Classifier Chains incorporate label correlations by using preceding label predictions as additional inputs.
+- **Temporal relevance:** The authors discuss concept drift in multi-label data streams as a related learning problem, referencing existing approaches involving classifier updates, decreasing weights for historical observations, and change detectors. These approaches are not independently evaluated in the paper.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a theoretical foundation for assigning multiple overlapping change types to individual detected purchase behavior changes, rather than enforcing mutually exclusive categories. For example, revenue decline, assortment narrowing, and margin deterioration could be represented as simultaneous labels. The reviewed classification and evaluation methods are potentially transferable to ERP-derived change vectors, provided suitable labeled data are available.
+- **Limitation:** The authors identify the lack of a formal characterization of label correlations and principled mechanisms for exploiting them as open research problems. The review does not conduct an independent empirical comparison of the eight algorithms.
+- **Important distinction:** The paper addresses supervised multi-label classification rather than the detection, discovery, or explanation of temporal purchase behavior changes. It supports the methodological design of overlapping change-type assignments but does not establish a purchase behavior taxonomy or validate any approach using ERP data. The citation key is taken from the uploaded filename because no separate key was provided.
+
+---
+
+## bibtex-Title: DFG2023GenerativeAIStatement
+
+**Title: `Stellungnahme des Präsidiums der Deutschen Forschungsgemeinschaft (DFG) zum Einfluss generativer Modelle für die Text- und Bilderstellung auf die Wissenschaften und das Förderhandeln der DFG`**
+
+**PDF:** `docs/literature/.literature-source-files/026_DFG2023GenerativeAIStatement.pdf`
+
+**Summary:**
+- **Topic:** Responsible use of generative artificial intelligence (AI) in scientific research, academic publications, research funding, and evaluation processes.
+- **Goal:** Provide guidance on the use of generative models while safeguarding scientific integrity, good scientific practice, and the quality of research results.
+- **Method:** Institutional position statement published by the Deutsche Forschungsgemeinschaft (DFG) in September 2023, rather than an empirical scientific study.
+- **Scientific integrity:** Transparency and traceability of research processes and findings are emphasized as fundamental principles of scientific integrity when using generative models.
+- **Disclosure requirements:** Researchers should disclose whether generative models were used, which models were employed, for what purpose, and to what extent when making research results publicly available.
+- **Responsibility:** Researchers retain full responsibility for the scientific content and formal correctness of their work, regardless of the use of generative models.
+- **Authorship and intellectual property:** Only responsible natural persons can be listed as authors of scientific publications. Researchers must ensure that AI usage does not infringe intellectual property rights or result in scientific misconduct, including plagiarism.
+- **Conclusion:** The use of generative models in scientific research should not be excluded because of their potential benefits, but requires appropriate framework conditions to safeguard scientific quality and integrity.
+- **Relevance classification:** Weakly relevant.
+- **Relevance to my research question:** Relevant to documenting the transparent and responsible use of generative AI during the preparation of the bachelor thesis, particularly literature analysis, methodological development, and academic writing, rather than to purchase behavior change detection itself.
+- **Important distinction:** The document provides normative guidance on scientific practice, not an empirically validated methodology for Change Point Detection, customer classification, or explainable AI.
+- **Update notice:** The supplied PDF explicitly states that the original September 2023 position was revised in December 2025. Since April 16, 2026, AI usage in DFG review processes has been permitted subject to the applicable guidelines, superseding the original statement's prohibition.
+- **Citation key:** Taken from the uploaded filename because no separate BibTeX citation key was provided.
+
+---
+
+## bibtex-Title: HeckertFilliben2003NistSematechEDA
+
+**Title: `Exploratory Data Analysis (Chapter 1 of the NIST/SEMATECH e-Handbook of Statistical Methods)`**
+
+**Source:** [https://www.itl.nist.gov/div898/handbook/eda/eda.htm](https://www.itl.nist.gov/div898/handbook/eda/eda.htm)
+
+**Summary:**
+- **Topic:** Exploratory Data Analysis (EDA) as a statistical approach for investigating data structures, identifying important variables, detecting anomalies, and assessing underlying statistical assumptions.
+- **Goal:** Gain insight into datasets, uncover hidden patterns, identify outliers, and develop appropriate statistical models without prematurely imposing assumptions about the underlying data structure ([What is EDA?](https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm), [What are the EDA Goals?](https://www.itl.nist.gov/div898/handbook/eda/section1/eda14.htm)).
+- **Method:** Methodological handbook chapter combining graphical exploration, quantitative statistical techniques, assumption testing, and illustrative case studies.
+- **Statistical assumptions:** Identifies four fundamental assumptions of measurement processes: randomness, fixed distribution, fixed location, and fixed variation. Violations of these assumptions can indicate model inadequacy ([Underlying Assumptions](https://www.itl.nist.gov/div898/handbook/eda/section2/eda21.htm)).
+- **Time-series analysis:** Presents Run Sequence Plots, Autocorrelation Plots, Spectral Plots, and Complex Demodulation Plots as techniques for exploring time-dependent observations.
+- **Multivariate analysis:** Identifies Star Plots, Scatter Plot Matrices, Conditioning Plots, Profile Plots, Principal Components, Clustering, and Discrimination/Classification as techniques for investigating underlying multivariate relationships ([Graphical Techniques: By Problem Category](https://www.itl.nist.gov/div898/handbook/eda/section3/eda34.htm), [General Problem Categories](https://www.itl.nist.gov/div898/handbook/eda/section1/eda17.htm)).
+- **Quantitative techniques:** Discusses measures of location, variability, skewness, kurtosis, autocorrelation, distributional tests, and statistical outlier detection.
+- **Evaluation:** Describes hypothesis testing, significance levels, type I and type II errors, statistical power, confidence intervals, and bootstrap-based uncertainty estimation.
+- **Key insight:** Statistical significance must be distinguished from practical significance. Statistically significant differences may have negligible practical importance, while practically meaningful differences may remain statistically insignificant in small samples ([Quantitative Techniques](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm)).
+- **Change detection:** Run Sequence Plots enable visual identification of shifts in location, shifts in variation, and outliers. Box Plots support comparisons of location and variability between different groups of observations ([Run-Sequence Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/runseqpl.htm), [Box Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm)).
+- **Diagnostic approach:** The 4-Plot combines a Run Sequence Plot, Lag Plot, Histogram, and Normal Probability Plot to identify distributional deviations, temporal dependencies, changes in location and variation, and anomalous observations ([4-Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/4plot.htm)).
+- **Conclusion:** Graphical exploration and confirmatory statistical methods are complementary. Statistical findings should be interpreted in conjunction with domain-specific judgment.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a statistical foundation for exploratory analysis of customer-level ERP time series, identifying meaningful purchase behavior features, examining temporal changes, comparing reference and observation periods, and distinguishing statistically detectable changes from practically sales-relevant changes.
+- **Limitation and important distinction:** The handbook explicitly provides only limited coverage of multivariate analysis. It offers general statistical and exploratory methods rather than a dedicated automatic Change Point Detection framework, purchase behavior taxonomy, or feature-contribution methodology validated on B2B customer data.

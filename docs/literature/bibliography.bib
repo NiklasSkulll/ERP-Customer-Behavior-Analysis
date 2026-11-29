@@ -77,7 +77,9 @@
   eprint        = {2604.06174},
   archiveprefix = {arXiv},
   primaryclass  = {cs.HC},
-  note          = {Das Manuskript gibt an, dass es sich im Begutachtungsverfahren befindet. Die angezeigte arXiv-Kennung 2604.06174 weist auf April 2026 hin}
+  doi           = {10.48550/arXiv.2604.06174},
+  url           = {https://arxiv.org/abs/2604.06174},
+  note          = {Preprint}
 }
 
 % docs/literature/.literature-source-files/008_Adams2007BayesianOnlineChangepointDetection.pdf
@@ -88,7 +90,9 @@
   eprint        = {0710.3742},
   archiveprefix = {arXiv},
   primaryclass  = {stat.ML},
-  note          = {Die Version weist die Arbeit als arXiv-Preprint aus, enthält jedoch keine verifizierte Quellenangabe zu einer Konferenz oder einem Tagungsband}
+  doi           = {10.48550/arXiv.0710.3742},
+  url           = {https://arxiv.org/abs/0710.3742},
+  note          = {Preprint}
 }
 
 % docs/literature/.literature-source-files/009_Killick2012OptimalChangepointDetection.pdf
@@ -104,6 +108,7 @@
 }
 
 % docs/literature/.literature-source-files/010_Truong2018RupturesChangePointDetection.pdf
+% Retain this source as a technical reference if ruptures is actually used. Otherwise, the existing 2020 review is sufficient for discussing the underlying detection methods.
 @misc{Truong2018RupturesChangePointDetection,
   author        = {Truong, Charles and Oudre, Laurent and Vayatis, Nicolas},
   title         = {{ruptures}: Change Point Detection in {Python}},
@@ -178,14 +183,16 @@
   doi     = {10.1007/s12599-021-00723-x}
 }
 
-% docs/literature/.literature-source-files/016_Szopinski2020TaxonomyEvaluationCriteria.pdf
-@inproceedings{Szopinski2020TaxonomyEvaluationCriteria,
-  author    = {Szopinski, Daniel and Schoormann, Thorsten and Kundisch, Dennis},
-  title     = {Criteria as a prelude for guiding taxonomy evaluation},
-  booktitle = {Proceedings of the 53rd Hawaii International Conference
-               on System Sciences},
-  year      = {2020},
-  url       = {https://aisel.aisnet.org/hicss-53/os/design_science_research/6/}
+% docs/literature/.literature-source-files/016_Unterkalmsteiner2023TaxonomyQualityAttributes.pdf
+@article{Unterkalmsteiner2023TaxonomyQualityAttributes,
+  author  = {Unterkalmsteiner, Michael and Abdeen, Waleed},
+  title   = {A compendium and evaluation of taxonomy quality attributes},
+  journal = {Expert Systems},
+  year    = {2023},
+  volume  = {40},
+  number  = {1},
+  pages   = {e13098},
+  doi     = {10.1111/exsy.13098}
 }
 
 % docs/literature/.literature-source-files/017_Nickerson2013TaxonomyDevelopment.pdf
@@ -227,6 +234,7 @@
 }
 
 % docs/literature/.literature-source-files/020_Artstein2008InterCoderAgreement.pdf
+% Retain conditionally. If the final evaluation involves only one reviewer, do not imply that inter-reviewer reliability has been measured.
 @article{Artstein2008InterCoderAgreement,
   author  = {Artstein, Ron and Poesio, Massimo},
   title   = {Inter-Coder Agreement for Computational Linguistics},
@@ -301,15 +309,12 @@
   doi     = {10.1109/TKDE.2013.39}
 }
 
-% ADR: documentation (original source for the format)
-@misc{Nygard2011DocumentingArchitecture,
-  author       = {Nygard, Michael},
-  title        = {Documenting architecture decisions},
-  year         = {2011},
-  month        = nov,
-  day          = {15},
-  howpublished = {Cognitect},
-  url          = {https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions}
+% docs/literature/.literature-source-files/026_DFG2023GenerativeAIStatement.pdf
+@misc{DFG2023GenerativeAIStatement,
+  author = {{Deutsche Forschungsgemeinschaft}},
+  title  = {{Stellungnahme des Präsidiums der Deutschen Forschungsgemeinschaft (DFG) zum Einfluss generativer Modelle für die Text- und Bilderstellung auf die Wissenschaften und das Förderhandeln der DFG}},
+  year   = {2023},
+  url    = {https://www.dfg.de/resource/blob/289674/ff57cf46c5ca109cb18533b21fba49bd/230921-stellungnahme-praesidium-ki-ai-data.pdf}
 }
 
 % NIST/SEMATECH: Exploratory Data Analysis
@@ -323,35 +328,6 @@
   url         = {https://www.itl.nist.gov/div898/handbook/eda/eda.htm}
 }
 
-% Connect Claude Code to MCP
-@misc{AnthropicClaudeMCP,
-  author       = {{Anthropic}},
-  title        = {Connect {Claude Code} to tools via {MCP}},
-  year         = {n.d.},
-  howpublished = {Claude Code Docs},
-  url          = {https://code.claude.com/docs/en/mcp},
-  note         = {Retrieved October 16, 2026}
-}
-
-% User Claude Code in VSCode
-@misc{AnthropicClaudeVSCode,
-  author       = {{Anthropic}},
-  title        = {Use {Claude Code} in {VS Code}},
-  year         = {n.d.},
-  howpublished = {Claude Code Docs},
-  url          = {https://code.claude.com/docs/en/vs-code},
-  note         = {Retrieved October 16, 2026}
-}
-
-% Codex and MCP
-@misc{OpenAICodexMCP,
-  author       = {{OpenAI}},
-  title        = {{Model Context Protocol}},
-  year         = {n.d.},
-  url          = {https://developers.openai.com/codex/mcp},
-  note         = {Retrieved October 16, 2026}
-}
-
 % MCP Serena
 @misc{OraiosAISerena,
   author       = {{Oraios AI}},
@@ -362,16 +338,6 @@
   note         = {Computer software}
 }
 
-% Serena configuration
-@misc{OraiosAISoftwareSerenaConfiguration,
-  author       = {{Oraios AI} and {Oraios Software}},
-  title        = {Configuration},
-  year         = {n.d.},
-  howpublished = {Serena Documentation},
-  url          = {https://oraios.github.io/serena/02-usage/050_configuration.html},
-  note         = {Retrieved October 16, 2026}
-}
-
 % Serena documentation
 @misc{OraiosAISoftwareSerenaDocumentation,
   author       = {{Oraios AI} and {Oraios Software}},
@@ -379,103 +345,6 @@
   year         = {n.d.},
   url          = {https://oraios.github.io/serena/},
   note         = {Retrieved October 16, 2026}
-}
-
-% UV documentation
-@misc{AstralUVProjects,
-  author       = {{Astral}},
-  title        = {Working on projects},
-  year         = {n.d.},
-  howpublished = {uv documentation},
-  url          = {https://docs.astral.sh/uv/guides/projects/},
-  note         = {Retrieved October 17, 2026}
-}
-
-% Jupyter nbconvert configuration
-@misc{JupyterNbConvertConfiguration,
-  author       = {{Jupyter Development Team}},
-  title        = {Configuration options},
-  year         = {n.d.},
-  howpublished = {nbconvert documentation},
-  url          = {https://nbconvert.readthedocs.io/en/latest/config_options.html},
-  note         = {Retrieved October 17, 2026}
-}
-
-% Jupyter nbconvert documentation
-@misc{JupyterNbConvertUsage,
-  author       = {{Jupyter Development Team}},
-  title        = {Using as a command line tool},
-  year         = {n.d.},
-  howpublished = {nbconvert documentation},
-  url          = {https://nbconvert.readthedocs.io/en/latest/usage.html},
-  note         = {Retrieved October 17, 2026}
-}
-
-% Git LFS: project website
-@misc{GitLFSWebsite,
-  author       = {{Git LFS}},
-  title        = {{Git Large File Storage}},
-  year         = {n.d.},
-  url          = {https://git-lfs.com/},
-  note         = {Retrieved October 28, 2026}
-}
-
-% Git LFS: frequently asked questions
-@misc{GitLFSFAQ,
-  author       = {{Git LFS}},
-  title        = {{git-lfs-faq(7)}},
-  year         = {n.d.},
-  howpublished = {GitHub},
-  url          = {https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-faq.adoc},
-  note         = {Retrieved October 28, 2026}
-}
-
-% Git LFS: pull command reference
-@misc{GitLFSPull,
-  author       = {{Git LFS}},
-  title        = {{git-lfs-pull(1)}},
-  year         = {n.d.},
-  howpublished = {GitHub},
-  url          = {https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-pull.adoc},
-  note         = {Retrieved October 28, 2026}
-}
-
-% Git LFS: installation on Linux
-@misc{GitLFSInstallation,
-  author       = {{Git LFS}},
-  title        = {Installing on {Linux} using packagecloud},
-  year         = {n.d.},
-  howpublished = {GitHub},
-  url          = {https://github.com/git-lfs/git-lfs/blob/main/INSTALLING.md},
-  note         = {Retrieved October 28, 2026}
-}
-
-% GitHub: configuring Git LFS
-@misc{GitHubConfigureLFS,
-  author       = {{GitHub}},
-  title        = {Configuring {Git Large File Storage}},
-  year         = {n.d.},
-  howpublished = {GitHub Docs},
-  url          = {https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage},
-  note         = {Retrieved October 28, 2026}
-}
-
-% GitHub: Git LFS billing
-@misc{GitHubLFSBilling,
-  author       = {{GitHub}},
-  title        = {{Git Large File Storage} billing},
-  year         = {n.d.},
-  howpublished = {GitHub Docs},
-  url          = {https://docs.github.com/en/billing/concepts/product-billing/git-lfs},
-  note         = {Retrieved October 28, 2026}
-}
-
-% DFG statement on generative AI
-@misc{DFG2023GenerativeAIStatement,
-  author = {{Deutsche Forschungsgemeinschaft}},
-  title  = {{Stellungnahme des Präsidiums der Deutschen Forschungsgemeinschaft (DFG) zum Einfluss generativer Modelle für die Text- und Bilderstellung auf die Wissenschaften und das Förderhandeln der DFG}},
-  year   = {2023},
-  url    = {https://www.dfg.de/resource/blob/289674/ff57cf46c5ca109cb18533b21fba49bd/230921-stellungnahme-praesidium-ki-ai-data.pdf}
 }
 
 % AI model "GPT-5.5 Pro"
@@ -502,7 +371,7 @@
   title  = {{Claude Sonnet 4.6}},
   year   = {2026},
   note   = {Large language model},
-  url    = {https://www.anthropic.com/claude/sonnet}
+  url    = {https://www.anthropic.com/news/claude-sonnet-4-6}
 }
 
 % AI model "GPT-6 Astra"
