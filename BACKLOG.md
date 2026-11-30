@@ -18,6 +18,8 @@ Agents implement and verify with fully synthetic fixtures and public source note
 
 ## Phase 1 - Familiarise yourself with the data and assess its suitability
 
+**Onboarding review (2026-11-30):** Serena memories were reviewed/refreshed against the current public sources. The plan and data description now specify header-based analysis using `ORDERCOUNT`, `TOTALORDERNETVALUE` and `AVGORDERNETVALUE`, monthly profiles keyed by customer/month/currency, and no assortment/discount analysis. Reconcile this backlog's legacy task wording and descriptive AGENTS.md sections with that scope, then align the Phase 1 notebook with the current schema/template. CI and invented-fixture utility tests now exist under `.github/workflows/ci.yml` and `setup/tests/`. Existing checkboxes and the historical implementation status below do not establish conformity with the revised scope; no empirical completion was reassessed during onboarding.
+
 **Status (2026-11-04):** Implemented the Phase 1 workflow in `src/notebooks/001_f_phase_1.ipynb`, including empty-input handling, structural audits, fixed evidence roles, provisional profiles, focused exploration, decisions and verified exports. All 16 embedded synthetic checks and four isolated empty/populated/export/conflict workflows passed. P1.01 and P1.02 are complete; P1.03–P1.17 have implementation support but remain unchecked where empirical outputs or actual-input reproduction require populated extracts and review. P1.18 remains pending. The eight example CSV/Parquet pairs still contain no records.
 
 ### Inspect the datasets and verify their meaning

@@ -12,3 +12,4 @@
 - Do not run Run All, regenerate datasets, or inspect protected outputs during onboarding/memory maintenance. Memory refresh alone requires no analytical execution or setup.
 - Default closeout is HANDOVER.md entry → BACKLOG.md update → relevant Serena memory operations, overridden by explicit session instructions. Store durable technical facts in memories, session history/status in their own files; do not turn one session's override into a permanent policy.
 - After memory writes run serena memories check and inspect its report for dangling references; confirm only intended memory files changed. Verify active project on the exact MCP connection before writes. Memory graph/reference conventions: `mem:memory_maintenance`.
+- For documentation/memory-only maintenance, use focused source review, git diff --check and serena memories check; application tests, notebook execution and dependency synchronization are unnecessary unless the actual change requires them.

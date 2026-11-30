@@ -14,6 +14,40 @@ Instructions for the **start of a session** can be found under _`## Shift Handof
 
 ---
 
+## 2026-11-30 - GPT-6: Serena onboarding refresh
+
+### Session Summary
+- Ran the requested deliberate Serena onboarding refresh for this repository and reviewed all six existing memories against public guidance and configuration.
+- Retained current technical guidance; refreshed the five onboarding memories with focused corrections where needed. Production data, datasets and notebook mirrors were not accessed.
+
+### Changes & Findings
+- Serena initially selected another project; activated this checkout before accessing project memories.
+- Current plan, data description and README specify header-based analysis with `ORDERCOUNT`, `TOTALORDERNETVALUE`, `AVGORDERNETVALUE` and monthly customer/currency profiles. The older AGENTS.md overview and Phase 1 backlog still describe the earlier assortment scope and measure names.
+- `.github/workflows/ci.yml` and `setup/tests/` now provide automated syntax and invented-fixture utility checks, despite older AGENTS.md text saying no suite exists.
+- Existing memories already describe these newer contracts. Added source-discrepancy guidance and corrected notebook syntax-check advice to handle IPython magics.
+
+### End-Session Status
+- Branch: `feat/phase-1-data-understanding`; HEAD: `6a55cea`. No commit or push requested.
+- Preserved pre-existing modifications to the literature overview, bibliography and generated literature page.
+- Documentation/memory maintenance only; no application build, analytical execution, dataset conversion or dependency installation required. Closeout checks: memory-reference report and whitespace validation.
+
+### Next Step
+- Reconcile BACKLOG.md and descriptive AGENTS.md sections with the authoritative plan/schema, then align `src/notebooks/001_f_phase_1.ipynb` with the current scope and notebook template before relying on its outputs.
+
+### Important Decisions with Justification
+- Preserved historical task checkboxes and source notebooks because onboarding does not establish empirical completion or authorize an analytical redesign.
+- Kept durable guidance in Serena memories and recorded the documentation discrepancy here and in BACKLOG.md rather than silently rewriting research task requirements.
+
+### Gotchas and Pitfalls
+- Confirm the active project on the exact Serena MCP connection before memory writes.
+- No real-checkout docsite build or broad project indexing: existing traversal restrictions remain applicable.
+
+### Modified and new Memories
+- Refreshed `core`, `tech_stack`, `suggested_commands`, `conventions` and `task_completion` through Serena memory operations; retained the existing compact graph and `memory_maintenance` policy.
+
+### Open or Unresolved
+- Backlog/source-guidance reconciliation and notebook alignment remain open; no research-phase completion status changed.
+
 ## 2026-11-04 - GPT-6: Implement Phase 1 assessment notebook
 
 ### Session Summary

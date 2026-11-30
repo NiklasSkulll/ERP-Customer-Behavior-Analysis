@@ -37,6 +37,10 @@
 - [bibtex-Title: Zhang2014MultiLabel](#bibtex-title-zhang2014multilabel)
 - [bibtex-Title: DFG2023GenerativeAIStatement](#bibtex-title-dfg2023generativeaistatement)
 - [bibtex-Title: HeckertFilliben2003NistSematechEDA](#bibtex-title-heckertfilliben2003nistsematecheda)
+- [bibtex-Title: VanDenBurg2020ChangePointEvaluation](#bibtex-title-vandenburg2020changepointevaluation)
+- [bibtex-Title: Wang2020TidyTemporalData](#bibtex-title-wang2020tidytemporaldata)
+- [bibtex-Title: Thomson2023FactualAccuracyDataToText](#bibtex-title-thomson2023factualaccuracydatatotext)
+- [bibtex-Title: Hyndman2021ForecastingPrinciplesPractice](#bibtex-title-hyndman2021forecastingprinciplespractice)
 
 ---
 
@@ -707,3 +711,103 @@
 - **Relevance classification:** Methodologically relevant.
 - **Relevance to my research question:** Provides a statistical foundation for exploratory analysis of customer-level ERP time series, identifying meaningful purchase behavior features, examining temporal changes, comparing reference and observation periods, and distinguishing statistically detectable changes from practically sales-relevant changes.
 - **Limitation and important distinction:** The handbook explicitly provides only limited coverage of multivariate analysis. It offers general statistical and exploratory methods rather than a dedicated automatic Change Point Detection framework, purchase behavior taxonomy, or feature-contribution methodology validated on B2B customer data.
+
+---
+
+## bibtex-Title: VanDenBurg2020ChangePointEvaluation
+
+**Title: `An Evaluation of Change Point Detection Algorithms`**
+
+**PDF:** `docs/literature/.literature-source-files/027_VanDenBurg2020ChangePointEvaluation.pdf`
+
+**Summary:**
+- **Topic:** Systematic evaluation of unsupervised Change Point Detection (CPD) algorithms on real-world univariate and multivariate time series.
+- **Goal:** Establish a realistic benchmark dataset and evaluation framework for comparing existing CPD algorithms against multiple human-generated ground truth annotations, addressing limitations of evaluations based primarily on simulated data.
+- **Method:** Comparative benchmark study involving 13 existing detection algorithms and one baseline. Two experimental settings are investigated: the **Default experiment**, using standard hyperparameter configurations, and the **Oracle experiment**, using grid search to identify the best-performing configurations for each time series.
+- **Data and unit of analysis:** 37 real-world time series from diverse application domains, comprising 33 univariate and 4 multivariate series with two or four dimensions. Five additional simulated quality control series are used to assess annotation quality. Across all 42 series, the average length is 327.7 observations, ranging from 15 to 991 observations.
+- **Features or variables:** Time series are standardized to zero mean and unit variance. Changes in mean, variance, trend and seasonality are introduced to annotators as examples of change points, alongside the distinction between change points and outliers.
+- **Detection or classification approach:** Evaluated methods include Binary Segmentation (`binseg`), Pruned Exact Linear Time (`pelt`), Bayesian Online Change Point Detection (`bocpd`), `bocpd` with Model Selection (`bocpdms`), Robust Functional Pruning Optimal Partitioning (`rfpop`), Energy Change Point (`ecp`) and Kernel Change-Point Analysis (`kcpa`). The `zero` baseline assumes that no change points exist.
+- **Evaluation:** Eight data scientists and machine learning researchers provide five independent annotations per time series. Detection performance is evaluated using the segmentation covering metric and F1-score, with an allowed temporal error margin of five observations. Statistical comparisons use the Friedman test, Wilcoxon signed-rank test and Holm’s procedure.
+- **Key finding:** Human annotators demonstrate substantial agreement, with median one-vs-rest scores of approximately 0.8 for the covering metric and 0.9 for the F1-score. Seasonal patterns and transitions spanning multiple time steps complicate reliable annotation.
+- **Key finding:** In the Default experiment, `binseg` achieves the highest average univariate performance (covering: 0.672; F1: 0.698), followed closely by `pelt` (covering: 0.652; F1: 0.674). For multivariate series, `bocpdms` achieves the highest covering score (0.512), while `bocpd` achieves the highest F1-score (0.610). (Table 2, p. 11)
+- **Key finding:** In the Oracle experiment, `bocpd` achieves the highest average F1-score for both univariate (0.886) and multivariate (0.941) time series. `rfpop` achieves the highest average univariate covering score (0.784), marginally exceeding `bocpd` (0.783). (Table 2, p. 11)
+- **Key finding:** No algorithm statistically significantly outperforms the `zero` baseline in the univariate Default experiment. The authors identify excessive false-positive detections as a potential explanation for the comparatively strong baseline performance.
+- **Conclusion:** Simple detection algorithms can compete with more complex approaches. Hyperparameter selection substantially influences detection performance, motivating further research into automated hyperparameter tuning.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides empirical evidence for selecting and comparing CPD algorithms, particularly `pelt` and `bocpd`, for detecting temporal changes in ERP-derived customer profiles. The multi-annotator evaluation framework, synthetic quality control series, temporal error tolerance and no-change baseline are transferable to evaluating customer-level purchase behavior changes when objective ground truth is unavailable.
+- **Limitation and important distinction:** Oracle performance is not necessarily representative of practical unsupervised detection because optimal hyperparameters cannot generally be selected against unknown ground truth. The benchmark evaluates change point localization and temporal segmentation rather than detection delay, B2B-specific change typologies or explainable feature contributions.
+
+---
+
+## bibtex-Title: Wang2020TidyTemporalData
+
+**Title: `A new tidy data structure to support exploration and modeling of temporal data`**
+
+**PDF:** `docs/literature/.literature-source-files/028_Wang2020TidyTemporalData.pdf`
+
+**Summary:**
+- **Topic:** Structured representation, preprocessing, transformation and exploratory analysis of regular and irregular temporal data involving multiple observational units and heterogeneous variables.
+- **Goal:** Develop a unified framework that extends tidy data principles to temporal data and bridges the gap between raw event-based data and model-ready time series.
+- **Method:** Introduction of the `tsibble` data structure, implemented in the R package `tsibble`, which extends conventional data frames through three essential components: an explicit temporal **index**, a **key** consisting of one or more identifying variables, and a **time interval**.
+- **Data and unit of analysis:** Two real-world case studies demonstrate the framework: 5,548,445 US domestic flights recorded in 2017 and 46,102,229 half-hourly electricity consumption observations from 2,924 Australian household customers in 2013.
+- **Temporal aggregation:** The framework supports the transformation of irregular event-based observations into regular time series at different temporal resolutions using `index_by()`, `group_by()` and `summarize()`. Multiple measured variables and observational units can be retained within the same data structure.
+- **Data quality and preprocessing:** The authors emphasize checking the uniqueness of key-index combinations and identifying temporal gaps before further analysis. The functions `has_gaps()`, `scan_gaps()`, `count_gaps()` and `fill_gaps()` support the identification and handling of implicitly missing observations. (Figure 3, p. 10)
+- **Window-based approach:** The paper distinguishes three window operations: `slide()` for overlapping observation windows, `tile()` for non-overlapping windows and `stretch()` for progressively expanding windows. These operations support arbitrary analytical functions, including moving averages and rolling regression.
+- **Evaluation:** The framework is demonstrated through exploratory case studies involving duplicate identification, temporal aggregation, rolling averages, missing-data visualization and seasonal pattern exploration rather than quantitative algorithm benchmarking.
+- **Key finding:** In the flight case study, two-month moving averages smooth daily fluctuations in departure delay percentages and reveal different temporal trends across five airports, demonstrating the usefulness of window-based transformations for longitudinal monitoring. (Figure 7, p. 20)
+- **Key finding:** Temporal gaps occur in 17.9% of households in the electricity consumption dataset, demonstrating the practical importance of identifying missing observations in customer-level time series before analysis.
+- **Conclusion:** Explicit temporal semantics and modular data pipelines facilitate transparent, human-readable and traceable workflows for transforming, visualizing and modeling heterogeneous temporal data.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a methodological foundation for transforming irregular ERP order transactions into structured customer-level weekly or monthly multivariate profiles. The index-key structure is transferable to customer-period identification, while temporal aggregation, missing-period handling and rolling-window operations support subsequent Change Point Detection and reference-observation window comparisons.
+- **Limitation:** The presented implementation does not adequately handle structurally missing observations or user-defined calendars. Direct processing of remote database tables, such as SQLite and MySQL, is identified as future work.
+- **Important distinction:** The paper provides temporal data infrastructure and descriptive exploration methods rather than an automatic behavior change detection algorithm. It does not evaluate Change Point Detection, classify purchase behavior changes or provide feature-contribution explanations. Its primary relevance lies in data preparation and reproducible temporal feature engineering.
+
+---
+
+## bibtex-Title: Thomson2023FactualAccuracyDataToText
+
+**Title: `Evaluating factual accuracy in complex data-to-text`**
+
+**PDF:** `docs/literature/.literature-source-files/029_Thomson2023FactualAccuracyDataToText.pdf`
+
+**Summary:**
+- **Topic:** Evaluation of factual accuracy in complex data-to-text Natural Language Generation (NLG), focusing on the identification and classification of factual errors in automatically generated and human-authored textual summaries.
+- **Goal:** Define factual accuracy in complex data-to-text applications, develop a reliable human annotation protocol, investigate different types of factual errors and assess the effectiveness of automatic evaluation metrics.
+- **Method:** Development of a gold-standard annotation protocol in which multiple annotators identify erroneous text spans, assign error categories and provide corrections or explanatory comments. A curator consolidates majority-supported annotations into a Gold Standard Mistake List (GSML).
+- **Data and unit of analysis:** 90 automatically generated basketball game summaries from three neural NLG systems and 40 human-authored reference summaries from the RotoWire dataset. The analysis operates at the level of individual factual errors and text tokens.
+- **Classification approach:** The authors define six error categories: `NAME` (incorrect named entity), `NUMBER` (incorrect number), `WORD` (incorrect word or phrase), `CONTEXT` (misleading contextual inference), `NOT CHECKABLE` (unverifiable statement) and `OTHER` (remaining errors). The taxonomy is additionally illustrated in other domains and languages.
+- **Conceptual distinction:** The authors distinguish between **real-world accuracy**, referring to whether a statement is actually true, and **fidelity to data**, referring to whether a statement can be derived from the available input data. The study prioritizes real-world accuracy.
+- **Evaluation:** Each automatically generated summary is independently assessed by three annotators. A subsequent verification process involving four verifiers assesses disputed annotations. Precision and recall are used to evaluate annotation reliability and automatic error detection.
+- **Key finding:** Individual annotators achieve recall between 0.817 and 0.873 and precision between 0.916 and 0.979. Combining the annotations of two annotators increases recall to between 0.958 and 0.978. (Tables 5–6, pp. 22–23)
+- **Key finding:** The three evaluated neural NLG systems produce an average of 24.33, 18.80 and 16.83 annotated errors per summary, respectively. Human-authored summaries contain an average of 1.58 genuine errors when manually introduced errors and `NOT CHECKABLE` annotations are excluded. (Tables 9–10 and Section 9.2)
+- **Key finding:** The best hybrid human–automatic evaluation approach achieves mistake-level recall of 0.841 and precision of 0.879, outperforming the best fully automatic approach, which achieves recall of 0.691 and precision of 0.756. The latter fails to detect `CONTEXT`, `NOT CHECKABLE` and `OTHER` errors. (Tables 13–14, pp. 40–41)
+- **Conclusion:** Human annotation enables reliable and detailed factual error identification. Automatic evaluation methods perform reasonably well on numerical and named-entity errors but struggle with semantically complex statements. The authors argue that reference-based metrics such as BLEU measure textual similarity rather than factual correctness.
+- **Relevance classification:** Conceptually relevant.
+- **Relevance to my research question:** Provides a conceptual foundation for ensuring factual accuracy when communicating detected purchase behavior changes through textual descriptions. The error taxonomy and distinction between factual correctness and fidelity to input data are transferable to evaluating descriptions of ERP-derived feature changes, numerical differences, temporal comparisons and potentially misleading interpretations.
+- **Limitation:** The human annotation protocol costs approximately US$30 per 300-word text with three annotators. Furthermore, the base protocol treats all errors as equally severe, while ambiguous statements can permit multiple valid annotations.
+- **Important distinction:** The paper investigates the factual accuracy of generated textual descriptions rather than the detection, classification or feature-level explanation of temporal behavior changes. Its relevance is limited to the reliable communication and evaluation of detected changes, not their underlying analytical identification or causal explanation.
+
+---
+
+## bibtex-Title: Hyndman2021ForecastingPrinciplesPractice
+
+**Title: `Forecasting: Principles and Practice (3rd edition)`**
+
+**Source:** [https://otexts.com/fpp3/](https://otexts.com/fpp3/)
+
+**Summary:**
+- **Topic:** Fundamental concepts and statistical methods for time series analysis, exploratory data analysis, temporal feature extraction, forecasting and model evaluation.
+- **Goal:** Provide a comprehensive and practically applicable introduction to forecasting methods, emphasizing the understanding of temporal patterns and data characteristics before statistical modeling.
+- **Method:** Textbook-based presentation of statistical concepts, analytical methods and practical examples using real-world datasets. Implementations use R and the tidy time series ecosystem, particularly `tsibble`, `fable` and `feasts` ([Preface](https://otexts.com/fpp3/preface.html), [Chapter 2: Time series graphics](https://otexts.com/fpp3/graphics.html)).
+- **Data and unit of analysis:** Numerous real-world datasets from business, economics, tourism, retail and other domains. The `tsibble` structure supports multiple time series within a single dataset through explicit time indexes and identifying key variables, including weekly and monthly observations ([Chapter 2: Time series graphics](https://otexts.com/fpp3/graphics.html)).
+- **Temporal behavior patterns:** The authors distinguish between **trend** (long-term increase or decrease), **seasonality** (fluctuations with fixed and known periodicity) and **cyclic behavior** (fluctuations without fixed frequency). Identifying these patterns is fundamental to understanding temporal behavior ([Chapter 2: Time series graphics](https://otexts.com/fpp3/graphics.html) Section 2.3).
+- **Time series decomposition:** Time series can be decomposed into trend-cycle, seasonal and remainder components. STL (Seasonal and Trend decomposition using Loess) provides a flexible decomposition approach with adjustable trend and seasonal windows and an optional robust configuration ([Chapter 3: Time series decomposition](https://otexts.com/fpp3/decomposition.html)).
+- **Features or variables:** Time series can be characterized through numerical features, including autocorrelation, trend strength and seasonal strength. Trend and seasonal strength are expressed on a scale from 0 to 1, enabling systematic comparisons across large collections of time series ([Chapter 4: Time series features](https://otexts.com/fpp3/features.html)).
+- **Stationarity and transformations:** Trends, changing levels, seasonality and changing variance are indicators of non-stationarity. Differencing can stabilize the mean and reduce trend and seasonality, while logarithmic transformations can help stabilize variance ([Chapter 9: ARIMA models](https://otexts.com/fpp3/arima.html) Section 9.1).
+- **Anomaly detection and data quality:** Robust STL decomposition can support outlier identification through analysis of the remainder component. The authors prefer a threshold of three interquartile ranges (IQRs) beyond the lower or upper quartile. They caution against automatically replacing unusual observations because these may contain meaningful information about the underlying process ([Chapter 13: Some practical forecasting issues](https://otexts.com/fpp3/practical.html) Section 13.9).
+- **Evaluation:** Time series cross-validation uses a rolling forecasting origin, progressively expanding the training period and evaluating subsequent observations. This preserves temporal ordering and prevents future observations from being used to construct forecasts for earlier periods ([Chapter 5: The forecaster's toolbox](https://otexts.com/fpp3/toolbox.html)).
+- **Explainability approach:** Graphical exploration, decomposition and numerical time series features provide descriptive interpretations of temporal patterns. These approaches help characterize observed behavior without constituting causal explanations or local feature-contribution analysis.
+- **Relevance classification:** Methodologically relevant.
+- **Relevance to my research question:** Provides a theoretical foundation for constructing, analyzing and interpreting ERP-derived customer-level time series. The distinction between trends, seasonality, changing levels and unusual observations is particularly relevant for differentiating meaningful purchase behavior changes from recurring patterns and isolated fluctuations. Temporal feature extraction and chronological evaluation are transferable to customer-profile comparison and change detection.
+- **Limitation:** The authors explicitly state that the textbook prioritizes practical applicability rather than comprehensive mathematical treatment. STL does not automatically account for trading-day or calendar variation and directly supports only additive decomposition ([Preface](https://otexts.com/fpp3/preface.html), [Chapter 3: Time series decomposition](https://otexts.com/fpp3/decomposition.html)).
+- **Important distinction:** The textbook primarily addresses time series analysis and forecasting rather than automatic detection and classification of B2B purchase behavior changes. Its strongest contribution to the thesis lies in the theoretical foundations of temporal data analysis, feature engineering, seasonality, stationarity and evaluation. This summary focuses on the relevant chapters of the continuously updated online third edition rather than exclusively the original 2021 print version.
