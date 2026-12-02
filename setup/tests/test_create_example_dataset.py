@@ -63,7 +63,7 @@ class DatasetTests(unittest.TestCase):
             capture_output=True, text=True,
         )
 
-    def test_preserves_rows_relationships_and_source_bytes(self):
+    def test_preserves_orders_referenced_relationships_and_source_bytes(self):
         before = {p.name: p.read_bytes() for p in self.source.iterdir()}
         result = self.run_script("--min-amount", "20", "--max-amount", "30")
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -86,16 +86,19 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(orders[2]["SOLDTOPARTY"], customers[0]["CUSTOMER"])
         self.assertEqual(orders[4]["SOLDTOPARTY"], customers[1]["CUSTOMER"])
         self.assertNotIn(orders[3]["SOLDTOPARTY"], {r["CUSTOMER"] for r in customers})
-        self.assertEqual(customers[2]["INDUSTRY"], "")
+        self.assertEqual(len(customers), 2)
         reasons = self.read(self.output, REASONS)
         self.assertEqual(orders[0]["SDDOCUMENTREASON"], reasons[0]["SDDOCUMENTREASON"])
         self.assertEqual(orders[2]["SDDOCUMENTREASON"], reasons[1]["SDDOCUMENTREASON"])
         self.assertEqual(reasons[0]["SDDOCUMENTREASON_TEXT"], "Regulär")
+        self.assertEqual(len(reasons), 2)
+        self.assertNotIn(orders[3]["SDDOCUMENTREASON"],
+                         {r["SDDOCUMENTREASON"] for r in reasons})
         self.assertEqual(orders[4]["SDDOCUMENTREASON"], "")
         industries = self.read(self.output, INDUSTRIES)
         self.assertEqual(customers[0]["INDUSTRY"], industries[0]["INDUSTRY"])
         self.assertEqual(customers[1]["INDUSTRY"], industries[1]["INDUSTRY"])
-        self.assertEqual(industries[2]["INDUSTRY_TEXT"], "Unused")
+        self.assertEqual(len(industries), 2)
         for rows, column, prefix in (
             (orders, "SALESORDER", "SO"), (orders, "SOLDTOPARTY", "CU"),
             (customers, "CUSTOMER", "CU"), (orders, "SDDOCUMENTREASON", "R"),
@@ -134,7 +137,7 @@ class DatasetTests(unittest.TestCase):
         # A stale unnumbered extract must not be included or even parsed.
         (self.source / CUSTOMERS).write_text("invalid unselected file", encoding="utf-8")
         before = {p.name: p.read_bytes() for p in self.source.iterdir()}
-        result = self.run_script("--customer-master-parts", "9", "--ordered-customers-only")
+        result = self.run_script("--customer-master-parts", "9")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual({p.name for p in self.output.iterdir()},
                          {ORDERS, CUSTOMERS, REASONS, INDUSTRIES})
@@ -148,7 +151,7 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(len(orders), 6)
         self.assertIn(f"Created {CUSTOMERS}: 2 rows", result.stdout)
 
-    def test_parts_without_filter_preserve_all_rows_and_identical_duplicates(self):
+    def test_parts_preserve_identical_referenced_duplicates(self):
         self.split_customers(3)
         (self.source / CUSTOMERS).unlink()
         self.write("002_customer_master_data_02.csv", ["CUSTOMER", "INDUSTRY"],
@@ -156,18 +159,22 @@ class DatasetTests(unittest.TestCase):
         result = self.run_script("--customer-master-parts", "3")
         self.assertEqual(result.returncode, 0, result.stderr)
         customers = self.read(self.output, CUSTOMERS)
-        self.assertEqual(len(customers), 4)
-        self.assertEqual(customers[0], customers[2])
-        self.assertEqual(customers[1]["INDUSTRY"], "")
+        self.assertEqual(len(customers), 3)
+        self.assertEqual(customers[0], customers[1])
 
     def test_single_file_filter_preserves_missing_industry_and_distinct_string_ids(self):
         self.write(CUSTOMERS, ["CUSTOMER", "INDUSTRY"],
                    [["001", ""], ["1", "I1"], ["002", "I2"], ["", "I3"]])
-        result = self.run_script("--ordered-customers-only")
+        result = self.run_script()
         self.assertEqual(result.returncode, 0, result.stderr)
         customers = self.read(self.output, CUSTOMERS)
         self.assertEqual(len(customers), 2)
         self.assertEqual(customers[0]["INDUSTRY"], "")
+        # I1 is used only by the excluded customer "1", and I3 only by an
+        # empty-key row. Neither must pull an industry into the output.
+        industries = self.read(self.output, INDUSTRIES)
+        self.assertEqual(len(industries), 1)
+        self.assertEqual(industries[0]["INDUSTRY_TEXT"], "Services")
 
     def test_filter_with_no_ordering_customers_writes_header_only(self):
         rows = self.read(self.source, ORDERS)
@@ -175,9 +182,10 @@ class DatasetTests(unittest.TestCase):
             row["SOLDTOPARTY"] = ""
         self.write(ORDERS, ORDER_COLUMNS, [[r[c] for c in ORDER_COLUMNS] for r in rows])
         self.write(CUSTOMERS, ["CUSTOMER", "INDUSTRY"], [["", "I1"], ["001", "I1"]])
-        result = self.run_script("--ordered-customers-only")
+        result = self.run_script()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.read(self.output, CUSTOMERS), [])
+        self.assertEqual(self.read(self.output, INDUSTRIES), [])
         self.assertEqual(len(self.read(self.output, ORDERS)), 6)
 
     def test_missing_part_does_not_fall_back_to_unnumbered_file(self):
@@ -217,7 +225,7 @@ class DatasetTests(unittest.TestCase):
         self.split_customers(2)
         self.write("002_customer_master_data_02.csv", ["CUSTOMER", "INDUSTRY"],
                    [["001", "I2"]])
-        result = self.run_script("--customer-master-parts", "2", "--ordered-customers-only")
+        result = self.run_script("--customer-master-parts", "2")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("conflicting industry", result.stderr)
         self.assertFalse(self.output.exists())
@@ -227,7 +235,7 @@ class DatasetTests(unittest.TestCase):
         path = self.source / "002_customer_master_data_02.csv"
         with path.open("a", encoding="utf-8") as stream:
             stream.write("NOT_ORDERED;I1;EXTRA_TEST_VALUE\n")
-        result = self.run_script("--customer-master-parts", "2", "--ordered-customers-only")
+        result = self.run_script("--customer-master-parts", "2")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Malformed CSV row", result.stderr)
         self.assertNotIn("EXTRA_TEST_VALUE", result.stderr)
@@ -249,9 +257,124 @@ class DatasetTests(unittest.TestCase):
         with patch.object(module, "collect_values", side_effect=change_after_collection):
             with self.assertRaisesRegex(ValueError, "changed"):
                 module.transform(self.source, self.output, ";", ".", 100, 10_000_000,
-                                 customer_master_parts=3, ordered_customers_only=True)
+                                 customer_master_parts=3)
         self.assertFalse(self.output.exists())
         self.assertEqual(list(self.root.glob(".example-dataset-*")), [])
+
+    def test_preserves_orders_with_empty_fields_and_referenced_blank_descriptions(self):
+        self.write(ORDERS, ORDER_COLUMNS, [
+            ["0001", "OR", "A", "", "A", "2025-01-01", "", "", "EUR", "10"],
+            ["0002", "OR", "A", "01", "A", "2025-02-01", "001", "12.50", "EUR", "10"],
+            ["0003", "OR", "A", "02", "A", "2025-03-01", "002", "0", "EUR", "10"],
+            ["0004", "OR", "A", "99", "A", "2025-04-01", "999", "-12.50", "EUR", "10"],
+            ["", "", "", "", "", "", "", "", "", ""],
+        ])
+        self.write(CUSTOMERS, ["CUSTOMER", "INDUSTRY"],
+                   [["001", ""], ["002", "I1"], ["003", "I3"], ["", "I2"]])
+        self.write(REASONS, ["SDDOCUMENTREASON", "SDDOCUMENTREASON_TEXT"],
+                   [["01", ""], ["02", "Sonderfall"], ["03", "Unused"], ["", "Empty key"]])
+        self.write(INDUSTRIES, ["INDUSTRY", "INDUSTRY_TEXT"],
+                   [["I1", ""], ["I2", "Unused"], ["I3", "Unused"], ["", "Empty key"]])
+        result = self.run_script()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        orders = self.read(self.output, ORDERS)
+        customers = self.read(self.output, CUSTOMERS)
+        reasons = self.read(self.output, REASONS)
+        industries = self.read(self.output, INDUSTRIES)
+        self.assertEqual(len(orders), 5)
+        self.assertRegex(orders[0]["SALESORDER"], r"^SO[0-9]{12}$")
+        self.assertEqual(orders[0]["SOLDTOPARTY"], "")
+        self.assertEqual(orders[0]["SDDOCUMENTREASON"], "")
+        self.assertEqual(orders[0]["TOTALNETAMOUNT"], "")
+        self.assertTrue(all(value == "" for value in orders[4].values()))
+        self.assertEqual(len(customers), 2)
+        self.assertEqual(customers[0]["CUSTOMER"], orders[1]["SOLDTOPARTY"])
+        self.assertEqual(customers[0]["INDUSTRY"], "")
+        self.assertEqual(len(reasons), 2)
+        self.assertEqual(reasons[0]["SDDOCUMENTREASON"], orders[1]["SDDOCUMENTREASON"])
+        self.assertEqual(reasons[0]["SDDOCUMENTREASON_TEXT"], "")
+        self.assertEqual(len(industries), 1)
+        self.assertEqual(industries[0]["INDUSTRY"], customers[1]["INDUSTRY"])
+        self.assertEqual(industries[0]["INDUSTRY_TEXT"], "")
+        self.assertNotIn(orders[3]["SOLDTOPARTY"], {r["CUSTOMER"] for r in customers})
+        self.assertNotIn(orders[3]["SDDOCUMENTREASON"],
+                         {r["SDDOCUMENTREASON"] for r in reasons})
+
+    def test_no_orders_export_header_only_reference_tables(self):
+        self.write(ORDERS, ORDER_COLUMNS, [])
+        result = self.run_script()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for name in (ORDERS, CUSTOMERS, REASONS, INDUSTRIES):
+            self.assertEqual(self.read(self.output, name), [])
+
+    def test_retains_customer_with_unmatched_industry(self):
+        self.write(CUSTOMERS, ["CUSTOMER", "INDUSTRY"], [["001", "MISSING"]])
+        result = self.run_script()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        customers = self.read(self.output, CUSTOMERS)
+        self.assertEqual(len(customers), 1)
+        self.assertRegex(customers[0]["INDUSTRY"], r"^I[0-9]{12}$")
+        self.assertEqual(self.read(self.output, INDUSTRIES), [])
+        self.assertEqual(len(self.read(self.output, ORDERS)), 6)
+
+    def test_rejects_conflicting_referenced_lookup_descriptions(self):
+        for name, key, text, value in (
+            (REASONS, "SDDOCUMENTREASON", "SDDOCUMENTREASON_TEXT", "01"),
+            (INDUSTRIES, "INDUSTRY", "INDUSTRY_TEXT", "I1"),
+        ):
+            with self.subTest(table=name):
+                original = (self.source / name).read_bytes()
+                self.write(name, [key, text], [[value, ""], [value, "Conflicting"]])
+                result = self.run_script()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("conflicting", result.stderr)
+                self.assertNotIn("Conflicting", result.stderr)
+                self.assertFalse(self.output.exists())
+                (self.source / name).write_bytes(original)
+
+    def test_preserves_identical_referenced_lookup_duplicates(self):
+        self.write(REASONS, ["SDDOCUMENTREASON", "SDDOCUMENTREASON_TEXT"],
+                   [["01", ""], ["01", ""], ["03", "Unused"]])
+        result = self.run_script()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        reasons = self.read(self.output, REASONS)
+        self.assertEqual(len(reasons), 2)
+        self.assertEqual(reasons[0], reasons[1])
+
+    def test_excluded_lookup_rows_are_still_validated(self):
+        for name in (REASONS, INDUSTRIES):
+            with self.subTest(table=name):
+                original = (self.source / name).read_bytes()
+                with (self.source / name).open("a", encoding="utf-8") as stream:
+                    stream.write("UNREFERENCED;Unused;EXTRA_TEST_VALUE\n")
+                result = self.run_script()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Malformed CSV row", result.stderr)
+                self.assertNotIn("EXTRA_TEST_VALUE", result.stderr)
+                self.assertFalse(self.output.exists())
+                (self.source / name).write_bytes(original)
+
+    def test_changes_to_excluded_lookup_rows_prevent_publication(self):
+        spec = importlib.util.spec_from_file_location("example_dataset", SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        collect = module.collect_values
+        for name in (REASONS, INDUSTRIES):
+            with self.subTest(table=name):
+                original = (self.source / name).read_bytes()
+
+                def change_after_collection(*args):
+                    result = collect(*args)
+                    path = self.source / name
+                    path.write_bytes(path.read_bytes().replace(b"Unused", b"Changed"))
+                    return result
+
+                with patch.object(module, "collect_values", side_effect=change_after_collection):
+                    with self.assertRaisesRegex(ValueError, "changed"):
+                        module.transform(self.source, self.output, ";", ".", 100, 10_000_000)
+                self.assertFalse(self.output.exists())
+                self.assertEqual(list(self.root.glob(".example-dataset-*")), [])
+                (self.source / name).write_bytes(original)
 
     def test_rejects_input_output_overlap(self):
         for output in (self.source, self.source / "nested", self.root):

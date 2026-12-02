@@ -7,14 +7,15 @@ documented filenames. --customer-master-parts N instead reads customer files
 002_customer_master_data_01.csv through 002_customer_master_data_NN.csv
 (at least two digits), merging them into 002_customer_master_data.csv.
 
-All rows and table relationships are retained by default. With
---ordered-customers-only, retain only customer master rows whose nonempty
-CUSTOMER occurs as SOLDTOPARTY in any input order; all orders and lookup rows
-remain. Both options are independent. In either opt-in mode, conflicting
-industry assignments for retained customer IDs are rejected; identical
-duplicate rows remain and require uniqueness checks before analytical joins.
-Dates, statuses, currencies,
-item numbers and lookup descriptions remain unchanged. Amounts receive random
+All order rows are retained, including rows with empty fields or unmatched
+references. Always retain only customer rows referenced by input SOLDTOPARTY,
+reason rows referenced by input SDDOCUMENTREASON, and industry rows referenced
+by retained customers. Empty keys never match. Empty fields remain empty;
+literal strings such as NULL are not automatically treated as missing.
+Conflicting industry assignments or descriptions for retained keys are
+rejected; identical duplicate rows remain and require uniqueness checks before
+analytical joins. Dates, statuses, currencies, item numbers and lookup
+descriptions remain unchanged. Amounts receive random
 replacements, with equal numeric amounts receiving equal replacements; zero,
 sign and missingness are preserved. Replacements do not preserve monetary trends.
 IDs use SO (orders), CU (customers), R (reasons), or I (industries), followed
@@ -56,6 +57,12 @@ ID_DOMAINS = {
     "INDUSTRY": "industries",
 }
 ID_PREFIXES = {"orders": "SO", "customers": "CU", "reasons": "R", "industries": "I"}
+# Each reference table is visited after its referring table in SCHEMAS order.
+REFERENCE_TABLES = {
+    CUSTOMERS: ("CUSTOMER", "customers", "INDUSTRY"),
+    REASONS: ("SDDOCUMENTREASON", "reasons", "SDDOCUMENTREASON_TEXT"),
+    INDUSTRIES: ("INDUSTRY", "industries", "INDUSTRY_TEXT"),
+}
 
 
 def amount_value(value: str, decimal_mark: str) -> Decimal | None:
@@ -150,30 +157,40 @@ def table_rows(paths, table: str, delimiter: str, fingerprints, verify: bool = F
             fingerprints[path.name] = fingerprint
 
 
+def is_referenced_row(table: str, row, domains) -> bool:
+    """Keep every order; other rows need a nonempty upstream reference."""
+    if table == ORDERS:
+        return True
+    key_column, domain, _ = REFERENCE_TABLES[table]
+    key = row[key_column]
+    return bool(key) and key in domains[domain]
+
+
 def collect_values(input_dir: Path, delimiter: str, decimal_mark: str,
-                   customer_master_parts: int | None = None,
-                   ordered_customers_only: bool = False):
+                   customer_master_parts: int | None = None):
     """Collect shared domains without holding every item row in memory."""
     domains = {name: set() for name in set(ID_DOMAINS.values())}
     amounts = set()
     headers = {}
     counts = {}
     fingerprints = {}
-    customer_industries = {}
+    assignments = {table: {} for table in REFERENCE_TABLES}
     for filename, paths in input_tables(input_dir, customer_master_parts).items():
         count = 0
-        # Orders are processed first, so this domain already contains their
-        # nonempty SOLDTOPARTY values before customer filtering begins.
+        # Upstream domains are populated first. Filtering before collection
+        # prevents unused lookup/customer keys from becoming their own references.
         for row in table_rows(paths, filename, delimiter, fingerprints):
-            if filename == CUSTOMERS:
-                customer = row["CUSTOMER"]
-                if ordered_customers_only and customer not in domains["customers"]:
-                    continue
-                if customer and (customer_master_parts is not None or ordered_customers_only):
-                    industry = row["INDUSTRY"]
-                    if customer in customer_industries and customer_industries[customer] != industry:
+            if not is_referenced_row(filename, row, domains):
+                continue
+            if filename in REFERENCE_TABLES:
+                key_column, _, value_column = REFERENCE_TABLES[filename]
+                key, value = row[key_column], row[value_column]
+                known = assignments[filename]
+                if key in known and known[key] != value:
+                    if filename == CUSTOMERS:
                         raise ValueError("Customer rows contain conflicting industry assignments.")
-                    customer_industries[customer] = industry
+                    raise ValueError(f"Rows in {filename} contain conflicting descriptions.")
+                known[key] = value
             count += 1
             for column, domain in ID_DOMAINS.items():
                 value = row.get(column, "")
@@ -234,8 +251,7 @@ def build_mappings(domains, amounts, min_cents: int, max_cents: int):
 
 def transform(input_dir: Path, output_dir: Path, delimiter: str,
               decimal_mark: str, min_cents: int, max_cents: int,
-              customer_master_parts: int | None = None,
-              ordered_customers_only: bool = False) -> dict[str, int]:
+              customer_master_parts: int | None = None) -> dict[str, int]:
     """Validate, transform and publish four files without changing the sources."""
     input_dir = input_dir.resolve()
     output_dir = output_dir.resolve()
@@ -252,7 +268,7 @@ def transform(input_dir: Path, output_dir: Path, delimiter: str,
                 raise ValueError(f"Missing regular input file: {path.name}.")
 
     domains, amounts, counts, fingerprints = collect_values(
-        input_dir, delimiter, decimal_mark, customer_master_parts, ordered_customers_only,
+        input_dir, delimiter, decimal_mark, customer_master_parts,
     )
     id_mappings, amount_mapping = build_mappings(domains, amounts, min_cents, max_cents)
     output_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -265,8 +281,7 @@ def transform(input_dir: Path, output_dir: Path, delimiter: str,
                 writer = csv.DictWriter(stream, fieldnames=columns, delimiter=";")
                 writer.writeheader()
                 for row in table_rows(tables[filename], filename, delimiter, fingerprints, verify=True):
-                    if (filename == CUSTOMERS and ordered_customers_only
-                            and row["CUSTOMER"] not in id_mappings["customers"]):
+                    if not is_referenced_row(filename, row, id_mappings):
                         continue
                     for column, domain in ID_DOMAINS.items():
                         if row.get(column):
@@ -312,7 +327,6 @@ def main() -> int:
     parser.add_argument("--delimiter", choices=(";", ",", "\t"), default=";", help="Input CSV separator (default: semicolon). Output always uses semicolons.")
     parser.add_argument("--decimal-mark", choices=(".", ","), default=".", help="Input monetary decimal mark (default: period); no thousands separators.")
     parser.add_argument("--customer-master-parts", type=int, metavar="N", help="Read exactly customer files _01.csv through _NN.csv instead of the unnumbered customer file; N must be positive. Write one unnumbered customer CSV.")
-    parser.add_argument("--ordered-customers-only", action="store_true", help="Export only customer master rows referenced by nonempty SOLDTOPARTY in the input orders. Retain all orders and lookup rows.")
     parser.add_argument("--min-amount", type=cents_argument, default=100, metavar="AMOUNT", help="Minimum replacement magnitude (default: 1.00).")
     parser.add_argument("--max-amount", type=cents_argument, default=10_000_000, metavar="AMOUNT", help="Maximum replacement magnitude (default: 100000.00).")
     args = parser.parse_args()
@@ -323,7 +337,7 @@ def main() -> int:
     try:
         counts = transform(args.input_dir, args.output_dir, args.delimiter,
                            args.decimal_mark, args.min_amount, args.max_amount,
-                           args.customer_master_parts, args.ordered_customers_only)
+                           args.customer_master_parts)
     except UnicodeError:
         parser.exit(status=1, message="Error: Input files must contain valid UTF-8 text.\n")
     except csv.Error:

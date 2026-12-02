@@ -138,17 +138,25 @@ For user-run production conversion, add `--prd` to the corresponding command. Fo
 uv run --locked python -B setup/create_example_dataset.py \
   --input-dir /path/to/prepared-input \
   --output-dir /path/to/new-output \
-  --customer-master-parts 9 \
-  --ordered-customers-only
+  --customer-master-parts 9
 ```
 
 `--customer-master-parts N` requires exactly `002_customer_master_data_01.csv` through `002_customer_master_data_NN.csv`, using at least two digits for the suffix. These selected files replace the unnumbered customer input. Other customer files are ignored. The order and two lookup inputs keep their documented filenames. All selected customer files are streamed into one output named `002_customer_master_data.csv`.
 
-`--ordered-customers-only` independently retains customer rows whose nonempty `CUSTOMER` appears as `SOLDTOPARTY` anywhere in the supplied order extract. Shared customer IDs receive the same randomized replacement in both tables. All order and lookup rows remain, including orders without a matching customer record. Missing industry values remain missing. This filter does not apply analytical order-eligibility rules or require recent purchases.
+Reference filtering is always active, for both single-file and split customer inputs. Omit `--customer-master-parts` to read the unnumbered customer input.
 
-Omitting both options preserves the original single-file, all-rows behavior. In either opt-in mode, conflicting industry assignments for retained customer IDs cause an error. Identical duplicate rows remain and must be checked before analytical joins. All selected inputs are validated and checked for changes between passes, including discarded customer rows. Output row counts refer to exported rows. Sources are unchanged, and the complete output set is published together.
+| **Output table** | **Rows retained** |
+| ---------------- | ----------------- |
+| Orders | All input order rows, including empty fields and unmatched references. |
+| Customer master | Nonempty `CUSTOMER` keys referenced by `SOLDTOPARTY` anywhere in the input orders. |
+| Order-reason mapping | Nonempty `SDDOCUMENTREASON` keys referenced by the input orders. |
+| Industry mapping | Nonempty `INDUSTRY` keys referenced by the retained customer rows. |
 
-The utility streams CSV rows but holds distinct order headers, identifiers, and amounts in memory. Memory use still grows with their counts. It randomizes IDs and amounts while preserving dates, statuses, currencies, and descriptions. Its output is input-derived, is not fully synthetic or guaranteed anonymous, and does not preserve monetary trends. Keep copies derived from production private and use fully synthetic records for public examples and controlled evaluation scenarios.
+Shared identifiers receive the same randomized replacement across tables. Empty fields remain empty, including missing order customer IDs, amounts, customer industries, and lookup descriptions. Literal strings such as `NULL`, `NaN`, or `None` are not automatically treated as missing and nonempty amounts must still be valid finite decimals. Empty keys never match. Missing customer or lookup records do not remove the referencing order or customer, and no replacement records are invented. The selection does not apply analytical order-eligibility rules or require recent purchases.
+
+Conflicting industry assignments or descriptions for retained keys cause an error. Identical duplicate rows remain and must be checked before analytical joins. Structurally malformed CSV, invalid nonempty amounts, and conflicting repeated order headers still cause validation errors. All selected inputs are validated and checked for changes between passes, including discarded customer and lookup rows.
+
+The utility streams CSV rows but holds distinct order headers, identifiers, and amounts in memory. Memory use still grows with their counts. It randomizes IDs and amounts while preserving dates, statuses, currencies, and descriptions. Keep copies derived from production private and use fully synthetic records for public examples and controlled evaluation scenarios.
 
 ## Automated checks
 
