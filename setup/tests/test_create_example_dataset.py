@@ -121,6 +121,138 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(sentinel.read_text(), "keep")
         self.assertEqual(list(self.output.iterdir()), [sentinel])
 
+    def split_customers(self, parts=9):
+        for number in range(1, parts + 1):
+            rows = [["001", "I1"]] if number == 1 else [["003", ""]]
+            if number == parts:
+                rows = [["002", "I2"]]
+            self.write(f"002_customer_master_data_{number:02d}.csv",
+                       ["CUSTOMER", "INDUSTRY"], rows)
+
+    def test_combines_nine_parts_and_filters_before_mapping(self):
+        self.split_customers()
+        # A stale unnumbered extract must not be included or even parsed.
+        (self.source / CUSTOMERS).write_text("invalid unselected file", encoding="utf-8")
+        before = {p.name: p.read_bytes() for p in self.source.iterdir()}
+        result = self.run_script("--customer-master-parts", "9", "--ordered-customers-only")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual({p.name for p in self.output.iterdir()},
+                         {ORDERS, CUSTOMERS, REASONS, INDUSTRIES})
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.source.iterdir()})
+        customers = self.read(self.output, CUSTOMERS)
+        orders = self.read(self.output, ORDERS)
+        self.assertEqual(len(customers), 2)
+        self.assertEqual(customers[0]["CUSTOMER"], orders[0]["SOLDTOPARTY"])
+        self.assertEqual(customers[1]["CUSTOMER"], orders[4]["SOLDTOPARTY"])
+        self.assertNotIn(orders[3]["SOLDTOPARTY"], {r["CUSTOMER"] for r in customers})
+        self.assertEqual(len(orders), 6)
+        self.assertIn(f"Created {CUSTOMERS}: 2 rows", result.stdout)
+
+    def test_parts_without_filter_preserve_all_rows_and_identical_duplicates(self):
+        self.split_customers(3)
+        (self.source / CUSTOMERS).unlink()
+        self.write("002_customer_master_data_02.csv", ["CUSTOMER", "INDUSTRY"],
+                   [["003", ""], ["001", "I1"]])
+        result = self.run_script("--customer-master-parts", "3")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        customers = self.read(self.output, CUSTOMERS)
+        self.assertEqual(len(customers), 4)
+        self.assertEqual(customers[0], customers[2])
+        self.assertEqual(customers[1]["INDUSTRY"], "")
+
+    def test_single_file_filter_preserves_missing_industry_and_distinct_string_ids(self):
+        self.write(CUSTOMERS, ["CUSTOMER", "INDUSTRY"],
+                   [["001", ""], ["1", "I1"], ["002", "I2"], ["", "I3"]])
+        result = self.run_script("--ordered-customers-only")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        customers = self.read(self.output, CUSTOMERS)
+        self.assertEqual(len(customers), 2)
+        self.assertEqual(customers[0]["INDUSTRY"], "")
+
+    def test_filter_with_no_ordering_customers_writes_header_only(self):
+        rows = self.read(self.source, ORDERS)
+        for row in rows:
+            row["SOLDTOPARTY"] = ""
+        self.write(ORDERS, ORDER_COLUMNS, [[r[c] for c in ORDER_COLUMNS] for r in rows])
+        self.write(CUSTOMERS, ["CUSTOMER", "INDUSTRY"], [["", "I1"], ["001", "I1"]])
+        result = self.run_script("--ordered-customers-only")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.read(self.output, CUSTOMERS), [])
+        self.assertEqual(len(self.read(self.output, ORDERS)), 6)
+
+    def test_missing_part_does_not_fall_back_to_unnumbered_file(self):
+        self.split_customers(2)
+        result = self.run_script("--customer-master-parts", "3")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("002_customer_master_data_03.csv", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_rejects_nonpositive_and_noninteger_part_counts(self):
+        for value in ("0", "-1", "1.5", "nine"):
+            with self.subTest(value=value):
+                result = self.run_script("--customer-master-parts", value)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse(self.output.exists())
+
+    def test_explicit_one_part_uses_numbered_filename(self):
+        self.split_customers(1)
+        (self.source / CUSTOMERS).unlink()
+        result = self.run_script("--customer-master-parts", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(self.read(self.output, CUSTOMERS)), 1)
+
+    def test_rejects_symlink_customer_part(self):
+        self.split_customers(2)
+        path = self.source / "002_customer_master_data_02.csv"
+        outside = self.root / "other.csv"
+        path.replace(outside)
+        path.symlink_to(outside)
+        result = self.run_script("--customer-master-parts", "2")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Missing regular input file", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_rejects_conflicting_retained_customer_industries_across_parts(self):
+        self.split_customers(2)
+        self.write("002_customer_master_data_02.csv", ["CUSTOMER", "INDUSTRY"],
+                   [["001", "I2"]])
+        result = self.run_script("--customer-master-parts", "2", "--ordered-customers-only")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("conflicting industry", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_filtered_rows_are_still_validated(self):
+        self.split_customers(2)
+        path = self.source / "002_customer_master_data_02.csv"
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write("NOT_ORDERED;I1;EXTRA_TEST_VALUE\n")
+        result = self.run_script("--customer-master-parts", "2", "--ordered-customers-only")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Malformed CSV row", result.stderr)
+        self.assertNotIn("EXTRA_TEST_VALUE", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_changes_to_excluded_rows_prevent_publication(self):
+        self.split_customers(3)
+        spec = importlib.util.spec_from_file_location("example_dataset", SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        collect = module.collect_values
+
+        def change_after_collection(*args):
+            result = collect(*args)
+            path = self.source / "002_customer_master_data_02.csv"
+            path.write_bytes(path.read_bytes().replace(b"003;", b"004;"))
+            return result
+
+        with patch.object(module, "collect_values", side_effect=change_after_collection):
+            with self.assertRaisesRegex(ValueError, "changed"):
+                module.transform(self.source, self.output, ";", ".", 100, 10_000_000,
+                                 customer_master_parts=3, ordered_customers_only=True)
+        self.assertFalse(self.output.exists())
+        self.assertEqual(list(self.root.glob(".example-dataset-*")), [])
+
     def test_rejects_input_output_overlap(self):
         for output in (self.source, self.source / "nested", self.root):
             self.output = output

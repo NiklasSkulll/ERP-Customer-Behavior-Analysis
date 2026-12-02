@@ -1,10 +1,19 @@
 """Create randomized CSV copies of the four documented raw ERP datasets.
 
-The input dataset must already be prepared for conversion: all four CSV files
-must use the documented filenames and column sets, consistent order headers,
-and input formats matching --delimiter and --decimal-mark.
+The input dataset must already be prepared for conversion: the four tables
+must use the documented column sets, consistent order headers, and input
+formats matching --delimiter and --decimal-mark. By default, use the four
+documented filenames. --customer-master-parts N instead reads customer files
+002_customer_master_data_01.csv through 002_customer_master_data_NN.csv
+(at least two digits), merging them into 002_customer_master_data.csv.
 
-All rows and table relationships are retained. Dates, statuses, currencies,
+All rows and table relationships are retained by default. With
+--ordered-customers-only, retain only customer master rows whose nonempty
+CUSTOMER occurs as SOLDTOPARTY in any input order; all orders and lookup rows
+remain. Both options are independent. In either opt-in mode, conflicting
+industry assignments for retained customer IDs are rejected; identical
+duplicate rows remain and require uniqueness checks before analytical joins.
+Dates, statuses, currencies,
 item numbers and lookup descriptions remain unchanged. Amounts receive random
 replacements, with equal numeric amounts receiving equal replacements; zero,
 sign and missingness are preserved. Replacements do not preserve monetary trends.
@@ -69,7 +78,7 @@ def amount_value(value: str, decimal_mark: str) -> Decimal | None:
     return amount
 
 
-def read_rows(path: Path, delimiter: str, digest=None):
+def read_rows(path: Path, delimiter: str, digest=None, table: str | None = None):
     """Stream only documented fields, rejecting extra columns and malformed rows."""
     with path.open(encoding="utf-8-sig", newline="") as stream:
         def lines():
@@ -80,7 +89,7 @@ def read_rows(path: Path, delimiter: str, digest=None):
 
         reader = csv.DictReader(lines(), delimiter=delimiter, strict=True)
         columns = reader.fieldnames
-        expected = SCHEMAS[path.name]
+        expected = SCHEMAS[table if table is not None else path.name]
         if columns is None or len(columns) != len(expected) or set(columns) != set(expected):
             raise ValueError(f"Unexpected CSV columns in {path.name}; check schema and --delimiter.")
         for row in reader:
@@ -110,17 +119,61 @@ def choose_numbers(count: int, lower: int, upper: int, excluded: set[int]) -> li
     return numbers
 
 
-def collect_values(input_dir: Path, delimiter: str, decimal_mark: str):
+def input_tables(input_dir: Path, customer_master_parts: int | None = None):
+    """Select an explicit ordered set of physical files for each logical table."""
+    if customer_master_parts is not None and customer_master_parts < 1:
+        raise ValueError("--customer-master-parts must be a positive integer.")
+    tables = {filename: [input_dir / filename] for filename in SCHEMAS}
+    if customer_master_parts is not None:
+        tables[CUSTOMERS] = [
+            input_dir / f"002_customer_master_data_{number:02d}.csv"
+            for number in range(1, customer_master_parts + 1)
+        ]
+    return tables
+
+
+def table_rows(paths, table: str, delimiter: str, fingerprints, verify: bool = False):
+    """Stream a logical table and record or verify each complete source file."""
+    for path in paths:
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Missing regular input file: {path.name}.")
+        digest = sha256()
+        count = 0
+        for row in read_rows(path, delimiter, digest, table):
+            count += 1
+            yield row
+        fingerprint = (count, digest.digest())
+        if verify:
+            if fingerprint != fingerprints[path.name]:
+                raise ValueError("Input changed during processing; retry with stable files.")
+        else:
+            fingerprints[path.name] = fingerprint
+
+
+def collect_values(input_dir: Path, delimiter: str, decimal_mark: str,
+                   customer_master_parts: int | None = None,
+                   ordered_customers_only: bool = False):
     """Collect shared domains without holding every item row in memory."""
     domains = {name: set() for name in set(ID_DOMAINS.values())}
     amounts = set()
     headers = {}
     counts = {}
     fingerprints = {}
-    for filename in SCHEMAS:
+    customer_industries = {}
+    for filename, paths in input_tables(input_dir, customer_master_parts).items():
         count = 0
-        digest = sha256()
-        for row in read_rows(input_dir / filename, delimiter, digest):
+        # Orders are processed first, so this domain already contains their
+        # nonempty SOLDTOPARTY values before customer filtering begins.
+        for row in table_rows(paths, filename, delimiter, fingerprints):
+            if filename == CUSTOMERS:
+                customer = row["CUSTOMER"]
+                if ordered_customers_only and customer not in domains["customers"]:
+                    continue
+                if customer and (customer_master_parts is not None or ordered_customers_only):
+                    industry = row["INDUSTRY"]
+                    if customer in customer_industries and customer_industries[customer] != industry:
+                        raise ValueError("Customer rows contain conflicting industry assignments.")
+                    customer_industries[customer] = industry
             count += 1
             for column, domain in ID_DOMAINS.items():
                 value = row.get(column, "")
@@ -141,7 +194,6 @@ def collect_values(input_dir: Path, delimiter: str, decimal_mark: str):
                         raise ValueError("Order rows contain conflicting header values.")
                     headers[order] = header
         counts[filename] = count
-        fingerprints[filename] = digest.digest()
     return domains, amounts, counts, fingerprints
 
 
@@ -181,7 +233,9 @@ def build_mappings(domains, amounts, min_cents: int, max_cents: int):
 
 
 def transform(input_dir: Path, output_dir: Path, delimiter: str,
-              decimal_mark: str, min_cents: int, max_cents: int) -> dict[str, int]:
+              decimal_mark: str, min_cents: int, max_cents: int,
+              customer_master_parts: int | None = None,
+              ordered_customers_only: bool = False) -> dict[str, int]:
     """Validate, transform and publish four files without changing the sources."""
     input_dir = input_dir.resolve()
     output_dir = output_dir.resolve()
@@ -191,12 +245,15 @@ def transform(input_dir: Path, output_dir: Path, delimiter: str,
         raise ValueError("Input directory does not exist.")
     if output_dir.exists() and (not output_dir.is_dir() or any(output_dir.iterdir())):
         raise ValueError("Output directory must be absent or empty; existing files are never overwritten.")
-    for filename in SCHEMAS:
-        path = input_dir / filename
-        if path.is_symlink() or not path.is_file():
-            raise ValueError(f"Missing regular input file: {filename}.")
+    tables = input_tables(input_dir, customer_master_parts)
+    for paths in tables.values():
+        for path in paths:
+            if path.is_symlink() or not path.is_file():
+                raise ValueError(f"Missing regular input file: {path.name}.")
 
-    domains, amounts, counts, fingerprints = collect_values(input_dir, delimiter, decimal_mark)
+    domains, amounts, counts, fingerprints = collect_values(
+        input_dir, delimiter, decimal_mark, customer_master_parts, ordered_customers_only,
+    )
     id_mappings, amount_mapping = build_mappings(domains, amounts, min_cents, max_cents)
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".example-dataset-", dir=output_dir.parent) as temporary:
@@ -204,11 +261,13 @@ def transform(input_dir: Path, output_dir: Path, delimiter: str,
         build_dir.mkdir()
         for filename, columns in SCHEMAS.items():
             written = 0
-            digest = sha256()
             with (build_dir / filename).open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=columns, delimiter=";")
                 writer.writeheader()
-                for row in read_rows(input_dir / filename, delimiter, digest):
+                for row in table_rows(tables[filename], filename, delimiter, fingerprints, verify=True):
+                    if (filename == CUSTOMERS and ordered_customers_only
+                            and row["CUSTOMER"] not in id_mappings["customers"]):
+                        continue
                     for column, domain in ID_DOMAINS.items():
                         if row.get(column):
                             try:
@@ -223,7 +282,7 @@ def transform(input_dir: Path, output_dir: Path, delimiter: str,
                             raise ValueError("Input changed during processing; retry with stable files.") from None
                     writer.writerow(row)
                     written += 1
-            if written != counts[filename] or digest.digest() != fingerprints[filename]:
+            if written != counts[filename]:
                 raise ValueError("Input changed during processing; retry with stable files.")
         # A directory replacement publishes the completed set, never individual files.
         build_dir.replace(output_dir)
@@ -248,18 +307,23 @@ def cents_argument(value: str) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input-dir", required=True, type=Path, help="Directory containing all four input CSV files, already prepared for conversion.")
+    parser.add_argument("--input-dir", required=True, type=Path, help="Directory containing the four input tables, already prepared for conversion; customer files may be split with --customer-master-parts.")
     parser.add_argument("--output-dir", required=True, type=Path, help="New or empty directory for the four transformed CSV files.")
     parser.add_argument("--delimiter", choices=(";", ",", "\t"), default=";", help="Input CSV separator (default: semicolon). Output always uses semicolons.")
     parser.add_argument("--decimal-mark", choices=(".", ","), default=".", help="Input monetary decimal mark (default: period); no thousands separators.")
+    parser.add_argument("--customer-master-parts", type=int, metavar="N", help="Read exactly customer files _01.csv through _NN.csv instead of the unnumbered customer file; N must be positive. Write one unnumbered customer CSV.")
+    parser.add_argument("--ordered-customers-only", action="store_true", help="Export only customer master rows referenced by nonempty SOLDTOPARTY in the input orders. Retain all orders and lookup rows.")
     parser.add_argument("--min-amount", type=cents_argument, default=100, metavar="AMOUNT", help="Minimum replacement magnitude (default: 1.00).")
     parser.add_argument("--max-amount", type=cents_argument, default=10_000_000, metavar="AMOUNT", help="Maximum replacement magnitude (default: 100000.00).")
     args = parser.parse_args()
     if args.min_amount > args.max_amount:
         parser.error("--min-amount must not exceed --max-amount.")
+    if args.customer_master_parts is not None and args.customer_master_parts < 1:
+        parser.error("--customer-master-parts must be a positive integer.")
     try:
         counts = transform(args.input_dir, args.output_dir, args.delimiter,
-                           args.decimal_mark, args.min_amount, args.max_amount)
+                           args.decimal_mark, args.min_amount, args.max_amount,
+                           args.customer_master_parts, args.ordered_customers_only)
     except UnicodeError:
         parser.exit(status=1, message="Error: Input files must contain valid UTF-8 text.\n")
     except csv.Error:

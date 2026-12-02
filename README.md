@@ -35,7 +35,7 @@ This bachelor's thesis project investigates how changes in customer purchasing b
 
 The investigation covers a 24-month observation window and uses sales order header information. The three core measures are order count (`ORDERCOUNT`), total net order value (`TOTALORDERNETVALUE`), and average net order value (`AVGORDERNETVALUE`). Customer industry provides context for grouped summaries. Product, assortment, quantity, price-condition, and discount analyses are outside the selected scope. Recorded net order values are not automatically interpreted as realised revenue.
 
-The analytical basis comprises an enriched table with one row per order and monthly profiles keyed by `CUSTOMER_ID`, `PERIODSTART`, and `TRANSACTIONCURRENCY`. Monetary comparisons keep EUR and GBP separate. Monthly profiles can support comparison windows spanning several months; the three stored measures are mathematically related and do not provide independent confirmation of a change.
+The analytical basis comprises an enriched table with one row per order and monthly profiles keyed by `CUSTOMER_ID`, `PERIODSTART`, and `TRANSACTIONCURRENCY`. Monetary comparisons keep EUR and GBP separate. Monthly profiles can support comparison windows spanning several months. The three stored measures are mathematically related and do not provide independent confirmation of a change.
 
 The intended result is a traceable description of **what changed, when it changed, and which observations support the assigned change type**. The focus is retrospective analysis of purchases observed with the wholesaler. Churn prediction, causal explanations, profitability analysis, production integration, and real-time monitoring are outside the core investigation.
 
@@ -45,7 +45,7 @@ Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_pro
 
 ## Project status
 
-**Research planning and data specifications are established; analytical implementation requires alignment with the current scope.** The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, notebook and report templates, literature notes, prompt records, and utility scripts. The existing [Phase 1 notebook](src/notebooks/001_f_phase_1.ipynb) contains implementation code but still uses the earlier product/price input schema and measure names. It needs revision against the current header-based scope and notebook template. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.
+**Research planning and data specifications are established. Analytical implementation requires alignment with the current scope.** The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, notebook and report templates, literature notes, prompt records, and utility scripts. The existing [Phase 1 notebook](src/notebooks/001_f_phase_1.ipynb) contains implementation code but still uses the earlier product/price input schema and measure names. It needs revision against the current header-based scope and notebook template. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.
 
 Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config).
 
@@ -57,18 +57,18 @@ Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject
 
 | **Phase** | **Purpose** |
 | --------- | ----------- |
-| **1. Familiarise and assess** | Examine source structure, observation coverage, order eligibility, customer histories, and feasibility of the three core measures; establish development and evaluation boundaries. |
+| **1. Familiarise and assess** | Examine source structure, observation coverage, order eligibility, customer histories, and feasibility of the three core measures. Establish development and evaluation boundaries. |
 | **2. Use data and prepare profiles** | Construct the enriched order-level table and monthly customer-currency profiles, keeping technical validity, analytical eligibility, and measure assessability distinct. |
 | **3. Uncover and characterise changes** | Compare reference and subsequent periods and retain change candidates with their supporting evidence. |
 | **4. Construct the taxonomy** | Develop distinguishable change types and document their assignment criteria using development cases. |
 | **5. Classify and explain** | Apply the criteria automatically and generate evidence-based descriptions, including ambiguity and insufficient evidence. |
 | **6. Evaluate and discuss** | Assess detection, taxonomy applicability, assignment quality, and description correctness and completeness. |
 
-Time-window-based comparison of monthly customer profiles is the planned main detection approach. A qualifying change must exceed usual variability, reach a justified minimum magnitude, and have sufficient supporting evidence; this operational definition does not itself imply statistical significance. Exploration proceeds from the data inventory and overall monthly summaries to industry summaries, customer histories, and individual events. An aggregate change is not a prerequisite for examining a customer.
+Time-window-based comparison of monthly customer profiles is the planned main detection approach. A qualifying change must exceed usual variability, reach a justified minimum magnitude, and have sufficient supporting evidence. This operational definition does not itself imply statistical significance. Exploration proceeds from the data inventory and overall monthly summaries to industry summaries, customer histories, and individual events. An aggregate change is not a prerequisite for examining a customer.
 
 Taxonomy development is researcher-led and data-informed. Documented rules classify change events, allowing compatible labels and explicit ambiguous or unassigned outcomes. Standardised descriptions explain the observed differences and assignment evidence. One notebook per phase follows the [shared template](docs/project/notebook_template.md), recording purpose, inputs, configuration, execution, validation, findings, exports and report, and completion and handoff.
 
-Development is iterative, while final evaluation uses controlled cases and held-out real customer histories. Preparation rules, detection settings, taxonomy criteria, and description rules are fixed before final evaluation; selected sensitivity analyses are reported separately. Description evaluation addresses factual correctness, completeness, and traceability. Without a user study, it does not establish comprehensibility or usefulness for sales staff. Optional refinements, such as ordering-gap descriptions, a second detection method, or expert feedback, follow completion of the core workflow and evaluation.
+Development is iterative, while final evaluation uses controlled cases and held-out real customer histories. Preparation rules, detection settings, taxonomy criteria, and description rules are fixed before final evaluation. Selected sensitivity analyses are reported separately. Description evaluation addresses factual correctness, completeness, and traceability. Without a user study, it does not establish comprehensibility or usefulness for sales staff. Optional refinements, such as ordering-gap descriptions, a second detection method, or expert feedback, follow completion of the core workflow and evaluation.
 
 ## Getting started
 
@@ -79,7 +79,7 @@ Read the [project plan](docs/project/bachelor_thesis_project_plan.md) first, fol
 bash setup/initial_setup.sh
 ```
 
-The script supports Linux, with automatic system-package installation on Ubuntu/Debian, including WSL. Git and an existing clone are required; Python and uv can be installed during setup. Native Windows and macOS setup are not automated by this script.
+The script supports Linux, with automatic system-package installation on Ubuntu/Debian, including WSL. Git and an existing clone are required. Python and uv can be installed during setup. Native Windows and macOS setup are not automated by this script.
 
 **Recommended setup:**
 - Detects installed tools and offers to install missing Git LFS, uv, and Python.
@@ -87,7 +87,7 @@ The script supports Linux, with automatic system-package installation on Ubuntu/
 - Configures Git LFS locally and downloads files for the checked-out revision, subject to existing LFS download filters.
 - Creates or synchronizes `.venv` from the lockfile, including Jupyter and development tools.
 
-The project selects **Python 3.12** through [.python-version](.python-version) and requires **uv 0.13.1 or newer** through `pyproject.toml`. Setup uses `uv sync --locked`; it does not update dependency versions. It can be rerun after an interrupted setup.
+The project selects **Python 3.12** through [.python-version](.python-version) and requires **uv 0.13.1 or newer** through `pyproject.toml`. Setup uses `uv sync --locked`. It does not update dependency versions. It can be rerun after an interrupted setup.
 
 **Optional setup commands:**
 ```bash
@@ -113,6 +113,7 @@ After pulling dependency changes, run `uv sync --locked` again. See the [environ
 .venv/bin/python setup/csv_to_parquet.py --help
 .venv/bin/python setup/notebook_to_raw_python.py --help
 .venv/bin/python setup/create_documentation_site.py --help
+.venv/bin/python setup/create_example_dataset.py --help
 ```
 
 | **Utility**                                              | **Purpose**                                                                                                                                 | **Execution dependency** |
@@ -121,14 +122,33 @@ After pulling dependency changes, run `uv sync --locked` again. See the [environ
 | [Notebook export](setup/notebook_to_raw_python.py)       | Export saved source notebooks as Python mirrors without executing cells. See the [conversion guide](docs/setup/create_raw_python_files.md). | `nbconvert`              |
 | [Documentation site](setup/create_documentation_site.py) | Generate a local HTML documentation site at `docs/docsite/index.html`.                                                                      | `markdown`               |
 
-The CSV converter requires `--folder raw`, `--folder interim`, or `--folder processed`. It reads that folder under `data/data-example/` by default; `--prd` selects the same folder under `data/data-prd/`. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless `--update` is supplied. A missing or empty folder produces an error.
+The CSV converter requires `--folder raw`, `--folder interim`, or `--folder processed`. It reads that folder under `data/data-example/` by default and `--prd` selects the same folder under `data/data-prd/`. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless `--update` is supplied. A missing or empty folder produces an error.
 
 ```bash
 uv run --locked python setup/csv_to_parquet.py --folder raw
 uv run --locked python setup/csv_to_parquet.py --folder interim --update
 ```
 
-For user-run production conversion, add `--prd` to the corresponding command. Folder selection is required for both environments; commands without `--folder` no longer convert files directly in the data root.
+For user-run production conversion, add `--prd` to the corresponding command. Folder selection is required for both environments and commands without `--folder` no longer convert files directly in the data root.
+
+**Randomized dataset copies:** [create_example_dataset.py](setup/create_example_dataset.py) reads the four documented raw tables from an explicit input directory and writes four CSV files into a new or empty output directory. Inputs must already match the documented column sets and the selected CSV and decimal separators.
+
+**For customer master data split across nine files, use:**
+```bash
+uv run --locked python -B setup/create_example_dataset.py \
+  --input-dir /path/to/prepared-input \
+  --output-dir /path/to/new-output \
+  --customer-master-parts 9 \
+  --ordered-customers-only
+```
+
+`--customer-master-parts N` requires exactly `002_customer_master_data_01.csv` through `002_customer_master_data_NN.csv`, using at least two digits for the suffix. These selected files replace the unnumbered customer input. Other customer files are ignored. The order and two lookup inputs keep their documented filenames. All selected customer files are streamed into one output named `002_customer_master_data.csv`.
+
+`--ordered-customers-only` independently retains customer rows whose nonempty `CUSTOMER` appears as `SOLDTOPARTY` anywhere in the supplied order extract. Shared customer IDs receive the same randomized replacement in both tables. All order and lookup rows remain, including orders without a matching customer record. Missing industry values remain missing. This filter does not apply analytical order-eligibility rules or require recent purchases.
+
+Omitting both options preserves the original single-file, all-rows behavior. In either opt-in mode, conflicting industry assignments for retained customer IDs cause an error. Identical duplicate rows remain and must be checked before analytical joins. All selected inputs are validated and checked for changes between passes, including discarded customer rows. Output row counts refer to exported rows. Sources are unchanged, and the complete output set is published together.
+
+The utility streams CSV rows but holds distinct order headers, identifiers, and amounts in memory. Memory use still grows with their counts. It randomizes IDs and amounts while preserving dates, statuses, currencies, and descriptions. Its output is input-derived, is not fully synthetic or guaranteed anonymous, and does not preserve monetary trends. Keep copies derived from production private and use fully synthetic records for public examples and controlled evaluation scenarios.
 
 ## Automated checks
 
