@@ -3,7 +3,7 @@
 # ERP-Customer-Behavior-Analysis
 
 [![Python](https://img.shields.io/badge/Python-3.12-%231D9FD7?style=flat&logo=python&logoColor=%231D9FD7&labelColor=%2330363D)](pyproject.toml)
-[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-%23F37626?style=flat&logo=jupyter&logoColor=%23F37626&labelColor=%2330363D)](src/notebooks)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-%23F37626?style=flat&logo=jupyter&logoColor=%23F37626&labelColor=%2330363D)](src/notebooks/)
 [![uv](https://img.shields.io/badge/uv-Environment%20Manager-%23DE5FE9?style=flat&logo=uv&logoColor=%23DE5FE9&labelColor=%2330363D)](uv.lock)
 [![AI Disclosure](https://img.shields.io/badge/AI-Tool%20Disclosure-%236E7681?style=flat&labelColor=%2330363D)](AI_TOOL_DISCLOSURE.md)
 
@@ -45,9 +45,9 @@ Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_pro
 
 ## Project status
 
-**Research planning and data specifications are established. Analytical implementation requires alignment with the current scope.** The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, notebook and report templates, literature notes, prompt records, and utility scripts. The existing [Phase 1 notebook](src/notebooks/001_f_phase_1.ipynb) contains implementation code but still uses the earlier product/price input schema and measure names. It needs revision against the current header-based scope and notebook template. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.
+**Research planning and data specifications are established. Analytical implementation requires alignment with the current scope.** The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, a notebook template, literature notes, prompt records, and utility scripts. The existing [Phase 1 notebook](src/notebooks/001_f_phase_1.ipynb) contains implementation code but still uses the earlier product/price input schema and measure names. It needs revision against the current header-based scope and notebook template. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.
 
-Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config).
+Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config/).
 
 ---
 
@@ -121,6 +121,7 @@ After pulling dependency changes, run `uv sync --locked` again. See the [environ
 | [CSV to Parquet](setup/csv_to_parquet.py) | Convert immediate CSV files in a selected `raw`, `interim`, or `processed` folder to compressed Parquet files. | `duckdb` |
 | [Notebook export](setup/notebook_to_raw_python.py)       | Export saved source notebooks as Python mirrors without executing cells. See the [conversion guide](docs/setup/create_raw_python_files.md). | `nbconvert`              |
 | [Documentation site](setup/create_documentation_site.py) | Generate a local HTML documentation site at `docs/docsite/index.html`.                                                                      | `markdown`               |
+| [Dataset randomization](setup/create_example_dataset.py) | Create input-derived CSV copies with randomized identifiers and amounts; see the provenance limits below. | Standard library |
 
 The CSV converter requires `--folder raw`, `--folder interim`, or `--folder processed`. It reads that folder under `data/data-example/` by default and `--prd` selects the same folder under `data/data-prd/`. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless `--update` is supplied. A missing or empty folder produces an error.
 
@@ -160,7 +161,7 @@ The utility streams CSV rows but holds distinct order headers, identifiers, and 
 
 ## Automated checks
 
-The [CI workflow](.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main`, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in [setup/tests](setup/tests).
+The [CI workflow](.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main`, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in [setup/tests](setup/tests/).
 
 **Run the tests locally from the repository root after synchronizing the environment:**
 
@@ -179,16 +180,15 @@ The tests cover dataset randomization, CSV-to-Parquet conversion, documentation 
 | [FUUCCE framework](docs/framework/fuucce_framework.md) | Six-phase workflow with procedures, inputs, outputs, and completion criteria. |
 | [Data description](docs/project/data_description.md) | Two main raw ERP datasets, two lookup datasets, their relationships, and the order-level interim and monthly customer-currency target schemas. |
 | [Notebook template](docs/project/notebook_template.md) | Shared eight-section structure and configuration setup for one notebook per FUUCCE phase. |
-| [Report template](docs/project/report_template.md) | Structure for phase reports presenting findings, run information, validation, and supporting artifacts. |
 | [Literature overview](docs/literature/literature_overview.md)                                | Paper summaries and their relevance to the research question.                           |
 | [Bibliography](docs/literature/bibliography.md) · [BibTeX](docs/literature/bibliography.bib) | References used throughout the project.                                                 |
 | [Environment setup](docs/setup/manage_uv_environment.md)                                     | Dependency management and environment activation with uv.                               |
 | [Contributor setup script](setup/initial_setup.sh)                                          | Interactive installation, local Git hooks, LFS retrieval, and environment setup.        |
-| [Notebook configurations](src/config)                                                       | Explicit example and production data and output paths.                                 |
+| [Notebook configurations](src/config/)                                                       | Explicit example and production data and output paths.                                 |
 | [Notebook mirror workflow](docs/setup/create_raw_python_files.md)                            | Exporting notebooks for read-only code navigation.                                      |
 | [Git LFS setup](docs/setup/git_lfs_setup_handling.md)                                        | Tracking and handling large files.                                                      |
 | [MCP Serena setup](docs/setup/mcp_serena_setup.md)                                           | Optional AI-assisted project navigation and client configuration.                       |
-| [Prompt records](docs/prompts)                                                               | Available literature-research prompt records.                                          |
+| [Prompt records](docs/prompts/)                                                               | Available literature-research prompt records.                                          |
 
 ## Project structure
 
@@ -202,11 +202,10 @@ ERP-Customer-Behavior-Analysis/
 │   │   └── fuucce_framework.md
 │   ├── literature/                   # Literature summaries and references
 │   │   └── .literature-source-files/ # Scientific papers and source files (ignored)
-│   ├── project/                      # Thesis plan, schemas, and phase templates
+│   ├── project/                      # Thesis plan, schemas, and notebook template
 │   │   ├── bachelor_thesis_project_plan.md # Source of truth for the investigation
 │   │   ├── data_description.md        # Raw, interim, and processed dataset contracts
-│   │   ├── notebook_template.md       # Shared phase notebook structure and configuration
-│   │   └── report_template.md         # Shared phase report structure
+│   │   └── notebook_template.md       # Shared phase notebook structure and configuration
 │   ├── prompts/                      # Research and development prompt records
 │   └── setup/                        # Tooling and workflow guides
 ├── setup/                            # Contributor setup, conversion, and documentation utilities
@@ -217,7 +216,7 @@ ERP-Customer-Behavior-Analysis/
 │   ├── .notebooks/                   # Private production notebook copies (ignored)
 │   └── raw-notebooks/                # Generated Python mirrors for read-only navigation
 ├── data/
-│   ├── data-example/                 # Synthetic example inputs and intermediate datasets
+│   ├── data-example/                 # Example inputs and intermediate datasets; verify provenance
 │   │   ├── raw/                      # Example extracts matching the data description
 │   │   ├── interim/                  # Intermediate preparation datasets
 │   │   └── processed/                # Prepared analytical datasets
@@ -295,7 +294,7 @@ Edit source notebooks in `src/notebooks/`. Python files in `src/raw-notebooks/` 
 
 ## AI assistance
 
-AI tools have supported literature research, framework development, and tooling. See the [AI tool disclosure](AI_TOOL_DISCLOSURE.md) and [prompt records](docs/prompts) for the documentation available so far. The disclosure is still being completed.
+AI tools have supported literature research, framework development, repository tooling, and the Phase 1 notebook. The [AI tool disclosure](AI_TOOL_DISCLOSURE.md) records tools, purposes, context, verification, and responsibility. The [prompt records](docs/prompts/) preserve available literature-research prompts; their historical scope does not override the current project plan.
 
 ## License
 

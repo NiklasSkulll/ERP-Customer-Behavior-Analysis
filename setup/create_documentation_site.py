@@ -235,6 +235,7 @@ def main() -> int:
         project_root / "src" / ".notebooks",
         project_root / "docs" / ".bachelor-thesis",
         project_root / "docs" / "literature" / ".literature-source-files",
+        project_root / ".serena" / "memories",
     }
 
     sources = sorted(
@@ -429,7 +430,7 @@ def main() -> int:
     <main>
         <h1>Documentation of ERP-Customer-Behavior-Analysis</h1>
         <p>Browse the documentation for this repository.</p>
-        <p>{page_count} documentation pages available.</p>
+        <p><strong class="highlight">{page_count}</strong> documentation pages available.</p>
         <h2 id="table-of-contents">Table of contents</h2>
         <nav aria-labelledby="table-of-contents">
             {index_items}

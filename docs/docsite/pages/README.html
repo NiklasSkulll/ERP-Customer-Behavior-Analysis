@@ -14,11 +14,11 @@
         <div align="center">
 <h1 id="erp-customer-behavior-analysis">ERP-Customer-Behavior-Analysis</h1>
 <p><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/pyproject.toml" target="_blank" rel="noopener noreferrer"><img alt="Python" src="https://img.shields.io/badge/Python-3.12-%231D9FD7?style=flat&amp;logo=python&amp;logoColor=%231D9FD7&amp;labelColor=%2330363D" /></a>
-<a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks" target="_blank" rel="noopener noreferrer"><img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-Notebook-%23F37626?style=flat&amp;logo=jupyter&amp;logoColor=%23F37626&amp;labelColor=%2330363D" /></a>
+<a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/src/notebooks" target="_blank" rel="noopener noreferrer"><img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-Notebook-%23F37626?style=flat&amp;logo=jupyter&amp;logoColor=%23F37626&amp;labelColor=%2330363D" /></a>
 <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/uv.lock" target="_blank" rel="noopener noreferrer"><img alt="uv" src="https://img.shields.io/badge/uv-Environment%20Manager-%23DE5FE9?style=flat&amp;logo=uv&amp;logoColor=%23DE5FE9&amp;labelColor=%2330363D" /></a>
 <a href="AI_TOOL_DISCLOSURE.html" target="_self"><img alt="AI Disclosure" src="https://img.shields.io/badge/AI-Tool%20Disclosure-%236E7681?style=flat&amp;labelColor=%2330363D" /></a></p>
 <p>Detection, typology and explainable description of purchasing changes in B2B wholesale customers using ERP time series data.</p>
-<p><strong>Open documentation website:</strong> <a href="https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/" target="_blank" rel="noopener noreferrer">https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/</a></p>
+<p><strong>Open documentation website:</strong> <a href="https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/" target="_blank" rel="noopener noreferrer">ERP-Customer-Behavior-Analysis (github-pages)</a></p>
 </div>
 <h2 id="table-of-contents">Table of Contents</h2>
 <ul>
@@ -43,8 +43,8 @@
 <p>Start with the <a href="bachelor_thesis_project_plan.docs.project.html" target="_self">bachelor's thesis project plan</a>, the source of truth for research objectives, scope, core measures, and evaluation strategy. The <a href="fuucce_framework.docs.framework.html" target="_self">FUUCCE framework</a> operationalises that plan, and the <a href="data_description.docs.project.html" target="_self">data description</a> defines the raw, interim, and processed schemas, mappings, and interpretation rules. The <a href="notebook_template.docs.project.html" target="_self">notebook template</a> provides the shared structure for the six phase notebooks. These documents are written in English, with German thesis-title and research-question translations in the plan.</p>
 <hr />
 <h2 id="project-status">Project status</h2>
-<p><strong>Research planning and data specifications are established. Analytical implementation requires alignment with the current scope.</strong> The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, notebook and report templates, literature notes, prompt records, and utility scripts. The existing <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/001_f_phase_1.ipynb" target="_blank" rel="noopener noreferrer">Phase 1 notebook</a> contains implementation code but still uses the earlier product/price input schema and measure names. It needs revision against the current header-based scope and notebook template. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.</p>
-<p>Python dependencies and Jupyter tools are declared in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/pyproject.toml" target="_blank" rel="noopener noreferrer">pyproject.toml</a> and resolved in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/uv.lock" target="_blank" rel="noopener noreferrer">uv.lock</a>. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/initial_setup.sh" target="_blank" rel="noopener noreferrer">contributor setup script</a> prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/config" target="_blank" rel="noopener noreferrer">src/config</a>.</p>
+<p><strong>Research planning and data specifications are established. Analytical implementation requires alignment with the current scope.</strong> The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, a notebook template, literature notes, prompt records, and utility scripts. The existing <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/001_f_phase_1.ipynb" target="_blank" rel="noopener noreferrer">Phase 1 notebook</a> contains implementation code but still uses the earlier product/price input schema and measure names. It needs revision against the current header-based scope and notebook template. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.</p>
+<p>Python dependencies and Jupyter tools are declared in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/pyproject.toml" target="_blank" rel="noopener noreferrer">pyproject.toml</a> and resolved in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/uv.lock" target="_blank" rel="noopener noreferrer">uv.lock</a>. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/initial_setup.sh" target="_blank" rel="noopener noreferrer">contributor setup script</a> prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/src/config" target="_blank" rel="noopener noreferrer">src/config</a>.</p>
 <hr />
 <h2 id="methodology">Methodology</h2>
 <p><strong>The <a href="fuucce_framework.docs.framework.html" target="_self">FUUCCE framework</a> implements the project plan through six phases:</strong></p>
@@ -140,6 +140,11 @@ bash setup/initial_setup.sh --no-color # Disable colored messages
 <td>Generate a local HTML documentation site at <code>docs/docsite/index.html</code>.</td>
 <td><code>markdown</code></td>
 </tr>
+<tr>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/create_example_dataset.py" target="_blank" rel="noopener noreferrer">Dataset randomization</a></td>
+<td>Create input-derived CSV copies with randomized identifiers and amounts; see the provenance limits below.</td>
+<td>Standard library</td>
+</tr>
 </tbody>
 </table>
 <p>The CSV converter requires <code>--folder raw</code>, <code>--folder interim</code>, or <code>--folder processed</code>. It reads that folder under <code>data/data-example/</code> by default and <code>--prd</code> selects the same folder under <code>data/data-prd/</code>. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless <code>--update</code> is supplied. A missing or empty folder produces an error.</p>
@@ -186,7 +191,7 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 <p>Conflicting industry assignments or descriptions for retained keys cause an error. Identical duplicate rows remain and must be checked before analytical joins. Structurally malformed CSV, invalid nonempty amounts, and conflicting repeated order headers still cause validation errors. All selected inputs are validated and checked for changes between passes, including discarded customer and lookup rows.</p>
 <p>The utility streams CSV rows but holds distinct order headers, identifiers, and amounts in memory. Memory use still grows with their counts. It randomizes IDs and amounts while preserving dates, statuses, currencies, and descriptions. Keep copies derived from production private and use fully synthetic records for public examples and controlled evaluation scenarios.</p>
 <h2 id="automated-checks">Automated checks</h2>
-<p>The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI workflow</a> runs on pull requests targeting <code>main</code>, pushes to <code>main</code>, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/tests" target="_blank" rel="noopener noreferrer">setup/tests</a>.</p>
+<p>The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI workflow</a> runs on pull requests targeting <code>main</code>, pushes to <code>main</code>, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/setup/tests" target="_blank" rel="noopener noreferrer">setup/tests</a>.</p>
 <p><strong>Run the tests locally from the repository root after synchronizing the environment:</strong></p>
 <pre><code class="language-bash">uv sync --locked
 .venv/bin/python -B -m unittest discover -s setup/tests -v
@@ -218,10 +223,6 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 <td>Shared eight-section structure and configuration setup for one notebook per FUUCCE phase.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/docs/project/report_template.md" target="_blank" rel="noopener noreferrer">Report template</a></td>
-<td>Structure for phase reports presenting findings, run information, validation, and supporting artifacts.</td>
-</tr>
-<tr>
 <td><a href="literature_overview.docs.literature.html" target="_self">Literature overview</a></td>
 <td>Paper summaries and their relevance to the research question.</td>
 </tr>
@@ -238,7 +239,7 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 <td>Interactive installation, local Git hooks, LFS retrieval, and environment setup.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/config" target="_blank" rel="noopener noreferrer">Notebook configurations</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/src/config" target="_blank" rel="noopener noreferrer">Notebook configurations</a></td>
 <td>Explicit example and production data and output paths.</td>
 </tr>
 <tr>
@@ -254,7 +255,7 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 <td>Optional AI-assisted project navigation and client configuration.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/docs/prompts" target="_blank" rel="noopener noreferrer">Prompt records</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/docs/prompts" target="_blank" rel="noopener noreferrer">Prompt records</a></td>
 <td>Available literature-research prompt records.</td>
 </tr>
 </tbody>
@@ -269,11 +270,10 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 │   │   └── fuucce_framework.md
 │   ├── literature/                   # Literature summaries and references
 │   │   └── .literature-source-files/ # Scientific papers and source files (ignored)
-│   ├── project/                      # Thesis plan, schemas, and phase templates
+│   ├── project/                      # Thesis plan, schemas, and notebook template
 │   │   ├── bachelor_thesis_project_plan.md # Source of truth for the investigation
 │   │   ├── data_description.md        # Raw, interim, and processed dataset contracts
-│   │   ├── notebook_template.md       # Shared phase notebook structure and configuration
-│   │   └── report_template.md         # Shared phase report structure
+│   │   └── notebook_template.md       # Shared phase notebook structure and configuration
 │   ├── prompts/                      # Research and development prompt records
 │   └── setup/                        # Tooling and workflow guides
 ├── setup/                            # Contributor setup, conversion, and documentation utilities
@@ -284,7 +284,7 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 │   ├── .notebooks/                   # Private production notebook copies (ignored)
 │   └── raw-notebooks/                # Generated Python mirrors for read-only navigation
 ├── data/
-│   ├── data-example/                 # Synthetic example inputs and intermediate datasets
+│   ├── data-example/                 # Example inputs and intermediate datasets; verify provenance
 │   │   ├── raw/                      # Example extracts matching the data description
 │   │   ├── interim/                  # Intermediate preparation datasets
 │   │   └── processed/                # Prepared analytical datasets
@@ -407,7 +407,7 @@ monthly_profiles.to_csv(
 <p>The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.githooks/pre-commit" target="_blank" rel="noopener noreferrer">pre-commit hook</a> checks Git's index for these paths and blocks a commit if any are tracked. The contributor setup script activates this guard and the existing LFS hooks locally. The guard checks paths; it does not detect production results embedded in a public notebook. Keep production imports, saved outputs, and analysis results in private notebook copies.</p>
 <p>Edit source notebooks in <code>src/notebooks/</code>. Python files in <code>src/raw-notebooks/</code> are generated mirrors for read-only inspection; the <a href="create_raw_python_files.docs.setup.html" target="_self">mirror guide</a> documents their generation.</p>
 <h2 id="ai-assistance">AI assistance</h2>
-<p>AI tools have supported literature research, framework development, and tooling. See the <a href="AI_TOOL_DISCLOSURE.html" target="_self">AI tool disclosure</a> and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/docs/prompts" target="_blank" rel="noopener noreferrer">prompt records</a> for the documentation available so far. The disclosure is still being completed.</p>
+<p>AI tools have supported literature research, framework development, repository tooling, and the Phase 1 notebook. The <a href="AI_TOOL_DISCLOSURE.html" target="_self">AI tool disclosure</a> records tools, purposes, context, verification, and responsibility. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/docs/prompts" target="_blank" rel="noopener noreferrer">prompt records</a> preserve available literature-research prompts; their historical scope does not override the current project plan.</p>
 <h2 id="license">License</h2>
 <p>No project license file is currently included.</p>
     </main>
