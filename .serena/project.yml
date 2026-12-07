@@ -79,7 +79,7 @@ language_backend: LSP
 agent_interface: REPL
 
 # whether to use project's .gitignore files to ignore files
-ignore_all_files_in_gitignore: true
+ignore_all_files_in_gitignore: false
 
 # advanced configuration option allowing to configure language server-specific options.
 # Maps the language key to the options.
@@ -131,6 +131,7 @@ ignored_paths:
   - "**/.ipynb_checkpoints/**"
   - ".serena/cache/**"
   - ".serena/logs/**"
+  - "docs/.bachelor-thesis/.venv/**"
 
 # whether the project is in read-only mode
 # If set to true, all editing tools will be disabled and attempts to use them will result in an error

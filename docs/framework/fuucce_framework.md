@@ -2,12 +2,12 @@
 
 # Framework for analysing and typing customer purchasing changes
 
-[![Phase 1](https://img.shields.io/badge/Phase%201-Familiarise%20and%20assess-%23352898?style=flat&labelColor=%2315934E)](#phase-1---familiarise-yourself-with-the-data-and-assess-its-suitability)
-[![Phase 2](https://img.shields.io/badge/Phase%202-Use%20data%20and%20prepare%20profiles-%23352898?style=flat&labelColor=%2315934E)](#phase-2---use-erp-data-to-prepare-customer-profiles)
-[![Phase 3](https://img.shields.io/badge/Phase%203-Uncover%20and%20characterise-%23352898?style=flat&labelColor=%2315934E)](#phase-3---uncover-and-characterise-changes)
-[![Phase 4](https://img.shields.io/badge/Phase%204-Construct%20the%20taxonomy-%23352898?style=flat&labelColor=%2315934E)](#phase-4---construct-the-change-taxonomy)
-[![Phase 5](https://img.shields.io/badge/Phase%205-Classify%20and%20explain-%23352898?style=flat&labelColor=%2315934E)](#phase-5---classify-and-explain-changes)
-[![Phase 6](https://img.shields.io/badge/Phase%206-Evaluate%20and%20discuss-%23352898?style=flat&labelColor=%2315934E)](#phase-6---evaluate-and-discuss-findings)
+[![Phase 1](https://img.shields.io/badge/Phase%201-Familiarise%20and%20assess-%23352898?style=flat&labelColor=%23138343)](#phase-1---familiarise-yourself-with-the-data-and-assess-its-suitability)
+[![Phase 2](https://img.shields.io/badge/Phase%202-Use%20data%20and%20prepare%20profiles-%23352898?style=flat&labelColor=%23138343)](#phase-2---use-erp-data-to-prepare-customer-profiles)
+[![Phase 3](https://img.shields.io/badge/Phase%203-Uncover%20and%20characterise-%23352898?style=flat&labelColor=%23138343)](#phase-3---uncover-and-characterise-changes)
+[![Phase 4](https://img.shields.io/badge/Phase%204-Construct%20the%20taxonomy-%23352898?style=flat&labelColor=%23138343)](#phase-4---construct-the-change-taxonomy)
+[![Phase 5](https://img.shields.io/badge/Phase%205-Classify%20and%20explain-%23352898?style=flat&labelColor=%23138343)](#phase-5---classify-and-explain-changes)
+[![Phase 6](https://img.shields.io/badge/Phase%206-Evaluate%20and%20discuss-%23352898?style=flat&labelColor=%23138343)](#phase-6---evaluate-and-discuss-findings)
 
 </div>
 

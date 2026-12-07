@@ -2,13 +2,17 @@
 
 # AI Tool Use Disclosure
 
-[![Claude Sonnet 4.6](https://img.shields.io/badge/Claude%20Sonnet%204.6-Anthropic%20model-%23352898?style=flat&labelColor=%2315934E)](https://www.anthropic.com/news/claude-sonnet-4-6)
-[![Consensus in ChatGPT](https://img.shields.io/badge/Consensus-Research%20tool-%23352898?style=flat&labelColor=%2315934E)](https://consensus.app/)
-[![GPT-5.5 Pro](https://img.shields.io/badge/GPT--5.5%20Pro-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-5.5-pro)
-[![GPT-5.6 Sol](https://img.shields.io/badge/GPT--5.6%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-5.6-sol)
-[![GPT-6 Astra](https://img.shields.io/badge/GPT--6%20Astra-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-6-astra)
-[![GPT-6.1 Sol](https://img.shields.io/badge/GPT--6.1%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
-[![GPT-6 Sol](https://img.shields.io/badge/GPT--6%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-6-sol)
+[![Claude Sonnet 4.6](https://img.shields.io/badge/Claude%20Sonnet%204.6-Anthropic%20model-%23352898?style=flat&labelColor=%23138343)](https://www.anthropic.com/news/claude-sonnet-4-6)
+[![GPT-5.5 Pro](https://img.shields.io/badge/GPT--5.5%20Pro-OpenAI%20model-%23352898?style=flat&labelColor=%23138343)](https://developers.openai.com/api/docs/models/gpt-5.5-pro)
+[![GPT-5.6 Sol](https://img.shields.io/badge/GPT--5.6%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%23138343)](https://developers.openai.com/api/docs/models/gpt-5.6-sol)
+[![GPT-6 Astra](https://img.shields.io/badge/GPT--6%20Astra-OpenAI%20model-%23352898?style=flat&labelColor=%23138343)](https://developers.openai.com/api/docs/models/gpt-6-astra)
+[![GPT-6 Sol](https://img.shields.io/badge/GPT--6%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%23138343)](https://developers.openai.com/api/docs/models/gpt-6-sol)
+[![GPT-6.1 Sol](https://img.shields.io/badge/GPT--6.1%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%23138343)](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
+[![Consensus in ChatGPT](https://img.shields.io/badge/Consensus-Research%20tool-%23352898?style=flat&labelColor=%23138343)](https://consensus.app/)
+
+[![MCP Serena](https://img.shields.io/badge/Serena-MCP%20server-%231D9FD7?style=flat&labelColor=%2330363D)](https://github.com/oraios/serena/releases/tag/v2.0.0)
+[![ARS-Codex](https://img.shields.io/badge/ARS--Codex-Codex%20plugin-%231D9FD7?style=flat&labelColor=%2330363D)](https://github.com/Imbad0202/academic-research-skills-codex/releases/tag/v3.24.5%2Bcodex.1)
+[![Superpowers](https://img.shields.io/badge/Superpowers-Codex%20plugin-%231D9FD7?style=flat&labelColor=%2330363D)](https://github.com/obra/superpowers/releases/tag/v7.0.2)
 
 </div>
 

@@ -2,8 +2,8 @@
 
 # Bibliography
 
-[![APA 7](https://img.shields.io/badge/APA%207-Citation%20Style-%23352898?style=flat&labelColor=%2315934E)](https://doi.org/10.1037/0000165-000)
-[![BibTeX file](https://img.shields.io/badge/Bibliography.bib-BibTeX%20File-%23352898?style=flat&labelColor=%2315934E)](docs/literature/Bibliography.bib)
+[![APA 7](https://img.shields.io/badge/APA%207-Citation%20Style-%23352898?style=flat&labelColor=%23138343)](https://doi.org/10.1037/0000165-000)
+[![BibTeX file](https://img.shields.io/badge/Bibliography.bib-BibTeX%20File-%23352898?style=flat&labelColor=%23138343)](docs/literature/Bibliography.bib)
 
 </div>
 
@@ -62,5 +62,7 @@ This is the central bibliography for this repository. In-text citations througho
 - Truong, C., Oudre, L., & Vayatis, N. (2020). Selective review of offline change point detection methods. _Signal Processing, 167_, Article 107299. https://doi.org/10.1016/j.sigpro.2019.107299
 - Unterkalmsteiner, M., & Abdeen, W. (2023). A compendium and evaluation of taxonomy quality attributes. Expert Systems, 40(1), Article e13098. https://doi.org/10.1111/exsy.13098
 - van Heesch, U., Avgeriou, P., & Hilliard, R. (2012). A documentation framework for architecture decisions. _Journal of Systems and Software, 85_(4), 795–820. https://doi.org/10.1016/j.jss.2011.10.017
+- Vincent, J. (2026). _Superpowers_ (Version 7.0.2) [Computer software]. GitHub. https://github.com/obra/superpowers/releases/tag/v7.0.2
 - Wickham, H. (2014). Tidy data. _Journal of Statistical Software, 59_(10), 1–23. https://doi.org/10.18637/jss.v059.i10
+- Wu, C.-I. (2026). _ARS-Codex: Academic research skills for Codex_ (Version 3.24.5+codex.1) [Computer software]. GitHub. https://github.com/Imbad0202/academic-research-skills-codex/releases/tag/v3.24.5%2Bcodex.1
 - Zhang, M.-L., & Zhou, Z.-H. (2014). A review on multi-label learning algorithms. IEEE Transactions on Knowledge and Data Engineering, 26(8), 1819–1837. https://doi.org/10.1109/TKDE.2013.39

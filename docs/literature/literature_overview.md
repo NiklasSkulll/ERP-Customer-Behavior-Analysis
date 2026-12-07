@@ -2,9 +2,9 @@
 
 # Literature overview
 
-[![APA 7](https://img.shields.io/badge/APA%207-Citation%20Style-%23352898?style=flat&labelColor=%2315934E)](https://doi.org/10.1037/0000165-000)
-[![BibTeX file](https://img.shields.io/badge/Bibliography.bib-BibTeX%20File-%23352898?style=flat&labelColor=%2315934E)](docs/literature/Bibliography.bib)
-[![Source Files](https://img.shields.io/badge/docs/literature-Source%20Files-%23352898?style=flat&labelColor=%2315934E)](docs/literature)
+[![APA 7](https://img.shields.io/badge/APA%207-Citation%20Style-%23352898?style=flat&labelColor=%23138343)](https://doi.org/10.1037/0000165-000)
+[![BibTeX file](https://img.shields.io/badge/Bibliography.bib-BibTeX%20File-%23352898?style=flat&labelColor=%23138343)](docs/literature/Bibliography.bib)
+[![Source Files](https://img.shields.io/badge/docs/literature-Source%20Files-%23352898?style=flat&labelColor=%23138343)](docs/literature)
 
 </div>
 

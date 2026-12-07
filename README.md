@@ -5,11 +5,11 @@
 [![Python](https://img.shields.io/badge/Python-3.12-%231D9FD7?style=flat&logo=python&logoColor=%231D9FD7&labelColor=%2330363D)](pyproject.toml)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-%23F37626?style=flat&logo=jupyter&logoColor=%23F37626&labelColor=%2330363D)](src/notebooks)
 [![uv](https://img.shields.io/badge/uv-Environment%20Manager-%23DE5FE9?style=flat&logo=uv&logoColor=%23DE5FE9&labelColor=%2330363D)](uv.lock)
-[![AI Disclosure](https://img.shields.io/badge/AI-Vibe%20Coding-%236E7681?style=flat&labelColor=%2330363D)](AI_TOOL_DISCLOSURE.md)
+[![AI Disclosure](https://img.shields.io/badge/AI-Tool%20Disclosure-%236E7681?style=flat&labelColor=%2330363D)](AI_TOOL_DISCLOSURE.md)
 
 Detection, typology and explainable description of purchasing changes in B2B wholesale customers using ERP time series data.
 
-**Open documentation website:** [https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/](https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/)
+**Open documentation website:** [ERP-Customer-Behavior-Analysis (github-pages)](https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/)
 
 </div>
 
