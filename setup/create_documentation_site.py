@@ -361,6 +361,35 @@ def main() -> int:
     # Adjust Markdown-generated links before rendering the final HTML
     class RepositoryLinkProcessor(Treeprocessor):
         def run(self, root):
+            for image in root.iter("img"):
+                url = urlsplit(image.get("src", ""))
+
+                # Preserve external image URLs
+                if url.scheme or url.netloc or not url.path:
+                    continue
+
+                # Resolve repository-relative image paths
+                image_source = (
+                    project_root / unquote(url.path).lstrip("/")
+                ).resolve()
+
+                if not image_source.is_relative_to(project_root):
+                    continue
+
+                # Reference the raw image on GitHub
+                repo_path = image_source.relative_to(project_root).as_posix()
+                github_path = f"/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/{repo_path}"
+
+                image.set(
+                    "src",
+                    urlunsplit((
+                        "https",
+                        "raw.githubusercontent.com",
+                        quote(github_path),
+                        url.query,
+                        url.fragment,
+                    )),
+                )
             for link in root.iter("a"):
                 href = link.get("href")
                 if not href:

@@ -1,40 +1,40 @@
 # Phase 1 assessment report
-Run: `20261208T213309Z-5ad1c04b`
+Run: `20261208T224414Z-318f2659`
 Behavioural procedures executed: **True**
 This report records an assessment run. Empirical completion additionally requires researcher review.
 ## Required outputs
 ### Data inventory and structural assessment
-- [input_versions](tables/input_versions.csv): 4 rows
-- [field_inventory](tables/field_inventory.csv): 16 rows
-- [structural](tables/structural.csv): 11 rows
-- [relationships](tables/relationships.csv): 3 rows
-- [lookup_quality](tables/lookup_quality.csv): 3 rows
-- [header_conflicts](tables/header_conflicts.csv): 0 rows
-- [parse_issues](tables/parse_issues.csv): 0 rows
+- [input_versions](outputs/exports/phase1/archive/tables/input_versions.csv): 4 rows
+- [field_inventory](outputs/exports/phase1/archive/tables/field_inventory.csv): 16 rows
+- [structural](outputs/exports/phase1/archive/tables/structural.csv): 11 rows
+- [relationships](outputs/exports/phase1/archive/tables/relationships.csv): 3 rows
+- [lookup_quality](outputs/exports/phase1/archive/tables/lookup_quality.csv): 3 rows
+- [header_conflicts](outputs/exports/phase1/archive/tables/header_conflicts.csv): 0 rows
+- [parse_issues](outputs/exports/phase1/archive/tables/parse_issues.csv): 0 rows
 ### Coverage and eligibility assessment
-- [date_inventory](tables/date_inventory.csv): 1 rows
-- [code_inventory](tables/code_inventory.csv): 24 rows
-- [amount_flags](tables/amount_flags.csv): 2 rows
-- [development_order_assessment](tables/development_order_assessment.csv): 7021 rows
-- [provisional_monthly_profiles](tables/provisional_monthly_profiles.csv): 7488 rows
+- [date_inventory](outputs/exports/phase1/archive/tables/date_inventory.csv): 1 rows
+- [code_inventory](outputs/exports/phase1/archive/tables/code_inventory.csv): 24 rows
+- [amount_flags](outputs/exports/phase1/archive/tables/amount_flags.csv): 2 rows
+- [development_order_assessment](outputs/exports/phase1/archive/tables/development_order_assessment.csv): 7021 rows
+- [provisional_monthly_profiles](outputs/exports/phase1/archive/tables/provisional_monthly_profiles.csv): 7488 rows
 ### Focused exploratory findings
-- [monthly_overall](tables/monthly_overall.csv): 48 rows
-- [monthly_industry](tables/monthly_industry.csv): 144 rows
-- [development_case_selection](tables/development_case_selection.csv): 5 rows
-- [selected_development_histories](tables/selected_development_histories.csv): 120 rows
-- [selected_development_orders](tables/selected_development_orders.csv): 2809 rows
+- [monthly_overall](outputs/exports/phase1/archive/tables/monthly_overall.csv): 48 rows
+- [monthly_industry](outputs/exports/phase1/archive/tables/monthly_industry.csv): 144 rows
+- [development_case_selection](outputs/exports/phase1/archive/tables/development_case_selection.csv): 5 rows
+- [selected_development_histories](outputs/exports/phase1/archive/tables/selected_development_histories.csv): 120 rows
+- [selected_development_orders](outputs/exports/phase1/archive/tables/selected_development_orders.csv): 2809 rows
 ### Measure and suitability assessment
-- [history_assessment](tables/history_assessment.csv): 312 rows
-- [comparison_support](tables/comparison_support.csv): 936 rows
-- [validation_results](tables/validation_results.csv): 2 rows
+- [history_assessment](outputs/exports/phase1/archive/tables/history_assessment.csv): 312 rows
+- [comparison_support](outputs/exports/phase1/archive/tables/comparison_support.csv): 936 rows
+- [validation_results](outputs/exports/phase1/archive/tables/validation_results.csv): 2 rows
 ### Preparation decisions and open issues
-- [preparation_decisions](tables/preparation_decisions.csv): 9 rows
-- [open_issues](tables/open_issues.csv): 1 rows
-- [researcher_review](tables/researcher_review.csv): 6 rows
-- [completion_checklist](tables/completion_checklist.csv): 7 rows
+- [preparation_decisions](outputs/exports/phase1/archive/tables/preparation_decisions.csv): 9 rows
+- [open_issues](outputs/exports/phase1/archive/tables/open_issues.csv): 1 rows
+- [researcher_review](outputs/exports/phase1/archive/tables/researcher_review.csv): 6 rows
+- [completion_checklist](outputs/exports/phase1/archive/tables/completion_checklist.csv): 7 rows
 ### Evidence-use record
-- [evidence_manifest](tables/evidence_manifest.csv): 410 rows
-- [evidence_role_counts](tables/evidence_role_counts.csv): 2 rows
+- [evidence_manifest](outputs/exports/phase1/archive/tables/evidence_manifest.csv): 410 rows
+- [evidence_role_counts](outputs/exports/phase1/archive/tables/evidence_role_counts.csv): 2 rows
 ## Findings and interpretation
 ### Observed findings from the current run
 - Structure: 146,447 source rows, 128,139 identical surplus rows, 10,000 represented orders and 410 ordering customers. Consistent repeated header amounts are retained once, not summed across items.
@@ -95,10 +95,10 @@ Recorded/eligible/excluded/unresolved distinguishable                    True   
 ```
 Phase completion supported: True.
 
-![monthly_development_measures](figures/monthly_development_measures.png)
+![monthly_development_measures](outputs/exports/phase1/archive/figures/monthly_development_measures.png)
 
-![selected_development_counts](figures/selected_development_counts.png)
+![selected_development_counts](outputs/exports/phase1/archive/figures/selected_development_counts.png)
 
-![development_customer_activity](figures/development_customer_activity.png)
+![development_customer_activity](outputs/exports/phase1/archive/figures/development_customer_activity.png)
 
-![monthly_development_eligibility](figures/monthly_development_eligibility.png)
+![monthly_development_eligibility](outputs/exports/phase1/archive/figures/monthly_development_eligibility.png)

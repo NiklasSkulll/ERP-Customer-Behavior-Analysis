@@ -1,6 +1,6 @@
 {
-  "run_id": "20261208T213309Z-5ad1c04b",
-  "executed_at_utc": "2026-12-08T21:33:44.187247+00:00",
+  "run_id": "20261208T224414Z-318f2659",
+  "executed_at_utc": "2026-12-08T22:44:50.310897+00:00",
   "python": "3.12.3",
   "packages": {
     "pandas": "3.1.0",
@@ -12,7 +12,7 @@
     "docs/framework/fuucce_framework.md": "723271197b68776be7a322ff38f65c1e511955391d3e35860f5cb69b4f1c8050",
     "docs/project/bachelor_thesis_project_plan.md": "f241e88fb44b4b1b90f2dce4df3abbd7facae5419ea57ae300dee944b939e928",
     "docs/project/data_description.md": "67b218820051a361977e23043edc53225483edc53f116440041c203eee44f6c7",
-    "docs/project/notebook_template.md": "9ff28620f90c604601cc83633f11b213de18d4892f1f9d94c3907d3ab832f3e3"
+    "docs/project/notebook_template.md": "a4458969adbe56892b39f7bb50513fda0edb666dc389082e471a4cf568cfc5da"
   },
   "inputs": [
     {
@@ -48,7 +48,7 @@
       "EXTRA_FIELDS": ""
     }
   ],
-  "source_notebook_sha256": "a3a45d163dd9bc927a2ceeea01860c645deba54698ba47fc26d5065b020ed2b8",
+  "source_notebook_sha256": "ab7b7bbf7a4164ccf9d4c6c4ca7dacd8ab44a9053e244f023e24d720f2f8fe00",
   "observation_start": "2024-10-01",
   "observation_end_exclusive": "2026-10-01",
   "observation_window_basis": "User confirmed that all orders in 2024-10-01 inclusive to 2026-10-01 exclusive are included; the interval covers 24 complete calendar months.",

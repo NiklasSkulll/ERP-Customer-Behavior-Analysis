@@ -3,6 +3,8 @@
 
 import argparse
 import hashlib
+import csv
+from urllib.parse import quote
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -60,7 +62,54 @@ def publish_directory(stage: Path, destination: Path) -> None:
         shutil.rmtree(backup)
 
 
-def archive_snapshot(parent: Path, *, overwrite: bool = False) -> Path:
+def rebase_report_links(stage: Path, current: Path, archive: Path, root: Path) -> None:
+    """Keep archived report links within its own snapshot and reconcile integrity metadata."""
+    report = stage / "phase1_report.md"
+    if not report.is_file():
+        return
+    before = report.read_text(encoding="utf-8")
+    current_prefix = quote(current.relative_to(root).as_posix() + "/", safe="/")
+    archive_prefix = quote(archive.relative_to(root).as_posix() + "/", safe="/")
+    after = before.replace("](" + current_prefix, "](" + archive_prefix)
+    if before == after:
+        return
+    # This branch applies only to notebook output snapshots with schema-aware manifests.
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    stem = stage / "artifacts/artifact_manifest"
+    table = pq.read_table(stem.with_suffix(".parquet"))
+    rows = table.to_pylist()
+    with stem.with_suffix(".csv").open(encoding="utf-8", newline="") as stream:
+        csv_rows = list(csv.DictReader(stream, delimiter=";"))
+    if [{key: str(value) for key, value in row.items()} for row in rows] != csv_rows:
+        raise ValueError("Artifact manifest CSV/Parquet mismatch before report rebasing")
+    matches = [row for row in rows if row["FILE"] == "phase1_report.md"]
+    if len(matches) != 1:
+        raise ValueError("Artifact manifest must identify exactly one phase report")
+    for row in rows:
+        relative = Path(row["FILE"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Invalid artifact path in report manifest")
+        payload = stage / relative
+        if payload.stat().st_size != row["BYTES"] or hashlib.sha256(payload.read_bytes()).hexdigest() != row["SHA256"]:
+            raise ValueError("Artifact integrity check failed before report rebasing")
+    report.write_text(after, encoding="utf-8")
+    matches[0].update(BYTES=report.stat().st_size, SHA256=hashlib.sha256(report.read_bytes()).hexdigest())
+    updated = pa.Table.from_pylist(rows, schema=table.schema)
+    pq.write_table(updated, stem.with_suffix(".parquet"))
+    with stem.with_suffix(".csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=table.column_names, delimiter=";", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    with stem.with_suffix(".csv").open(encoding="utf-8", newline="") as stream:
+        verified_csv = list(csv.DictReader(stream, delimiter=";"))
+    if (not pq.read_table(stem.with_suffix(".parquet")).equals(updated)
+            or verified_csv != [{key: str(value) for key, value in row.items()} for row in rows]):
+        raise ValueError("Artifact manifest changed during report rebasing")
+
+
+def archive_snapshot(parent: Path, *, overwrite: bool = False, repository_root: Path | None = None) -> Path:
     parent = Path(parent)
     current, archive = parent / "current", parent / "archive"
     reject_symlink_path(archive)
@@ -76,6 +125,10 @@ def archive_snapshot(parent: Path, *, overwrite: bool = False) -> Path:
         shutil.copytree(current, stage, symlinks=True)
         if tree_signature(stage) != before or tree_signature(current) != before:
             raise ValueError("Snapshot verification failed: copied content or current source changed")
+        if repository_root is not None:
+            rebase_report_links(stage, current, archive, repository_root)
+            if tree_signature(current) != before:
+                raise ValueError("Current source changed while preparing archived links")
         publish_directory(stage, archive)
     return archive
 
@@ -93,7 +146,8 @@ def main() -> int:
         "phase1-evidence": root / "data" / ("data-prd" if args.prd else "data-example") / "interim/phase1_evidence",
     }
     try:
-        destination = archive_snapshot(parents[args.target], overwrite=args.overwrite)
+        destination = archive_snapshot(parents[args.target], overwrite=args.overwrite,
+                                       repository_root=root if args.target == "phase1-outputs" else None)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Snapshot not saved: {exc}\n")
     print(f"Snapshot saved: {destination}")

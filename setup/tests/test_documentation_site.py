@@ -18,6 +18,7 @@ class Document(HTMLParser):
         super().__init__()
         self.tags = Counter()
         self.links = {}
+        self.images = []
         self.stylesheets = []
         self.code = []
         self.in_code = False
@@ -28,6 +29,8 @@ class Document(HTMLParser):
         attrs = dict(attrs)
         if tag == "a" and "href" in attrs:
             self.links[attrs["href"]] = attrs
+        if tag == "img":
+            self.images.append(attrs["src"])
         if tag == "link" and attrs.get("rel") == "stylesheet":
             self.stylesheets.append(attrs["href"])
         if tag == "code":
@@ -67,6 +70,19 @@ class DocumentationSiteTests(unittest.TestCase):
 
     def page(self, name):
         return Document((self.site / "pages" / name).read_text(encoding="utf-8"))
+
+    def test_root_based_images_use_github_raw_urls_and_keep_external_urls(self):
+        self.write("outputs/exports/invented figure.svg", "<svg/>")
+        self.write("docs/report.md", "# Report\n\n![Local](outputs/exports/invented%20figure.svg?view=full#plot)\n\n![Remote](https://example.com/image.png)\n")
+        self.build()
+        page = self.page("report.docs.html")
+        self.assertEqual(
+            page.images[0],
+            "https://raw.githubusercontent.com/NiklasSkulll/"
+            "ERP-Customer-Behavior-Analysis/main/outputs/exports/"
+            "invented%20figure.svg?view=full#plot",
+        )
+        self.assertEqual(page.images[1], "https://example.com/image.png")
 
     def test_ordered_and_unordered_lists_after_labels_and_in_blockquotes(self):
         cases = {

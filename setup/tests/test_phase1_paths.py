@@ -1,6 +1,8 @@
 """Verify portable Phase 1 paths with invented inputs in temporary checkouts."""
 
 import json
+import re
+from urllib.parse import unquote
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -66,7 +68,10 @@ class Phase1PathTests(unittest.TestCase):
             for text in [report, json.dumps(record), *shown]:
                 self.assertNotIn(str(root), text)
             self.assertIn("Output directory: `outputs/exports/phase1/current`", "\n".join(shown))
-            self.assertEqual((source.parent / ns["report_link"]).resolve(), current / "phase1_report.md")
+            self.assertEqual((root / unquote(ns["report_link"])).resolve(), current / "phase1_report.md")
+            for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', report):
+                self.assertTrue(target.startswith("outputs/exports/phase1/current/"), target)
+                self.assertTrue((root / unquote(target)).is_file(), target)
             self.assertTrue(ns["BEHAVIOUR_READY"])
             inventory = ns["pd"].read_parquet(current / "artifacts/artifact_manifest.parquet")
             for entry in inventory.itertuples():

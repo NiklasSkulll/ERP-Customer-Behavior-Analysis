@@ -14,6 +14,45 @@ Instructions for the **start of a session** can be found under _`## Shift Handof
 
 ---
 
+## 2026-12-08 - GPT-6: Align notebook and report links with repository-root convention
+
+### Session Summary
+- Corrected generated notebook/report destinations to the user's repository-root-based Markdown convention. Existing document links were already compliant.
+- Updated shared template guidance and ensured HTML images and archived reports resolve their assets consistently. Phase 1's scientific decisions and review confirmation remain unchanged.
+
+### Changes & Findings
+- Notebook report links now use `outputs/exports/phase1/current/phase1_report.md`; report table/image targets include their complete repository-relative directory. Removed notebook-relative and report-relative destinations.
+- Documentation conversion now maps root-based image paths to the correct asset location from a generated HTML page, preserving encoded names, queries/fragments and external URLs.
+- The output snapshot command verifies its copied source, rebases report targets to `outputs/exports/phase1/archive/`, reconciles manifest CSV/Parquet byte counts/hashes, and refuses inconsistent manifests without replacing an existing archive. Current, analysis tables/figures and evidence content remain unchanged. Output report/manifest bytes may intentionally differ from current; evidence snapshots retain exact-copy semantics.
+- Updated template and README so later phases follow the same root-based convention. Saved notebook outputs were cleared; existing reports, archives and generated HTML remain untouched pending user execution.
+
+### End-Session Status
+- Branch `feat/phase-1-data-understanding`, starting HEAD `ee360b7`; no commit or push.
+- Targeted invented-fixture checks cover root report targets, generated HTML images, archive self-links and reconciled manifests. Notebook/code syntax, static link target checks, data-free archive help and whitespace checks passed.
+- All 74 setup tests passed through ordinary unittest discovery; 17 targeted tests passed during development. New image/archive regression cases failed before their fixes and now pass.
+- No analysis executed against repository inputs and no HTML build in the real checkout. User explicitly owns rerun, archive overwrite and HTML conversion.
+
+### Next Step
+- User: reload notebook, restart kernel and Run All; overwrite the phase1-outputs archive, then run `uv run --locked python setup/create_documentation_site.py` from the repository root.
+- Evidence assignments and their snapshot did not change; no evidence archive refresh is needed solely for this link correction.
+
+### Important Decisions with Justification
+- All authored local Markdown destinations use repository-root paths, including notebook and report links/images. Renderer-specific path adjustment belongs to the HTML converter.
+- Rebase archived report links so a preserved report does not silently use newer current figures/tables. Reconcile its manifest rather than preserving obsolete checksums or assuming byte-identical metadata.
+
+### Gotchas and Pitfalls
+- Prior notebook-relative link guidance is superseded by this entry and the corrected template.
+- Current/archive output reports are no longer necessarily byte-identical after rebasing. Compare payloads and validate each manifest; evidence snapshots are still direct copies.
+- Existing analysis/report files retain their preceding links until the user reruns and overwrites. Researcher confirmation remains True.
+
+### Modified and new Memories
+- Conventions, suggested commands and completion guidance: root-based links, HTML image handling and archive report/manifest rebasing.
+
+### Open or Unresolved
+- User rerun/archive/HTML refresh. Phase 2 semantic prerequisites remain as documented in BACKLOG.md.
+
+---
+
 ## 2026-12-08 - GPT-6: Final Phase 1 handoff and shared notebook standards
 
 ### Session Summary

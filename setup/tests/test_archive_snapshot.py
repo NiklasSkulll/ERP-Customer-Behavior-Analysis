@@ -1,5 +1,7 @@
 """Exercise snapshot copies only in isolated trees with invented files."""
 
+import csv
+import hashlib
 import importlib.util
 from pathlib import Path
 import shutil
@@ -44,6 +46,46 @@ class ArchiveSnapshotTests(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         return module
+
+    def test_archived_report_uses_its_own_root_links_and_valid_manifest(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        parent = self.fixture()
+        current = parent / "current"
+        prefix = "outputs/exports/phase1/current/"
+        (current / "phase1_report.md").write_text(f"# Invented report\n[Table]({prefix}nested/table.csv)\n")
+        rows = [dict(FILE=f.relative_to(current).as_posix(), KIND="fixture",
+                     BYTES=f.stat().st_size, SHA256=hashlib.sha256(f.read_bytes()).hexdigest())
+                for f in current.rglob("*") if f.is_file()]
+        (current / "artifacts").mkdir()
+        pq.write_table(pa.Table.from_pylist(rows), current / "artifacts/artifact_manifest.parquet")
+        with (current / "artifacts/artifact_manifest.csv").open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), delimiter=";")
+            writer.writeheader()
+            writer.writerows(rows)
+        (current / "artifacts/artifact_manifest.schema.json").write_text("[]")
+        module = self.load_module()
+        before = module.tree_signature(current)
+        result = self.run_script("--target", "phase1-outputs")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(module.tree_signature(current), before)
+        archive = parent / "archive"
+        self.assertIn("outputs/exports/phase1/archive/nested/table.csv", (archive / "phase1_report.md").read_text())
+        self.assertEqual((archive / "nested/table.csv").read_bytes(), (current / "nested/table.csv").read_bytes())
+        manifest = pq.read_table(archive / "artifacts/artifact_manifest.parquet")
+        with (archive / "artifacts/artifact_manifest.csv").open(newline="") as stream:
+            csv_rows = list(csv.DictReader(stream, delimiter=";"))
+        for entry, csv_entry in zip(manifest.to_pylist(), csv_rows, strict=True):
+            self.assertEqual(hashlib.sha256((archive / entry["FILE"]).read_bytes()).hexdigest(), entry["SHA256"])
+            self.assertEqual((archive / entry["FILE"]).stat().st_size, entry["BYTES"])
+            self.assertEqual({key: str(value) for key, value in entry.items()}, csv_entry)
+
+        before_archive = module.tree_signature(archive)
+        report = current / "phase1_report.md"
+        report.write_text(report.read_text() + "Changed without updating manifest.\n")
+        failed = self.run_script("--target", "phase1-outputs", "--overwrite")
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertEqual(module.tree_signature(archive), before_archive)
 
     def test_explicit_target_and_data_free_help(self):
         result = self.run_script("--help")
