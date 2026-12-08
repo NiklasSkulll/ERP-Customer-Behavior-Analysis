@@ -51,14 +51,14 @@
 <h2 id="installation">Installation</h2>
 <p>Run these commands inside WSL. Install <code>uv</code> first using its official installation instructions if it is not already available.</p>
 <p><strong>Install Serena (Oraios AI &amp; Oraios Software, n.d.-b):</strong></p>
-<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>tool<span style="color: #6E7681"> </span>install<span style="color: #6E7681"> </span>-p<span style="color: #6E7681"> </span><span style="color: #A5D6FF">3</span>.13<span style="color: #6E7681"> </span>serena-agent
-serena<span style="color: #6E7681"> </span>init
-serena<span style="color: #6E7681"> </span>--version
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">uv</span><span style="color: #6E7681"> </span>tool<span style="color: #6E7681"> </span>install<span style="color: #6E7681"> </span>-p<span style="color: #6E7681"> </span><span style="color: #A5D6FF">3</span>.13<span style="color: #6E7681"> </span>serena-agent
+<span style="color: #D2A8FF; font-weight: bold">serena</span><span style="color: #6E7681"> </span>init
+<span style="color: #D2A8FF; font-weight: bold">serena</span><span style="color: #6E7681"> </span>--version
 </code></pre></div>
 
 <p><strong>For an existing installation, update Serena instead (Oraios AI &amp; Oraios Software, n.d.-b):</strong></p>
-<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>tool<span style="color: #6E7681"> </span>upgrade<span style="color: #6E7681"> </span>serena-agent
-serena<span style="color: #6E7681"> </span>--version
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">uv</span><span style="color: #6E7681"> </span>tool<span style="color: #6E7681"> </span>upgrade<span style="color: #6E7681"> </span>serena-agent
+<span style="color: #D2A8FF; font-weight: bold">serena</span><span style="color: #6E7681"> </span>--version
 </code></pre></div>
 
 <p>These instructions were validated with <em>Serena 2.0.0</em> and <em>Python 3.13</em>.</p>
@@ -67,7 +67,7 @@ serena<span style="color: #6E7681"> </span>--version
 <h3 id="initialize-mcp-serena">Initialize MCP Serena</h3>
 <p>Before indexing or connecting an AI client, apply the settings in <a href="#configuration" target="_self">Configuration</a>, including all production-data exclusions. If the configuration file for MCP Serena <code>.serena/project.yml</code> already exists, edit that file instead of initializing the project again. Merge the settings without duplicating YAML keys (Oraios AI &amp; Oraios Software, n.d.-b).</p>
 <p><strong>Initialize MCP Serena in the project root (Oraios AI &amp; Oraios Software, n.d.-b):</strong></p>
-<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>serena<span style="color: #6E7681"> </span>project<span style="color: #6E7681"> </span>create<span style="color: #6E7681"> </span>--name<span style="color: #6E7681"> </span>ERP-Customer-Behavior-Analysis<span style="color: #6E7681"> </span>--language<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>--language<span style="color: #6E7681"> </span>markdown
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">serena</span><span style="color: #6E7681"> </span>project<span style="color: #6E7681"> </span>create<span style="color: #6E7681"> </span>--name<span style="color: #6E7681"> </span>ERP-Customer-Behavior-Analysis<span style="color: #6E7681"> </span>--language<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>--language<span style="color: #6E7681"> </span>markdown
 </code></pre></div>
 
 <h3 id="prepare-notebook-mirrors">Prepare notebook mirrors</h3>
@@ -81,7 +81,7 @@ serena<span style="color: #6E7681"> </span>--version
 <p>The notebooks remain authoritative. Mirrors support Python navigation but do not provide access to notebook outputs or guarantee that every notebook cell is represented as a navigable symbol.</p>
 <h3 id="index-the-project-for-mcp-serena">Index the project for MCP Serena</h3>
 <p><strong>Index the project in the project root (Oraios AI &amp; Oraios Software, n.d.-b):</strong></p>
-<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>serena<span style="color: #6E7681"> </span>project<span style="color: #6E7681"> </span>index
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">serena</span><span style="color: #6E7681"> </span>project<span style="color: #6E7681"> </span>index
 </code></pre></div>
 
 <h3 id="connect-an-ai-client">Connect an AI client</h3>

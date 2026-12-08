@@ -63,23 +63,23 @@
 <p><strong>Mirrors are generated files:</strong> agents may read them but must not edit or regenerate them. Run conversion yourself after notebook changes and before asking Serena to inspect the updated code.</p>
 <h3 id="convert-one-notebook">Convert one notebook</h3>
 <p><strong>Pass a notebook path relative to <code>src/notebooks</code>:</strong></p>
-<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--file<span style="color: #6E7681"> </span>01_Phase.ipynb
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">uv</span><span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--file<span style="color: #6E7681"> </span>01_Phase.ipynb
 </code></pre></div>
 
 <p><strong>For a notebook in a subdirectory:</strong></p>
-<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--file<span style="color: #6E7681"> </span>analysis/02_Model.ipynb
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">uv</span><span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--file<span style="color: #6E7681"> </span>analysis/02_Model.ipynb
 </code></pre></div>
 
 <p>Do not prefix relative <code>--file</code> paths with <code>src/notebooks/</code>. The script adds that directory itself.</p>
 <p>Absolute paths are also accepted, provided they point to an existing <code>.ipynb</code> file inside <code>src/notebooks</code>. Paths that resolve outside that directory are rejected.</p>
 <h3 id="convert-all-notebooks">Convert all notebooks</h3>
-<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--all-files
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">uv</span><span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--all-files
 </code></pre></div>
 
 <p>This recursively finds and converts notebooks beneath <code>src/notebooks</code>, excluding <code>.ipynb_checkpoints</code> directories. Explicitly selecting a checkpoint notebook with <code>--file</code> is also rejected.</p>
 <p>Each run requires exactly one conversion mode: <code>--file</code> or <code>--all-files</code>. They cannot be combined.</p>
 <h3 id="view-command-line-help">View command-line help</h3>
-<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--help
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">uv</span><span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--help
 </code></pre></div>
 
 <h3 id="maintain-the-generated-mirrors">Maintain the generated mirrors</h3>

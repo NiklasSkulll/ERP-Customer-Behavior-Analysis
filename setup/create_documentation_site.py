@@ -7,6 +7,8 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
+from pygments.formatters import HtmlFormatter
+from pygments.token import Text, Name
 
 # Create a constant string containing the stylesheet
 SITE_CSS = """
@@ -156,6 +158,53 @@ hr {
     margin-block: 2rem;
 }
 """
+
+class ShellCommandFormatter(HtmlFormatter):
+    """Highlight common external commands in shell code blocks."""
+
+    COMMANDS = {
+        "uv",
+        "uvx",
+        "git",
+        "python",
+        "python3",
+        "pip",
+        "serena",
+        "pytest",
+        "jupyter",
+        "curl",
+        "wsl",
+        "code",
+    }
+
+    def __init__(self, **options):
+        self.language = options.pop("lang_str", "")
+        super().__init__(**options)
+
+    def format_unencoded(self, tokensource, outfile):
+        if self.language in {
+            "language-bash",
+            "language-sh",
+            "language-zsh",
+            "language-shell",
+        }:
+            tokensource = self._highlight_commands(tokensource)
+
+        super().format_unencoded(tokensource, outfile)
+
+    def _highlight_commands(self, tokensource):
+        line_start = True
+
+        for token, value in tokensource:
+            if line_start and token is Text and value in self.COMMANDS:
+                token = Name.Function
+
+            yield token, value
+
+            if "\n" in value:
+                line_start = not value.rsplit("\n", 1)[-1].strip()
+            elif value.strip():
+                line_start = False
 
 def set_link_targets(
     html_text: str, page_path: str, site_page_paths: set[str] | None = None,
@@ -359,6 +408,7 @@ def main() -> int:
                 extension_configs={
                     "codehilite": {
                         "pygments_style": "github-dark",
+                        "pygments_formatter": ShellCommandFormatter,
                         "guess_lang": False,
                         "linenums": False,
                         "noclasses": True,
