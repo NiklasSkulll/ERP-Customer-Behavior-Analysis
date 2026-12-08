@@ -88,8 +88,9 @@
 <h2 id="getting-started">Getting started</h2>
 <p>Read the <a href="bachelor_thesis_project_plan.docs.project.html" target="_self">project plan</a> first, followed by the <a href="fuucce_framework.docs.framework.html" target="_self">framework</a> and <a href="data_description.docs.project.html" target="_self">data description</a> for the workflow and dataset contracts. Use the <a href="notebook_template.docs.project.html" target="_self">notebook template</a> when creating or aligning phase notebooks. Documentation can be read without installing Python dependencies.</p>
 <p><strong>After cloning, run the setup script from the repository root:</strong></p>
-<pre><code class="language-bash">bash setup/initial_setup.sh
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>bash<span style="color: #6E7681"> </span>setup/initial_setup.sh
+</code></pre></div>
+
 <p>The script supports Linux, with automatic system-package installation on Ubuntu/Debian, including WSL. Git and an existing clone are required. Python and uv can be installed during setup. Native Windows and macOS setup are not automated by this script.</p>
 <p><strong>Recommended setup:</strong></p>
 <ul>
@@ -100,22 +101,25 @@
 </ul>
 <p>The project selects <strong>Python 3.12</strong> through <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.python-version" target="_blank" rel="noopener noreferrer">.python-version</a> and requires <strong>uv 0.13.1 or newer</strong> through <code>pyproject.toml</code>. Setup uses <code>uv sync --locked</code>. It does not update dependency versions. It can be rerun after an interrupted setup.</p>
 <p><strong>Optional setup commands:</strong></p>
-<pre><code class="language-bash">bash setup/initial_setup.sh --check     # Inspect setup without changing it
-bash setup/initial_setup.sh --yes       # Approve recommended setup and missing-tool installations
-bash setup/initial_setup.sh --no-color # Disable colored messages
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>bash<span style="color: #6E7681"> </span>setup/initial_setup.sh<span style="color: #6E7681"> </span>--check<span style="color: #6E7681">     </span><span style="color: #8B949E; font-style: italic"># Inspect setup without changing it</span>
+bash<span style="color: #6E7681"> </span>setup/initial_setup.sh<span style="color: #6E7681"> </span>--yes<span style="color: #6E7681">       </span><span style="color: #8B949E; font-style: italic"># Approve recommended setup and missing-tool installations</span>
+bash<span style="color: #6E7681"> </span>setup/initial_setup.sh<span style="color: #6E7681"> </span>--no-color<span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Disable colored messages</span>
+</code></pre></div>
+
 <p><code>--check</code> returns exit code <code>1</code> if setup is incomplete. <code>--yes</code> stops if conflicting custom Git hooks need approval. See <code>bash setup/initial_setup.sh --help</code> for details.</p>
 <p><strong>Start Jupyter from the repository root:</strong></p>
-<pre><code class="language-bash">PYTHONPATH=&quot;$PWD/src&quot; uv run --locked jupyter lab
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #79C0FF">PYTHONPATH</span><span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #A5D6FF">"</span><span style="color: #79C0FF">$PWD</span><span style="color: #A5D6FF">/src"</span><span style="color: #6E7681"> </span>uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>jupyter<span style="color: #6E7681"> </span>lab
+</code></pre></div>
+
 <p>This makes <code>src/config</code> importable as <code>config</code> from either notebook directory. Select the project interpreter at <code>.venv/bin/python</code>. For notebooks run through an editor instead, use the same interpreter and the configuration setup cell in the <a href="notebook_template.docs.project.html#notebook-structure" target="_self">notebook template</a>, which locates <code>src</code> from the working directory and its ancestors. Alternatively, ensure the kernel's <code>PYTHONPATH</code> includes the repository's absolute <code>src</code> path.</p>
 <p>After pulling dependency changes, run <code>uv sync --locked</code> again. See the <a href="manage_uv_environment.docs.setup.html" target="_self">environment guide</a> for dependency management and activation. Example and production notebook usage is described under <a href="#data-handling" target="_self">Data handling</a>.</p>
 <p><strong>Utility help commands</strong> use only the Python standard library and do not process data or generate files. Run them from the repository root:</p>
-<pre><code class="language-bash">.venv/bin/python setup/csv_to_parquet.py --help
-.venv/bin/python setup/notebook_to_raw_python.py --help
-.venv/bin/python setup/create_documentation_site.py --help
-.venv/bin/python setup/create_example_dataset.py --help
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>.venv/bin/python<span style="color: #6E7681"> </span>setup/csv_to_parquet.py<span style="color: #6E7681"> </span>--help
+.venv/bin/python<span style="color: #6E7681"> </span>setup/notebook_to_raw_python.py<span style="color: #6E7681"> </span>--help
+.venv/bin/python<span style="color: #6E7681"> </span>setup/create_documentation_site.py<span style="color: #6E7681"> </span>--help
+.venv/bin/python<span style="color: #6E7681"> </span>setup/create_example_dataset.py<span style="color: #6E7681"> </span>--help
+</code></pre></div>
+
 <table>
 <thead>
 <tr>
@@ -148,17 +152,19 @@ bash setup/initial_setup.sh --no-color # Disable colored messages
 </tbody>
 </table>
 <p>The CSV converter requires <code>--folder raw</code>, <code>--folder interim</code>, or <code>--folder processed</code>. It reads that folder under <code>data/data-example/</code> by default and <code>--prd</code> selects the same folder under <code>data/data-prd/</code>. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless <code>--update</code> is supplied. A missing or empty folder produces an error.</p>
-<pre><code class="language-bash">uv run --locked python setup/csv_to_parquet.py --folder raw
-uv run --locked python setup/csv_to_parquet.py --folder interim --update
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/csv_to_parquet.py<span style="color: #6E7681"> </span>--folder<span style="color: #6E7681"> </span>raw
+uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>setup/csv_to_parquet.py<span style="color: #6E7681"> </span>--folder<span style="color: #6E7681"> </span>interim<span style="color: #6E7681"> </span>--update
+</code></pre></div>
+
 <p>For user-run production conversion, add <code>--prd</code> to the corresponding command. Folder selection is required for both environments and commands without <code>--folder</code> no longer convert files directly in the data root.</p>
 <p><strong>Randomized dataset copies:</strong> <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/create_example_dataset.py" target="_blank" rel="noopener noreferrer">create_example_dataset.py</a> reads the four documented raw tables from an explicit input directory and writes four CSV files into a new or empty output directory. Inputs must already match the documented column sets and the selected CSV and decimal separators.</p>
 <p><strong>For customer master data split across nine files, use:</strong></p>
-<pre><code class="language-bash">uv run --locked python -B setup/create_example_dataset.py \
-  --input-dir /path/to/prepared-input \
-  --output-dir /path/to/new-output \
-  --customer-master-parts 9
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>-B<span style="color: #6E7681"> </span>setup/create_example_dataset.py<span style="color: #6E7681"> </span><span style="color: #79C0FF">\</span>
+<span style="color: #6E7681">  </span>--input-dir<span style="color: #6E7681"> </span>/path/to/prepared-input<span style="color: #6E7681"> </span><span style="color: #79C0FF">\</span>
+<span style="color: #6E7681">  </span>--output-dir<span style="color: #6E7681"> </span>/path/to/new-output<span style="color: #6E7681"> </span><span style="color: #79C0FF">\</span>
+<span style="color: #6E7681">  </span>--customer-master-parts<span style="color: #6E7681"> </span><span style="color: #A5D6FF">9</span>
+</code></pre></div>
+
 <p><code>--customer-master-parts N</code> requires exactly <code>002_customer_master_data_01.csv</code> through <code>002_customer_master_data_NN.csv</code>, using at least two digits for the suffix. These selected files replace the unnumbered customer input. Other customer files are ignored. The order and two lookup inputs keep their documented filenames. All selected customer files are streamed into one output named <code>002_customer_master_data.csv</code>.</p>
 <p>Reference filtering is always active, for both single-file and split customer inputs. Omit <code>--customer-master-parts</code> to read the unnumbered customer input.</p>
 <table>
@@ -193,9 +199,10 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 <h2 id="automated-checks">Automated checks</h2>
 <p>The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI workflow</a> runs on pull requests targeting <code>main</code>, pushes to <code>main</code>, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/setup/tests" target="_blank" rel="noopener noreferrer">setup/tests</a>.</p>
 <p><strong>Run the tests locally from the repository root after synchronizing the environment:</strong></p>
-<pre><code class="language-bash">uv sync --locked
-.venv/bin/python -B -m unittest discover -s setup/tests -v
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>sync<span style="color: #6E7681"> </span>--locked
+.venv/bin/python<span style="color: #6E7681"> </span>-B<span style="color: #6E7681"> </span>-m<span style="color: #6E7681"> </span>unittest<span style="color: #6E7681"> </span>discover<span style="color: #6E7681"> </span>-s<span style="color: #6E7681"> </span>setup/tests<span style="color: #6E7681"> </span>-v
+</code></pre></div>
+
 <p>The tests cover dataset randomization, CSV-to-Parquet conversion, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. They do not execute the analysis notebooks, regenerate repository mirrors, or use repository datasets. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.</p>
 <h2 id="documentation">Documentation</h2>
 <table>
@@ -262,7 +269,7 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 </table>
 <h2 id="project-structure">Project structure</h2>
 <p><strong>The main documentation and source locations are:</strong></p>
-<pre><code class="language-text">ERP-Customer-Behavior-Analysis/
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>ERP-Customer-Behavior-Analysis/
 ├── docs/
 │   ├── .bachelor-thesis/             # Bachelor thesis LaTeX sources (ignored)
 │   ├── docsite/                      # Generated HTML documentation
@@ -299,7 +306,8 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 ├── uv.lock                           # Resolved dependency versions
 ├── AI_TOOL_DISCLOSURE.md             # AI tool disclosure
 └── README.md
-</code></pre>
+</code></pre></div>
+
 <h2 id="data-conventions">Data conventions</h2>
 <p>Use these conventions for prepared tables and public examples. Original ERP field names are documented in the <a href="data_description.docs.project.html" target="_self">data description</a>.</p>
 <p>The <a href="fuucce_framework.docs.framework.html#data-formats-and-file-workflow" target="_self">framework's file workflow</a> uses Parquet as the standard tabular input format. Export newly created or updated datasets as CSV, convert them to Parquet, and retain both formats. Verify schema and missing-value preservation, and refresh the Parquet version whenever its CSV changes. The CSV converter's folder selection is described under <a href="#getting-started" target="_self">Getting started</a>.</p>
@@ -389,14 +397,15 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 <li>Read datasets through <code>CONFIG.data_dir</code> and save intermediate datasets there or generated artifacts under <code>CONFIG.output_dir</code>. Create any required output subdirectories explicitly.</li>
 </ol>
 <p><strong>For example, the same analysis code can use either configuration:</strong></p>
-<pre><code class="language-python">orders = pd.read_parquet(CONFIG.data_dir / &quot;interim/001_order_header_data.parquet&quot;)
-# Construct monthly_profiles from eligible orders using the documented schema.
-processed_dir = CONFIG.data_dir / &quot;processed&quot;
-processed_dir.mkdir(parents=True, exist_ok=True)
-monthly_profiles.to_csv(
-    processed_dir / &quot;001_customer_monthly_profiles.csv&quot;, sep=&quot;;&quot;, index=False
-)
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #E6EDF3">orders</span> <span style="color: #FF7B72; font-weight: bold">=</span> <span style="color: #E6EDF3">pd</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">read_parquet(CONFIG</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">data_dir</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"interim/001_order_header_data.parquet"</span><span style="color: #E6EDF3">)</span>
+<span style="color: #8B949E; font-style: italic"># Construct monthly_profiles from eligible orders using the documented schema.</span>
+<span style="color: #E6EDF3">processed_dir</span> <span style="color: #FF7B72; font-weight: bold">=</span> <span style="color: #E6EDF3">CONFIG</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">data_dir</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"processed"</span>
+<span style="color: #E6EDF3">processed_dir</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">mkdir(parents</span><span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #79C0FF">True</span><span style="color: #E6EDF3">,</span> <span style="color: #E6EDF3">exist_ok</span><span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #79C0FF">True</span><span style="color: #E6EDF3">)</span>
+<span style="color: #E6EDF3">monthly_profiles</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">to_csv(</span>
+    <span style="color: #E6EDF3">processed_dir</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"001_customer_monthly_profiles.csv"</span><span style="color: #E6EDF3">,</span> <span style="color: #E6EDF3">sep</span><span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #A5D6FF">";"</span><span style="color: #E6EDF3">,</span> <span style="color: #E6EDF3">index</span><span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #79C0FF">False</span>
+<span style="color: #E6EDF3">)</span>
+</code></pre></div>
+
 <p>This snippet assumes <code>pandas</code> is imported as <code>pd</code>, the interim Parquet input has been prepared, and <code>monthly_profiles</code> has been computed. Convert the exported CSV with <code>--folder processed</code> (adding <code>--update</code> when refreshing an existing Parquet file and <code>--prd</code> for user-run production conversion), then verify schema, identifiers, monetary precision, and missingness before reuse. Both configurations are version-controlled and contain generic paths; production data and results stay in the ignored directories. The repository does not use an <code>.env</code> file for this switch.</p>
 <p><strong>Private production notebooks, datasets, and derived exports are excluded through <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.gitignore" target="_blank" rel="noopener noreferrer">.gitignore</a>:</strong></p>
 <ul>

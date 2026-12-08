@@ -29,84 +29,85 @@
 <p>Use the following headings as the starting point for each phase notebook. Replace the placeholders with the phase number and name, and expand the sections with appropriate Markdown and code cells. The bullet points describe the expected content and should be replaced with concrete explanations, procedures and findings.</p>
 <p>Keep the main section order consistent and add subsections where needed. If an item does not apply, briefly explain why. Present validation checks and relevant findings alongside the analytical steps where useful. The dedicated sections consolidate their outcomes.</p>
 <p><strong>Notebook structure:</strong></p>
-<pre><code class="language-markdown"># Phase &lt;No.&gt; - &lt;Phase Name&gt;
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #79C0FF; font-weight: bold"># Phase &lt;No.&gt; - &lt;Phase Name&gt;</span>
 
-## 1 Purpose and context
+<span style="color: #79C0FF">## 1 Purpose and context</span>
 
-- Purpose of the phase.
-- Relevant research questions.
-- Expected results.
-- Reference to the framework.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Purpose of the phase.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Relevant research questions.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Expected results.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Reference to the framework.
 
-## 2 Inputs and prerequisites
+<span style="color: #79C0FF">## 2 Inputs and prerequisites</span>
 
-- Required data.
-- Results from previous phases.
-- Data version, observation period and preparation status.
-- Role as evidence for development or evaluation.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Required data.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Results from previous phases.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Data version, observation period and preparation status.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Role as evidence for development or evaluation.
 
-## 3 Configuration
+<span style="color: #79C0FF">## 3 Configuration</span>
 
-- Data profile.
-- Paths.
-- Relevant parameters.
-- If applicable, random seed.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Data profile.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Paths.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Relevant parameters.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>If applicable, random seed.
 
-## 4 Execution
+<span style="color: #79C0FF">## 4 Execution</span>
 
-- Phase-specific analysis steps with brief methodological justifications.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Phase-specific analysis steps with brief methodological justifications.
 
-## 5 Validation of results
+<span style="color: #79C0FF">## 5 Validation of results</span>
 
-- Data and plausibility checks.
-- Computational and methodological consistency.
-- Failed checks.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Data and plausibility checks.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Computational and methodological consistency.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Failed checks.
 
-## 6 Findings and decisions
+<span style="color: #79C0FF">## 6 Findings and decisions</span>
 
-- Key results.
-- Interpretation.
-- Decisions made.
-- Limitations.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Key results.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Interpretation.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Decisions made.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Limitations.
 
-## 7 Exports and report
+<span style="color: #79C0FF">## 7 Exports and report</span>
 
-- Saved artifacts.
-- Report.
-- Information about the execution run.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Saved artifacts.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Report.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Information about the execution run.
 
-## 8 Completion and handoff
+<span style="color: #79C0FF">## 8 Completion and handoff</span>
 
-- Completion criteria met.
-- Open issues.
-- Specific inputs required for the next phase.
-</code></pre>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Completion criteria met.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Open issues.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Specific inputs required for the next phase.
+</code></pre></div>
+
 <p>Place the following code in the configuration section before loading data or writing outputs. It locates the project's source directory and makes the configuration package importable when the kernel's working directory is the repository root or one of its subdirectories.</p>
 <p>Use the example configuration in public source notebooks. In a user-managed private production copy, change the configuration import to <code>from config.production import CONFIG</code> and the config check to <code>folder / "src" / "config" / "production.py"</code>. Use <code>CONFIG.data_dir</code> and <code>CONFIG.output_dir</code> consistently for subsequent file operations.</p>
 <p><strong>Import of the configuration:</strong></p>
-<pre><code class="language-python"># CONFIG roots derive from the repository location, not the kernel's working directory.
-from pathlib import Path
-import sys
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># CONFIG roots derive from the repository location, not the kernel's working directory.</span>
+<span style="color: #FF7B72">from</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">pathlib</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">import</span> <span style="color: #E6EDF3">Path</span>
+<span style="color: #FF7B72">import</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">sys</span>
 
-# Find src starting from the working directory and its ancestor directories.
-cwd = Path.cwd()
+<span style="color: #8B949E; font-style: italic"># Find src starting from the working directory and its ancestor directories.</span>
+<span style="color: #E6EDF3">cwd</span> <span style="color: #FF7B72; font-weight: bold">=</span> <span style="color: #E6EDF3">Path</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">cwd()</span>
 
-# In a user-managed private copy, select &quot;production.py&quot; instead of &quot;example.py&quot;.
-for folder in (cwd, *cwd.parents):
-    if (folder / &quot;src&quot; / &quot;config&quot; / &quot;example.py&quot;).is_file():
-        src_path = folder / &quot;src&quot;
-        break
-else:
-    raise FileNotFoundError(
-        f&quot;src/config/example.py was not found relative to {cwd}.&quot;
-    )
+<span style="color: #8B949E; font-style: italic"># In a user-managed private copy, select "production.py" instead of "example.py".</span>
+<span style="color: #FF7B72">for</span> <span style="color: #E6EDF3">folder</span> <span style="color: #FF7B72; font-weight: bold">in</span> <span style="color: #E6EDF3">(cwd,</span> <span style="color: #FF7B72; font-weight: bold">*</span><span style="color: #E6EDF3">cwd</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">parents):</span>
+    <span style="color: #FF7B72">if</span> <span style="color: #E6EDF3">(folder</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"src"</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"config"</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"example.py"</span><span style="color: #E6EDF3">)</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">is_file():</span>
+        <span style="color: #E6EDF3">src_path</span> <span style="color: #FF7B72; font-weight: bold">=</span> <span style="color: #E6EDF3">folder</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"src"</span>
+        <span style="color: #FF7B72">break</span>
+<span style="color: #FF7B72">else</span><span style="color: #E6EDF3">:</span>
+    <span style="color: #FF7B72">raise</span> <span style="color: #F0883E; font-weight: bold">FileNotFoundError</span><span style="color: #E6EDF3">(</span>
+        <span style="color: #79C0FF">f</span><span style="color: #A5D6FF">"src/config/example.py was not found relative to {</span><span style="color: #E6EDF3">cwd</span><span style="color: #A5D6FF">}."</span>
+    <span style="color: #E6EDF3">)</span>
 
-if str(src_path) not in sys.path:
-    sys.path.insert(0, str(src_path))
+<span style="color: #FF7B72">if</span> <span style="color: #E6EDF3">str(src_path)</span> <span style="color: #FF7B72; font-weight: bold">not</span> <span style="color: #FF7B72; font-weight: bold">in</span> <span style="color: #E6EDF3">sys</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">path:</span>
+    <span style="color: #E6EDF3">sys</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">path</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">insert(</span><span style="color: #A5D6FF">0</span><span style="color: #E6EDF3">,</span> <span style="color: #E6EDF3">str(src_path))</span>
 
-# Load configuration. In a user-managed private copy, select config.production instead of config.example.
-from config.example import CONFIG
-</code></pre>
+<span style="color: #8B949E; font-style: italic"># Load configuration. In a user-managed private copy, select config.production instead of config.example.</span>
+<span style="color: #FF7B72">from</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">config.example</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">import</span> <span style="color: #E6EDF3">CONFIG</span>
+</code></pre></div>
     </main>
 </body>
 </html>

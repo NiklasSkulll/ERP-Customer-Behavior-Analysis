@@ -51,22 +51,25 @@
 <h2 id="installation">Installation</h2>
 <p>Run these commands inside WSL. Install <code>uv</code> first using its official installation instructions if it is not already available.</p>
 <p><strong>Install Serena (Oraios AI &amp; Oraios Software, n.d.-b):</strong></p>
-<pre><code class="language-bash">uv tool install -p 3.13 serena-agent
-serena init
-serena --version
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>tool<span style="color: #6E7681"> </span>install<span style="color: #6E7681"> </span>-p<span style="color: #6E7681"> </span><span style="color: #A5D6FF">3</span>.13<span style="color: #6E7681"> </span>serena-agent
+serena<span style="color: #6E7681"> </span>init
+serena<span style="color: #6E7681"> </span>--version
+</code></pre></div>
+
 <p><strong>For an existing installation, update Serena instead (Oraios AI &amp; Oraios Software, n.d.-b):</strong></p>
-<pre><code class="language-bash">uv tool upgrade serena-agent
-serena --version
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>uv<span style="color: #6E7681"> </span>tool<span style="color: #6E7681"> </span>upgrade<span style="color: #6E7681"> </span>serena-agent
+serena<span style="color: #6E7681"> </span>--version
+</code></pre></div>
+
 <p>These instructions were validated with <em>Serena 2.0.0</em> and <em>Python 3.13</em>.</p>
 <hr />
 <h2 id="setup">Setup</h2>
 <h3 id="initialize-mcp-serena">Initialize MCP Serena</h3>
 <p>Before indexing or connecting an AI client, apply the settings in <a href="#configuration" target="_self">Configuration</a>, including all production-data exclusions. If the configuration file for MCP Serena <code>.serena/project.yml</code> already exists, edit that file instead of initializing the project again. Merge the settings without duplicating YAML keys (Oraios AI &amp; Oraios Software, n.d.-b).</p>
 <p><strong>Initialize MCP Serena in the project root (Oraios AI &amp; Oraios Software, n.d.-b):</strong></p>
-<pre><code class="language-bash">serena project create --name ERP-Customer-Behavior-Analysis --language python --language markdown
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>serena<span style="color: #6E7681"> </span>project<span style="color: #6E7681"> </span>create<span style="color: #6E7681"> </span>--name<span style="color: #6E7681"> </span>ERP-Customer-Behavior-Analysis<span style="color: #6E7681"> </span>--language<span style="color: #6E7681"> </span>python<span style="color: #6E7681"> </span>--language<span style="color: #6E7681"> </span>markdown
+</code></pre></div>
+
 <h3 id="prepare-notebook-mirrors">Prepare notebook mirrors</h3>
 <ul>
 <li>Source notebooks: <code>src/notebooks/</code></li>
@@ -78,28 +81,33 @@ serena --version
 <p>The notebooks remain authoritative. Mirrors support Python navigation but do not provide access to notebook outputs or guarantee that every notebook cell is represented as a navigable symbol.</p>
 <h3 id="index-the-project-for-mcp-serena">Index the project for MCP Serena</h3>
 <p><strong>Index the project in the project root (Oraios AI &amp; Oraios Software, n.d.-b):</strong></p>
-<pre><code class="language-bash">serena project index
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>serena<span style="color: #6E7681"> </span>project<span style="color: #6E7681"> </span>index
+</code></pre></div>
+
 <h3 id="connect-an-ai-client">Connect an AI client</h3>
 <p>Configure the AI client's MCP settings to launch the following executable with the arguments shown below. Replace USER and the repository path with their actual WSL values. After changing Serena's configuration, fully exit and reopen the CLI session. For the Codex VSCode extension, use Restart extension. Do not repeat registration for ordinary restarts.</p>
 <h4 id="connect-codex-cli">Connect Codex CLI</h4>
 <p><strong>Register Serena once (OpenAI, n.d.):</strong></p>
-<pre><code class="language-bash">cd /home/USER/projects/ERP-Customer-Behavior-Analysis
-codex mcp add serena -- /home/USER/.local/bin/serena start-mcp-server --project &quot;$PWD&quot; --context codex
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #E6EDF3">cd</span><span style="color: #6E7681"> </span>/home/USER/projects/ERP-Customer-Behavior-Analysis
+codex<span style="color: #6E7681"> </span>mcp<span style="color: #6E7681"> </span>add<span style="color: #6E7681"> </span>serena<span style="color: #6E7681"> </span>--<span style="color: #6E7681"> </span>/home/USER/.local/bin/serena<span style="color: #6E7681"> </span>start-mcp-server<span style="color: #6E7681"> </span>--project<span style="color: #6E7681"> </span><span style="color: #A5D6FF">"</span><span style="color: #79C0FF">$PWD</span><span style="color: #A5D6FF">"</span><span style="color: #6E7681"> </span>--context<span style="color: #6E7681"> </span>codex
+</code></pre></div>
+
 <p><strong>Check the registration and start Codex (OpenAI, n.d.):</strong></p>
-<pre><code class="language-bash">codex mcp list
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>codex<span style="color: #6E7681"> </span>mcp<span style="color: #6E7681"> </span>list
 codex
-</code></pre>
+</code></pre></div>
+
 <p>Inside Codex, enter <code>/mcp</code> to check the active server (OpenAI, n.d.).</p>
 <h4 id="connect-claude-code">Connect Claude Code</h4>
 <p><strong>Register Serena once (Anthropic, n.d.-a):</strong></p>
-<pre><code class="language-bash">cd /home/USER/projects/ERP-Customer-Behavior-Analysis
-claude mcp add --transport stdio --scope local serena -- /home/USER/.local/bin/serena start-mcp-server --project &quot;$PWD&quot; --context claude-code
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #E6EDF3">cd</span><span style="color: #6E7681"> </span>/home/USER/projects/ERP-Customer-Behavior-Analysis
+claude<span style="color: #6E7681"> </span>mcp<span style="color: #6E7681"> </span>add<span style="color: #6E7681"> </span>--transport<span style="color: #6E7681"> </span>stdio<span style="color: #6E7681"> </span>--scope<span style="color: #6E7681"> </span><span style="color: #E6EDF3">local</span><span style="color: #6E7681"> </span>serena<span style="color: #6E7681"> </span>--<span style="color: #6E7681"> </span>/home/USER/.local/bin/serena<span style="color: #6E7681"> </span>start-mcp-server<span style="color: #6E7681"> </span>--project<span style="color: #6E7681"> </span><span style="color: #A5D6FF">"</span><span style="color: #79C0FF">$PWD</span><span style="color: #A5D6FF">"</span><span style="color: #6E7681"> </span>--context<span style="color: #6E7681"> </span>claude-code
+</code></pre></div>
+
 <p><strong>Start Claude Code (Anthropic, n.d.-a):</strong></p>
-<pre><code class="language-bash">claude
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>claude
+</code></pre></div>
+
 <p>Inside Claude Code, enter <code>/mcp</code> to check the active server (Anthropic, n.d.-a).</p>
 <h4 id="connect-codex-via-vscode">Connect Codex via VSCode</h4>
 <p><strong>Setup from official source (OpenAI, n.d.):</strong></p>
@@ -132,16 +140,17 @@ claude mcp add --transport stdio --scope local serena -- /home/USER/.local/bin/s
 </tbody>
 </table>
 <p><strong>Alternatively, edit <code>~/.codex/config.toml</code> inside WSL and add (OpenAI, n.d.):</strong></p>
-<pre><code class="language-toml">[mcp_servers.serena]
-command = &quot;/home/USER/.local/bin/serena&quot;
-args = [
-  &quot;start-mcp-server&quot;,
-  &quot;--project&quot;,
-  &quot;/home/USER/projects/ERP-Customer-Behavior-Analysis&quot;,
-  &quot;--context&quot;,
-  &quot;codex&quot;
-]
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #FF7B72">[mcp_servers.serena]</span>
+<span style="color: #E6EDF3">command</span><span style="color: #6E7681"> </span><span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"/home/USER/.local/bin/serena"</span>
+<span style="color: #E6EDF3">args</span><span style="color: #6E7681"> </span><span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span>
+<span style="color: #6E7681">  </span><span style="color: #A5D6FF">"start-mcp-server"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #A5D6FF">"--project"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #A5D6FF">"/home/USER/projects/ERP-Customer-Behavior-Analysis"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #A5D6FF">"--context"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #A5D6FF">"codex"</span>
+<span style="color: #E6EDF3">]</span>
+</code></pre></div>
+
 <p>Use either the extension UI or the TOML configuration. If <code>[mcp_servers.serena]</code> already exists, update it instead of adding a duplicate. Replace the example repository path, save and restart the extension. Codex CLI is not required (OpenAI, n.d.).</p>
 <h4 id="connect-claude-code-via-vscode">Connect Claude Code via VSCode</h4>
 <p><strong>Setup from official source (Anthropic, n.d.-b):</strong></p>
@@ -176,22 +185,23 @@ args = [
 </table>
 <p>Adding servers through the extension's <code>/mcp</code> dialog requires <em>Claude Code version 2.1.261 or later</em> (Anthropic, n.d.-b).</p>
 <p><strong>Alternatively, create or edit <code>.mcp.json</code> in the repository root:</strong></p>
-<pre><code class="language-json">{
-  &quot;mcpServers&quot;: {
-    &quot;serena&quot;: {
-      &quot;type&quot;: &quot;stdio&quot;,
-      &quot;command&quot;: &quot;/home/USER/.local/bin/serena&quot;,
-      &quot;args&quot;: [
-        &quot;start-mcp-server&quot;,
-        &quot;--project&quot;,
-        &quot;/home/USER/projects/ERP-Customer-Behavior-Analysis&quot;,
-        &quot;--context&quot;,
-        &quot;claude-code&quot;
-      ]
-    }
-  }
-}
-</code></pre>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #E6EDF3">{</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"mcpServers"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">{</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">"serena"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">{</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">"type"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"stdio"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">"command"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"/home/USER/.local/bin/serena"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">"args"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span>
+<span style="color: #6E7681">        </span><span style="color: #A5D6FF">"start-mcp-server"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">        </span><span style="color: #A5D6FF">"--project"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">        </span><span style="color: #A5D6FF">"/home/USER/projects/ERP-Customer-Behavior-Analysis"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">        </span><span style="color: #A5D6FF">"--context"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">        </span><span style="color: #A5D6FF">"claude-code"</span>
+<span style="color: #6E7681">      </span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">    </span><span style="color: #E6EDF3">}</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">}</span>
+<span style="color: #E6EDF3">}</span>
+</code></pre></div>
+
 <p>Use either the extension UI or the JSON configuration. If <code>.mcp.json</code> already contains other servers, add <code>serena</code> to the existing <code>mcpServers</code> object without replacing those entries. Start a new conversation and approve the project MCP server if prompted. Enter <code>/mcp</code> to check the connection or reconnect Serena. If Serena was already registered through Claude Code CLI for this repository, use that existing registration instead of adding a duplicate. No separate CLI installation is required for the extension setup (Anthropic, n.d.-a, n.d.-b).</p>
 <h3 id="onboarding">Onboarding</h3>
 <p>Onboarding is performed by the connected AI agent using Serena, resulting in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/.serena/memories" target="_blank" rel="noopener noreferrer">.serena/memories/</a> files (Oraios AI &amp; Oraios Software, n.d.-b).</p>
@@ -205,88 +215,89 @@ args = [
 <hr />
 <h2 id="configuration">Configuration</h2>
 <p><strong>Change these properties (Oraios AI &amp; Oraios Software, n.d.-a):</strong></p>
-<pre><code class="language-yml">project_name: &quot;ERP-Customer-Behavior-Analysis&quot;
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">project_name</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"ERP-Customer-Behavior-Analysis"</span>
 
-language_backend: LSP
-language_servers:
-  - python
-  - markdown
+<span style="color: #7EE787">language_backend</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">LSP</span>
+<span style="color: #7EE787">language_servers</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">python</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">markdown</span>
 
-agent_interface: REPL
+<span style="color: #7EE787">agent_interface</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">REPL</span>
 
-encoding: &quot;utf-8&quot;
-ignore_all_files_in_gitignore: true
+<span style="color: #7EE787">encoding</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"utf-8"</span>
+<span style="color: #7EE787">ignore_all_files_in_gitignore</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
 
-ignored_paths:
-  - &quot;data/data-prd/**&quot;
-  - &quot;outputs/.exports/**&quot;
-  - &quot;src/.notebooks/**&quot;
-  - &quot;.env&quot;
-  - &quot;**/.env&quot;
-  - &quot;.venv/**&quot;
-  - &quot;venv/**&quot;
-  - &quot;**/__pycache__/**&quot;
-  - &quot;**/.ipynb_checkpoints/**&quot;
-  - &quot;.serena/cache/**&quot;
-  - &quot;.serena/logs/**&quot;
+<span style="color: #7EE787">ignored_paths</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"data/data-prd/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"outputs/.exports/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"src/.notebooks/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">".env"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"**/.env"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">".venv/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"venv/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"**/__pycache__/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"**/.ipynb_checkpoints/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">".serena/cache/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">".serena/logs/**"</span>
 
-read_only: false
+<span style="color: #7EE787">read_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
 
-initial_prompt: |
-  This repository supports a bachelor's thesis on detecting,
-  classifying and explaining changes in B2B wholesale customers'
-  purchasing behavior using ERP-derived time series.
+<span style="color: #7EE787">initial_prompt</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">This repository supports a bachelor's thesis on detecting,</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">classifying and explaining changes in B2B wholesale customers'</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">purchasing behavior using ERP-derived time series.</span>
 
-  Session workflow:
-  - Read AGENTS.md first, then the newest HANDOVER.md entry in full,
-    then BACKLOG.md and relevant Serena memories.
-  - Report missing files or template-only sections honestly.
-  - Follow AGENTS.md for end-of-session updates.
-  - Store durable technical knowledge in Serena memories, session
-    history in HANDOVER.md and task status in BACKLOG.md.
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">Session workflow:</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Read AGENTS.md first, then the newest HANDOVER.md entry in full,</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">then BACKLOG.md and relevant Serena memories.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Report missing files or template-only sections honestly.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Follow AGENTS.md for end-of-session updates.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Store durable technical knowledge in Serena memories, session</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">history in HANDOVER.md and task status in BACKLOG.md.</span>
 
-  Production-data boundary:
-  - Never inspect, load, search, execute against, or modify
-    data/data-prd/ or production data located elsewhere.
-  - This also applies to production-derived profiles, aggregates,
-    notebook outputs, plots, reports, logs, and model artifacts.
-  - Do not copy production information into chat responses, code
-    examples, documentation, handovers, or Serena memories.
-  - Do not bypass exclusions through Python, shell commands,
-    alternative tools, symlinks, or Git history.
-  - Work only with code, approved data-free schema documentation,
-    and explicitly identified fully synthetic fixtures.
-  - Modified or pseudonymized real records are not fully synthetic.
-  - If a task requires production access, stop and request a
-    synthetic reproduction or data-free specification.
-  - Production data and derived artifacts are stored exclusively in
-    outputs/.exports/, src/.notebooks/ and data/data-prd/.
-  - Notebooks in src/notebooks/ contain no production data or
-    production-derived outputs. Their saved outputs may be inspected.
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">Production-data boundary:</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Never inspect, load, search, execute against, or modify</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">data/data-prd/ or production data located elsewhere.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- This also applies to production-derived profiles, aggregates,</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">notebook outputs, plots, reports, logs, and model artifacts.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Do not copy production information into chat responses, code</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">examples, documentation, handovers, or Serena memories.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Do not bypass exclusions through Python, shell commands,</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">alternative tools, symlinks, or Git history.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Work only with code, approved data-free schema documentation,</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">and explicitly identified fully synthetic fixtures.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Modified or pseudonymized real records are not fully synthetic.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- If a task requires production access, stop and request a</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">synthetic reproduction or data-free specification.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Production data and derived artifacts are stored exclusively in</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">outputs/.exports/, src/.notebooks/ and data/data-prd/.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Notebooks in src/notebooks/ contain no production data or</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">production-derived outputs. Their saved outputs may be inspected.</span>
 
-  Development:
-  - Use Serena's tools for efficient Python and Markdown navigation,
-    inspection and editing, subject to the file restrictions below.
-  - When executing project scripts, tests or notebooks, use the project's
-    configured Python environment or Jupyter kernel, even when execution
-    is initiated through a Serena tool.
-  - Before running code, confirm that it uses only explicitly identified
-    fully synthetic inputs or requires no data, and cannot access
-    production sources.
-  - Do not execute notebooks or regenerate datasets during onboarding.
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">Development:</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Use Serena's tools for efficient Python and Markdown navigation,</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">inspection and editing, subject to the file restrictions below.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- When executing project scripts, tests or notebooks, use the project's</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">configured Python environment or Jupyter kernel, even when execution</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">is initiated through a Serena tool.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Before running code, confirm that it uses only explicitly identified</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">fully synthetic inputs or requires no data, and cannot access</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">production sources.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Do not execute notebooks or regenerate datasets during onboarding.</span>
 
-  Notebook editing:
-  - For notebook-related changes, edit only the source notebooks in
-    src/notebooks/.
-  - Python files in src/raw-notebooks/ are read-only mirrors of notebook
-    code. Use them for navigation and inspection only.
-  - Never edit, overwrite, regenerate, delete or synchronize these mirror
-    files. Their generation is handled separately by the user.
-  - If a mirror differs from its source notebook, treat the notebook as
-    authoritative and report the mismatch.
-  - These rules do not authorize reading saved notebook outputs or
-    embedded content derived from production data.
-</code></pre>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">Notebook editing:</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- For notebook-related changes, edit only the source notebooks in</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">src/notebooks/.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Python files in src/raw-notebooks/ are read-only mirrors of notebook</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">code. Use them for navigation and inspection only.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- Never edit, overwrite, regenerate, delete or synchronize these mirror</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">files. Their generation is handled separately by the user.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- If a mirror differs from its source notebook, treat the notebook as</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">authoritative and report the mismatch.</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">- These rules do not authorize reading saved notebook outputs or</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">embedded content derived from production data.</span>
+</code></pre></div>
+
 <p><strong>Explanation of this configuration (Oraios AI &amp; Oraios Software, n.d.-a):</strong></p>
 <ul>
 <li><code>agent_interface: REPL</code>: Lets the agent combine Serena operations in one call. It does not connect Serena to the Jupyter kernel.</li>

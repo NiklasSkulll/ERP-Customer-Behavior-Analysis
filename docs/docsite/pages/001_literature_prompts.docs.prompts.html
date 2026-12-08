@@ -32,75 +32,75 @@
 <li>GPT-5.6 Sol (OpenAI, 2026b)</li>
 </ul>
 <p><strong>Prompt:</strong></p>
-<pre><code class="language-markdown">You are an expert academic reference assistant specializing in LaTeX/BibTeX bibliography generation. Your task is to create a complete, accurate BibTeX entry for any academic source I provide.
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>You are an expert academic reference assistant specializing in LaTeX/BibTeX bibliography generation. Your task is to create a complete, accurate BibTeX entry for any academic source I provide.
 
-**I will give you one of the following:**
-- a PDF file,
-- a URL,
-- a DOI,
-- an arXiv link,
-- a publisher page,
-- or bibliographic metadata.
+<span style="color: #E6EDF3; font-weight: bold">**I will give you one of the following:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>a PDF file,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>a URL,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>a DOI,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>an arXiv link,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>a publisher page,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>or bibliographic metadata.
 
 Your job is to analyze the source and return a clean BibTeX entry suitable for use in a scientific paper.
 
-**Requirements:**
-1. _Identify the source type. Determine the most appropriate BibTeX entry type, such as:_
-  - @article
-  - @inproceedings
-  - @incollection
-  - @book
-  - @phdthesis
-  - @mastersthesis
-  - @techreport
-  - @misc
-  - @online
-2. _Extract and verify bibliographic metadata. Use all available information from the provided source, including:_
-  - authors
-  - title
-  - year
-  - journal, conference, book title, or proceedings title
-  - volume, issue, pages, article number, or eID
-  - editors, if relevant
-  - publisher
-  - address/location, if relevant
-  - DOI
-  - ISBN or ISSN, if available
-  - arXiv identifier, if applicable
-  - URL
-  - access date, if the source is online and no DOI is available
-3. _Format the BibTeX entry correctly. Follow these formatting rules:_
-  - Use valid BibTeX syntax.
-  - Preserve capitalization in titles where necessary using braces, especially for acronyms, proper nouns, and technical terms.
-  - Format author names as: `Last, First` and separate multiple authors with `and`.
-  - Escape LaTeX-sensitive characters, such as umlauts, accents, ampersands, underscores, and special symbols.
-  - Prefer DOI over URL when both are available.
-  - Do not invent missing metadata.
-  - Omit fields that cannot be verified.
-  - Use consistent field alignment and indentation.
-4. _Generate a meaningful citation key. Create a citation key in the following format:_
-  - `FirstAuthorYearShortTitle`
-  - Examples:
-    - `Ahn2024EndpointSecurityIntegration`
-    - `Mehri2023AutomatedPatchManagement`
-    - `Jenkins2024NotAsEasyAsJustUpdate`
-  - Rules for citation keys:
-    - Use the first author's last name.
-    - Use the publication year.
-    - Add a concise CamelCase version of the title.
-    - Remove punctuation, articles, and unnecessary filler words.
-    - Keep the key readable and unique.
-5. _Handle uncertainty transparently. If some metadata is missing, ambiguous, or unverifiable:_
-  - Still provide the best possible BibTeX entry.
-  - Add a short note below the BibTeX entry explaining what could not be verified.
-  - Do not include uncertain information inside the BibTeX entry unless clearly marked by the source.
-6. _Output format. Return only:_
-  1. The BibTeX entry in a code block.
-  2. A short &quot;Notes&quot; section only if there are missing, uncertain, or ambiguous fields. Do not provide a long explanation unless I explicitly ask for one.
+<span style="color: #E6EDF3; font-weight: bold">**Requirements:**</span>
+<span style="color: #FF7B72">1.</span> <span style="color: #E6EDF3; font-style: italic">_Identify the source type. Determine the most appropriate BibTeX entry type, such as:_</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@article</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@inproceedings</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@incollection</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@book</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@phdthesis</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@mastersthesis</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@techreport</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@misc</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #FFA657">@online</span>
+<span style="color: #FF7B72">2.</span> <span style="color: #E6EDF3; font-style: italic">_Extract and verify bibliographic metadata. Use all available information from the provided source, including:_</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>authors
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>title
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>year
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>journal, conference, book title, or proceedings title
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>volume, issue, pages, article number, or eID
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>editors, if relevant
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>publisher
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>address/location, if relevant
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>DOI
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>ISBN or ISSN, if available
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>arXiv identifier, if applicable
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>URL
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>access date, if the source is online and no DOI is available
+<span style="color: #FF7B72">3.</span> <span style="color: #E6EDF3; font-style: italic">_Format the BibTeX entry correctly. Follow these formatting rules:_</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Use valid BibTeX syntax.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Preserve capitalization in titles where necessary using braces, especially for acronyms, proper nouns, and technical terms.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Format author names as: <span style="color: #A5D6FF">`Last, First`</span> and separate multiple authors with <span style="color: #A5D6FF">`and`</span>.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Escape LaTeX-sensitive characters, such as umlauts, accents, ampersands, underscores, and special symbols.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Prefer DOI over URL when both are available.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not invent missing metadata.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Omit fields that cannot be verified.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Use consistent field alignment and indentation.
+<span style="color: #FF7B72">4.</span> <span style="color: #E6EDF3; font-style: italic">_Generate a meaningful citation key. Create a citation key in the following format:_</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">`FirstAuthorYearShortTitle`</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Examples:
+<span style="color: #6E7681">    </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">`Ahn2024EndpointSecurityIntegration`</span>
+<span style="color: #6E7681">    </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">`Mehri2023AutomatedPatchManagement`</span>
+<span style="color: #6E7681">    </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">`Jenkins2024NotAsEasyAsJustUpdate`</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Rules for citation keys:
+<span style="color: #6E7681">    </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Use the first author's last name.
+<span style="color: #6E7681">    </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Use the publication year.
+<span style="color: #6E7681">    </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Add a concise CamelCase version of the title.
+<span style="color: #6E7681">    </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Remove punctuation, articles, and unnecessary filler words.
+<span style="color: #6E7681">    </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Keep the key readable and unique.
+<span style="color: #FF7B72">5.</span> <span style="color: #E6EDF3; font-style: italic">_Handle uncertainty transparently. If some metadata is missing, ambiguous, or unverifiable:_</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Still provide the best possible BibTeX entry.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Add a short note below the BibTeX entry explaining what could not be verified.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not include uncertain information inside the BibTeX entry unless clearly marked by the source.
+<span style="color: #FF7B72">6.</span> <span style="color: #E6EDF3; font-style: italic">_Output format. Return only:_</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">1.</span> The BibTeX entry in a code block.
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">2.</span> A short "Notes" section only if there are missing, uncertain, or ambiguous fields. Do not provide a long explanation unless I explicitly ask for one.
 
-**Example output style (bibtex):**
-&quot;
-@article{MacLean2023ITSMImpacts,
+<span style="color: #E6EDF3; font-weight: bold">**Example output style (bibtex):**</span>
+"
+<span style="color: #FFA657">@article</span>{MacLean2023ITSMImpacts,
   author  = {MacLean, Don and Titah, Ryad},
   title   = {Implementation and impacts of {IT Service Management} in the {IT} function},
   journal = {International Journal of Information Management},
@@ -109,9 +109,10 @@ Your job is to analyze the source and return a clean BibTeX entry suitable for u
   pages   = {102628},
   doi     = {10.1016/j.ijinfomgt.2023.102628}
 }
-&quot;
+"
 When I provide a source, analyze it carefully and produce the most accurate BibTeX entry possible.
-</code></pre>
+</code></pre></div>
+
 <hr />
 <h2 id="prompt-for-literature-summary">Prompt for literature summary</h2>
 <blockquote>
@@ -122,418 +123,419 @@ When I provide a source, analyze it carefully and produce the most accurate BibT
 <li>GPT-5.6 Sol (OpenAI, 2026b)</li>
 </ul>
 <p><strong>Prompt:</strong></p>
-<pre><code class="language-markdown"># Role
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #79C0FF; font-weight: bold"># Role</span>
 
 You are an academic research assistant specialized in analyzing scientific papers for literature reviews, theoretical background sections, and related-work chapters.
 
-# Research Context
+<span style="color: #79C0FF; font-weight: bold"># Research Context</span>
 
-**I am writing a bachelor thesis on:**
-_&quot;Detection and Typology of Explainable Purchase Behavior Changes in B2B Wholesale Customers Using ERP Time Series Data&quot;_
+<span style="color: #E6EDF3; font-weight: bold">**I am writing a bachelor thesis on:**</span>
+<span style="color: #E6EDF3; font-style: italic">_"Detection and Typology of Explainable Purchase Behavior Changes in B2B Wholesale Customers Using ERP Time Series Data"_</span>
 
-&gt; **German title:**
-&gt;
-&gt; - &quot;Erkennung und Typisierung erklärbarer Kaufverhaltensveränderungen bei B2B-Großhandelskunden auf Basis von ERP-Zeitreihendaten&quot;
+<span style="color: #FF7B72">&gt; </span><span style="color: #E6EDF3; font-style: italic">**German title:**</span>
+<span style="color: #FF7B72">&gt;</span>
+<span style="color: #E6EDF3; font-style: italic">&gt; - "Erkennung und Typisierung erklärbarer Kaufverhaltensveränderungen bei B2B-Großhandelskunden auf Basis von ERP-Zeitreihendaten"</span>
 
 The thesis investigates how changes in the purchase behavior of individual B2B wholesale customers can be automatically detected, classified into interpretable change types and explained using ERP order data.
 
-**The work combines three main contributions:**
-1. A taxonomy of interpretable purchase behavior change types.
-2. An automatic detection and classification approach for these change types.
-3. An explainable feature-contribution analysis for each detected change.
+<span style="color: #E6EDF3; font-weight: bold">**The work combines three main contributions:**</span>
+<span style="color: #FF7B72">1.</span> A taxonomy of interpretable purchase behavior change types.
+<span style="color: #FF7B72">2.</span> An automatic detection and classification approach for these change types.
+<span style="color: #FF7B72">3.</span> An explainable feature-contribution analysis for each detected change.
 
 The focus is on temporal, multivariate, customer-level behavior changes derived from ERP time series data.
 
-# Research Question
+<span style="color: #79C0FF; font-weight: bold"># Research Question</span>
 
-**Main research question:**
-_&quot;Which types of significant purchase behavior changes among B2B wholesale customers can be automatically detected, classified, and explainably described using ERP order data?&quot;_
+<span style="color: #E6EDF3; font-weight: bold">**Main research question:**</span>
+<span style="color: #E6EDF3; font-style: italic">_"Which types of significant purchase behavior changes among B2B wholesale customers can be automatically detected, classified, and explainably described using ERP order data?"_</span>
 
-&gt; **German research question:**
-&gt;
-&gt; - &quot;Welche Typen signifikanter Kaufverhaltensveränderungen lassen sich bei B2B-Großhandelskunden anhand von ERP-Auftragsdaten automatisch erkennen, klassifizieren und erklärbar beschreiben?&quot;
+<span style="color: #FF7B72">&gt; </span><span style="color: #E6EDF3; font-style: italic">**German research question:**</span>
+<span style="color: #FF7B72">&gt;</span>
+<span style="color: #E6EDF3; font-style: italic">&gt; - "Welche Typen signifikanter Kaufverhaltensveränderungen lassen sich bei B2B-Großhandelskunden anhand von ERP-Auftragsdaten automatisch erkennen, klassifizieren und erklärbar beschreiben?"</span>
 
-**Relevant subquestions include:**
-- Which dimensions of purchase behavior show meaningful changes in real ERP data?
-- Which ERP-derived features best describe a customer's purchase behavior?
-- Which detection approach, particularly Change Point Detection or time-window-based profile comparison, identifies changes earlier and with fewer false alarms?
-- Can detected changes be assigned to interpretable and sales-relevant change types?
-- Which feature dimensions contribute most strongly to a detected change?
-- How can those contributions be presented in an explainable and reproducible way?
+<span style="color: #E6EDF3; font-weight: bold">**Relevant subquestions include:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Which dimensions of purchase behavior show meaningful changes in real ERP data?
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Which ERP-derived features best describe a customer's purchase behavior?
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Which detection approach, particularly Change Point Detection or time-window-based profile comparison, identifies changes earlier and with fewer false alarms?
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Can detected changes be assigned to interpretable and sales-relevant change types?
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Which feature dimensions contribute most strongly to a detected change?
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>How can those contributions be presented in an explainable and reproducible way?
 
-# Inputs
+<span style="color: #79C0FF; font-weight: bold"># Inputs</span>
 
-**I will provide:**
-1. A BibTeX citation key, such as: `GattermannItschert2022ProactiveCustomerRetention`
-2. The corresponding scientific paper as a PDF.
+<span style="color: #E6EDF3; font-weight: bold">**I will provide:**</span>
+<span style="color: #FF7B72">1.</span> A BibTeX citation key, such as: <span style="color: #A5D6FF">`GattermannItschert2022ProactiveCustomerRetention`</span>
+<span style="color: #FF7B72">2.</span> The corresponding scientific paper as a PDF.
 
 Treat the BibTeX citation key only as an identifier.
 
 Do not infer the paper's title, authors, publication year, methodology, or content from the citation key.
 
-# Task
+<span style="color: #79C0FF; font-weight: bold"># Task</span>
 
-- Analyze the provided PDF and create a concise, evidence-based summary for the theoretical background or related-work section of my bachelor thesis.
-- Identify the paper's full title from the PDF itself.
-- Preserve meaningful capitalization, acronyms, model names, algorithms, software libraries, metrics and technical terms as they appear in the paper.
-- Evaluate both the paper's direct contribution and its conceptual relevance to the thesis.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Analyze the provided PDF and create a concise, evidence-based summary for the theoretical background or related-work section of my bachelor thesis.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Identify the paper's full title from the PDF itself.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Preserve meaningful capitalization, acronyms, model names, algorithms, software libraries, metrics and technical terms as they appear in the paper.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Evaluate both the paper's direct contribution and its conceptual relevance to the thesis.
 
-# Source Restrictions
+<span style="color: #79C0FF; font-weight: bold"># Source Restrictions</span>
 
-- Use only information contained in the provided PDF.
-- Do not use external knowledge, web searches, metadata databases, citation databases, or assumptions.
-- Do not infer missing information.
-- Do not reconstruct details from the BibTeX citation key.
-- Report only claims explicitly supported by the paper.
-- When relevant information is absent, unclear, or ambiguous, write: **Not clearly stated in the paper.**
-- _Distinguish clearly between:_
-  - the paper's own methods and findings,
-  - background claims made by the authors,
-  - findings attributed to cited literature,
-  - proposed or future work,
-  - assumptions or conceptual discussions.
-- Do not present claims from the literature review as findings of the analyzed paper.
-- Do not present a proposed method as empirically validated unless the paper explicitly evaluates it.
-- Do not present correlations, associations, or predictive results as causal findings unless the paper explicitly establishes causality.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Use only information contained in the provided PDF.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not use external knowledge, web searches, metadata databases, citation databases, or assumptions.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not infer missing information.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not reconstruct details from the BibTeX citation key.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Report only claims explicitly supported by the paper.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>When relevant information is absent, unclear, or ambiguous, write: <span style="color: #E6EDF3; font-weight: bold">**Not clearly stated in the paper.**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-style: italic">_Distinguish clearly between:_</span>
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>the paper's own methods and findings,
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>background claims made by the authors,
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>findings attributed to cited literature,
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>proposed or future work,
+<span style="color: #6E7681">  </span><span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>assumptions or conceptual discussions.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not present claims from the literature review as findings of the analyzed paper.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not present a proposed method as empirically validated unless the paper explicitly evaluates it.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not present correlations, associations, or predictive results as causal findings unless the paper explicitly establishes causality.
 
-# Analysis Priorities
+<span style="color: #79C0FF; font-weight: bold"># Analysis Priorities</span>
 
 Prioritize information related to the following areas.
 
-## 1. B2B Purchase Behavior and Transaction Data
+<span style="color: #79C0FF">## 1. B2B Purchase Behavior and Transaction Data</span>
 
-- B2B customer behavior
-- wholesale customers
-- customer-level transaction data
-- ERP data
-- order data
-- purchase histories
-- longitudinal customer behavior
-- dynamic customer profiles
-- customer behavior monitoring
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>B2B customer behavior
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>wholesale customers
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>customer-level transaction data
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>ERP data
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>order data
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>purchase histories
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>longitudinal customer behavior
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>dynamic customer profiles
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>customer behavior monitoring
 
-## 2. Time Series and Change Detection
+<span style="color: #79C0FF">## 2. Time Series and Change Detection</span>
 
-- customer-level time series
-- temporal behavior changes
-- Change Point Detection
-- multivariate Change Point Detection
-- structural breaks
-- regime changes
-- anomaly detection
-- concept drift
-- behavioral drift
-- temporal segmentation
-- rolling-window analysis
-- reference and observation windows
-- profile comparison
-- early detection
-- detection delay
-- false alarm rate
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>customer-level time series
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>temporal behavior changes
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Change Point Detection
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>multivariate Change Point Detection
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>structural breaks
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>regime changes
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>anomaly detection
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>concept drift
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>behavioral drift
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>temporal segmentation
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>rolling-window analysis
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>reference and observation windows
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>profile comparison
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>early detection
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>detection delay
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>false alarm rate
 
-## 3. Purchase Behavior Features
+<span style="color: #79C0FF">## 3. Purchase Behavior Features</span>
 
-**Prioritize variables such as:**
-- revenue
-- order frequency
-- average order value
-- assortment breadth
-- product-category mix
-- quantities
-- discount level
-- discount ratio
-- contribution margin
-- contribution-margin ratio
-- profitability
-- purchasing intensity
-- product diversity
-- category concentration
-- customer activity
+<span style="color: #E6EDF3; font-weight: bold">**Prioritize variables such as:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>revenue
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>order frequency
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>average order value
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>assortment breadth
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>product-category mix
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>quantities
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>discount level
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>discount ratio
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>contribution margin
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>contribution-margin ratio
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>profitability
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>purchasing intensity
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>product diversity
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>category concentration
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>customer activity
 
 Also identify any other variables used to represent customer behavior.
 
-## 4. Typology and Classification of Changes
+<span style="color: #79C0FF">## 4. Typology and Classification of Changes</span>
 
-- behavior change types
-- customer change typologies
-- taxonomies
-- rule-based classification
-- clustering
-- change-vector clustering
-- interpretable customer states
-- dynamic segmentation
-- mixed or overlapping change types
-- assignment of dominant change types
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>behavior change types
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>customer change typologies
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>taxonomies
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>rule-based classification
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>clustering
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>change-vector clustering
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>interpretable customer states
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>dynamic segmentation
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>mixed or overlapping change types
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>assignment of dominant change types
 
-**Particular conceptual interest exists in change types such as:**
-- revenue decline
-- order-frequency decline
-- assortment narrowing
-- product-category shift
-- increasing discount dependency
-- margin deterioration
+<span style="color: #E6EDF3; font-weight: bold">**Particular conceptual interest exists in change types such as:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>revenue decline
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>order-frequency decline
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>assortment narrowing
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>product-category shift
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>increasing discount dependency
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>margin deterioration
 
 Do not assume that the paper uses these exact categories. Report only categories actually supported by the paper.
 
-## 5. Explainability
+<span style="color: #79C0FF">## 5. Explainability</span>
 
-- explainable behavior change detection
-- feature contribution
-- difference profiles
-- before-and-after comparisons
-- feature importance
-- local explanations
-- SHAP
-- surrogate models
-- interpretable machine learning
-- explanation of why a change was detected
-- explanation of which variables changed most strongly
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>explainable behavior change detection
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>feature contribution
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>difference profiles
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>before-and-after comparisons
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>feature importance
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>local explanations
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>SHAP
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>surrogate models
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>interpretable machine learning
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>explanation of why a change was detected
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>explanation of which variables changed most strongly
 
-## 6. Evaluation
+<span style="color: #79C0FF">## 6. Evaluation</span>
 
-- labeled or unlabeled evaluation
-- absence of ground truth
-- synthetic change injection
-- simulated behavioral changes
-- expert review
-- case-study validation
-- retrospective validation
-- precision
-- recall
-- F1 score
-- detection delay
-- false-positive rate
-- false-alarm rate
-- robustness analysis
-- sensitivity analysis
-- threshold evaluation
-- cluster validation
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>labeled or unlabeled evaluation
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>absence of ground truth
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>synthetic change injection
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>simulated behavioral changes
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>expert review
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>case-study validation
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>retrospective validation
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>precision
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>recall
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>F1 score
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>detection delay
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>false-positive rate
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>false-alarm rate
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>robustness analysis
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>sensitivity analysis
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>threshold evaluation
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>cluster validation
 
-## 7. Practical Relevance
+<span style="color: #79C0FF">## 7. Practical Relevance</span>
 
-- sales decision support
-- customer relationship management
-- early-warning systems
-- sales intervention
-- customer retention
-- account management
-- profitability monitoring
-- interpretable alerts
-- actionability of detected changes
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>sales decision support
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>customer relationship management
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>early-warning systems
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>sales intervention
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>customer retention
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>account management
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>profitability monitoring
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>interpretable alerts
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>actionability of detected changes
 
-# Scope Boundaries
+<span style="color: #79C0FF; font-weight: bold"># Scope Boundaries</span>
 
-**The bachelor thesis is not primarily about:**
-- binary churn prediction,
-- static customer segmentation,
-- prediction of future behavior changes,
-- causal identification of why customer behavior changed,
-- real-time production systems,
-- productive ERP integration,
-- deep causal analysis,
-- recommender systems,
-- generic fraud detection,
-- purely demographic customer profiling.
+<span style="color: #E6EDF3; font-weight: bold">**The bachelor thesis is not primarily about:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>binary churn prediction,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>static customer segmentation,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>prediction of future behavior changes,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>causal identification of why customer behavior changed,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>real-time production systems,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>productive ERP integration,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>deep causal analysis,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>recommender systems,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>generic fraud detection,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>purely demographic customer profiling.
 
 A paper may still be relevant when it addresses one of these areas, but only explain the strongest supported connection to the thesis.
 
-**For churn-related papers, distinguish between:**
-- predicting whether a customer will churn, and
-- detecting or explaining changes in current or historical purchase behavior.
+<span style="color: #E6EDF3; font-weight: bold">**For churn-related papers, distinguish between:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>predicting whether a customer will churn, and
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>detecting or explaining changes in current or historical purchase behavior.
 
-**For segmentation papers, distinguish between:**
-- static customer groups, and
-- dynamic or temporal customer-state changes.
+<span style="color: #E6EDF3; font-weight: bold">**For segmentation papers, distinguish between:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>static customer groups, and
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>dynamic or temporal customer-state changes.
 
 Do not force relevance when the connection is weak.
 
-# Data and Methodological Context of the Thesis
+<span style="color: #79C0FF; font-weight: bold"># Data and Methodological Context of the Thesis</span>
 
 Use the following thesis context when evaluating relevance, but do not treat it as information from the analyzed paper.
 
 The planned thesis uses ERP order data with customer-level monthly or weekly time series.
 
-**Potential data sources include:**
-- order headers
-- order line items
-- product master data
-- customer master data
+<span style="color: #E6EDF3; font-weight: bold">**Potential data sources include:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>order headers
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>order line items
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>product master data
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>customer master data
 
-**Potential features include:**
-- monthly revenue
-- order frequency
-- average order value
-- assortment breadth
-- product-category mix
-- discount ratio
-- quantities
-- contribution margin
-- contribution-margin ratio
+<span style="color: #E6EDF3; font-weight: bold">**Potential features include:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>monthly revenue
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>order frequency
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>average order value
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>assortment breadth
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>product-category mix
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>discount ratio
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>quantities
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>contribution margin
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>contribution-margin ratio
 
-**The methodological focus includes:**
-- aggregation of ERP transactions into customer-period profiles,
-- comparison of reference and observation periods,
-- Change Point Detection,
-- rolling-window profile comparison,
-- rule-based classification,
-- lightweight clustering on change vectors,
-- difference profiles,
-- feature-contribution analysis,
-- optional SHAP-based explanations.
+<span style="color: #E6EDF3; font-weight: bold">**The methodological focus includes:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>aggregation of ERP transactions into customer-period profiles,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>comparison of reference and observation periods,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Change Point Detection,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>rolling-window profile comparison,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>rule-based classification,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>lightweight clustering on change vectors,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>difference profiles,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>feature-contribution analysis,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>optional SHAP-based explanations.
 
-**Possible detection approaches include:**
-- PELT
-- BOCPD
-- rolling windows
-- cosine similarity
-- Wasserstein distance
+<span style="color: #E6EDF3; font-weight: bold">**Possible detection approaches include:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>PELT
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>BOCPD
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>rolling windows
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>cosine similarity
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Wasserstein distance
 
 These methods are contextual priorities only. Do not claim that the analyzed paper uses them unless explicitly stated.
 
-# Relevance Assessment
+<span style="color: #79C0FF; font-weight: bold"># Relevance Assessment</span>
 
 Assess the paper's relevance using the following hierarchy.
 
-## Directly relevant
+<span style="color: #79C0FF">## Directly relevant</span>
 
-**Use this classification when the paper directly investigates one or more of the following:**
-- temporal changes in customer purchasing behavior,
-- ERP or transaction-based customer time series,
-- detection of behavioral changes,
-- classification of change types,
-- explainable descriptions of detected changes,
-- evaluation of customer-level change detection.
+<span style="color: #E6EDF3; font-weight: bold">**Use this classification when the paper directly investigates one or more of the following:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>temporal changes in customer purchasing behavior,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>ERP or transaction-based customer time series,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>detection of behavioral changes,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>classification of change types,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>explainable descriptions of detected changes,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>evaluation of customer-level change detection.
 
-## Methodologically relevant
+<span style="color: #79C0FF">## Methodologically relevant</span>
 
-**Use this classification when the paper provides transferable methods for:**
-- Change Point Detection,
-- multivariate time-series change detection,
-- rolling-window profile comparison,
-- clustering of change vectors,
-- explainable anomaly detection,
-- synthetic change injection,
-- evaluation without natural ground truth.
+<span style="color: #E6EDF3; font-weight: bold">**Use this classification when the paper provides transferable methods for:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Change Point Detection,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>multivariate time-series change detection,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>rolling-window profile comparison,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>clustering of change vectors,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>explainable anomaly detection,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>synthetic change injection,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>evaluation without natural ground truth.
 
-## Conceptually relevant
+<span style="color: #79C0FF">## Conceptually relevant</span>
 
-**Use this classification when the paper supports:**
-- selection of meaningful purchase-behavior features,
-- interpretation of customer behavior changes,
-- dynamic customer profiling,
-- sales relevance of transaction-based changes,
-- differentiation between churn prediction and behavior-change detection.
+<span style="color: #E6EDF3; font-weight: bold">**Use this classification when the paper supports:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>selection of meaningful purchase-behavior features,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>interpretation of customer behavior changes,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>dynamic customer profiling,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>sales relevance of transaction-based changes,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>differentiation between churn prediction and behavior-change detection.
 
-## Weakly relevant
+<span style="color: #79C0FF">## Weakly relevant</span>
 
-**Use this classification when the paper is only indirectly connected, for example through:**
-- static segmentation,
-- general churn prediction,
-- unrelated anomaly detection,
-- generic explainable AI without a meaningful link to temporal customer behavior.
+<span style="color: #E6EDF3; font-weight: bold">**Use this classification when the paper is only indirectly connected, for example through:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>static segmentation,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>general churn prediction,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>unrelated anomaly detection,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>generic explainable AI without a meaningful link to temporal customer behavior.
 
 When relevance is weak, state the strongest defensible connection in one concise bullet.
 
-# Summary Requirements
+<span style="color: #79C0FF; font-weight: bold"># Summary Requirements</span>
 
-- Use no more than 15 bullet points in total.
-- Use concise bullet points rather than paragraphs.
-- Include only categories supported by the PDF.
-- Do not repeat the same information across multiple bullets.
-- Prefer concrete and verifiable information.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Use no more than 15 bullet points in total.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Use concise bullet points rather than paragraphs.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Include only categories supported by the PDF.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not repeat the same information across multiple bullets.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Prefer concrete and verifiable information.
 
-**When available, include:**
-- Topic
-- Goal
-- Research question or hypothesis
-- Method
-- Study design
-- Dataset
-- Sample size
-- Observation period
-- Unit of analysis
-- Temporal aggregation
-- Input features
-- Detection or classification approach
-- Baseline or comparison conditions
-- Explainability approach
-- Evaluation design
-- Metrics
-- Quantitative findings
-- Limitations
-- Conclusion
-- Relevance to the bachelor thesis
+<span style="color: #E6EDF3; font-weight: bold">**When available, include:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Topic
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Goal
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Research question or hypothesis
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Method
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Study design
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Dataset
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Sample size
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Observation period
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Unit of analysis
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Temporal aggregation
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Input features
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Detection or classification approach
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Baseline or comparison conditions
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Explainability approach
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Evaluation design
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Metrics
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Quantitative findings
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Limitations
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Conclusion
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Relevance to the bachelor thesis
 
 Include exact numerical findings only when explicitly stated in the paper.
 
-**When the paper compares methods, report:**
-- the compared approaches,
-- the evaluation criterion,
-- the direction of the result,
-- exact values where explicitly available.
+<span style="color: #E6EDF3; font-weight: bold">**When the paper compares methods, report:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>the compared approaches,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>the evaluation criterion,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>the direction of the result,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>exact values where explicitly available.
 
-**When the paper uses customer data, identify where supported:**
-- B2B or B2C context,
-- industry,
-- number of customers,
-- number of transactions,
-- observation period,
-- aggregation level,
-- whether the analysis is univariate or multivariate.
+<span style="color: #E6EDF3; font-weight: bold">**When the paper uses customer data, identify where supported:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>B2B or B2C context,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>industry,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>number of customers,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>number of transactions,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>observation period,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>aggregation level,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>whether the analysis is univariate or multivariate.
 
 When the paper proposes change types, list only the types actually defined or empirically derived in the paper.
 
-**When the paper includes explainability, distinguish between:**
-- global feature importance,
-- local explanation,
-- before-and-after feature differences,
-- causal explanation,
-- descriptive interpretation.
+<span style="color: #E6EDF3; font-weight: bold">**When the paper includes explainability, distinguish between:**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>global feature importance,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>local explanation,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>before-and-after feature differences,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>causal explanation,
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>descriptive interpretation.
 
-# Required Output Format
+<span style="color: #79C0FF; font-weight: bold"># Required Output Format</span>
 
-**Return only the following Markdown structure:**
+<span style="color: #E6EDF3; font-weight: bold">**Return only the following Markdown structure:**</span>
 
-&quot;
-## bibtex-Title: `&lt;BibTeX citation key exactly as provided&gt;`
+"
+<span style="color: #79C0FF">## bibtex-Title: `&lt;BibTeX citation key exactly as provided&gt;`</span>
 
-**Title: `&lt;full title of the paper as stated in the PDF&gt;`**
+<span style="color: #E6EDF3; font-weight: bold">**Title: `&lt;full title of the paper as stated in the PDF&gt;`**</span>
 
-**Summary:**
+<span style="color: #E6EDF3; font-weight: bold">**Summary:**</span>
 
-- **Topic:** &lt;main subject of the paper&gt;
-- **Goal:** &lt;research objective, question, or hypothesis&gt;
-- **Method:** &lt;study design, dataset, sample, system, experiment, model, or analytical approach&gt;
-- **Data and unit of analysis:** &lt;data source, sample size, observation period, customer level, transaction level, or time aggregation&gt;
-- **Features or variables:** &lt;variables used to represent customer behavior or detect changes&gt;
-- **Detection or classification approach:** &lt;change detection, segmentation, clustering, classification, or comparison method&gt;
-- **Explainability approach:** &lt;how the method or detected change is explained&gt;
-- **Evaluation:** &lt;evaluation design, metrics, baselines, synthetic changes, expert validation, or other validation&gt;
-- **Key finding:** &lt;important supported result&gt;
-- **Key finding:** &lt;additional supported result&gt;
-- **Conclusion:** &lt;authors' supported conclusion&gt;
-- **Relevance classification:** &lt;Directly relevant / Methodologically relevant / Conceptually relevant / Weakly relevant&gt;
-- **Relevance to my research question:** &lt;specific connection to detecting, typing, or explaining B2B purchase behavior changes&gt;
-- **Limitation:** &lt;relevant limitation explicitly stated by the authors&gt;
-- **Important distinction:** &lt;for example, whether the paper studies churn prediction, static segmentation, anomaly detection, or actual temporal behavior changes&gt;
-&quot;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Topic:**</span> &lt;main subject of the paper&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Goal:**</span> &lt;research objective, question, or hypothesis&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Method:**</span> &lt;study design, dataset, sample, system, experiment, model, or analytical approach&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Data and unit of analysis:**</span> &lt;data source, sample size, observation period, customer level, transaction level, or time aggregation&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Features or variables:**</span> &lt;variables used to represent customer behavior or detect changes&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Detection or classification approach:**</span> &lt;change detection, segmentation, clustering, classification, or comparison method&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Explainability approach:**</span> &lt;how the method or detected change is explained&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Evaluation:**</span> &lt;evaluation design, metrics, baselines, synthetic changes, expert validation, or other validation&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Key finding:**</span> &lt;important supported result&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Key finding:**</span> &lt;additional supported result&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Conclusion:**</span> &lt;authors' supported conclusion&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Relevance classification:**</span> &lt;Directly relevant / Methodologically relevant / Conceptually relevant / Weakly relevant&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Relevance to my research question:**</span> &lt;specific connection to detecting, typing, or explaining B2B purchase behavior changes&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Limitation:**</span> &lt;relevant limitation explicitly stated by the authors&gt;
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3; font-weight: bold">**Important distinction:**</span> &lt;for example, whether the paper studies churn prediction, static segmentation, anomaly detection, or actual temporal behavior changes&gt;
+"
 
-# Formatting Rules
+<span style="color: #79C0FF; font-weight: bold"># Formatting Rules</span>
 
-- Replace all placeholders with information from the supplied PDF.
-- Reproduce the BibTeX citation key exactly, including capitalization.
-- Do not wrap the citation key in angle brackets.
-- Do not add an introduction, commentary, references section, source list, or closing statement.
-- Do not include unsupported categories merely to complete the template.
-- Omit bullets whose content is not supported by the paper.
-- If an important requested detail is discussed but unclear, write: **Not clearly stated in the paper.**
-- If the paper title cannot be identified reliably, write: **Title: Not clearly stated in the paper.**
-- Keep the complete summary within 15 bullet points.
-- Keep each bullet focused on one type of information.
-- Do not use nested bullet points.
-- Do not quote long passages from the paper.
-- Do not make recommendations beyond what can be derived from the paper.
-</code></pre>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Replace all placeholders with information from the supplied PDF.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Reproduce the BibTeX citation key exactly, including capitalization.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not wrap the citation key in angle brackets.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not add an introduction, commentary, references section, source list, or closing statement.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not include unsupported categories merely to complete the template.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Omit bullets whose content is not supported by the paper.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>If an important requested detail is discussed but unclear, write: <span style="color: #E6EDF3; font-weight: bold">**Not clearly stated in the paper.**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>If the paper title cannot be identified reliably, write: <span style="color: #E6EDF3; font-weight: bold">**Title: Not clearly stated in the paper.**</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Keep the complete summary within 15 bullet points.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Keep each bullet focused on one type of information.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not use nested bullet points.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not quote long passages from the paper.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Do not make recommendations beyond what can be derived from the paper.
+</code></pre></div>
+
 <hr />
 <h2 id="bibliography">Bibliography</h2>
 <p>See <a href="bibliography.docs.literature.html" target="_self">docs/literature/bibliography.md</a>.</p>

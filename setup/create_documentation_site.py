@@ -32,7 +32,7 @@ html {
 }
 
 body {
-    max-width: 960px;
+    max-width: 1100px;
     margin: 2rem auto;
     padding: clamp(1rem, 4vw, 3rem);
     background: var(--panel-bg);
@@ -355,7 +355,15 @@ def main() -> int:
             markdown_text = source.read_text(encoding="utf-8")
 
             converter = markdown.Markdown(
-                extensions=["extra", "toc"],
+                extensions=["extra", "toc", "codehilite"],
+                extension_configs={
+                    "codehilite": {
+                        "pygments_style": "github-dark",
+                        "guess_lang": False,
+                        "linenums": False,
+                        "noclasses": True,
+                    }
+                },
             )
             # Run after fenced_code_block (25), before html_block (20).
             # "extra" includes the markdown-in-HTML extension.
