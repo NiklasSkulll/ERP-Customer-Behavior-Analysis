@@ -1,0 +1,17 @@
+[
+  {
+    "field": "SALESORDER",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "FIELD",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DISTINCT_VALUES",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

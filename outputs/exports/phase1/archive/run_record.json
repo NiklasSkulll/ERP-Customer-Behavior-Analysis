@@ -1,0 +1,108 @@
+{
+  "run_id": "20261208T150851Z-34208dfd",
+  "executed_at_utc": "2026-12-08T15:09:36.614762+00:00",
+  "python": "3.12.3",
+  "packages": {
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "ipykernel": "7.4.0"
+  },
+  "specification_sha256": {
+    "docs/framework/fuucce_framework.md": "723271197b68776be7a322ff38f65c1e511955391d3e35860f5cb69b4f1c8050",
+    "docs/project/bachelor_thesis_project_plan.md": "4214ae230cafb4d636b0bb22cef5c34ccb8186df849fb8ac68a88ffabb7cc5b3",
+    "docs/project/data_description.md": "739e6dfbd48123c6bcd8085d54a3b700b5efbb3e872cfe0d40c001c5883820fc",
+    "docs/project/notebook_template.md": "9ff28620f90c604601cc83633f11b213de18d4892f1f9d94c3907d3ab832f3e3"
+  },
+  "inputs": [
+    {
+      "SOURCE": "orders",
+      "FILE": "001_order_header_pos_data.parquet",
+      "SHA256": "d1829c3bbd1cd8ce28cbf73c024919a427d7ea44379fd58a4c07082dff8d1243",
+      "ROWS": 146447,
+      "COLUMNS": 10,
+      "EXTRA_FIELDS": ""
+    },
+    {
+      "SOURCE": "customers",
+      "FILE": "002_customer_master_data.parquet",
+      "SHA256": "3141afe68d564b0d7e7eab47b68beca9ab73aa417ac1b4e156c9fa6d153357b7",
+      "ROWS": 441,
+      "COLUMNS": 2,
+      "EXTRA_FIELDS": ""
+    },
+    {
+      "SOURCE": "reasons",
+      "FILE": "003_order_sddocumentreason_mapping.parquet",
+      "SHA256": "e6cd4d44c877e265525d79049aeb925bd881fe942d29d9414e0ea6df4797314d",
+      "ROWS": 8,
+      "COLUMNS": 2,
+      "EXTRA_FIELDS": ""
+    },
+    {
+      "SOURCE": "industries",
+      "FILE": "004_customer_industry_mapping.parquet",
+      "SHA256": "1be32812ac1d2948010ffc8b384653da8bbafed543fe0799a996305985d94ed6",
+      "ROWS": 4,
+      "COLUMNS": 2,
+      "EXTRA_FIELDS": ""
+    }
+  ],
+  "source_notebook_sha256": "87d151ee7f33633020ca554dbf84c17603d99506f5f6a2ee73f79b583ad1fcad",
+  "observation_start": "2024-10-01",
+  "observation_end_exclusive": "2026-10-01",
+  "observation_window_basis": "Exploratory choice from recorded dates 2024-05-23 to 2026-10-12; not confirmed extraction coverage.",
+  "extraction": {
+    "extraction_date": null,
+    "source_formats": "Observed CSV: UTF-8, semicolon delimiter, DD.MM.YYYY dates, decimal-point amounts with two decimal places, empty missing fields. Raw Parquet preserves text.",
+    "filters": null,
+    "coverage_evidence": null,
+    "snapshot_limitations": "Customer industry and order statuses are extract snapshots, not verified historical assignments."
+  },
+  "coverage": {},
+  "date_format": "%d.%m.%Y",
+  "decimal_mark": ".",
+  "erp_policy_confirmed": true,
+  "verified_excluded_reasons": {},
+  "window_months": [
+    1,
+    3,
+    6
+  ],
+  "evidence_record": {
+    "assignment_rule": "fuucce-customer-v1",
+    "seed": 42,
+    "evaluation_fraction": 0.2,
+    "prior_exposure": "User confirmed only structural checks before this assessment; no individual customer histories or purchasing patterns inspected.",
+    "all_customers_previously_exposed": false,
+    "known_exposed_customers": [],
+    "input_hashes": {
+      "orders": "d1829c3bbd1cd8ce28cbf73c024919a427d7ea44379fd58a4c07082dff8d1243",
+      "customers": "3141afe68d564b0d7e7eab47b68beca9ab73aa417ac1b4e156c9fa6d153357b7",
+      "reasons": "e6cd4d44c877e265525d79049aeb925bd881fe942d29d9414e0ea6df4797314d",
+      "industries": "1be32812ac1d2948010ffc8b384653da8bbafed543fe0799a996305985d94ed6"
+    },
+    "roles": "Structural checks: all extracts. Behavioural development: development customers only. Final evaluation: reserved customers after method freeze.",
+    "independence_limits": "Currencies of one customer stay together. Shared customer events and overlapping windows are dependent. Prior exposure restricts independence."
+  },
+  "evidence_manifest_directory": "/mnt/d/gitProjekte/ERP-Customer-Behavior-Analysis/data/data-example/interim/phase1_evidence/current",
+  "selected_development_customers": [
+    "CU233782483266",
+    "CU630341545504",
+    "CU474120259307",
+    "CU100404718326",
+    "CU310020489821"
+  ],
+  "behaviour_ready": true,
+  "phase_complete": false,
+  "blockers": [],
+  "review": {
+    "structure_and_relationships": "",
+    "coverage_and_eligibility": "",
+    "development_findings": "",
+    "measures_and_comparison_support": "",
+    "phase2_recommendations_and_blockers": "",
+    "evidence_roles_and_independence": ""
+  },
+  "interpretation_limits": "Recorded order values are not realised revenue; exploration is not detection, taxonomy or causal explanation."
+}

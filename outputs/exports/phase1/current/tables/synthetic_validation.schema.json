@@ -1,0 +1,12 @@
+[
+  {
+    "field": "SYNTHETIC_CHECK",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "PASSED",
+    "arrow_type": "bool",
+    "nullable": true
+  }
+]

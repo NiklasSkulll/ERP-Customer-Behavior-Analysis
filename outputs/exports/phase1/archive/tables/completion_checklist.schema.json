@@ -1,0 +1,17 @@
+[
+  {
+    "field": "CRITERION",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "REVIEWED_AND_SUPPORTED",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "EVIDENCE",
+    "arrow_type": "large_string",
+    "nullable": true
+  }
+]

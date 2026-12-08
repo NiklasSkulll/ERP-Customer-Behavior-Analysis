@@ -45,7 +45,7 @@ Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_pro
 
 ## Project status
 
-**Research planning and data specifications are established. Analytical implementation requires alignment with the current scope.** The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, a notebook template, literature notes, prompt records, and utility scripts. The existing [Phase 1 notebook](src/notebooks/001_f_phase_1.ipynb) contains implementation code but still uses the earlier product/price input schema and measure names. It needs revision against the current header-based scope and notebook template. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.
+**Research planning and data specifications are established; the current Phase 1 notebook is implemented for manual execution and review.** The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, a notebook template, literature notes, prompt records, and utility scripts. The [Phase 1 notebook](src/notebooks/001_F_phase_notebook.ipynb) follows the current header-based scope and eight-section template, with structural assessment, reserved evaluation evidence, provisional development summaries, synthetic checks and a report. Set its extraction, coverage and evidence-use configuration before substantive execution; empirical Phase 1 completion requires the resulting findings and researcher review. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.
 
 Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config/).
 
@@ -125,6 +125,8 @@ After pulling dependency changes, run `uv sync --locked` again. See the [environ
 
 The CSV converter requires `--folder raw`, `--folder interim`, or `--folder processed`. It reads that folder under `data/data-example/` by default and `--prd` selects the same folder under `data/data-prd/`. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless `--update` is supplied. A missing or empty folder produces an error.
 
+Raw conversion preserves every field as text in Parquet, including identifiers, dates and monetary representations. This protects leading zeros and exact amount text for explicit parsing in the phase notebook. Interim and processed conversion retain type inference; verify their resulting schema and missing values before reuse. When refreshing raw files created by the earlier inferred-type converter, run with `--folder raw --update`.
+
 ```bash
 uv run --locked python setup/csv_to_parquet.py --folder raw
 uv run --locked python setup/csv_to_parquet.py --folder interim --update
@@ -159,6 +161,19 @@ Conflicting industry assignments or descriptions for retained keys cause an erro
 
 The utility streams CSV rows but holds distinct order headers, identifiers, and amounts in memory. Memory use still grows with their counts. It randomizes IDs and amounts while preserving dates, statuses, currencies, and descriptions. Keep copies derived from production private and use fully synthetic records for public examples and controlled evaluation scenarios.
 
+**Phase 1 outputs and manual snapshots:** The notebook replaces `outputs/exports/phase1/current/` after a complete export. This folder contains `tables/`, `figures/`, `artifacts/`, `phase1_report.md` and `run_record.json`. Tables and their schema sidecars remain together; `artifacts/artifact_manifest.*` inventories the payload files, excluding the manifest itself. A completed assessment with analytical blockers is also saved, with those blockers recorded explicitly. Interrupted exports preserve the preceding current folder.
+
+Evidence assignments persist separately in `data/data-example/interim/phase1_evidence/current/`. Reruns validate and reuse them; changed inputs or split settings require an explicit boundary review. On first use, compatible legacy reservations are copied into current without deleting the original folders. Later phases must preserve these assignments.
+
+Save one manual snapshot of either current folder:
+
+```bash
+uv run --locked python setup/archive_snapshot.py --target phase1-outputs
+uv run --locked python setup/archive_snapshot.py --target phase1-evidence
+```
+
+Each command copies the complete `current/` into its sibling `archive/`. Add `--overwrite` to replace an existing archive, and `--prd` for user-run production paths. Missing/empty current folders and symlinks are rejected; copies are verified before replacement. The script leaves current unchanged. Archive replacement limits working-tree size; Git/LFS may retain committed historical versions. Old timestamp output folders are not removed automatically.
+
 ## Automated checks
 
 The [CI workflow](.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main`, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in [setup/tests](setup/tests/).
@@ -170,7 +185,7 @@ uv sync --locked
 .venv/bin/python -B -m unittest discover -s setup/tests -v
 ```
 
-The tests cover dataset randomization, CSV-to-Parquet conversion, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. They do not execute the analysis notebooks, regenerate repository mirrors, or use repository datasets. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.
+The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapshots, Phase 1 publication/evidence preservation, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. Phase 1 execution checks run only against invented temporary inputs; no checks use repository datasets or regenerate repository mirrors. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.
 
 ## Documentation
 

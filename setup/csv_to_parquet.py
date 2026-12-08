@@ -9,7 +9,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--folder", required=True, choices=("raw", "interim", "processed"),
-        help="Convert immediate CSV files in this subfolder; nested folders are not scanned.",
+        help="Convert immediate CSV files; raw fields stay text to preserve source representation. Nested folders are not scanned.",
     )
     parser.add_argument(
         "--prd", action="store_true",
@@ -56,8 +56,14 @@ def main() -> int:
                 continue
 
             try:
-                # Write the new data to a temporary file first
-                con.read_csv(str(source), header=True).write_parquet(
+                # Raw fields remain text: codes/leading zeros and exact amount text
+                # must survive conversion before explicit notebook parsing.
+                # Prepared stages retain their existing type inference behaviour.
+                relation = con.read_csv(
+                    str(source), header=True, all_varchar=args.folder == "raw",
+                )
+                # Write the new data to a temporary file first.
+                relation.write_parquet(
                     str(temp_target), compression="zstd"
                 )
 

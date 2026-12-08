@@ -1,0 +1,17 @@
+[
+  {
+    "field": "RELATION",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "UNMATCHED_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_SOURCE_KEYS",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

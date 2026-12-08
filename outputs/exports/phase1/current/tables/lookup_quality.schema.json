@@ -1,0 +1,37 @@
+[
+  {
+    "field": "SOURCE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "KEY",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCE_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "EXACT_DUPLICATE_ROWS_REMOVED",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ROWS_AFTER_EXACT_DEDUP",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_KEYS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNIQUE_NON_NULL",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

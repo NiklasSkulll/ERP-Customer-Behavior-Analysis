@@ -1,6 +1,7 @@
 """Run the CSV converter only in temporary trees with invented records."""
 
 import csv
+import json
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -46,6 +47,57 @@ class CsvToParquetTests(unittest.TestCase):
             cwd=self.root, capture_output=True, text=True,
         )
 
+    def test_raw_conversion_preserves_source_text_precision_and_literal_codes(self):
+        source = self.write_fixture(amount="9007199254740993.123450")
+        with source.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream, delimiter=";")
+            writer.writerow(["CUSTOMER_ID", "SALESORDERITEM", "TOTALNETAMOUNT", "SALESORDERDATE"])
+            writer.writerows([
+                ["0001", "000010", "9007199254740993.123450", "2025-01-01"],
+                ["NULL", "000020", "-0.0100", "2025-01-02"],
+                ["NA", "", "", ""],
+            ])
+        before = source.read_bytes()
+        result = self.run_script("--folder", "raw")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        table = pq.read_table(source.with_suffix(".parquet"))
+        for field in table.schema:
+            self.assertEqual(field.type, pa.string(), field.name)
+        self.assertEqual(table.to_pylist(), [
+            {"CUSTOMER_ID": "0001", "SALESORDERITEM": "000010", "TOTALNETAMOUNT": "9007199254740993.123450", "SALESORDERDATE": "2025-01-01"},
+            {"CUSTOMER_ID": "NULL", "SALESORDERITEM": "000020", "TOTALNETAMOUNT": "-0.0100", "SALESORDERDATE": "2025-01-02"},
+            {"CUSTOMER_ID": "NA", "SALESORDERITEM": None, "TOTALNETAMOUNT": None, "SALESORDERDATE": None},
+        ])
+        self.assertEqual(source.read_bytes(), before)
+
+    def test_documented_raw_conversion_feeds_phase1_preparation_without_precision_loss(self):
+        # Execute definitions only, never configuration/loading cells or saved outputs.
+        notebook = SCRIPT.parent.parent / "src/notebooks/001_F_phase_notebook.ipynb"
+        namespace = {}
+        for cell in json.loads(notebook.read_text(encoding="utf-8"))["cells"]:
+            if cell["cell_type"] == "code" and set(cell.get("metadata", {}).get("tags", [])) & {"phase1-library", "phase1-tests"}:
+                exec(compile("".join(cell["source"]), str(notebook), "exec"), namespace)
+        tables = namespace["synthetic_sources"]()
+        tables["orders"].loc[0:1, "TOTALNETAMOUNT"] = "9007199254740993.123450"
+        tables["orders"]["SALESORDERDATE"] = namespace["pd"].to_datetime(
+            tables["orders"]["SALESORDERDATE"], format="%Y-%m-%d",
+        ).dt.strftime("%d.%m.%Y")
+        folder = self.root / "data/data-example/raw"
+        folder.mkdir(parents=True)
+        for name, (stem, _) in namespace["SOURCE_SPEC"].items():
+            tables[name].to_csv(folder / f"{stem}.csv", sep=";", index=False, na_rep="")
+        result = self.run_script("--folder", "raw")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        converted = {name: pq.read_table(folder / f"{stem}.parquet").to_pandas()
+                     for name, (stem, _) in namespace["SOURCE_SPEC"].items()}
+        prepared = namespace["prepare_sources"](converted, "%d.%m.%Y", ".")
+        orders = prepared["orders"].set_index("SALESORDER")
+        self.assertEqual(len(orders), 6)
+        self.assertEqual(orders.loc["000001", "TOTALNETAMOUNT"], Decimal("9007199254740993.123450"))
+        self.assertEqual(orders.loc["000001", "SOLDTOPARTY"], "0001")
+        self.assertEqual(orders.loc["000001", "SALESORDERDATE"], namespace["pd"].Timestamp("2024-01-15"))
+        self.assertTrue(namespace["pd"].isna(orders.loc["000002", "TOTALNETAMOUNT"]))
+
     def test_round_trip_for_each_stage_and_profile(self):
         # The second profile is also fully invented and lives only in /tmp.
         for profile, extra in (("data-example", []), ("data-prd", ["--prd"])):
@@ -60,12 +112,14 @@ class CsvToParquetTests(unittest.TestCase):
                         "CUSTOMER_ID", "SALESORDERDATE", "TOTALNETAMOUNT", "DESCRIPTION",
                     ])
                     self.assertEqual(table.schema.field("CUSTOMER_ID").type, pa.string())
-                    self.assertEqual(table.schema.field("SALESORDERDATE").type, pa.date32())
+                    self.assertEqual(table.schema.field("SALESORDERDATE").type,
+                                     pa.string() if stage == "raw" else pa.date32())
                     rows = table.to_pylist()
                     self.assertEqual([r["CUSTOMER_ID"] for r in rows], [
                         "CU000000000001", "CU000000000002", "CU000000000003",
                     ])
-                    self.assertEqual(rows[0]["SALESORDERDATE"], date(2025, 1, 1))
+                    self.assertEqual(rows[0]["SALESORDERDATE"],
+                                     "2025-01-01" if stage == "raw" else date(2025, 1, 1))
                     self.assertEqual(Decimal(str(rows[0]["TOTALNETAMOUNT"])), Decimal("1234.50"))
                     self.assertEqual(Decimal(str(rows[1]["TOTALNETAMOUNT"])), Decimal("-25.75"))
                     self.assertIsNone(rows[2]["TOTALNETAMOUNT"])
@@ -90,7 +144,7 @@ class CsvToParquetTests(unittest.TestCase):
         self.assertEqual(target.read_bytes(), before)
         result = self.run_script("--folder", "raw", "--update")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(pq.read_table(target).to_pylist()[0]["TOTALNETAMOUNT"], 4321.25)
+        self.assertEqual(pq.read_table(target).to_pylist()[0]["TOTALNETAMOUNT"], "4321.25")
         self.assertNotEqual(target.read_bytes(), before)
 
     def test_only_immediate_csv_files_in_selected_stage_are_converted(self):

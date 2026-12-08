@@ -1,0 +1,62 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBLE_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ACTIVE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "LONGEST_COVERED_ZERO_ELIGIBLE_ORDER_GAP_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "FIRST_RECORDED_ORDER",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "LAST_RECORDED_ORDER",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "COVERED_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNASSESSABLE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_AMOUNT_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNRESOLVED_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MAX_ABSOLUTE_AMOUNT_SHARE",
+    "arrow_type": "decimal256(52, 51)",
+    "nullable": true
+  }
+]

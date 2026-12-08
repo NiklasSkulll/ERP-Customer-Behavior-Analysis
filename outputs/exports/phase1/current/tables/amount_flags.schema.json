@@ -1,0 +1,27 @@
+[
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_AMOUNTS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ZERO_AMOUNTS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "NEGATIVE_AMOUNTS",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

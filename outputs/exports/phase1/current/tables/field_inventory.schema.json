@@ -1,0 +1,42 @@
+[
+  {
+    "field": "SOURCE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "FIELD",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "OBSERVED_DTYPE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "NULLS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "EMPTY_OR_WHITESPACE",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "LITERAL_NULL_TOKENS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "DISTINCT_NON_NULL",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]
