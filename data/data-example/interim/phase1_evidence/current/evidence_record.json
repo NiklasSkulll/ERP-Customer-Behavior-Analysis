@@ -1,0 +1,16 @@
+{
+  "assignment_rule": "fuucce-customer-v1",
+  "seed": 42,
+  "evaluation_fraction": 0.2,
+  "prior_exposure": "User confirmed only structural checks before this assessment; no individual customer histories or purchasing patterns inspected.",
+  "all_customers_previously_exposed": false,
+  "known_exposed_customers": [],
+  "input_hashes": {
+    "orders": "d1829c3bbd1cd8ce28cbf73c024919a427d7ea44379fd58a4c07082dff8d1243",
+    "customers": "3141afe68d564b0d7e7eab47b68beca9ab73aa417ac1b4e156c9fa6d153357b7",
+    "reasons": "e6cd4d44c877e265525d79049aeb925bd881fe942d29d9414e0ea6df4797314d",
+    "industries": "1be32812ac1d2948010ffc8b384653da8bbafed543fe0799a996305985d94ed6"
+  },
+  "roles": "Structural checks: all extracts. Behavioural development: development customers only. Final evaluation: reserved customers after method freeze.",
+  "independence_limits": "Currencies of one customer stay together. Shared customer events and overlapping windows are dependent. Prior exposure restricts independence."
+}

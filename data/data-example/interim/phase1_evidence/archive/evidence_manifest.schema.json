@@ -1,0 +1,22 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "ROLE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "ASSIGNMENT_SHA256",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "PRIOR_EXPOSURE_RECORDED",
+    "arrow_type": "bool",
+    "nullable": true
+  }
+]

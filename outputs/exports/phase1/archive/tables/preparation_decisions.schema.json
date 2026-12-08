@@ -1,0 +1,27 @@
+[
+  {
+    "field": "TOPIC",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "DECISION_STATUS",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "RULE_AND_RATIONALE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "EVIDENCE_REFERENCE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "NEXT_ACTION",
+    "arrow_type": "large_string",
+    "nullable": true
+  }
+]

@@ -5,7 +5,10 @@ import re
 import shutil
 from pathlib import Path
 from html import escape
-from urllib.parse import quote, unquote, urlsplit, urlunsplit
+from html.parser import HTMLParser
+from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
+from pygments.formatters import HtmlFormatter
+from pygments.token import Text, Name
 
 # Create a constant string containing the stylesheet
 SITE_CSS = """
@@ -31,7 +34,7 @@ html {
 }
 
 body {
-    max-width: 960px;
+    max-width: 1100px;
     margin: 2rem auto;
     padding: clamp(1rem, 4vw, 3rem);
     background: var(--panel-bg);
@@ -156,6 +159,98 @@ hr {
 }
 """
 
+class ShellCommandFormatter(HtmlFormatter):
+    """Highlight common external commands in shell code blocks."""
+
+    COMMANDS = {
+        "uv",
+        "uvx",
+        "git",
+        "python",
+        "python3",
+        "pip",
+        "serena",
+        "pytest",
+        "jupyter",
+        "curl",
+        "wsl",
+        "code",
+    }
+
+    def __init__(self, **options):
+        self.language = options.pop("lang_str", "")
+        super().__init__(**options)
+
+    def format_unencoded(self, tokensource, outfile):
+        if self.language in {
+            "language-bash",
+            "language-sh",
+            "language-zsh",
+            "language-shell",
+        }:
+            tokensource = self._highlight_commands(tokensource)
+
+        super().format_unencoded(tokensource, outfile)
+
+    def _highlight_commands(self, tokensource):
+        line_start = True
+
+        for token, value in tokensource:
+            if line_start and token is Text and value in self.COMMANDS:
+                token = Name.Function
+
+            yield token, value
+
+            if "\n" in value:
+                line_start = not value.rsplit("\n", 1)[-1].strip()
+            elif value.strip():
+                line_start = False
+
+def set_link_targets(
+    html_text: str, page_path: str, site_page_paths: set[str] | None = None,
+) -> str:
+    """Keep documentation navigation in this tab; open other links in new tabs."""
+    internal_pages = {page_path} | (site_page_paths or set())
+    line_offsets = [0]
+    for line in html_text.splitlines(keepends=True):
+        line_offsets.append(line_offsets[-1] + len(line))
+    replacements = []
+
+    class LinkParser(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag != "a":
+                return
+            attributes = dict(attrs)
+            if "href" not in attributes:
+                return
+
+            url = urlsplit(urljoin(page_path, attributes["href"] or ""))
+            internal_link = (
+                not url.scheme and not url.netloc
+                and unquote(url.path) in internal_pages
+            )
+            attributes["target"] = "_self" if internal_link else "_blank"
+            if not internal_link:
+                rel = (attributes.get("rel") or "").split()
+                attributes["rel"] = " ".join(dict.fromkeys([*rel, "noopener", "noreferrer"]))
+
+            original = self.get_starttag_text()
+            rendered = "<a" + "".join(
+                f' {name}="{escape(value, quote=True)}"' if value is not None else f" {name}"
+                for name, value in attributes.items()
+            ) + ("/>" if original.endswith("/>") else ">")
+            line, column = self.getpos()
+            start = line_offsets[line - 1] + column
+            replacements.append((start, start + len(original), rendered))
+
+    parser = LinkParser(convert_charrefs=False)
+    parser.feed(html_text)
+    parser.close()
+    for start, end, rendered in reversed(replacements):
+        html_text = html_text[:start] + rendered + html_text[end:]
+    return html_text
+
+
 def main() -> int:
     # Create argument parser and the argument '--help'
     parser = argparse.ArgumentParser(description=__doc__)
@@ -189,6 +284,7 @@ def main() -> int:
         project_root / "src" / ".notebooks",
         project_root / "docs" / ".bachelor-thesis",
         project_root / "docs" / "literature" / ".literature-source-files",
+        project_root / ".serena" / "memories",
     }
 
     sources = sorted(
@@ -231,6 +327,10 @@ def main() -> int:
 
         page_targets[source.resolve()] = pages_dir / filename
 
+    site_page_paths = {"index.html"} | {
+        path.relative_to(build_dir).as_posix() for path in page_targets.values()
+    }
+
     class DocumentationPreprocessor(Preprocessor):
         """Normalize centered wrappers and list starts without changing sources."""
 
@@ -238,21 +338,22 @@ def main() -> int:
             r'''^([ ]{0,3}<div[ \t]+align[ \t]*=[ \t]*(?:"center"|'center'|center))[ \t]*>[ \t]*$''',
             re.IGNORECASE,
         )
-        quoted_bullet = re.compile(r"^ {0,3}>[ \t]*[-+*][ \t]+\S")
+        list_item = re.compile(r"^ {0,3}(?:[-+*]|[0-9]+\.)[ \t]+\S")
+        quoted_list_item = re.compile(r"^ {0,3}>[ \t]*(?:[-+*]|[0-9]+\.)[ \t]+\S")
 
         def run(self, lines):
             # Fenced code is already stashed. Four-space-indented code and
             # wrappers with an explicit markdown attribute are left untouched.
             result = []
             for line in lines:
-                # Separate bold section labels from the bullet lists they introduce.
-                if (re.match(r"^ {0,3}[-+*][ \t]+\S", line) and result
+                # Separate bold section labels from the lists they introduce.
+                if (self.list_item.match(line) and result
                         and re.fullmatch(r" {0,3}\*\*.+\*\*[ \t]*", result[-1])):
                     result.append("")
                 # Python-Markdown needs a blank line before a quoted list.
-                if (self.quoted_bullet.match(line) and result
+                if (self.quoted_list_item.match(line) and result
                         and re.match(r"^ {0,3}>[ \t]*\S", result[-1])
-                        and not self.quoted_bullet.match(result[-1])):
+                        and not self.quoted_list_item.match(result[-1])):
                     result.append(">")
                 result.append(self.centered_div.sub(r'\1 markdown="1">', line))
             return result
@@ -260,6 +361,35 @@ def main() -> int:
     # Adjust Markdown-generated links before rendering the final HTML
     class RepositoryLinkProcessor(Treeprocessor):
         def run(self, root):
+            for image in root.iter("img"):
+                url = urlsplit(image.get("src", ""))
+
+                # Preserve external image URLs
+                if url.scheme or url.netloc or not url.path:
+                    continue
+
+                # Resolve repository-relative image paths
+                image_source = (
+                    project_root / unquote(url.path).lstrip("/")
+                ).resolve()
+
+                if not image_source.is_relative_to(project_root):
+                    continue
+
+                # Reference the raw image on GitHub
+                repo_path = image_source.relative_to(project_root).as_posix()
+                github_path = f"/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/{repo_path}"
+
+                image.set(
+                    "src",
+                    urlunsplit((
+                        "https",
+                        "raw.githubusercontent.com",
+                        quote(github_path),
+                        url.query,
+                        url.fragment,
+                    )),
+                )
             for link in root.iter("a"):
                 href = link.get("href")
                 if not href:
@@ -303,7 +433,16 @@ def main() -> int:
             markdown_text = source.read_text(encoding="utf-8")
 
             converter = markdown.Markdown(
-                extensions=["extra", "toc"],
+                extensions=["extra", "toc", "codehilite"],
+                extension_configs={
+                    "codehilite": {
+                        "pygments_style": "github-dark",
+                        "pygments_formatter": ShellCommandFormatter,
+                        "guess_lang": False,
+                        "linenums": False,
+                        "noclasses": True,
+                    }
+                },
             )
             # Run after fenced_code_block (25), before html_block (20).
             # "extra" includes the markdown-in-HTML extension.
@@ -341,7 +480,12 @@ def main() -> int:
 </html>
 """
 
-            output_path.write_text(html_page, encoding="utf-8")
+            output_path.write_text(
+                set_link_targets(
+                    html_page, output_path.relative_to(build_dir).as_posix(), site_page_paths,
+                ),
+                encoding="utf-8",
+            )
 
             page_url = quote(f"pages/{output_path.name}")
             label = escape(relative_path.as_posix())
@@ -373,7 +517,7 @@ def main() -> int:
     <main>
         <h1>Documentation of ERP-Customer-Behavior-Analysis</h1>
         <p>Browse the documentation for this repository.</p>
-        <p>{page_count} documentation pages available.</p>
+        <p><strong class="highlight">{page_count}</strong> documentation pages available.</p>
         <h2 id="table-of-contents">Table of contents</h2>
         <nav aria-labelledby="table-of-contents">
             {index_items}
@@ -386,7 +530,9 @@ def main() -> int:
     index_path = build_dir / "index.html"
 
     try:
-        index_path.write_text(index_html, encoding="utf-8")
+        index_path.write_text(
+            set_link_targets(index_html, "index.html", site_page_paths), encoding="utf-8",
+        )
     except OSError as exc:
         parser.exit(status=1, message=f"Error: Could not write index '{index_path}': {exc}\n")
 

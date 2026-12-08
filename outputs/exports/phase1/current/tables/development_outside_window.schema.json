@@ -1,0 +1,12 @@
+[
+  {
+    "field": "ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "NOTE",
+    "arrow_type": "large_string",
+    "nullable": true
+  }
+]

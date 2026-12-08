@@ -3,13 +3,13 @@
 # ERP-Customer-Behavior-Analysis
 
 [![Python](https://img.shields.io/badge/Python-3.12-%231D9FD7?style=flat&logo=python&logoColor=%231D9FD7&labelColor=%2330363D)](pyproject.toml)
-[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-%23F37626?style=flat&logo=jupyter&logoColor=%23F37626&labelColor=%2330363D)](src/notebooks)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-%23F37626?style=flat&logo=jupyter&logoColor=%23F37626&labelColor=%2330363D)](src/notebooks/)
 [![uv](https://img.shields.io/badge/uv-Environment%20Manager-%23DE5FE9?style=flat&logo=uv&logoColor=%23DE5FE9&labelColor=%2330363D)](uv.lock)
-[![AI Disclosure](https://img.shields.io/badge/AI-Vibe%20Coding-%236E7681?style=flat&labelColor=%2330363D)](AI_TOOL_DISCLOSURE.md)
+[![AI Disclosure](https://img.shields.io/badge/AI-Tool%20Disclosure-%236E7681?style=flat&labelColor=%2330363D)](AI_TOOL_DISCLOSURE.md)
 
 Detection, typology and explainable description of purchasing changes in B2B wholesale customers using ERP time series data.
 
-**Open documentation website:** [https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/](https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/)
+**Open documentation website:** [ERP-Customer-Behavior-Analysis (github-pages)](https://niklasskulll.github.io/ERP-Customer-Behavior-Analysis/docsite/)
 
 </div>
 
@@ -19,6 +19,7 @@ Detection, typology and explainable description of purchasing changes in B2B who
 - [Project status](#project-status)
 - [Methodology](#methodology)
 - [Getting started](#getting-started)
+- [Automated checks](#automated-checks)
 - [Documentation](#documentation)
 - [Project structure](#project-structure)
 - [Data conventions](#data-conventions)
@@ -32,19 +33,21 @@ Detection, typology and explainable description of purchasing changes in B2B who
 
 This bachelor's thesis project investigates how changes in customer purchasing behaviour can be detected, classified into interpretable types, and explained using enterprise resource planning (ERP) order data from a B2B wholesaler.
 
-The investigation covers a 24-month observation window. Core candidate measures describe ordering activity, total and average net order value, and product and product-group breadth. Their final selection depends on data quality and the evidence available for customer-level comparisons. Discount levels and more detailed assortment analyses are optional extensions. Recorded net order values are not automatically interpreted as realised revenue.
+The investigation covers a 24-month observation window and uses sales order header information. The three core measures are order count (`ORDERCOUNT`), total net order value (`TOTALORDERNETVALUE`), and average net order value (`AVGORDERNETVALUE`). Customer industry provides context for grouped summaries. Product, assortment, quantity, price-condition, and discount analyses are outside the selected scope. Recorded net order values are not automatically interpreted as realised revenue.
+
+The analytical basis comprises an enriched table with one row per order and monthly profiles keyed by `CUSTOMER_ID`, `PERIODSTART`, and `TRANSACTIONCURRENCY`. Monetary comparisons keep EUR and GBP separate. Monthly profiles can support comparison windows spanning several months. The three stored measures are mathematically related and do not provide independent confirmation of a change.
 
 The intended result is a traceable description of **what changed, when it changed, and which observations support the assigned change type**. The focus is retrospective analysis of purchases observed with the wholesaler. Churn prediction, causal explanations, profitability analysis, production integration, and real-time monitoring are outside the core investigation.
 
-Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_project_plan.md), the source of truth for research objectives, scope, candidate measures, and evaluation strategy. The [FUUCCE framework](docs/framework/fuucce_framework.md) operationalises that plan, and the [data description](docs/project/data_description.md) documents the ERP tables, fields, mappings, and interpretation rules. All three documents are written in English, with German thesis-title and research-question translations in the plan.
+Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_project_plan.md), the source of truth for research objectives, scope, core measures, and evaluation strategy. The [FUUCCE framework](docs/framework/fuucce_framework.md) operationalises that plan, and the [data description](docs/project/data_description.md) defines the raw, interim, and processed schemas, mappings, and interpretation rules. The [notebook template](docs/project/notebook_template.md) provides the shared structure for the six phase notebooks. These documents are written in English, with German thesis-title and research-question translations in the plan.
 
 ---
 
 ## Project status
 
-**Research planning and data documentation are established; analytical implementation is still pending.** The repository contains the current project plan, the six-phase FUUCCE framework, the completed data description, literature notes, prompt records, and utility scripts. The public notebook directories currently contain placeholders; an end-to-end analysis pipeline and evaluation results are not yet included. Documented methods and candidate measures describe planned work, not validated findings.
+**Research planning and data specifications are established; the current Phase 1 notebook is implemented for manual execution and review.** The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, a notebook template, literature notes, prompt records, and utility scripts. The [Phase 1 notebook](src/notebooks/001_F_phase_notebook.ipynb) follows the current header-based scope and eight-section template, with structural assessment, reserved evaluation evidence, provisional development summaries, synthetic checks and a report. Set its extraction, coverage and evidence-use configuration before substantive execution; empirical Phase 1 completion requires the resulting findings and researcher review. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.
 
-Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config).
+Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config/).
 
 ---
 
@@ -54,25 +57,29 @@ Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject
 
 | **Phase** | **Purpose** |
 | --------- | ----------- |
-| **1. Familiarise and assess** | Examine the ERP data, customer histories, and suitability of candidate measures; establish development and evaluation boundaries. |
-| **2. Use data and prepare profiles** | Apply eligibility and preparation rules and construct reproducible customer-period profiles. |
+| **1. Familiarise and assess** | Examine source structure, observation coverage, order eligibility, customer histories, and feasibility of the three core measures. Establish development and evaluation boundaries. |
+| **2. Use data and prepare profiles** | Construct the enriched order-level table and monthly customer-currency profiles, keeping technical validity, analytical eligibility, and measure assessability distinct. |
 | **3. Uncover and characterise changes** | Compare reference and subsequent periods and retain change candidates with their supporting evidence. |
 | **4. Construct the taxonomy** | Develop distinguishable change types and document their assignment criteria using development cases. |
 | **5. Classify and explain** | Apply the criteria automatically and generate evidence-based descriptions, including ambiguity and insufficient evidence. |
 | **6. Evaluate and discuss** | Assess detection, taxonomy applicability, assignment quality, and description correctness and completeness. |
 
-Time-window-based comparison of customer profiles is the planned main detection approach. Taxonomy development is researcher-led and data-informed; documented rules support reproducible automatic assignment of change events. Development is iterative, while final evaluation uses controlled cases and held-out real customer histories, with selected sensitivity analyses reported separately. The core investigation prioritises a complete workflow and its evaluation before optional extensions.
+Time-window-based comparison of monthly customer profiles is the planned main detection approach. A qualifying change must exceed usual variability, reach a justified minimum magnitude, and have sufficient supporting evidence. This operational definition does not itself imply statistical significance. Exploration proceeds from the data inventory and overall monthly summaries to industry summaries, customer histories, and individual events. An aggregate change is not a prerequisite for examining a customer.
+
+Taxonomy development is researcher-led and data-informed. Documented rules classify change events, allowing compatible labels and explicit ambiguous or unassigned outcomes. Standardised descriptions explain the observed differences and assignment evidence. One notebook per phase follows the [shared template](docs/project/notebook_template.md), recording purpose, inputs, configuration, execution, validation, findings, exports and report, and completion and handoff.
+
+Development is iterative, while final evaluation uses controlled cases and held-out real customer histories. Preparation rules, detection settings, taxonomy criteria, and description rules are fixed before final evaluation. Selected sensitivity analyses are reported separately. Description evaluation addresses factual correctness, completeness, and traceability. Without a user study, it does not establish comprehensibility or usefulness for sales staff. Optional refinements, such as ordering-gap descriptions, a second detection method, or expert feedback, follow completion of the core workflow and evaluation.
 
 ## Getting started
 
-Read the [project plan](docs/project/bachelor_thesis_project_plan.md) first, followed by the [framework](docs/framework/fuucce_framework.md) and [data description](docs/project/data_description.md) for the workflow and documented input tables. Documentation can be read without installing Python dependencies.
+Read the [project plan](docs/project/bachelor_thesis_project_plan.md) first, followed by the [framework](docs/framework/fuucce_framework.md) and [data description](docs/project/data_description.md) for the workflow and dataset contracts. Use the [notebook template](docs/project/notebook_template.md) when creating or aligning phase notebooks. Documentation can be read without installing Python dependencies.
 
 **After cloning, run the setup script from the repository root:**
 ```bash
 bash setup/initial_setup.sh
 ```
 
-The script supports Linux, with automatic system-package installation on Ubuntu/Debian, including WSL. Git and an existing clone are required; Python and uv can be installed during setup. Native Windows and macOS setup are not automated by this script.
+The script supports Linux, with automatic system-package installation on Ubuntu/Debian, including WSL. Git and an existing clone are required. Python and uv can be installed during setup. Native Windows and macOS setup are not automated by this script.
 
 **Recommended setup:**
 - Detects installed tools and offers to install missing Git LFS, uv, and Python.
@@ -80,7 +87,7 @@ The script supports Linux, with automatic system-package installation on Ubuntu/
 - Configures Git LFS locally and downloads files for the checked-out revision, subject to existing LFS download filters.
 - Creates or synchronizes `.venv` from the lockfile, including Jupyter and development tools.
 
-The project selects **Python 3.12** through [.python-version](.python-version) and requires **uv 0.13.1 or newer** through `pyproject.toml`. Setup uses `uv sync --locked`; it does not update dependency versions. It can be rerun after an interrupted setup.
+The project selects **Python 3.12** through [.python-version](.python-version) and requires **uv 0.13.1 or newer** through `pyproject.toml`. Setup uses `uv sync --locked`. It does not update dependency versions. It can be rerun after an interrupted setup.
 
 **Optional setup commands:**
 ```bash
@@ -96,7 +103,7 @@ bash setup/initial_setup.sh --no-color # Disable colored messages
 PYTHONPATH="$PWD/src" uv run --locked jupyter lab
 ```
 
-This makes `src/config` importable as `config` from either notebook directory. Select the project interpreter at `.venv/bin/python`. For notebooks run through an editor instead, use the same interpreter and ensure the kernel's `PYTHONPATH` includes the repository's absolute `src` path.
+This makes `src/config` importable as `config` from either notebook directory. Select the project interpreter at `.venv/bin/python`. For notebooks run through an editor instead, use the same interpreter and the configuration setup cell in the [notebook template](docs/project/notebook_template.md#notebook-structure), which locates `src` from the working directory and its ancestors. Alternatively, ensure the kernel's `PYTHONPATH` includes the repository's absolute `src` path.
 
 After pulling dependency changes, run `uv sync --locked` again. See the [environment guide](docs/setup/manage_uv_environment.md) for dependency management and activation. Example and production notebook usage is described under [Data handling](#data-handling).
 
@@ -106,6 +113,7 @@ After pulling dependency changes, run `uv sync --locked` again. See the [environ
 .venv/bin/python setup/csv_to_parquet.py --help
 .venv/bin/python setup/notebook_to_raw_python.py --help
 .venv/bin/python setup/create_documentation_site.py --help
+.venv/bin/python setup/create_example_dataset.py --help
 ```
 
 | **Utility**                                              | **Purpose**                                                                                                                                 | **Execution dependency** |
@@ -113,32 +121,89 @@ After pulling dependency changes, run `uv sync --locked` again. See the [environ
 | [CSV to Parquet](setup/csv_to_parquet.py) | Convert immediate CSV files in a selected `raw`, `interim`, or `processed` folder to compressed Parquet files. | `duckdb` |
 | [Notebook export](setup/notebook_to_raw_python.py)       | Export saved source notebooks as Python mirrors without executing cells. See the [conversion guide](docs/setup/create_raw_python_files.md). | `nbconvert`              |
 | [Documentation site](setup/create_documentation_site.py) | Generate a local HTML documentation site at `docs/docsite/index.html`.                                                                      | `markdown`               |
+| [Example data preparation](setup/create_example_dataset.py) | Prepare the four example CSV tables; see the data description for the preparation workflow. | Standard library |
 
-The CSV converter requires `--folder raw`, `--folder interim`, or `--folder processed`. It reads that folder under `data/data-example/` by default; `--prd` selects the same folder under `data/data-prd/`. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless `--update` is supplied. A missing or empty folder produces an error.
+The CSV converter requires `--folder raw`, `--folder interim`, or `--folder processed`. It reads that folder under `data/data-example/` by default and `--prd` selects the same folder under `data/data-prd/`. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless `--update` is supplied. A missing or empty folder produces an error.
+
+Raw conversion preserves every field as text in Parquet, including identifiers, dates and monetary representations. This protects leading zeros and exact amount text for explicit parsing in the phase notebook. Interim and processed conversion retain type inference; verify their resulting schema and missing values before reuse. When refreshing raw files created by the earlier inferred-type converter, run with `--folder raw --update`.
 
 ```bash
 uv run --locked python setup/csv_to_parquet.py --folder raw
 uv run --locked python setup/csv_to_parquet.py --folder interim --update
 ```
 
-For user-run production conversion, add `--prd` to the corresponding command. Folder selection is required for both environments; commands without `--folder` no longer convert files directly in the data root.
+For user-run production conversion, add `--prd` to the corresponding command. Folder selection is required for both environments and commands without `--folder` no longer convert files directly in the data root.
+
+**Example dataset preparation:** [create_example_dataset.py](setup/create_example_dataset.py) reads the four documented raw tables from an explicit input directory and writes four CSV files into a new or empty output directory. Inputs must already match the documented column sets and the selected CSV and decimal separators.
+
+**For customer master data split across nine files, use:**
+```bash
+uv run --locked python -B setup/create_example_dataset.py \
+  --input-dir /path/to/prepared-input \
+  --output-dir /path/to/new-output \
+  --customer-master-parts 9
+```
+
+`--customer-master-parts N` requires exactly `002_customer_master_data_01.csv` through `002_customer_master_data_NN.csv`, using at least two digits for the suffix. These selected files replace the unnumbered customer input. Other customer files are ignored. The order and two lookup inputs keep their documented filenames. All selected customer files are streamed into one output named `002_customer_master_data.csv`.
+
+Reference filtering is always active, for both single-file and split customer inputs. Omit `--customer-master-parts` to read the unnumbered customer input.
+
+| **Output table** | **Rows retained** |
+| ---------------- | ----------------- |
+| Orders | All input order rows, including empty fields and unmatched references. |
+| Customer master | Nonempty `CUSTOMER` keys referenced by `SOLDTOPARTY` anywhere in the input orders. |
+| Order-reason mapping | Nonempty `SDDOCUMENTREASON` keys referenced by the input orders. |
+| Industry mapping | Nonempty `INDUSTRY` keys referenced by the retained customer rows. |
+
+Shared identifiers receive the same randomized replacement across tables. Empty fields remain empty, including missing order customer IDs, amounts, customer industries, and lookup descriptions. Literal strings such as `NULL`, `NaN`, or `None` are not automatically treated as missing and nonempty amounts must still be valid finite decimals. Empty keys never match. Missing customer or lookup records do not remove the referencing order or customer, and no replacement records are invented. The selection does not apply analytical order-eligibility rules or require recent purchases.
+
+Conflicting industry assignments or descriptions for retained keys cause an error. Identical duplicate rows remain and must be checked before analytical joins. Structurally malformed CSV, invalid nonempty amounts, and conflicting repeated order headers still cause validation errors. All selected inputs are validated and checked for changes between passes, including discarded customer and lookup rows.
+
+The utility streams CSV rows but holds distinct order headers, identifiers, and amounts in memory. Memory use still grows with their counts. It randomizes IDs and amounts while preserving dates, statuses, currencies, and descriptions. The [data description](docs/project/data_description.md) documents example-data preparation. Use independently constructed scenarios for controlled evaluation.
+
+**Phase 1 outputs and manual snapshots:** The notebook replaces `outputs/exports/phase1/current/` after a complete export. This folder contains `tables/`, `figures/`, `artifacts/`, `phase1_report.md` and `run_record.json`. Tables and their schema sidecars remain together; `artifacts/artifact_manifest.*` inventories the payload files, excluding the manifest itself. A completed assessment with analytical blockers is also saved, with those blockers recorded explicitly. Interrupted exports preserve the preceding current folder. Output snapshots rebase repository-root report links from `current/` to `archive/` and reconcile the report checksum in the artifact manifest. Tables, figures and evidence content remain unchanged; report/manifest files may differ between current and archive.
+
+Evidence assignments persist separately in `data/data-example/interim/phase1_evidence/current/`. Reruns validate and reuse them; changed inputs or split settings require an explicit boundary review. On first use, compatible legacy reservations are copied into current without deleting the original folders. Later phases must preserve these assignments.
+
+Save one manual snapshot of either current folder:
+
+```bash
+uv run --locked python setup/archive_snapshot.py --target phase1-outputs
+uv run --locked python setup/archive_snapshot.py --target phase1-evidence
+```
+
+Each command copies the complete `current/` into its sibling `archive/`. Add `--overwrite` to replace an existing archive, and `--prd` for user-run production paths. Missing/empty current folders and symlinks are rejected; copies are verified before replacement. The script leaves current unchanged. Archive replacement limits working-tree size; Git/LFS may retain committed historical versions. Old timestamp output folders are not removed automatically.
+
+## Automated checks
+
+The [CI workflow](.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main`, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in [setup/tests](setup/tests/).
+
+**Run the tests locally from the repository root after synchronizing the environment:**
+
+```bash
+uv sync --locked
+.venv/bin/python -B -m unittest discover -s setup/tests -v
+```
+
+The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapshots, Phase 1 publication/evidence preservation, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. Phase 1 execution checks run only against invented temporary inputs; no checks use repository datasets or regenerate repository mirrors. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.
 
 ## Documentation
 
 | **Resource**                                                                                 | **Contents**                                                                            |
 | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [Project plan](docs/project/bachelor_thesis_project_plan.md) | Source of truth for objectives, research questions, scope, candidate measures, and evaluation strategy. |
+| [Project plan](docs/project/bachelor_thesis_project_plan.md) | Source of truth for objectives, research questions, header-based scope, eligibility principles, core measures, and evaluation strategy. |
 | [FUUCCE framework](docs/framework/fuucce_framework.md) | Six-phase workflow with procedures, inputs, outputs, and completion criteria. |
-| [Data description](docs/project/data_description.md) | Completed documentation of four main ERP datasets, four lookup/mapping datasets, and their relationships. |
+| [Data description](docs/project/data_description.md) | Two main raw ERP datasets, two lookup datasets, their relationships, and the order-level interim and monthly customer-currency target schemas. |
+| [Notebook template](docs/project/notebook_template.md) | Shared eight-section structure and configuration setup for one notebook per FUUCCE phase. |
 | [Literature overview](docs/literature/literature_overview.md)                                | Paper summaries and their relevance to the research question.                           |
 | [Bibliography](docs/literature/bibliography.md) · [BibTeX](docs/literature/bibliography.bib) | References used throughout the project.                                                 |
 | [Environment setup](docs/setup/manage_uv_environment.md)                                     | Dependency management and environment activation with uv.                               |
 | [Contributor setup script](setup/initial_setup.sh)                                          | Interactive installation, local Git hooks, LFS retrieval, and environment setup.        |
-| [Notebook configurations](src/config)                                                       | Explicit example and production data and output paths.                                 |
+| [Notebook configurations](src/config/)                                                       | Explicit example and production data and output paths.                                 |
 | [Notebook mirror workflow](docs/setup/create_raw_python_files.md)                            | Exporting notebooks for read-only code navigation.                                      |
 | [Git LFS setup](docs/setup/git_lfs_setup_handling.md)                                        | Tracking and handling large files.                                                      |
 | [MCP Serena setup](docs/setup/mcp_serena_setup.md)                                           | Optional AI-assisted project navigation and client configuration.                       |
-| [Prompt records](docs/prompts)                                                               | Prompts used for literature research, framework development, and setup.                 |
+| [Prompt records](docs/prompts/)                                                               | Available literature-research prompt records.                                          |
 
 ## Project structure
 
@@ -152,9 +217,10 @@ ERP-Customer-Behavior-Analysis/
 │   │   └── fuucce_framework.md
 │   ├── literature/                   # Literature summaries and references
 │   │   └── .literature-source-files/ # Scientific papers and source files (ignored)
-│   ├── project/                      # Thesis plan and data description
+│   ├── project/                      # Thesis plan, schemas, and notebook template
 │   │   ├── bachelor_thesis_project_plan.md # Source of truth for the investigation
-│   │   └── data_description.md        # ERP schema, mappings, and interpretation rules
+│   │   ├── data_description.md        # Raw, interim, and processed dataset contracts
+│   │   └── notebook_template.md       # Shared phase notebook structure and configuration
 │   ├── prompts/                      # Research and development prompt records
 │   └── setup/                        # Tooling and workflow guides
 ├── setup/                            # Contributor setup, conversion, and documentation utilities
@@ -165,7 +231,7 @@ ERP-Customer-Behavior-Analysis/
 │   ├── .notebooks/                   # Private production notebook copies (ignored)
 │   └── raw-notebooks/                # Generated Python mirrors for read-only navigation
 ├── data/
-│   ├── data-example/                 # Synthetic example inputs and intermediate datasets
+│   ├── data-example/                 # Example inputs and intermediate datasets
 │   │   ├── raw/                      # Example extracts matching the data description
 │   │   ├── interim/                  # Intermediate preparation datasets
 │   │   └── processed/                # Prepared analytical datasets
@@ -174,7 +240,7 @@ ERP-Customer-Behavior-Analysis/
 │   ├── exports/                      # Example figures, tables, and other artifacts
 │   └── .exports/                     # Private production artifacts (ignored)
 ├── .githooks/                        # Production-file guard and Git LFS hooks
-├── .github/                          # Pull request template
+├── .github/                          # Pull request template and CI workflow
 ├── .python-version                   # Project Python version selection
 ├── pyproject.toml                    # Dependencies and minimum uv version
 ├── uv.lock                           # Resolved dependency versions
@@ -190,13 +256,21 @@ The [framework's file workflow](docs/framework/fuucce_framework.md#data-formats-
 
 | **Property**              | **Convention**                               | **Example**                              |
 | ------------------------- | -------------------------------------------- | ---------------------------------------- |
-| **CSV column separator**  | Comma                                        | `,`                                      |
+| **CSV column separator**  | Semicolon for prepared outputs               | `;`                                      |
 | **Encoding**              | UTF-8                                        | Supports accented characters and umlauts |
-| **Column names**          | English, All caps                            | `MONTHLYREVENUE`                         |
+| **Column names**          | Uppercase; preserve ERP codes and documented derived names | `CUSTOMER_ID`, `TOTALORDERNETVALUE` |
+| **Dates**                 | ISO calendar dates                           | `2026-03-01`                             |
+| **Monetary values**       | Decimal point, no thousands separators        | `1234.50`                                |
+| **Missing values**        | Empty CSV fields                             | Preserve missingness when reloading      |
+| **Identifiers and codes** | Load as strings, preserving leading zeros     | `000123`                                 |
+
+Preserve raw extracts in their original format and verify their actual import settings. For prepared profiles, count distinct eligible orders and retain each order's header amount once. An eligible order with a missing amount still contributes to the count, but its affected total and average remain missing. Broader monetary aggregates also remain missing when a required contributing total is unavailable. Recompute aggregate averages from complete totals and counts.
+
+Record zero count and total only where observation coverage supports zero eligible activity; leave the average missing for zero-order periods. Missing coverage is not inactivity. Keep monetary summaries within a currency and retain customers with missing industry assignments. Detailed eligibility, calculation, and validation rules remain in the project plan and data description.
 
 ## Data handling
 
-Public examples must use fully synthetic data. The two configurations in `src/config` expose the same properties, so notebook analysis code can use a single `CONFIG` object:
+Public source notebooks use example data. The two configurations in `src/config` expose the same properties, so notebook analysis code can use a single `CONFIG` object:
 
 | **Configuration** | **Import** | **`CONFIG.data_dir`** | **`CONFIG.output_dir`** | **`CONFIG.is_production`** |
 | ----------------- | ---------- | --------------------- | ---------------------- | -------------------------- |
@@ -206,20 +280,23 @@ Public examples must use fully synthetic data. The two configurations in `src/co
 Paths resolve from the repository root, independently of the notebook's working directory. Configuration imports do not read data or create directories. Neither configuration selects a profile through environment variables or machine detection.
 
 **Workflow across development and production PCs:**
-1. Develop the source notebook in `src/notebooks/` with `from config.example import CONFIG` and fully synthetic inputs.
+1. Develop the source notebook in `src/notebooks/` with `from config.example import CONFIG` and example inputs.
 2. Pull the source notebook on the production PC and copy it into the ignored `src/.notebooks/` directory.
-3. Change only the private copy's import to `from config.production import CONFIG`. Use a separate kernel for production work.
+3. Select `from config.production import CONFIG` in the private copy. When using the template's path-discovery cell, also change its configuration-file check to `production.py`. Use a separate kernel for production work.
 4. Read datasets through `CONFIG.data_dir` and save intermediate datasets there or generated artifacts under `CONFIG.output_dir`. Create any required output subdirectories explicitly.
 
 **For example, the same analysis code can use either configuration:**
 ```python
-orders = pd.read_parquet(CONFIG.data_dir / "raw/orders.parquet")
-tables_dir = CONFIG.output_dir / "tables"
-tables_dir.mkdir(parents=True, exist_ok=True)
-summary.to_parquet(tables_dir / "summary.parquet", index=False)
+orders = pd.read_parquet(CONFIG.data_dir / "interim/001_order_header_data.parquet")
+# Construct monthly_profiles from eligible orders using the documented schema.
+processed_dir = CONFIG.data_dir / "processed"
+processed_dir.mkdir(parents=True, exist_ok=True)
+monthly_profiles.to_csv(
+    processed_dir / "001_customer_monthly_profiles.csv", sep=";", index=False
+)
 ```
 
-This snippet assumes `pandas` is imported as `pd` and `summary` has been computed. Both configurations are version-controlled and contain generic paths; production data and results stay in the ignored directories. The repository does not use an `.env` file for this switch.
+This snippet assumes `pandas` is imported as `pd`, the interim Parquet input has been prepared, and `monthly_profiles` has been computed. Convert the exported CSV with `--folder processed` (adding `--update` when refreshing an existing Parquet file and `--prd` for user-run production conversion), then verify schema, identifiers, monetary precision, and missingness before reuse. Both configurations are version-controlled and contain generic paths; production data and results stay in the ignored directories. The repository does not use an `.env` file for this switch.
 
 **Private production notebooks, datasets, and derived exports are excluded through [.gitignore](.gitignore):**
 - `src/.notebooks/`
@@ -232,7 +309,7 @@ Edit source notebooks in `src/notebooks/`. Python files in `src/raw-notebooks/` 
 
 ## AI assistance
 
-AI tools have supported literature research, framework development, and tooling. See the [AI tool disclosure](AI_TOOL_DISCLOSURE.md) and [prompt records](docs/prompts) for the documentation available so far. The disclosure is still being completed.
+AI tools have supported literature research, framework development, repository tooling, and the Phase 1 notebook. The [AI tool disclosure](AI_TOOL_DISCLOSURE.md) records tools, purposes, context, verification, and responsibility. The [prompt records](docs/prompts/) preserve available literature-research prompts; their historical scope does not override the current project plan.
 
 ## License
 

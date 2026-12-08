@@ -1,0 +1,12 @@
+[
+  {
+    "field": "ISSUE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "large_string",
+    "nullable": true
+  }
+]

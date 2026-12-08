@@ -1,0 +1,22 @@
+[
+  {
+    "field": "FILE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "KIND",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "BYTES",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "SHA256",
+    "arrow_type": "large_string",
+    "nullable": true
+  }
+]

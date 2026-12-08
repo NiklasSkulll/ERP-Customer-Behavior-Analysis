@@ -1,0 +1,17 @@
+[
+  {
+    "field": "OUTPUT",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "INTERPRETATION",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "REVIEWED",
+    "arrow_type": "bool",
+    "nullable": true
+  }
+]

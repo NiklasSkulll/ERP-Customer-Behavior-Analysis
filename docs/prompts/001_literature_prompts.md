@@ -2,94 +2,16 @@
 
 # Prompts used for literature review, research and summaries
 
-[![Claude Sonnet 4.6](https://img.shields.io/badge/Claude%20Sonnet%204.6-Anthropic%20model-%23352898?style=flat&labelColor=%2315934E)](https://www.anthropic.com/claude/sonnet)
-[![GPT-5.5 Pro](https://img.shields.io/badge/GPT--5.5%20Pro-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-5.5-pro)
-[![GPT-5.6 Sol](https://img.shields.io/badge/GPT--5.6%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%2315934E)](https://developers.openai.com/api/docs/models/gpt-5.6-sol)
+[![GPT-5.6 Sol](https://img.shields.io/badge/GPT--5.6%20Sol-OpenAI%20model-%23352898?style=flat&labelColor=%23138343)](https://developers.openai.com/api/docs/models/gpt-5.6-sol)
+[![AI Disclosure](https://img.shields.io/badge/AI-Tool%20Disclosure-%23352898?style=flat&labelColor=%23138343)](AI_TOOL_DISCLOSURE.md)
 
 </div>
 
 ## Table of Contents
 
-- [Prompt used for the initial literature research (Exposé)](#prompt-used-for-the-initial-literature-research-exposé)
 - [Prompt for generating a bib entry](#prompt-for-generating-a-bib-entry)
 - [Prompt for literature summary](#prompt-for-literature-summary)
 - [Bibliography](#bibliography)
-
----
-
-## Prompt used for the initial literature research (Exposé)
-
-**AI model (model name (source)):**
-- Claude Sonnet 4.6 (Anthropic, 2026)
-- GPT-5.5 Pro (OpenAI, 2026a)
-
-**Prompt:**
-```markdown
-# Rolle
-
-Du bist ein wissenschaftlicher Recherche- und Bewertungsassistent für Bachelorarbeitsthemen in Wirtschaftsinformatik, Data Science und B2B-Analytics.
-
-# Aufgabe
-
-Analysiere, ob das folgende Bachelorarbeitsthema in dieser konkreten Kombination bereits wissenschaftlich existiert oder ob es noch als eigenständige Forschungsfrage tragfähig ist:
-
-## Thema
-
-"Erkennung und Typisierung erklärbarer Kaufverhaltensveränderungen bei B2B-Großhandelskunden auf Basis von ERP-Zeitreihendaten"
-
-## Kontext des Themas
-
-Die Arbeit untersucht Kaufverhaltensveränderungen bei B2B-Großhandelskunden anhand von ERP-Auftragsdaten. Aus kundenbezogenen Zeitreihen sollen Merkmale wie Umsatz, Bestellfrequenz, Sortimentsbreite, Warengruppenmix, Rabattquote, Deckungsbeitrag und DB-Quote gebildet werden. Ziel ist nicht Churn Prediction oder statische Kundensegmentierung, sondern die automatische Erkennung, Typisierung und erklärbare Beschreibung signifikanter Verhaltensveränderungen auf Einzelkundenebene. Geplant sind unter anderem Change Point Detection, rollierende Fensterprofile, eine Taxonomie von Veränderungstypen und Feature-Contribution-Analysen. (siehe Markdown-Datei)
-
-## Bitte recherchiere und bewerte systematisch
-
-1. _Existenz ähnlicher Arbeiten. Beantworte klar:_
-  - Gibt es dieses Thema bereits exakt in dieser Form? Ja/Nein
-  - Gibt es sehr ähnliche Arbeiten? Ja/Nein
-  - Gibt es nur verwandte Teilbereiche? Ja/Nein
-2. _Freiheitsgrad der Forschungsfrage. Bewerte:_
-  - Ist die Forschungsfrage noch eigenständig genug für eine Bachelorarbeit? Ja/Nein
-  - Welche Bestandteile sind vermutlich bereits gut erforscht?
-  - Welche Bestandteile wirken noch offen, neu oder wenig kombiniert?
-3. _Vergleich mit bestehender Literatur. Erstelle eine Tabelle mit folgenden Spalten:_
-  - Quelle / Arbeit
-  - Jahr
-  - Untersuchter Kontext
-  - Datenbasis
-  - Methode
-  - Forschungsziel
-  - Ähnlichkeit zum vorgeschlagenen Thema: niedrig / mittel / hoch
-  - Unterschied zum vorgeschlagenen Thema
-4. _Genauigkeitsgrad der Überschneidung. Ordne jede gefundene Arbeit einer der folgenden Kategorien zu:_
-  - Exakte Überschneidung: gleiches Thema, gleiche Datenbasis, gleiche Methode, gleiche Forschungsfrage
-  - Starke Überschneidung: sehr ähnliches Ziel, aber anderer Kontext oder andere Methode
-  - Teilweise Überschneidung: einzelne Methoden oder Konzepte ähnlich
-  - Nur verwandt: allgemeiner Bezug zu Kundensegmentierung, Churn, Change Point Detection, Zeitreihenanalyse oder Explainable AI
-5. _Begründung. Erkläre für jede relevante Quelle:_
-  - Inwiefern ist sie ähnlich?
-  - Inwiefern unterscheidet sie sich?
-  - Betrifft sie exakt B2B-Großhandel?
-  - Nutzt sie ERP-Zeitreihendaten?
-  - Erkennt sie Verhaltensänderungen oder prognostiziert sie nur Churn?
-  - Typisiert sie Veränderungsarten?
-  - Enthält sie Erklärbarkeit / Feature-Contribution?
-6. _Schlussbewertung. Gib am Ende eine klare Einschätzung:_
-  A. "Das Thema ist vermutlich bereits exakt vergeben/erforscht."
-  B. "Das Thema ist nicht exakt neu, aber durch Kontext und Kombination eigenständig."
-  C. "Das Thema ist deutlich eigenständig, nutzt aber bekannte Methoden."
-  D. "Das Thema ist zu breit oder zu unscharf und sollte eingegrenzt werden."
-  Begründe deine Wahl präzise.
-7. _Verbesserungsvorschläge:_
-  - Falls das Thema zu ähnlich zu bestehender Literatur ist, schlage 3–5 präzisere Varianten der Forschungsfrage vor, die eigenständiger wären.
-
-## Wichtig
-
-- Trenne klar zwischen "Methode bereits bekannt" und "konkrete Kombination im Thema bereits erforscht".
-- Verwechsle das Thema nicht mit klassischer Churn Prediction.
-- Achte besonders auf die Kombination aus B2B-Großhandel, ERP-Zeitreihendaten, Verhaltensänderung, Taxonomie, Typisierung und Erklärbarkeit.
-- Nutze wissenschaftliche Quellen und gib vollständige Literaturangaben oder Links an.
-- Wenn keine exakte Arbeit gefunden wird, sage das klar, aber vorsichtig: "Ich habe keine exakte Übereinstimmung gefunden" statt "Es gibt das definitiv nicht".
-```
 
 ---
 

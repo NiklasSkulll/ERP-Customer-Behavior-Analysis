@@ -1,0 +1,32 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "WINDOW_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "FREQUENCY_WINDOWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MONETARY_WINDOWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ZERO_REFERENCE_WINDOWS",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

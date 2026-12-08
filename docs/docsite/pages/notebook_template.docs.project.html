@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>notebook_template</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="page-nav" aria-label="Site navigation">
+        <a class="back-link" href="../index.html" target="_self"><span aria-hidden="true">&larr;</span> Documentation overview</a>
+    </nav>
+    <main>
+        <div align="center">
+<h1 id="notebook-template">Notebook template</h1>
+<p>A shared structure for the six <a href="fuucce_framework.docs.framework.html" target="_self">FUUCCE phase</a> notebooks, supporting consistent documentation, reproducible execution and traceable analytical decisions.</p>
+</div>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#overview" target="_self">Overview</a></li>
+<li><a href="#notebook-structure" target="_self">Notebook structure</a></li>
+<li><a href="#shared-implementation-conventions" target="_self">Shared implementation conventions</a></li>
+<li><a href="#inputs-configuration-and-evidence-boundaries" target="_self">Inputs, configuration and evidence boundaries</a></li>
+<li><a href="#readable-notebook-output-and-figures" target="_self">Readable notebook output and figures</a></li>
+<li><a href="#artifacts-reusable-data-and-snapshots" target="_self">Artifacts, reusable data and snapshots</a></li>
+<li><a href="#validation-interpretation-and-researcher-review" target="_self">Validation, interpretation and researcher review</a></li>
+<li><a href="#completion-and-manual-execution-checklist" target="_self">Completion and manual execution checklist</a></li>
+<li><a href="#configuration-import" target="_self">Configuration import</a></li>
+</ul>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>This document defines the common structure for the project's Jupyter notebooks, with one notebook dedicated to each <a href="fuucce_framework.docs.framework.html" target="_self">FUUCCE phase</a>. Each notebook records its purpose, inputs, configuration, analytical steps, validation results and findings, followed by exports and the handoff to subsequent work.</p>
+<p>The template provides a consistent organisational structure without prescribing identical analyses. Phase-specific tasks, required outputs and completion criteria remain defined by the <a href="fuucce_framework.docs.framework.html" target="_self">FUUCCE framework</a>. The conventions below capture reusable implementation lessons from the completed <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/001_F_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">Phase 1 notebook</a>. They do not prescribe Phase 1's eligibility rules, comparison windows, figure count or findings for later phases. Methodological explanations and interpretations belong in Markdown cells, while executable analysis and checks belong in code cells.</p>
+<hr />
+<h2 id="notebook-structure">Notebook structure</h2>
+<p>Use the following headings as the starting point for each phase notebook. Replace the placeholders with the phase number and name, and expand the sections with appropriate Markdown and code cells. The bullet points describe the expected content and should be replaced with concrete explanations, procedures and findings.</p>
+<p>Keep the main section order consistent and add subsections where needed. If an item does not apply, briefly explain why. Present validation checks and relevant findings alongside the analytical steps where useful. The dedicated sections consolidate their outcomes.</p>
+<p><strong>Notebook structure:</strong></p>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #79C0FF; font-weight: bold"># Phase &lt;No.&gt; - &lt;Phase Name&gt;</span>
+
+<span style="color: #79C0FF">## 1 Purpose and context</span>
+
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Purpose of the phase.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Relevant research questions.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Expected results.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Reference to the framework and applicable backlog tasks.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>State that the source notebook applies the thesis procedure to example data in the documented ERP schema; findings refer to the dataset loaded for that run.
+
+<span style="color: #79C0FF">## 2 Inputs and prerequisites</span>
+
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Required data.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Results from previous phases.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Data version, observation period and preparation status.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Required Parquet inputs, expected schemas/keys and external preparation commands.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Role as evidence for development or evaluation, including the existing reservation.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Known prerequisites, supplied confirmations and unresolved restrictions.
+
+<span style="color: #79C0FF">## 3 Configuration</span>
+
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Data profile.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Paths.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Relevant parameters.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>If applicable, random seed.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Explicit analytical policies, evidence settings and researcher review summaries.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>A separate researcher confirmation flag, initially False for a new assessment.
+
+<span style="color: #79C0FF">## 4 Execution</span>
+
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Phase-specific analysis steps with brief methodological justifications.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Register full output tables and figures independently of their inline display.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Distinguish blocked or unavailable results from valid zero/no-change outcomes.
+
+<span style="color: #79C0FF">## 5 Validation of results</span>
+
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Data and plausibility checks.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Computational and methodological consistency.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Failed or unperformed checks, consequences and next actions.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Invented-fixture checks separate from reconciliation of the current data.
+
+<span style="color: #79C0FF">## 6 Findings and decisions</span>
+
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Key results.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Interpretation.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Decisions made.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Limitations and consequential open issues with specific next actions.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Generate numerical summaries from the current tables; explain decisions in Markdown.
+
+<span style="color: #79C0FF">## 7 Exports and report</span>
+
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Complete tables, figures, supporting artifacts and their intended reuse.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Link to the exported report, without rendering the full report again.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Run record, integrity inventory and a concise export confirmation.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Repository-relative filesystem paths and explicit snapshot instructions.
+
+<span style="color: #79C0FF">## 8 Completion and handoff</span>
+
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>A visible checklist derived from this phase's framework criteria.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Overall completion status supported by execution evidence and researcher review.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Open issues.
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Specific inputs required for the next phase.
+</code></pre></div>
+
+<h2 id="shared-implementation-conventions">Shared implementation conventions</h2>
+<h3 id="inputs-configuration-and-evidence-boundaries">Inputs, configuration and evidence boundaries</h3>
+<ul>
+<li>Keep the eight-section order. Write explanatory Markdown around executable steps; keep reusable helpers separate from cells that load data, analyse it or publish files. Helper definitions must not read datasets or create directories.</li>
+<li>Use example data in public source notebooks and state that scope in Section 1. Keep preparation details in the <a href="data_description.docs.project.html" target="_self">data description</a>. A user-managed private copy deliberately selects the separate configuration and kernel; avoid automatic profile switching.</li>
+<li>Load reusable inputs from Parquet. Section 2 must identify required files, row meanings, keys, relevant types and preceding phase outputs. Explain any external conversion command before the first load. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/csv_to_parquet.py" target="_blank" rel="noopener noreferrer">CSV converter</a> requires a stage; use <code>--update</code> when refreshing existing Parquet. Conversion success does not replace schema and value checks.</li>
+<li>Preserve identifiers/codes as strings, leading zeros, date meaning and monetary precision. Parse documented source formats explicitly; a cast cannot restore precision already lost during conversion. Keep nullable counts and measurements explicitly typed even in empty/all-null exports.</li>
+<li>Put consequential parameters, policies and evidence declarations in Section 3. Distinguish confirmed facts, assumptions and unresolved questions. Use declared observation bounds and coverage; do not infer them from purchase extrema or replace unavailable quantities with zero.</li>
+<li>Later phases load and validate the existing evidence reservation before behavioural exploration or tuning. Do not create a fresh partition or search for a favourable seed. Keep all currencies of a customer together, respect prior exposure and record justified boundary changes explicitly. Development and tuning use development evidence; reserved evidence is used for final evaluation only after the method is fixed. A general export switch must not disable required evidence protection.</li>
+</ul>
+<h3 id="readable-notebook-output-and-figures">Readable notebook output and figures</h3>
+<p>Keep the notebook useful for reading and review while exporting complete supporting evidence:</p>
+<table>
+<thead>
+<tr>
+<th>Keep visible in the notebook</th>
+<th>Keep complete in exports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key counts, concise summaries and clearly labelled table previews</td>
+<td>Full detail tables, field inventories and source/version references</td>
+</tr>
+<tr>
+<td>Purposeful phase-specific figures</td>
+<td>Saved figures with explanatory titles/captions</td>
+</tr>
+<tr>
+<td>Findings, decisions, restrictions and consequential warnings</td>
+<td>Supporting evidence tables and detailed validation results</td>
+</tr>
+<tr>
+<td>Validation summary, completion checklist and review status</td>
+<td>Full phase report, run record and integrity manifest</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Use bounded previews for long detail tables; eight rows is the project's current default. Label the number shown and the full row count. Never truncate the in-memory table used for calculations or exports to obtain a short display. Previews do not replace inspection of full evidence where interpretation requires it.</li>
+<li>Show the full report only as an exported Markdown file linked from Sections 7 and 8. Avoid repeating its contents, long technical inventories or the same review narrative several times inline. Keep blockers and the full completion checklist visible regardless of preview limits.</li>
+<li>Choose figures to answer the phase's questions rather than copying Phase 1's four figures. Label the population/evidence role, period, units, currency and relevant denominators. Distinguish recorded inventory, analytical eligibility and complete/assessable measures.</li>
+<li>Set time-series axes to the declared observation bounds, including single-point and empty-complete-series panels. Use visible point markers for isolated observations. Explain absent complete series and distinguish no eligible records from no recorded records; gaps or missing values must not silently look like zero activity or no change.</li>
+<li>Display each figure once and close explicitly displayed figures to prevent automatic duplicate rendering. Retain the figure object until its export is complete. Restrict monetary float conversion to visualisation, preserving exact values for calculations and verification.</li>
+<li>Use ordinary hyphens in prose separators, titles and output messages. En-dashes may be used for numeric ranges; do not use em-dashes.</li>
+</ul>
+<h3 id="artifacts-reusable-data-and-snapshots">Artifacts, reusable data and snapshots</h3>
+<p>Use the following structure for each phase's analysis exports, with the phase number substituted deliberately:</p>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>CONFIG.output_dir / phase&lt;N&gt;/
+├── current/
+│   ├── tables/
+│   ├── figures/
+│   ├── artifacts/
+│   ├── phase&lt;N&gt;_report.md
+│   └── run_record.json
+└── archive/
+</code></pre></div>
+
+<ul>
+<li><code>tables/</code> contains full analysis/result tables with CSV, Parquet and schema sidecars where applicable. These are not automatically the canonical inputs to the next phase. Section 7 must identify which outputs are descriptive evidence and which are approved for downstream reuse.</li>
+<li>Reusable interim/processed datasets belong under <code>CONFIG.data_dir</code> in the stage specified by the <a href="data_description.docs.project.html" target="_self">data description</a>. Preserve original inputs and avoid writing definitive datasets belonging to a later phase. State the expected path/schema in the handoff.</li>
+<li><code>figures/</code> contains the phase's saved graphics. <code>artifacts/</code> contains supporting files and an integrity manifest with relative file names, byte counts and hashes. Include payload tables, schema sidecars, figures, report and run record; exclude the manifest's own files to avoid self-referential hashes.</li>
+<li>Generate the report and displayed numerical findings from the same current tables. The report links evidence, decisions, validation, restrictions and completion. The run record identifies the run/time, input hashes, relevant specification/code versions, software, parameters, evidence reference and review/completion states. State what any source fingerprint covers.</li>
+<li>Keep absolute paths internal for file access. Displayed and serialized paths in messages, errors, reports and run records are relative to the repository root, without a workstation prefix. All local Markdown link and image destinations also use repository-root-based paths, for example <code>outputs/exports/phase&lt;N&gt;/current/phase&lt;N&gt;_report.md</code>, including links inside notebooks and exported reports. Avoid <code>../</code>, <code>tables/</code> or <code>figures/</code> as document-relative destinations. Encode link paths when needed; the documentation converter resolves the repository convention for generated HTML.</li>
+<li>Stage and verify the whole new <code>current/</code> before replacing the old directory, with rollback if publication fails. Replacing the complete directory removes obsolete files and avoids mixing runs. A successfully generated report for a blocked assessment may be published only with its incomplete status and blockers explicit; failed writes must retain the preceding current.</li>
+<li>Routine runs replace <code>current/</code>; timestamps belong in the run record rather than a new directory per run. <code>archive/</code> is one deliberately preserved snapshot, never an automatic fallback. Existing archives require explicit overwrite, and snapshots must be hash-verified. A report copied to archive must reference its archived tables/figures through root-based links, with its manifest hashes updated. Analysis payloads and evidence assignments remain unchanged; report/manifest bytes may differ from current. Local overwrite does not prune Git/LFS history.</li>
+<li>Persistent evidence assignments are reused and validated, rather than overwritten on each run. Keep their required files and reuse rules explicit. Do not recreate a reservation merely because the analysis outputs are being refreshed.</li>
+<li>The current <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/archive_snapshot.py" target="_blank" rel="noopener noreferrer">snapshot helper</a> supports only <code>phase1-outputs</code> and <code>phase1-evidence</code>. If later phases need manual snapshot targets, extend its explicit target mapping and invented-fixture tests before documenting new commands. Do not assume a generic phase target already exists.</li>
+</ul>
+<h3 id="validation-interpretation-and-researcher-review">Validation, interpretation and researcher review</h3>
+<ul>
+<li>Separate deterministic software checks using invented fixtures from checks against the current data. Cover meaningful edge cases: empty/all-null inputs, unknown coverage, no eligible records, sparse histories, isolated valid points and export failures. Validate exported schemas, leading zeros, dates, precision, nulls and CSV/Parquet equality after reloading.</li>
+<li>Enforce applicable keys, join cardinalities, population boundaries and reconciliation of counts/totals. Keep currencies separate for money and recompute aggregate averages from totals/counts. Record unperformed checks and withheld results explicitly, without presenting them as passing validations.</li>
+<li>Use concise validation summaries inline and complete details in exports. A passing software test does not establish empirical suitability, methodological validity or phase completion. Automated execution uses invented fixtures; repository analysis runs remain user-managed.</li>
+<li>Section 6 must contain substantive findings and justified decisions before sign-off. For each consequential decision, record evidence, rationale, adopted/provisional/unresolved status, expected effects and the next action. Dynamic numerical summaries avoid stale copied counts, but do not replace researcher interpretation.</li>
+<li>For a new phase assessment, prepare phase-specific review summaries and set <code>RESEARCHER_REVIEW_CONFIRMED = False</code>. Set it True only after review. Do not reset an existing confirmation merely for a rerun; material changes to inputs, methods or conclusions require renewed review and a recorded reason.</li>
+<li>Build the completion checklist from that phase's framework criteria, linking each row to evidence and any restriction. Completion requires supported criteria and researcher confirmation. A flag cannot override failed prerequisites. Distinguish an acceptable documented limitation from a blocker to the current phase and from a prerequisite for the next phase.</li>
+<li>Tests must configure review states themselves rather than assert that the source notebook remains unreviewed. Check both the unreviewed and confirmed outcomes using invented inputs; never change the researcher's actual source setting to satisfy a test.</li>
+</ul>
+<h2 id="completion-and-manual-execution-checklist">Completion and manual execution checklist</h2>
+<p>Before handing a new or revised phase notebook to the researcher:</p>
+<ul>
+<li>Confirm the authoritative source notebook, eight sections and required phase outputs. Edit only <code>src/notebooks/</code>; user-generated Python mirrors remain read-only. Reuse verified helper behaviour without copying phase-specific decisions indiscriminately.</li>
+<li>Validate notebook schema and code syntax without running analysis inputs. Run relevant invented-fixture checks and verify edge-case figures, round trips, replacement/rollback and evidence reuse where changed. Report what these checks establish and what still needs manual execution.</li>
+<li>Check paths, dash style, captions, missing-versus-zero semantics and report links. If source changes invalidate saved outputs, clear them and state that existing exports still describe the preceding run. Never label stale outputs as results of the new source.</li>
+</ul>
+<p>The researcher then follows this sequence:</p>
+<ol>
+<li>Reload the source from disk, reconciling any unsaved editor changes rather than overwriting newer edits. Prepare the required Parquet inputs with the documented commands.</li>
+<li>Restart the kernel and Run All from the first cell to avoid stale state. Verify execution order and inspect Sections 5 and 6, full evidence where needed, and the handoff/checklist in Section 8.</li>
+<li>For an unreviewed assessment, correct the summaries if needed, set <code>RESEARCHER_REVIEW_CONFIRMED = True</code>, then restart and Run All again. Merely editing the variable does not update the report or checklist.</li>
+<li>Check every completion criterion and the overall status, inspect warnings/open issues, and confirm complete exports. Only then deliberately refresh any supported archive snapshots.</li>
+<li>Update the backlog from the verified run. Keep unresolved next-phase prerequisites explicit and distinguish optional refinements from mandatory completion tasks.</li>
+</ol>
+<p>A documentation-only change to this shared template does not by itself require rerunning a completed phase. Existing run records continue to identify the specification version actually used.</p>
+<h2 id="configuration-import">Configuration import</h2>
+<p>Place the following code in the configuration section before loading data or writing outputs. It locates the project's source directory and makes the configuration package importable when the kernel's working directory is the repository root or one of its subdirectories.</p>
+<p>Use the example configuration in public source notebooks. In a user-managed private production copy, change the configuration import to <code>from config.production import CONFIG</code> and the config check to <code>folder / "src" / "config" / "production.py"</code>. Use <code>CONFIG.data_dir</code> and <code>CONFIG.output_dir</code> consistently for subsequent file operations.</p>
+<p><strong>Import of the configuration:</strong></p>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># CONFIG roots derive from the repository location, not the kernel's working directory.</span>
+<span style="color: #FF7B72">from</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">pathlib</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">import</span> <span style="color: #E6EDF3">Path</span>
+<span style="color: #FF7B72">import</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">sys</span>
+
+<span style="color: #8B949E; font-style: italic"># Find src starting from the working directory and its ancestor directories.</span>
+<span style="color: #E6EDF3">cwd</span> <span style="color: #FF7B72; font-weight: bold">=</span> <span style="color: #E6EDF3">Path</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">cwd()</span>
+
+<span style="color: #8B949E; font-style: italic"># In a user-managed private copy, select "production.py" instead of "example.py".</span>
+<span style="color: #FF7B72">for</span> <span style="color: #E6EDF3">folder</span> <span style="color: #FF7B72; font-weight: bold">in</span> <span style="color: #E6EDF3">(cwd,</span> <span style="color: #FF7B72; font-weight: bold">*</span><span style="color: #E6EDF3">cwd</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">parents):</span>
+    <span style="color: #FF7B72">if</span> <span style="color: #E6EDF3">(folder</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"src"</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"config"</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"example.py"</span><span style="color: #E6EDF3">)</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">is_file():</span>
+        <span style="color: #E6EDF3">src_path</span> <span style="color: #FF7B72; font-weight: bold">=</span> <span style="color: #E6EDF3">folder</span> <span style="color: #FF7B72; font-weight: bold">/</span> <span style="color: #A5D6FF">"src"</span>
+        <span style="color: #FF7B72">break</span>
+<span style="color: #FF7B72">else</span><span style="color: #E6EDF3">:</span>
+    <span style="color: #FF7B72">raise</span> <span style="color: #F0883E; font-weight: bold">FileNotFoundError</span><span style="color: #E6EDF3">(</span><span style="color: #A5D6FF">"src/config/example.py was not found from the working directory or its parents."</span><span style="color: #E6EDF3">)</span>
+
+<span style="color: #FF7B72">if</span> <span style="color: #E6EDF3">str(src_path)</span> <span style="color: #FF7B72; font-weight: bold">not</span> <span style="color: #FF7B72; font-weight: bold">in</span> <span style="color: #E6EDF3">sys</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">path:</span>
+    <span style="color: #E6EDF3">sys</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">path</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">insert(</span><span style="color: #A5D6FF">0</span><span style="color: #E6EDF3">,</span> <span style="color: #E6EDF3">str(src_path))</span>
+
+<span style="color: #8B949E; font-style: italic"># Load configuration. In a user-managed private copy, select config.production instead of config.example.</span>
+<span style="color: #FF7B72">from</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">config.example</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">import</span> <span style="color: #E6EDF3">CONFIG</span>
+
+<span style="color: #8B949E; font-style: italic"># Use this root for portable display/record paths; retain CONFIG paths for file access.</span>
+<span style="color: #E6EDF3">repository_root</span> <span style="color: #FF7B72; font-weight: bold">=</span> <span style="color: #E6EDF3">CONFIG</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">data_dir</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">parent</span><span style="color: #FF7B72; font-weight: bold">.</span><span style="color: #E6EDF3">parent</span>
+</code></pre></div>
+    </main>
+</body>
+</html>

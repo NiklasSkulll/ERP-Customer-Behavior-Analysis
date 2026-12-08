@@ -1,0 +1,97 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "INDUSTRY",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "INDUSTRY_TEXT",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "COVERAGE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "RECORDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBLE_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "EXCLUDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNRESOLVED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_AMOUNT_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "OBSERVED_ELIGIBLE_TOTAL",
+    "arrow_type": "decimal128(9, 2)",
+    "nullable": true
+  },
+  {
+    "field": "OBSERVED_ELIGIBLE_AVERAGE",
+    "arrow_type": "decimal256(50, 45)",
+    "nullable": true
+  },
+  {
+    "field": "OBSERVED_RECORDED_TOTALNETAMOUNT",
+    "arrow_type": "decimal128(9, 2)",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_RECORDED_AMOUNT_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "TOTALORDERNETVALUE",
+    "arrow_type": "decimal128(9, 2)",
+    "nullable": true
+  },
+  {
+    "field": "AVGORDERNETVALUE",
+    "arrow_type": "decimal256(50, 45)",
+    "nullable": true
+  },
+  {
+    "field": "LARGEST_ABSOLUTE_AMOUNT_SHARE",
+    "arrow_type": "decimal256(52, 51)",
+    "nullable": true
+  }
+]

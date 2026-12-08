@@ -8,90 +8,136 @@ This backlog turns the six-phase FUUCCE workflow into ordered, trackable tasks f
 
 ---
 
-Use the [project plan](docs/project/bachelor_thesis_project_plan.md) as the source of truth, the [FUUCCE framework](docs/framework/fuucce_framework.md) as the detailed workflow, and the [data description](docs/project/data_description.md) for source fields and relationships.
+Use the [project plan](docs/project/bachelor_thesis_project_plan.md) as the source of truth for scope, objectives and evaluation, the [FUUCCE framework](docs/framework/fuucce_framework.md) for phase procedures, outputs and completion criteria, the [data description](docs/project/data_description.md) for raw and target schemas, and the [notebook template](docs/project/notebook_template.md) for the shared notebook structure.
 
 Work through the core tasks in order. Task IDs support progress references; check an item only when its output and verification are available. Development may return to earlier phases, but affected decisions and outputs must then be revised and regenerated. Optional refinements are not phase-completion requirements and must not delay the complete core workflow and its evaluation.
 
 Agents implement and verify with fully synthetic fixtures and public source notebooks. Production-dependent inspection, execution and real-case review are user-managed work in the private environment. Do not record production data, derived findings or private case identifiers in this public backlog. Use `CONFIG.data_dir` and `CONFIG.output_dir`, preserve original extracts, and follow the framework's CSV-to-Parquet workflow for reusable tables.
 
+### Shared requirements for every phase
+
+The [shared notebook template](docs/project/notebook_template.md#shared-implementation-conventions) also defines implementation conventions for Parquet prerequisites, evidence reuse, compact inline output, relative paths, staged current/archive publication, schema/null preservation, researcher review and manual completion. Apply its [execution checklist](docs/project/notebook_template.md#completion-and-manual-execution-checklist) when implementing later phases; do not copy Phase 1-specific policies or assume unsupported archive targets exist.
+
+The investigation covers 24 months of sales-order header information. The core measures are `ORDERCOUNT`, `TOTALORDERNETVALUE` and `AVGORDERNETVALUE`; industry provides context. Product, assortment, quantity, price-condition and discount analyses are outside scope, including the optional tasks below. The raw item identifier supports structural checks only. Monetary comparisons keep EUR and GBP separate, and recorded net order values are not automatically realised revenue.
+
+Maintain one reproducible source notebook per phase in `src/notebooks/`, using the example configuration and the template's configuration-import setup. Keep these eight main sections in order, adding phase-specific subsections and explaining any non-applicable items:
+
+1. **Purpose and context:** Phase purpose, relevant research questions, expected results and framework reference.
+2. **Inputs and prerequisites:** Required data, preceding outputs, versions, observation period, preparation status and development/evaluation evidence role.
+3. **Configuration:** Explicit `from config.example import CONFIG`, configured paths, relevant parameters and random seeds where applicable.
+4. **Execution:** Reproducible phase procedures with brief methodological justifications in Markdown cells.
+5. **Validation of results:** Data, plausibility, computational and methodological checks, including failed checks and their resolution or consequences.
+6. **Findings and decisions:** Results, interpretation, adopted rules and rationale, limitations and unresolved questions.
+7. **Exports and report:** Saved artifacts, the phase report and information about the execution run, including versions.
+8. **Completion and handoff:** Evidence for the phase's completion criteria, open issues and specific inputs required for the next phase; Phase 6 records the final research-question assessment and remaining limitations.
+
+Apply these requirements within each phase's deliverable and completion tasks. Code cells contain execution and checks; Markdown cells explain methods and interpretation. Source-notebook implementation checks alone do not establish empirical completion. Public source notebooks use example data; automated checks use invented fixtures.
+
+Load reusable tables from Parquet. Export new or updated datasets as UTF-8, semicolon-separated CSV with string identifiers, `YYYY-MM-DD` dates, decimal-point monetary values and empty missing fields, then convert the appropriate stage with `--folder {raw,interim,processed}` and `--update` when refreshing. Retain CSV and Parquet, verify schema/values/missingness after reloading, and use Parquet in later phases. User-run production conversion additionally uses `--prd`. Save figures, tables and reports through the configured output path.
+
 ---
 
 ## Phase 1 - Familiarise yourself with the data and assess its suitability
 
+**Status: completed and reviewed (2026-12-08).** Verified run `20261208T213309Z-5ad1c04b` after the final presentation corrections. The researcher confirmed the assessment (`RESEARCHER_REVIEW_CONFIRMED = True`); all seven completion criteria and both validation summaries pass, all 13 code cells ran without error, and no technical blockers are recorded. The declared interval is 2024-10-01 inclusive to 2026-10-01 exclusive, with all 24 months covered by the user's confirmation. Corrected figures use the observation bounds and explain zero-eligible cases. Current/archive outputs are byte-identical across 93 files; evidence snapshots are byte-identical across four files. All artifact payload sizes and checksums were verified. The regular setup test suite passed all 72 tests after the tests were made independent of the source notebook's review flag. See the latest [session handoff](HANDOVER.md) for continuation and verification context.
+
+**Phase 2 handoff:** Preserve the existing customer-level evidence reservation, preparation recommendations and separate currency histories. Before primary profiles, resolve or explicitly justify the treatment of partially rejected `B` orders and missing rejection status through **P2.01/P2.03/P2.05**. The reviewed development interval contains nine `B` orders and one order without rejection status; these currently restrict ten monthly rows across eight customers. Phase 1 completion records a reviewed suitability assessment, not resolution of those Phase 2 prerequisites.
+
+### Completed implementation and verification
+
+- [x] **P1.T1 - Converter/notebook input compatibility:** Raw conversion preserves identifiers/codes and exact monetary/date text. Invented-fixture checks cover conversion through notebook preparation, leading zeros, literal codes, missingness and high-precision amounts. Exact-row duplicates are reported explicitly and conflicting reference keys fail. The user refreshed raw Parquet and completed the notebook successfully; original CSVs remain preserved.
+- [x] **P1.T2 - Assessment presentation:** Verified the final executed figures and tables: exact observation bounds, point markers, unavailable-series labels, recorded/excluded/unresolved annotations and nullable integer gap lengths. Three regression tests cover invented edge cases and CSV/Parquet null/schema preservation. No em-dashes in notebook source; final current/archive figures are refreshed.
+- [x] **P1.T3 - Current outputs and manual snapshots:** Implemented `phase1/current/{tables,figures,artifacts}`, report/run record, whole-folder replacement with rollback, manifest inventory and persistent `phase1_evidence/current/`. The manual archive script requires a target and explicit overwrite for an existing archive. Final output and evidence snapshots match current exactly; integrity checks passed.
+- [x] **P1.T4 - Focused assessment figures:** Four figures are implemented and exported, including customer activity/concentration and monthly eligibility detail. Counts combine currencies only with each order counted once; money remains separate. All four figures were reviewed, including the final corrected time-series panels.
+- [x] **P1.T5 - Findings and agreed decisions:** Section 6 contains explained recommendations and dynamically generated findings. All six review summaries are populated and the researcher sign-off is True. Sparse customers remain included; supplied extraction information, measure restrictions and Phase 2 actions are recorded without guessed metadata.
+
+- [x] **P1.T6 - Confirmed analysis-interval coverage:** All 24 months from October 2024 through September 2026 are covered based on explicit user confirmation. The final run carries that declaration into its assessment and handoff, keeping unresolved eligibility and missing-value restrictions separate. Covered/unknown fixture workflows pass.
+- [x] **P1.T7 - Consistent example-data terminology:** Aligned documentation, source notebook, utility help and Serena guidance; canonical preparation details are in the data description. Authored/generated text audits and relevant isolated checks passed.
+- [x] **P1.T8 - Notebook purpose and review instructions:** The first Markdown cell explains example data, the ERP schema and run-specific findings. Section 6 documents review, confirmation, full rerun and completion-checklist inspection. The final run records the user's review and completed criteria.
+- [x] **P1.T9 - Compact notebook output:** Reports appear as links; detail previews show up to eight rows with total counts. Full exports retain technical inventories/validation detail. Figures, findings, decisions, open issues and completion remain visible. Explicitly displayed figures are closed to avoid duplicate rendering.
+- [x] **P1.T10 - Portable path output:** Notebook messages, reports and run records use repository-relative paths with functional report links. The final user-run exports and snapshots retain this format. Path/workflow tests validate metadata, display, links and artifact checksums.
+- [x] **P1.T11 - Independent review-state test fixtures:** Snapshot workflow tests explicitly configure the unreviewed fixture state and subsequently test confirmation. The coverage test no longer assumes a particular source review flag. All 72 tests pass through ordinary unittest discovery without an external notebook-copy workaround.
+- [x] **P1.T12 - Repository-root Markdown links:** Corrected notebook/report destinations, HTML image resolution and archive report rebasing with reconciled integrity manifests. Template/README describe the consistent convention and intentional metadata differences between current/archive. Existing user outputs remain pending manual rerun, output snapshot overwrite and HTML conversion; evidence content is unchanged.
+
+
+**Final findings:** 10,000 consistently represented orders and 410 ordering customers; no conflicting headers, parse issues or unmatched customer-master assignments. The evidence manifest reserves 83 customers for evaluation and 327 for development. Within the declared interval, 312 development customers have 7,021 recorded orders: 6,936 eligible, 75 excluded and ten unresolved. Of 7,488 monthly profile rows, 7,478 have complete order counts and net totals. Undefined averages mainly reflect zero eligible orders, with unresolved rows kept distinct. Sparse customers, missing optional context and the isolated GBP history remain explicitly represented with their limitations. These are preparation/suitability findings, not detected changes or established taxonomy types.
+
 ### Inspect the datasets and verify their meaning
 
-- [ ] **P1.01** Review the plan, framework and existing data description; confirm the research questions, core measures, 24-month scope and information still needed from the extraction process.
-- [ ] **P1.02** Create a reproducible source notebook in `src/notebooks/` with the explicit example configuration and synthetic fixtures; establish Parquet loading and configured artifact paths without changing original extracts.
-- [ ] **P1.03** Record the available tables, extraction dates, filters, coverage, row/column counts and the entity represented by each row; distinguish documented facts, observed properties, assumptions and unresolved questions.
-- [ ] **P1.04** Verify required fields, data types, identifiers, leading-zero semantics, duplicate candidate keys and missing-value placeholders against the data description.
-- [ ] **P1.05** Verify table relationships and the distinction between order-level and item-level fields, including how `TOTALNETAMOUNT` can be counted once per order after joins.
-- [ ] **P1.06** Assess dates and extraction gaps, order types, processing/rejection statuses, currencies, quantity units and product-group coverage; record unusual values as investigation flags rather than automatically excluding them.
+- [x] **P1.01** Review the current plan, framework, data description and notebook template; confirm the main question, SQ1–SQ4, three core measures, header-based 24-month scope and required extraction information.
+- [x] **P1.02** Establish the Phase 1 source notebook with the template's eight sections, explicit example configuration, fully synthetic fixtures, reproducible Parquet loading and configured artifact paths without changing original extracts.
+- [x] **P1.03** Inventory the order header/item extract, customer master, order-reason mapping and industry mapping. Record available extraction information, source formats, filters, coverage, row/column counts and row meaning; distinguish documented facts, observed properties, assumptions and unresolved questions.
+- [x] **P1.04** Check required fields, observed types, string identifiers and leading zeros, missing-value representations, distinct orders/items/customers and duplicate `SALESORDER`/`SALESORDERITEM` combinations.
+- [x] **P1.05** Check repeated header consistency within each `SALESORDER`, once-per-order retention of `TOTALNETAMOUNT`, customer/lookup key uniqueness, expected join cardinalities and unmatched or conflicting assignments. Do not conceal conflicts by selecting an arbitrary item row or treat missing descriptions/industries as invalid orders.
+- [x] **P1.06** Assess order dates, extraction gaps, incomplete calendar months, document types, processing/rejection statuses, order reasons, currency distributions and net-amount availability. Record unusual codes and large, zero or negative amounts as investigation flags, not automatic exclusions.
 
 ### Reserve evaluation evidence before behavioural exploration
 
-- [ ] **P1.07** Define and document development and final-evaluation boundaries before examining individual behavioural patterns. Start with customer-level separation; justify any temporal alternative and address overlapping observations/windows.
-- [ ] **P1.08** Record the evidence assigned to each role, prior exposure and independence limitations. Restrict behavioural exploration and feature, threshold and type decisions to development evidence.
+- [x] **P1.07** Reserve final-evaluation evidence before behavioural exploration or selection of windows, thresholds or types. Start with customer-level separation, keeping all currencies of one customer together; justify any temporal alternative and address shared observations and overlapping windows.
+- [x] **P1.08** Record evidence roles, prior exposure, independence limitations and how boundaries will be enforced. General structural checks may cover the extracts; behavioural exploration and empirical rule/parameter choices use development evidence only.
 
-### Assess histories and explore candidate measures
+### Assess coverage, core measures and comparison support
 
-- [ ] **P1.09** Examine development customers' distinct order counts, active periods, first/last observed orders, ordering intervals, inactivity periods, incomplete periods and uncertain extraction coverage within the 24-month window.
-- [ ] **P1.10** Propose analytical suitability criteria from comparison support. Treat two to four annual orders only as exploratory orientation; do not impose separate annual minimums or infer acquisition/coverage from first and last orders.
-- [ ] **P1.11** Assess feasibility and interpretation of `ORDERCOUNT`, `TOTALORDERVALUE`, `AVGORDERVALUE`, `DISTINCTPRODUCTCOUNT` and `DISTINCTPRODUCTGROUPCOUNT`; identify missingness and dependencies between measures.
-- [ ] **P1.12** Build reusable provisional customer-period views using documented eligibility principles; assess monthly aggregation as an initial option rather than a fixed requirement, and record unresolved status-code treatments.
-- [ ] **P1.13** Produce focused tables and graphics addressing comparison support, temporal resolution, measure validity, individual large orders and sensitivity to consequential preparation choices; include ordinary and difficult development histories.
+- [x] **P1.09** Establish exact 24-month boundaries and coverage from extraction information and `SALESORDERDATE`. Explore development evidence from monthly overall summaries to industry summaries, customer histories and selected orders, separating the recorded-order inventory from provisionally eligible summaries and showing excluded/unresolved orders and missing amounts. Keep EUR/GBP monetary summaries separate and include unknown-industry customers.
+- [x] **P1.10** Assess frequent and sparse customer histories, active periods, first/last observed orders, gaps and support for reference/subsequent comparisons. Do not infer acquisition or coverage from first/last purchases or require activity every month/year, recent/later purchases, complete industry information or an aggregate industry change.
+- [x] **P1.11** Assess calculability and interpretation of `ORDERCOUNT`, `TOTALORDERNETVALUE` and `AVGORDERNETVALUE`. Check distinct-order counting, repeated header amounts, currencies and missing amounts; establish where counts remain available but monetary totals/averages do not. Record their mathematical dependence.
+- [x] **P1.12** Build provisional monthly customer-currency views where useful, keyed by `CUSTOMER_ID`, `PERIODSTART` and `TRANSACTIONCURRENCY`, with month-start dates. Monthly storage is fixed; assess support for comparison windows spanning one or more months. Keep provisional eligibility, zero eligible activity, uncertain coverage and unresolved statuses distinct.
+- [x] **P1.13** Use focused tables/graphics to examine support, measure validity, selection effects, incomplete periods, missing monetary information and large-order dominance. Include ordinary and difficult development histories; aggregate movements are context, not a prerequisite for customer inspection or proof of individual change.
 
 ### Consolidate outputs and complete the phase
 
-- [ ] **P1.14** Document proposed order/item selection, missing/duplicate-record treatment, candidate measures, temporal representation and customer suitability. Record evidence, rationale and status for each consequential decision.
-- [ ] **P1.15** Identify blockers to a trustworthy core analysis and give each a concrete next action; defer unresolved optional requirements explicitly. Keep exploratory patterns distinct from automatic detections and established types.
-- [ ] **P1.16** Consolidate the required notebook sections: data assessment, customer-history assessment, focused exploratory findings, preparation decisions/open issues, and the evidence-use record. Save supporting public synthetic artifacts through the example configuration.
-- [ ] **P1.17** Verify that the notebook can be reproduced from its declared inputs and that joins, conversions and provisional selection rules are traceable; keep reusable preparation code ready for Phase 2.
-- [ ] **P1.18 — Completion check:** Confirm that core data meaning/relationships, quality/coverage limits, measure feasibility, proposed temporal/suitability rules and evaluation boundaries are documented, with explicit preparation recommendations for Phase 2.
+- [x] **P1.14** Recommend Phase 2 treatments for observation boundaries, incomplete/uncovered months, duplicate/conflicting headers, codes/statuses, partially rejected orders and their amounts, missing fields/mappings, unusual values and relevant customer-currency histories. Record evidence, rationale, decision status and expected effects, separating provisional exploration from adopted preparation rules.
+- [x] **P1.15** Identify blockers to trustworthy core measures/comparisons and give each a concrete next action, especially ERP clarification of partially rejected amounts. Keep exploratory patterns distinct from automatic events and established types; the definitive interim table and profiles belong to Phase 2.
+- [x] **P1.16** Consolidate the six required outputs within the template: structural inventory, coverage/eligibility assessment, focused exploratory findings, measure/suitability assessment, preparation decisions/open issues and evidence-use record. Include the phase report, run references and configured exports.
+- [x] **P1.17** Verify reproducibility from declared inputs, header/join checks, provisional rules, conversions and traceable figures/tables; record failed checks and restrictions and provide reusable preparation procedures for Phase 2.
+- [x] **P1.18 - Completion check:** Verify the shared notebook requirements and framework criteria: understood source granularity/relationships, documented quality/codes/coverage, three assessed core measures, distinguishable recorded/provisional/excluded/unresolved orders, comparison-support assessment, reserved evidence and actionable Phase 2 recommendations.
 
 ### Optional refinements after the core assessment
 
-- [ ] **P1.O1 — Optional:** Assess discount feasibility, including price-condition assignment, validity, quantity compatibility and coverage, without making full discount integration a core requirement.
-- [ ] **P1.O2 — Optional:** Explore product-group incidence, compatible quantity measures or customer subgroups only where they answer a specific unresolved analytical question.
+- [ ] **P1.O1 - Optional:** Examine ordering intervals or recency at a stated reference date where adequate observation supports a specific unresolved question; keep these descriptions separate from required profile columns.
+- [ ] **P1.O2 - Optional:** Add more detailed industry or activity-group summaries where they address an identified limitation without expanding the selected data scope.
 
 ---
 
 ## Phase 2 - Use ERP data to prepare customer profiles
 
+**Starting point from completed Phase 1:** Use run `20261208T213309Z-5ad1c04b`, its preparation decisions and the existing evidence reservation. Retain the confirmed October 2024 through September 2026 interval. Clarify whether `TOTALNETAMOUNT` on rejection `B` includes the rejected portion, and establish the treatment of missing rejection status before primary profiles. Record the adopted policy and affected records under P2.01/P2.03/P2.05; do not silently treat unresolved orders as zero eligible activity.
+
 ### Finalise and apply preparation rules
 
-- [ ] **P2.01** Reuse Phase 1 loading/preparation code and resolve blockers affecting core measure meanings; confirm that development/evaluation boundaries remain applicable to the preparation procedure.
-- [ ] **P2.02** Fix the exact 24-month start/end dates using `SALESORDERDATE` and document treatment of incomplete periods.
-- [ ] **P2.03** Specify eligible combinations of `SALESORDERTYPE`, `OVERALLSDPROCESSSTATUS`, `SDDOCUMENTREASON` and `OVERALLSDDOCUMENTREJECTIONSTS`; exclude fully rejected orders and clarify partial rejection and recorded amounts. Do not reject open orders solely because processing is incomplete.
-- [ ] **P2.04** Implement justified treatments for identifiers, dates, duplicates, missing placeholders, currencies and categories. Separate technical corrections from analytical exclusions, preserve leading zeros and retain large orders unless a documented rule excludes them.
-- [ ] **P2.05** Record preparation rules, rationale, affected record/customer counts and remaining limitations. Do not infer project-order status from order size or attempt an unsupported project/routine classification.
+- [ ] **P2.01** Confirm Phase 1 recommendations, ERP clarifications, source/target schemas and evidence boundaries; use the shared notebook structure and resolve blockers affecting the primary analytical population or core measures before generating profiles.
+- [ ] **P2.02** Carry forward and verify the confirmed 24-month boundaries and coverage declaration from Phase 1; record relevant source-scope changes, incomplete months and coverage restrictions without inferring observation solely from order occurrence.
+- [ ] **P2.03** Implement the plan's verified eligibility configuration: `OR` unless another type is verified; rejection `A` included when otherwise eligible, `C` excluded from primary measures, `B` excluded until amount semantics and treatment are resolved, missing/unknown rejection status resolved or excluded with a reason. Do not exclude processing `A`/`B`/`C` solely for incompleteness; review unrecognised codes and apply reason-based exclusions only with verified business meaning.
+- [ ] **P2.04** Implement reproducible parsing and treatments for string identifiers/codes, leading zeros, dates, currencies, duplicates/conflicting headers and missing placeholders. Keep technical representation, analytical eligibility and measure assessability separate; do not invent customer/month/currency assignments or replace missing amounts with zero.
+- [ ] **P2.05** Record adopted rules, evidence/rationale, unresolved restrictions and effects on source rows, distinct orders and customers. Report overlapping issue/exclusion counts without treating them as disjoint. Investigate large, zero or negative values without blanket magnitude filters or unsupported project/routine classification.
 
-### Integrate tables and specify measures
+### Construct the enriched interim table and core measures
 
-- [ ] **P2.06** Construct eligible order-level and item-level views using verified keys; check uniqueness/cardinality, unmatched records, row-count changes and order-count/monetary reconciliation for each consequential join.
-- [ ] **P2.07** Retain `TOTALNETAMOUNT` once per eligible `SALESORDER`; aggregate item information before combining levels where needed and use a documented consistent currency basis.
-- [ ] **P2.08** Define consistent item eligibility for assortment measures, including rejected items and missing product classifications; retain classification-coverage information.
-- [ ] **P2.09** Select a compact feasible set of core measures and maintain a feature specification with meanings, source fields, formulas, units, aggregation bases, missing-value treatments and interpretation limits. Do not require every catalogue measure as a detection input.
-- [ ] **P2.10** Implement and check distinct order counts, once-per-order net totals, average order value and selected product/product-group breadth measures. Record mathematical dependencies and avoid interpreting order values as realised revenue.
+- [ ] **P2.06** Construct `interim/001_order_header_data.csv` using the documented schema, exactly one row per reliably represented `SALESORDER`, consistent headers and `TOTALNETAMOUNT` retained once. Retain technically validated orders and original codes/statuses even when later analytically excluded; record unrepresentable source records separately.
+- [ ] **P2.07** Verify unique customer/reason/industry keys and left-join `SOLDTOPARTY` to `CUSTOMER`, reason descriptions and customer-industry descriptions. Never match missing keys. Add documented document-type, processing and rejection descriptions, retain unknown codes, and verify unchanged order counts and per-currency amounts after enrichment. Report unmatched keys and affected orders; do not assume industry/status snapshots are historically verified assignments.
+- [ ] **P2.08** Apply one adopted eligible order population to all three measures. An eligible order with an unavailable amount still contributes to `ORDERCOUNT`, but its affected complete `TOTALORDERNETVALUE` and `AVGORDERNETVALUE` remain missing. Preserve inclusion, exclusion and unresolved-status reasons.
+- [ ] **P2.09** Maintain the specification for `ORDERCOUNT`, `TOTALORDERNETVALUE` and `AVGORDERNETVALUE`: meanings, source fields, formulas, units/currency, eligible population, missing-value rules and interpretation limits. Document later detection/classification/description roles without treating the three measures as independent evidence.
+- [ ] **P2.10** Calculate distinct eligible orders, once-per-order net totals and total/count averages per customer/calendar month/currency. Preserve monetary precision and keep EUR/GBP amounts separate. Counts may be combined across currencies only in a specified analysis where each order contributes once; net amounts do not establish realised revenue.
 
 ### Construct profiles and confirm suitability
 
-- [ ] **P2.11** Justify the temporal resolution using Phase 1 evidence and construct one profile row per `CUSTOMERID` and `PERIODSTART`, deriving the customer identifier from `SOLDTOPARTY`.
-- [ ] **P2.12** Represent zero counts/totals only where coverage supports observed inactivity; preserve unknown coverage as missing and leave averages/shares undefined when denominators are zero.
-- [ ] **P2.13** Retain original units and indicators for partial periods, missing classifications and other consequential quality restrictions. Fit any necessary data-derived transformations on development evidence only.
-- [ ] **P2.14** Reassess suitability after preparation; document included/excluded customers, restricted periods/measures and reasons. Allow partial assessability and avoid separate annual minimums or recent-activity requirements that suppress declining histories.
+- [ ] **P2.11** Construct `processed/001_customer_monthly_profiles.csv` to the documented schema with the unique composite key `CUSTOMER_ID`, `PERIODSTART`, `TRANSACTIONCURRENCY`. Derive the customer from `SOLDTOPARTY`, represent months by their first day, and retain `INDUSTRY`/`INDUSTRY_TEXT` as context.
+- [ ] **P2.12** Define relevant customer-currency combinations and justified observation intervals, continuing after a last purchase where coverage continues. Set count/total to zero only for covered zero-eligible-order periods; leave the zero-count average missing. Preserve incomplete/uncovered or unresolved periods distinctly and do not infer overall inactivity from one currency's zero.
+- [ ] **P2.13** Construct monthly overall/industry summaries and longer windows by summing counts and complete totals within currency and coverage scope, then recomputing total/count averages. Propagate any required missing monetary total into the complete aggregate and its average; label partial sums separately as incomplete with coverage. Retain unknown-industry contributions and linked quality/coverage restrictions without adding undocumented required profile columns.
+- [ ] **P2.14** Reassess customer and comparison suitability after preparation and record restricted periods/measures and reasons. Do not require activity every month/year, recent/later orders, known industry or conspicuous aggregate movements. Retain usable frequency comparisons when money measures are unavailable; fit any necessary data-derived transformations on development evidence only.
 
 ### Verify outputs and complete the phase
 
-- [ ] **P2.15** Verify unique customer-period identifiers, source-to-profile order counts and net totals, feature formulas, missing values and the expected effects of joins/exclusions; inspect selected development profiles against their underlying orders.
-- [ ] **P2.16** Export profiles and eligibility/coverage tables as CSV, convert the selected `interim` or `processed` folder with `--folder` (and `--update` when refreshing), and retain/reload Parquet versions. Verify schema, identifiers, missing values and round-trip consistency.
-- [ ] **P2.17** Document output schemas, encoding, delimiter, decimal/missing-value representations, input references and configuration; verify reproducible regeneration without altering the original extracts.
-- [ ] **P2.18** Consolidate the required deliverables: prepared profiles, eligibility/coverage information, preparation/feature specification, verification results and reproducible preparation code. Resolve discrepancies or record explicit core blockers.
-- [ ] **P2.19 — Completion check:** Confirm explicit preparation rules, verified joins/aggregates, documented measures, correct inactivity/missing/undefined distinctions, recorded suitability and reproducible outputs ready for window comparisons.
+- [ ] **P2.15** Verify unique order/monthly keys, monthly/currency reconciliation with eligible interim records, once-per-order amounts, missing-amount propagation, average formulas and selection effects. Confirm that adding justified zero months changes neither observed counts nor amounts; inspect selected development profiles against their orders and resolve discrepancies.
+- [ ] **P2.16** Export enriched interim orders, monthly profiles and linked eligibility/coverage tables as CSV, convert both relevant stages with `--folder interim` and `--folder processed` (`--update` when refreshing), and retain/reload Parquet. Verify schemas, leading-zero IDs, dates, precision, missingness and round-trip consistency.
+- [ ] **P2.17** Document input/output versions, schema and file representations, rules and configuration; verify reproducible regeneration while preserving original extracts. Record failed checks, resolutions and effects on assessable customers/months/comparisons.
+- [ ] **P2.18** Consolidate the six required outputs within the template: enriched interim table, monthly profiles, eligibility/coverage record, preparation/feature specification, verification results and reproducible preparation code. Include the phase report, run references and Phase 3 handoff; resolve discrepancies or record explicit blockers.
+- [ ] **P2.19 - Completion check:** Verify the shared notebook requirements and framework criteria: explicit observation/eligibility rules, distinct technical/analytical decisions, unique enriched orders and monthly customer-currency profiles, reconciled core measures, correct zero/missing/coverage distinctions, recorded suitability and reloadable outputs ready for comparisons.
 
 ### Optional refinements after the core dataset
 
-- [ ] **P2.O1 — Optional:** Add product-group order shares, days since last order or compatible-unit quantities where justified; retain appropriate denominators and distinguish unknown preceding history from inactivity.
-- [ ] **P2.O2 — Optional:** Integrate discounts only after verifying customer/price-group assignment, validity, price bases and quantity compatibility; retain unmaintained prices as missing and report calculable-item coverage. Preserve a runnable core dataset.
+- [ ] **P2.O1 - Optional:** Derive intervals between eligible orders with sufficient prior observation and an explicit choice of currency-specific or combined activity; retain unknown preceding history and keep the result separate from the required monthly schema.
+- [ ] **P2.O2 - Optional:** Derive days since the last eligible order at a defined reference date using only orders on/before that date; preserve unknown recency where history is unavailable and introduce the description only for an identified core-analysis limitation.
 
 ---
 
@@ -99,38 +145,38 @@ Agents implement and verify with fully synthetic fixtures and public source note
 
 ### Specify the comparison design
 
-- [ ] **P3.01** Confirm the prepared profiles, eligibility/coverage restrictions and feature definitions; select development histories and keep reserved evaluation histories out of calibration and detailed inspection.
-- [ ] **P3.02** Specify target patterns, detection inputs and additional descriptive measures. Retain time-window profile comparison as the main approach; document any justified replacement and align SQ1 wording if the main approach changes.
+- [ ] **P3.01** Use the shared notebook structure and confirm monthly customer-currency profiles, eligible order populations, coverage restrictions and core-measure definitions. Select development histories and keep reserved customers, including all their currencies, out of calibration and detailed inspection.
+- [ ] **P3.02** Specify target changes in ordering activity and recorded net order values, selected core detection inputs and supporting descriptions. Retain time-window comparison as the main approach; justify any replacement and align SQ1 wording if needed. No stored measure automatically requires an independent detection input or taxonomy type.
 - [ ] **P3.03** Define reference/subsequent window lengths, movement, boundaries and incomplete-window treatment. Start with adjacent non-overlapping reference/subsequent windows, and account for dependence between successive rolling comparisons.
 - [ ] **P3.04** Define minimum observation, order-activity and coverage support per measure; document restrictions arising from recurring patterns, isolated large orders and changing coverage.
 
 ### Implement and calibrate detection
 
-- [ ] **P3.05** Implement comparable feature summaries, using appropriate averages or rates where unequal window lengths would make totals misleading.
+- [ ] **P3.05** Construct reference/subsequent summaries from monthly profiles, summing counts and complete net totals within currency, propagating missing required monetary totals and recomputing averages as total/count. Use justified rates for unequal exposure; do not silently omit unavailable months or average monthly averages.
 - [ ] **P3.06** Specify each measure's comparison statistic, representation of usual variability, minimum change magnitude, evidence requirements and unavailable-comparison treatment. Define whether one dimension or a stated combination triggers a candidate.
-- [ ] **P3.07** Handle dependent measures and incompatible units explicitly; justify any scaling, weighting or combined score. Do not count order count, total value and average value as independent corroboration.
+- [ ] **P3.07** Handle dependence between `ORDERCOUNT`, `TOTALORDERNETVALUE` and `AVGORDERNETVALUE` and incompatible units explicitly; justify scaling, weighting or combined scores. Keep monetary comparisons within currency; any cross-currency count comparison must count orders once and avoid duplicate event reports. A single-currency change does not establish a change in overall customer activity.
 - [ ] **P3.08** Calibrate windows and criteria using development cases and, where helpful, separate pilot scenarios. Record parameters and rationale; do not target a desired number of events/types or imply hypothesis-test significance.
 
 ### Detect, consolidate and characterise candidates
 
 - [ ] **P3.09** Apply the detector reproducibly and account for qualifying, assessable non-qualifying and unassessable comparisons, retaining reasons and processing counts.
 - [ ] **P3.10** Define and implement consolidation of repeated nearby detections, event timing and the comparison windows supplying evidence; preserve original detections and their event links without merging distinct changes merely because they affect the same measure.
-- [ ] **P3.11** Create the candidate-event register with stable event/customer identifiers, configuration, reference/subsequent periods, boundary or transition interval, detection criteria, support information and review status.
+- [ ] **P3.11** Create the candidate-event register with stable event/customer identifiers, currency or documented activity scope, data/configuration versions, reference/subsequent periods, boundary/transition interval, detection criteria, support information and review status. Keep event identity distinct from permanent customer labels.
 - [ ] **P3.12** Retain linked before/after values, units, absolute differences and meaningful relative differences; distinguish percentage points from relative percentages and flag zero/small-reference ratios as undefined or unstable.
 - [ ] **P3.13** Specify persistence and follow-up assessment, recording observed duration only where supported. Preserve observation boundaries and avoid presenting period-level timing as an exact transaction-level change date.
 
 ### Review development evidence and complete the phase
 
-- [ ] **P3.14** Review selected candidates against their orders and development histories for large-order dominance, recurring patterns, incomplete periods, classification/preparation effects, weak support and unclear event boundaries.
+- [ ] **P3.14** Review selected candidates against their underlying orders and available development histories for large-order dominance, recurring patterns, incomplete coverage, missing amounts, excluded/unresolved orders, changes in currency use, weak support and unclear/repeated event boundaries.
 - [ ] **P3.15** Run limited development sensitivity checks where they resolve consequential design questions; record decisions separately from the final sensitivity analysis.
 - [ ] **P3.16** Assemble a manageable taxonomy-development collection spanning dimensions, directions, magnitudes, combinations, ambiguous cases and selected histories without detections; record selection rationale and event/customer counts.
 - [ ] **P3.17** Keep manual observations separate from automatic detections, avoid domination by repeated events from one customer, and retain candidates that do not fit anticipated types. A non-detection is not verified stability.
-- [ ] **P3.18** Export/reload the detection specification, candidate register, feature-change evidence, processing summary and development-case collection with enough configuration and provenance to reproduce each event.
-- [ ] **P3.19 — Completion check:** Confirm explicit comparison/significance rules, reproducible development execution, consistent handling of unavailable/repeated comparisons, traceable candidate evidence and sufficient or explicitly restricted taxonomy-development material. Revisit earlier decisions if defensible comparisons are impossible.
+- [ ] **P3.18** Consolidate the detection specification, candidate register, feature-change evidence, processing summary and taxonomy-development collection within the shared notebook structure. Include phase findings/report, configured displays and a Phase 4 handoff; export/reload reusable CSV/Parquet tables with enough provenance to reproduce each event.
+- [ ] **P3.19 - Completion check:** Verify shared notebook requirements, explicit comparison/significance rules, reproducible development execution, consistent unavailable/repeated-comparison handling, traceable candidate evidence and documented development checks. Confirm usable or explicitly restricted taxonomy evidence; revisit earlier decisions if defensible comparisons are impossible, without requiring a target event count or favourable performance.
 
 ### Optional refinements after the main detector
 
-- [ ] **P3.O1 — Optional:** Add a behavioural dimension, alternative window design or second detector only for a specific justified limitation and with time for evaluation; preserve disagreements and applicability differences between methods.
+- [ ] **P3.O1 - Optional:** Add order-date-based temporal descriptions, an alternative window design or a second detector only for an identified limitation within the selected scope and with time for evaluation; preserve method disagreements and applicability differences.
 
 ---
 
@@ -138,16 +184,16 @@ Agents implement and verify with fully synthetic fixtures and public source note
 
 ### Establish the perspective and review development evidence
 
-- [ ] **P4.01** Confirm the development-event register, feature evidence, manual provenance, quality restrictions, literature and reserved-evidence boundaries; reuse the Phase 3 case collection.
+- [ ] **P4.01** Use the shared notebook structure and confirm the development-event register, core-measure/currency evidence, manual provenance, quality restrictions, literature and reserved-evidence boundaries. Reuse the Phase 3 case collection; held-out cases must not inform definitions or parameters.
 - [ ] **P4.02** Document the taxonomy's purpose, intended readers and organising perspective: observable event-level purchasing changes at the focal wholesaler, rather than permanent customer labels or behavioural causes.
 - [ ] **P4.03** Check case coverage across dimensions, directions, combined changes, magnitudes, temporal evidence, activity levels, borderline cases and detector omissions; document selection reasons and event/customer counts without fixing a target type/case count.
 
 ### Develop and revise the type structure
 
-- [ ] **P4.04** Propose initial distinctions from supported measures, the organising perspective and conceptual/domain-informed literature; keep dimensions, types, supporting descriptors and evidence statuses separate.
+- [ ] **P4.04** Propose distinctions in supported ordering-activity and net-value dimensions using development evidence and conceptual/domain-informed literature. Keep dimensions, types, magnitude/timing/duration descriptors and evidence statuses separate; do not predefine final types from the three stored measures or treat their dependence as independent support.
 - [ ] **P4.05** Review manageable case batches against histories and before/after evidence; record provisional matches, non-matches, uncertainty and coverage gaps without treating manually observed patterns as automatic detections.
 - [ ] **P4.06** Revise redundant, missing or unclear distinctions with documented reasons and reassess affected earlier cases. Keep magnitude, timing and duration as descriptors unless categorical distinctions are justified.
-- [ ] **P4.07** Define compatible labels and logical exclusions; add a composite type only for a distinct interpretation with explicit criteria, not for every possible label combination. Specify denominators/representation if composition changes are included.
+- [ ] **P4.07** Define compatible labels and logical exclusions; add a composite type only for a distinct interpretation with explicit criteria, not for every possible label combination. Keep currency/activity scope explicit and avoid unsupported causal interpretations or distinctions requiring out-of-scope item data.
 
 ### Specify the codebook and operational criteria
 
@@ -161,13 +207,13 @@ Agents implement and verify with fully synthetic fixtures and public source note
 
 - [ ] **P4.13** Review scope, interpretability, measurable distinctions, evidence requirements, rule consistency, compatible combinations and terminology; investigate conceptual gaps separately from missing evidence and out-of-scope patterns.
 - [ ] **P4.14** Perform a final development review and resolve conceptual contradictions; retain documented unrepresented cases rather than forcing labels or creating an undefined "other" type. Identify unsupported conceptual extensions separately.
-- [ ] **P4.15** Consolidate the taxonomy overview, codebook, development-case record and decision/revision history; export reusable tables with stable links between types, events and revisions.
+- [ ] **P4.15** Consolidate the taxonomy overview, codebook, development-case record and decision/revision history within the template, including the phase report, configured displays and CSV/Parquet tables with stable links between types, events and revisions.
 - [ ] **P4.16** Freeze and version the Phase 5 handover, including codebook/data versions, parameters and bounded calibration tasks; document any remaining provisional scope or evidence restrictions.
-- [ ] **P4.17 — Completion check:** Confirm a coherent purpose, clear assessable type definitions, explicit combinations/conflicts, documented insufficient/unrepresented cases and an implementation-ready version. Completion does not require full coverage or a fixed number of types.
+- [ ] **P4.17 - Completion check:** Verify shared notebook requirements, coherent purpose, clear assessable definitions, explicit combinations/conflicts, documented insufficient/unrepresented cases and an implementation-ready handoff. No unresolved conceptual contradiction remains in retained definitions; full coverage or a fixed type count is not required, and evidence-limited scope remains provisional or restricted.
 
 ### Optional refinements after the core taxonomy
 
-- [ ] **P4.O1 — Optional:** Obtain targeted domain feedback, inspect additional development cases or use exploratory clustering for a specific unresolved question; interpret any groups against the taxonomy purpose before adopting them as types.
+- [ ] **P4.O1 - Optional:** Obtain targeted domain feedback, inspect additional development cases or use exploratory clustering for a specific unresolved question; interpret any groups against the taxonomy purpose before adopting them as types.
 
 ---
 
@@ -175,7 +221,7 @@ Agents implement and verify with fully synthetic fixtures and public source note
 
 ### Confirm the operational specification
 
-- [ ] **P5.01** Load the versioned codebook, event/feature evidence, definitions, coverage restrictions and development examples; confirm the relevant data versions and reserved-evidence boundary.
+- [ ] **P5.01** Use the shared notebook structure and load versioned codebook/event/feature tables from Parquet with definitions, currency/activity scope, coverage restrictions and development examples; confirm data versions and keep reserved evidence for Phase 6.
 - [ ] **P5.02** Check identifiers, applicability, evidence, conditions/operators, boundary values, thresholds and label relationships for every type. Resolve specification ambiguities explicitly rather than hiding assumptions in code.
 - [ ] **P5.03** Complete only the bounded development calibration tasks from Phase 4 and record settings/rationale; treat changes to type meaning as codebook revisions and reconsider affected development cases.
 
@@ -189,9 +235,9 @@ Agents implement and verify with fully synthetic fixtures and public source note
 
 ### Generate evidence-based descriptions
 
-- [ ] **P5.09** Define structured description records containing event/customer references, comparison periods, before/after measurements, direction/magnitude, assigned types, supporting conditions, limitations and data/taxonomy/configuration references.
+- [ ] **P5.09** Define structured description records containing event/customer references, comparison periods, currency/activity scope, before/after measurements and units, direction/magnitude, assigned types, supporting conditions, limitations and data/taxonomy/configuration references.
 - [ ] **P5.10** Implement short standardised templates for temporal context/types, observed differences, assignment rationale and consequential limitations; derive all factual statements and values from the evidence records.
-- [ ] **P5.11** Distinguish assignment-driving measures from descriptive context; handle unassigned/partly assessable cases without implying stability, avoid cross-unit importance rankings and causal claims, and require evidence for persistence statements.
+- [ ] **P5.11** Distinguish assignment-driving measures from descriptive context and preserve absolute/relative/percentage-point meanings where applicable. Explain unassigned/partly assessable cases without implying stability; avoid cross-unit rankings, realised-revenue or causal claims, and require evidence for persistence or overall-activity statements beyond one currency.
 - [ ] **P5.12** Reuse suitable before/after tables and history plots; preserve uncertainty and observation boundaries and add graphics only where they answer an interpretive question.
 
 ### Verify implementation and freeze the evaluation configuration
@@ -199,13 +245,13 @@ Agents implement and verify with fully synthetic fixtures and public source note
 - [ ] **P5.13** Derive expected outcomes independently of the implementation and verify clear matches, non-matches, threshold boundaries, unsuitable denominators, missing evidence, applicability restrictions and compatible label combinations.
 - [ ] **P5.14** Check codebook conformity, rule traces, conflicting combinations, technical failures, event accounting and deterministic reproduction; investigate differences from provisional Phase 4 assignments rather than assuming those assignments are correct.
 - [ ] **P5.15** Verify description values, units, directions, reasons and limitations against actual rule execution and evidence. Resolve implementation errors before evaluating performance.
-- [ ] **P5.16** Export/reload classification code/configuration references, assignment records, supporting rule evidence, structured/rendered descriptions and selected displays; keep production-derived outputs exclusively in private configured locations.
+- [ ] **P5.16** Consolidate code/configuration references, assignment records, supporting rule evidence, structured/rendered descriptions and selected displays in the template. Include the phase report and execution references; export/reload reusable CSV/Parquet tables and keep private artifacts in private configured locations.
 - [ ] **P5.17** Document verification, corrections and restrictions, then freeze preparation/detection versions, measures, codebook, parameters, classification code and templates before reserved evidence is processed in Phase 6.
-- [ ] **P5.18 — Completion check:** Confirm consistent rules and resolved calibration, explicit multiple/withheld assignments, complete event accounting, accurate evidence-based descriptions, passing meaningful checks and a reproducible fixed evaluation configuration.
+- [ ] **P5.18 - Completion check:** Verify shared notebook requirements, consistent rules and resolved calibration, explicit multiple/withheld assignments, complete event accounting, evidence-based descriptions, meaningful verification and a reproducible fixed Phase 6 configuration. Record remaining restrictions without requiring a type for every event; implementation conformity is not independent evaluation.
 
 ### Optional refinements after correct core outputs
 
-- [ ] **P5.O1 — Optional:** Add templates, focused domain feedback or improved graphics for identified limitations. Introduce a learned classifier or extra explanation technique only for a distinct purpose with its own evaluation.
+- [ ] **P5.O1 - Optional:** Add templates, focused domain feedback or improved graphics for identified limitations. Introduce a learned classifier or extra explanation technique only for a distinct purpose with its own evaluation.
 
 ---
 
@@ -213,15 +259,15 @@ Agents implement and verify with fully synthetic fixtures and public source note
 
 ### Finalise the evaluation protocol before inspecting results
 
-- [ ] **P6.01** Confirm the frozen preparation/detection procedure, taxonomy, assignment code, parameters, templates and verification results; review the development-exposure record and availability of genuinely reserved evidence.
+- [ ] **P6.01** Use the shared notebook structure and confirm frozen preparation/detection rules, monthly/core-measure definitions, taxonomy, assignment code, parameters, templates and verification results. Review exposure records, keep customers' currencies together and confirm genuinely reserved evidence; reused development cases cannot become untouched evaluation cases.
 - [ ] **P6.02** Specify claims, case-selection rules, reference information, fixed versions, scenario/pilot separation, review instructions and evidence required for each conclusion; address customer-level and overlapping-window dependence.
 - [ ] **P6.03** Predefine event representation, temporal tolerance, one-to-one matching, metrics/denominators, undefined-result handling and sensitivity settings. Justify any acceptance criterion before viewing results; do not impose an arbitrary success threshold.
 - [ ] **P6.04** Define the description-review checklist, factual-claim boundaries, numerical tolerances and required content per case; plan blinded assignment review before automatic labels/descriptions are revealed.
 
 ### Evaluate change detection on controlled cases
 
-- [ ] **P6.05** Construct a compact benchmark with independently known changes and no-change controls containing ordinary variability; cover core dimensions, magnitudes, activity levels and selected simultaneous changes.
-- [ ] **P6.06** Preserve dependencies between generated measures, document scenario definitions/repetitions/seeds and keep final realisations distinct from pilots. Use profile-level generation where sufficient; a full ERP simulator is not required.
+- [ ] **P6.05** Construct a compact benchmark with reference events independently defined by scenario construction, known changes and no-change controls containing ordinary variation. Cover ordering-activity/net-value dimensions, magnitudes, sparse activity, isolated large orders and selected simultaneous changes without merely reproducing the detector's rules.
+- [ ] **P6.06** Preserve mathematical consistency of counts, net totals and total/count averages, including zero-count averages and any scenario-specific missingness/currency scope. Document scenarios/repetitions/seeds, separate final realisations from pilots and report variability where repeated. A profile-level generator is sufficient; a full ERP simulator is not required.
 - [ ] **P6.07** Apply the fixed detector and consolidation procedure. Implement maximum-cardinality one-to-one event matching within tolerance, resolving competing matches deterministically by timing distance.
 - [ ] **P6.08** Report TP, FP and FN counts, precision, recall, F1 and duration-normalised false-alarm frequency on known no-change controls; retain scenario-specific results, undefined ratios, repetitions/variability and excluded, unassessable or failed histories.
 - [ ] **P6.09** Document reference limitations: real histories are not automatically no-change controls, and extra detections in injected real backgrounds cannot automatically count as false positives. Restrict scores where reference information is insufficient.
@@ -242,24 +288,24 @@ Agents implement and verify with fully synthetic fixtures and public source note
 ### Evaluate generated descriptions
 
 - [ ] **P6.17** Check descriptions against measurements and executed assignment conditions using the predefined checklist, covering temporal context, measures, direction/magnitude, rationale and applicable limitations.
-- [ ] **P6.18** Calculate factual correctness and completeness from assessed claims and required information items; report description/claim counts, supporting error evidence, denominator treatment and missing-description failures.
+- [ ] **P6.18** Calculate factual correctness as correct source-supported claims divided by all assessed factual claims, and completeness as correctly communicated required items divided by all required items. Report description/claim/item counts, supporting errors, numerical tolerances, undefined denominators and missing-description failures.
 - [ ] **P6.19** Identify wrong values/units, unsupported duration or causal statements, omitted uncertainty and rule-inconsistent explanations. State that these project-specific checks are not the original FineSurE evaluator or proof of user comprehensibility/usefulness.
 
 ### Assess the complete workflow and planned sensitivities
 
 - [ ] **P6.20** Process selected held-out histories through detection, assignment and description generation, reusing the real-case collection where suitable and completing blinded reference review before revealing corresponding outputs.
 - [ ] **P6.21** Analyse propagation of errors/uncertainty into assignments and descriptions; report missed changes or false detections only where independent reference evidence supports the judgement.
-- [ ] **P6.22** Run the predefined limited sensitivity analysis for consequential windows, detection thresholds or assignment thresholds; compare event timing, labels, assessability and description content while preserving primary results.
+- [ ] **P6.22** Run the predefined limited sensitivity analysis for consequential windows, detection/assignment thresholds or a justified alternative order-eligibility treatment. Compare event timing, labels, assessability and description content; report alternative settings separately and preserve primary results rather than selecting settings retrospectively for favourable scores.
 - [ ] **P6.23** Hold event evidence fixed for assignment-threshold comparisons where feasible, otherwise distinguish changed-window effects from rule effects. Label post-result tuning as further development; retain original results and document revisions and evidence reuse.
 
 ### Answer the research questions and complete the phase
 
 - [ ] **P6.24** Answer SQ1 using detection performance and failure conditions, SQ2 using supported taxonomy distinctions/combinations/gaps, SQ3 using assignment agreement/errors/abstentions, and SQ4 using description correctness/completeness/traceability.
 - [ ] **P6.25** Answer the main research question, separating the developed taxonomy, implemented procedure and empirical findings. Discuss the 24-month scope, selection, sparse activity, data quality, scenario assumptions, reviewer availability and single-company context, including negative/inconclusive results.
-- [ ] **P6.26** Consolidate the required evaluation protocol, controlled benchmark results, real-case assessment, complete-workflow/sensitivity findings and research-question assessment; preserve versioned provenance, CSV/Parquet tables and configured figures without publishing production-derived content.
-- [ ] **P6.27 — Completion check:** Confirm that core assessments are performed or infeasibility/consequences explained; counts, denominators and reference limits are interpretable; taxonomy validity and user usefulness are not overstated; revisions remain distinguishable; and every research question has an evidence-based answer.
+- [ ] **P6.26** Consolidate the evaluation protocol, controlled benchmark results, real-case assessment, complete-workflow/sensitivity findings and research-question assessment within the template, including the phase report and final handoff. Keep controlled and real findings distinct, preserve versioned provenance, CSV/Parquet tables and configured figures, and do not publish private content.
+- [ ] **P6.27 - Completion check:** Verify shared notebook requirements and that core assessments are performed or infeasibility/consequences explained; counts, denominators and reference limits are interpretable; taxonomy validity and user usefulness are not overstated; complete-workflow/sensitivity findings and revisions remain distinguishable; and every research question has an evidence-based answer, including negative/inconclusive results.
 
 ### Optional refinements after the core evaluation
 
-- [ ] **P6.O1 — Optional:** Add an independent reviewer or targeted reader-comprehension tasks only where resources permit and the additional evidence supports a clearly specified claim.
-- [ ] **P6.O2 — Optional:** Extend controlled scenarios or evaluate an optional second detector only after the core assessment, documenting the separate purpose, reference evidence and proportionate conclusions.
+- [ ] **P6.O1 - Optional:** Add an independent reviewer or targeted reader-comprehension tasks only where resources permit and the additional evidence supports a clearly specified claim.
+- [ ] **P6.O2 - Optional:** Extend controlled scenarios or evaluate an optional second detector only after the core assessment, documenting the separate purpose, reference evidence and proportionate conclusions.

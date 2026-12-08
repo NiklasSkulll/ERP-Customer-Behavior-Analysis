@@ -1,0 +1,32 @@
+[
+  {
+    "field": "SOURCE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "FILE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "SHA256",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "COLUMNS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "EXTRA_FIELDS",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "field": "FIELD",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "VALUE",
+    "arrow_type": "large_string",
+    "nullable": true
+  },
+  {
+    "field": "ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]
