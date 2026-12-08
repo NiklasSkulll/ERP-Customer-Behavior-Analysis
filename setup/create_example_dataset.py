@@ -1,4 +1,4 @@
-"""Create randomized CSV copies of the four documented raw ERP datasets.
+"""Prepare the four documented example CSV tables.
 
 The input dataset must already be prepared for conversion: the four tables
 must use the documented column sets, consistent order headers, and input
@@ -21,8 +21,8 @@ sign and missingness are preserved. Replacements do not preserve monetary trends
 IDs use SO (orders), CU (customers), R (reasons), or I (industries), followed
 by a unique random 12-digit number within each category.
 
-These copies are derived from the input dataset, not fully synthetic or
-guaranteed anonymous. Mappings are never exported.
+The example-data preparation workflow is documented in
+docs/project/data_description.md. Mappings are never exported.
 """
 
 import argparse

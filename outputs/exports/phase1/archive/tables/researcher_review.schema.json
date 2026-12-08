@@ -6,7 +6,7 @@
   },
   {
     "field": "INTERPRETATION",
-    "arrow_type": "string",
+    "arrow_type": "large_string",
     "nullable": true
   },
   {

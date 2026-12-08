@@ -19,55 +19,799 @@
 <p><strong>Important:</strong> Do not delete old entries, because they represent the history, like a git log, but in narrative form. If the file becomes too long, move the oldest entries to <a href="HANDOVER_ARCHIVE.html" target="_self">HANDOVER_ARCHIVE.md</a> (once there are more than 50 entries).</p>
 </div>
 <hr />
-<h2 id="2026-11-30-gpt-6-serena-onboarding-refresh">2026-11-30 - GPT-6: Serena onboarding refresh</h2>
+<h2 id="2026-12-08-gpt-6-finish-phase-1-presentation-corrections">2026-12-08 - GPT-6: Finish Phase 1 presentation corrections</h2>
 <h3 id="session-summary">Session Summary</h3>
+<ul>
+<li>Implemented all P1.T2 corrections in the source notebook: explicit time bounds, visible single points, meaningful zero-eligible annotations and unavailable gap lengths when no months are assessable.</li>
+<li>Preserved researcher confirmation True and existing evidence assignments; saved notebook outputs were cleared for the user's manual rerun.</li>
+</ul>
+<h3 id="changes-findings">Changes &amp; Findings</h3>
+<ul>
+<li>history_assessment now uses nullable Int64 for covered-zero gap length. All-unassessable histories receive missing values; genuine assessed histories without a zero run retain zero. Unknown/unresolved months still break runs.</li>
+<li>export_table explicitly retains the gap column's integer type for empty/all-null CSV and Parquet round trips.</li>
+<li>Overall and selected-customer time-series panels use the declared inclusive-start/exclusive-end bounds. Observed lines have point markers; unavailable complete series have explicit annotations.</li>
+<li>Zero-eligible selected cases show recorded, excluded and unresolved counts and explain that no eligible orders is not absence of recorded orders. Shortened panel titles avoid unnecessary crowding.</li>
+<li>Confirmed source notebook uses no em-dashes. New code, annotations and documentation use ordinary hyphens; retain en-dashes for numerical ranges.</li>
+</ul>
+<h3 id="end-session-status">End-Session Status</h3>
+<ul>
+<li>No commit/push or repository analysis execution. Mirrors, current/archive artifacts, evidence and original inputs remain unchanged until the user reruns.</li>
+<li>Three new invented-fixture presentation tests failed against the old behavior and pass with the correction. They cover missing gap values/types, CSV/Parquet preservation, interrupted gaps, genuine zero gaps, exact plot bounds, isolated points, unavailable-series annotations and dash style.</li>
+<li>Notebook schema/code syntax, cleared outputs, researcher confirmation and whitespace checks passed. Inspected both changed figure types rendered from invented records in temporary files.</li>
+<li>All 72 setup tests passed, with unreviewed-state contracts using only an isolated fixture copy; source review confirmation remains True.</li>
+</ul>
+<h3 id="next-step">Next Step</h3>
+<ul>
+<li>User: reload notebook, restart kernel and Run All, inspect the corrected figures/completion table, then refresh both manual archives with --overwrite.</li>
+<li>Close P1.18 after the refreshed run/snapshots are verified. Researcher sign-off need not be reset for these corrections; Phase 2 status/amount restrictions remain documented.</li>
+</ul>
+<h3 id="important-decisions-with-justification">Important Decisions with Justification</h3>
+<ul>
+<li>Distinguish an unavailable gap from a measured absence of zero-eligible runs; enforce integer missingness through export rather than relying on inference.</li>
+<li>Show counts and explicit annotations so excluded-only records cannot be mistaken for an absence of recorded orders.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls">Gotchas and Pitfalls</h3>
+<ul>
+<li>New notebook source does not update existing exported figures automatically. Retain the current snapshot until a successful user-run publication replaces it.</li>
+<li>Existing review-gating tests use an isolated False fixture; the actual source keeps the user's True setting.</li>
+</ul>
+<h3 id="modified-and-new-memories">Modified and new Memories</h3>
+<ul>
+<li>Conventions: nullable gap/export type, exact plot bounds and annotations, plus the user's no-em-dash preference.</li>
+</ul>
+<h3 id="open-or-unresolved">Open or Unresolved</h3>
+<ul>
+<li>Manual refresh and P1.18 final verification; B amount semantics and missing-status treatment before primary Phase 2 profiles.</li>
+</ul>
+<hr />
+<h2 id="2026-12-08-gpt-6-review-the-confirmed-phase-1-run-and-snapshots">2026-12-08 - GPT-6: Review the confirmed Phase 1 run and snapshots</h2>
+<h3 id="session-summary_1">Session Summary</h3>
+<ul>
+<li>Reviewed the user's executed notebook and current report/tables, all four figures, run record and example evidence/output snapshots without executing analysis.</li>
+<li>Run <code>20261208T211554Z-e8b6da54</code> records researcher sign-off and all seven completion criteria True; remaining implementation polish is P1.T2.</li>
+</ul>
+<h3 id="changes-findings_1">Changes &amp; Findings</h3>
+<ul>
+<li>All 13 code cells have sequential execution counts and no saved error outputs. Both reconciliation checks pass, including 30 embedded invented-fixture contracts; no technical blockers are recorded.</li>
+<li>Output current/archive are byte-identical across 93 files; evidence current/archive are byte-identical across four files. All artifact payload sizes/hashes validate. Notebook and current/archive text contain no checked workstation-path patterns.</li>
+<li>Confirmed 10,000 represented orders, consistent headers, no parse issues and complete customer-master matches. There are 128,139 identical surplus item rows handled by the documented deduplication rule; original inputs remain preserved.</li>
+<li>Development interval contains 7,021 orders: 6,936 eligible, 75 excluded and 10 unresolved (nine B, one missing rejection status). These affect ten monthly rows across eight development customers. No eligible missing amounts are reported.</li>
+<li>All 24 months are covered by the user's declaration. Of 7,488 monthly profile rows, 7,478 have complete count/total. The 5,510 undefined averages consist of 5,500 zero-eligible rows and ten unresolved rows; they are not evidence of failed parsing.</li>
+<li>Reviewed all four figures. The isolated GBP average point has autoscaled dates extending beyond the study interval; the selected zero-eligible history requires an explicit excluded-only annotation. history_assessment still defaults gap length to zero for wholly unassessable inputs, although that edge case is not present in this covered run. Keep P1.T2 open for these fixes and invented-fixture verification.</li>
+</ul>
+<h3 id="end-session-status_1">End-Session Status</h3>
+<ul>
+<li>Read-only notebook/artifact assessment; no notebook, source-data, artifact, mirror or evidence edits, and no commit/push.</li>
+<li>Updated backlog status from the reviewed run. No software tests rerun for this assessment; prior 69-test result belongs to the preceding implementation session.</li>
+</ul>
+<h3 id="next-step_1">Next Step</h3>
+<ul>
+<li>Implement P1.T2: explicit study bounds/visible isolated points, unavailable gap length when no months are assessable, and clear zero-eligible/recorded-order captions. Verify with invented fixtures, then user rerun and refresh snapshots once.</li>
+<li>Complete P1.13/P1.18 after final presentation verification. No repeated researcher confirmation or additional extraction metadata is required now.</li>
+</ul>
+<h3 id="important-decisions-with-justification_1">Important Decisions with Justification</h3>
+<ul>
+<li>Distinguish accepted suitability assessment from unfinished implementation polish and Phase 2 readiness. The framework permits unresolved semantic issues with explicit actions; these do not erase the recorded Phase 1 review.</li>
+<li>Before primary Phase 2 profiles, clarify what TOTALNETAMOUNT represents for partially rejected B orders and define treatment of missing rejection status. Keep affected histories unassessable until the adopted treatment is documented.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_1">Gotchas and Pitfalls</h3>
+<ul>
+<li>Computational comparison counts include zero-reference/sparse histories; they do not establish sufficient evidence for later change detection. One zero-valued GBP order does not support substantive GBP change analysis.</li>
+<li>Preserve the existing customer-level evidence reservation. Review used development histories; no held-out behavioural cases were inspected.</li>
+</ul>
+<h3 id="modified-and-new-memories_1">Modified and new Memories</h3>
+<ul>
+<li>Reviewed existing conventions; no new durable rule is required beyond the current P1.T2 and completion/restriction guidance.</li>
+</ul>
+<h3 id="open-or-unresolved_1">Open or Unresolved</h3>
+<ul>
+<li>P1.T2/P1.13/P1.18 final presentation/closure; B amount semantics and missing-status treatment before primary Phase 2 profiles.</li>
+</ul>
+<hr />
+<h2 id="2026-12-08-gpt-6-use-repository-relative-notebook-and-artifact-paths">2026-12-08 - GPT-6: Use repository-relative notebook and artifact paths</h2>
+<h3 id="session-summary_2">Session Summary</h3>
+<ul>
+<li>Replaced workstation-specific paths in the Phase 1 display, report and run record with repository-relative paths.</li>
+<li>Cleaned existing example current/archive report metadata and reconciled artifact manifests without changing analysis tables, figures or evidence assignments.</li>
+</ul>
+<h3 id="changes-findings_2">Changes &amp; Findings</h3>
+<ul>
+<li>Added data-free path/error formatting helpers; paths outside the declared root are rejected. Report links are formed from repository-relative paths and remain usable from the source notebook.</li>
+<li>Evidence messages and run_record.evidence_manifest_directory now use <code>data/data-example/interim/phase1_evidence/current</code>; output confirmation uses <code>outputs/exports/phase1/current</code>.</li>
+<li>Caught input-load errors remove the checkout prefix; utility path-validation messages identify filenames rather than printing full workstation locations. Saved notebook outputs were cleared.</li>
+<li>Replaced current/archive report/run-record path metadata through staged whole-folder publication, updating manifest CSV/Parquet byte counts and hashes. Verified every payload hash before and after the edit; only report/run-record payload bytes changed.</li>
+</ul>
+<h3 id="end-session-status_2">End-Session Status</h3>
+<ul>
+<li>No commit/push or analysis execution against repository inputs; researcher confirmation remains True.</li>
+<li>New path-formatting and complete invented-run tests passed, including display/report/record checks, working report link and artifact checksums. Notebook schema, all code syntax and cleared outputs verified.</li>
+<li>All 69 setup tests passed; the existing unreviewed-state contracts used only an isolated fixture copy with False. The actual source keeps the user's True setting.</li>
+</ul>
+<h3 id="next-step_2">Next Step</h3>
+<ul>
+<li>User: reload notebook, restart kernel and Run All to refresh execution results using portable paths. No evidence reassignment or repeated sign-off change is needed.</li>
+</ul>
+<h3 id="important-decisions-with-justification_2">Important Decisions with Justification</h3>
+<ul>
+<li>Normalize presentation/serialization only; retain absolute Path objects internally for reliable file access. Derive the declared repository root from the explicit configured data location.</li>
+<li>Preserve run identities, source hashes and analytical content when sanitizing historical artifact metadata; update their integrity manifests to reflect the edited representation.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_2">Gotchas and Pitfalls</h3>
+<ul>
+<li>Existing review-gating tests require False; run them against an isolated notebook copy with that fixture setting, keeping the user's source True.</li>
+<li>Automatic exception tracebacks are distinct from the notebook's normal display and caught-error reporting; do not retain failing-run outputs in shared notebooks.</li>
+</ul>
+<h3 id="modified-and-new-memories_2">Modified and new Memories</h3>
+<ul>
+<li>Conventions: repository-relative display/record/report paths, portable report links, and manifest reconciliation after metadata-only cleanup.</li>
+</ul>
+<h3 id="open-or-unresolved_2">Open or Unresolved</h3>
+<ul>
+<li>User rerun, P1.T2 and documented Phase 2 restrictions remain applicable. Existing Git commits are unchanged.</li>
+</ul>
+<hr />
+<h2 id="2026-12-08-gpt-6-reduce-inline-notebook-output">2026-12-08 - GPT-6: Reduce inline notebook output</h2>
+<h3 id="session-summary_3">Session Summary</h3>
+<ul>
+<li>Implemented the agreed compact notebook display while retaining complete exports and evidence persistence.</li>
+<li>Preserved the user's researcher confirmation as True; existing outputs were cleared for a fresh manual run.</li>
+</ul>
+<h3 id="changes-findings_3">Changes &amp; Findings</h3>
+<ul>
+<li>Detail tables now show up to eight rows with total counts; source hashes/field inventories and detailed synthetic validation remain in exports. Nonempty parse/header issues and all blockers remain visible, with full details retained.</li>
+<li>Kept numerical findings, preparation decisions, open issues, selected-case context, all four figures and the complete completion checklist visible. Removed repeated inline researcher-review table and full Markdown report rendering.</li>
+<li>Export confirmation now links the report relative to the source notebook; the last cell links it again beside completion. Closing explicitly displayed figures prevents automatic duplicate cell-end rendering without discarding figure objects needed for export.</li>
+</ul>
+<h3 id="end-session-status_3">End-Session Status</h3>
+<ul>
+<li>No commit/push or repository dataset execution. Existing user edits and review settings preserved.</li>
+<li>Eight existing snapshot/workflow tests passed against an isolated notebook copy with invented data and the unreviewed fixture setting required by those contracts. The actual source keeps the user's True setting.</li>
+<li>A separate display smoke check verified eight of 30 invented rows shown, original table unchanged, report rendering removed, relative link, retained completion/open issues, valid notebook schema/syntax and empty outputs. Initial smoke capture was corrected to patch the helper's actual globals.</li>
+</ul>
+<h3 id="next-step_3">Next Step</h3>
+<ul>
+<li>User: reload notebook from disk, restart kernel and Run All to see compact outputs and refresh complete exports; no repeated sign-off change required.</li>
+</ul>
+<h3 id="important-decisions-with-justification_3">Important Decisions with Justification</h3>
+<ul>
+<li>Limit only display calls, preserving underlying tables, analytical calculations, report content, export schemas and persisted evidence.</li>
+<li>Keep warnings and completion visible so a compact presentation cannot imply successful assessment when prerequisites fail.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_3">Gotchas and Pitfalls</h3>
+<ul>
+<li>Preview tables are incomplete evidence; inspect the full exported tables where needed for review. P1.T2 remains a separate presentation task.</li>
+<li>Existing gating tests assume False; override only their isolated copy when source has user sign-off True.</li>
+</ul>
+<h3 id="modified-and-new-memories_3">Modified and new Memories</h3>
+<ul>
+<li>Conventions: compact Phase 1 previews, complete exports, report links and visible completion/warnings.</li>
+</ul>
+<h3 id="open-or-unresolved_3">Open or Unresolved</h3>
+<ul>
+<li>User manual rerun, P1.T2 and documented Phase 2 restrictions remain applicable.</li>
+</ul>
+<hr />
+<h2 id="2026-12-08-gpt-6-place-example-data-notice-in-the-first-notebook-cell">2026-12-08 - GPT-6: Place example-data notice in the first notebook cell</h2>
+<h3 id="session-summary_4">Session Summary</h3>
+<ul>
+<li>Moved the approved example-data/ERP-schema explanation into Section 1 immediately after the opening purpose paragraph.</li>
+<li>Found the source notebook back at an earlier version; restored the previously agreed coverage configuration, Section 6 coverage decisions and review instructions.</li>
+</ul>
+<h3 id="changes-findings_4">Changes &amp; Findings</h3>
+<ul>
+<li>Verified restored code sources exactly match the previously verified 13 code cells; no new computational behavior introduced.</li>
+<li>Reapplied consistent example-data wording and cleared saved outputs. Notebook schema, code syntax, notice location and terminology checks passed.</li>
+</ul>
+<h3 id="end-session-status_4">End-Session Status</h3>
+<ul>
+<li>No commit/push or dataset execution; unrelated changes preserved. Source notebook remains authoritative.</li>
+</ul>
+<h3 id="next-step_4">Next Step</h3>
+<ul>
+<li>Reload the notebook from disk in the editor before saving/running; inspect the bold notice in the first Markdown cell. Then perform the pending manual rerun/review.</li>
+</ul>
+<h3 id="important-decisions-with-justification_4">Important Decisions with Justification</h3>
+<ul>
+<li>Put the explanation in Section 1 so readers see the dataset scope before research questions and methods.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_4">Gotchas and Pitfalls</h3>
+<ul>
+<li>An editor with an older notebook buffer can overwrite newer disk content; reload and reconcile before saving.</li>
+<li>Git status encountered a read-only Git LFS temporary-directory error; whitespace verification used data-free disabled LFS filters without changing Git configuration.</li>
+</ul>
+<h3 id="modified-and-new-memories_4">Modified and new Memories</h3>
+<ul>
+<li>Conventions: keep the notice in the first Markdown cell and check disk/editor consistency when changes appear missing.</li>
+</ul>
+<h3 id="open-or-unresolved_4">Open or Unresolved</h3>
+<ul>
+<li>Manual review/sign-off, P1.T2 and documented Phase 2 restrictions remain pending.</li>
+</ul>
+<hr />
+<h2 id="2026-12-08-gpt-6-clarify-notebook-purpose-and-researcher-sign-off">2026-12-08 - GPT-6: Clarify notebook purpose and researcher sign-off</h2>
+<h3 id="session-summary_5">Session Summary</h3>
+<ul>
+<li>Added the approved introduction: Phase 1 applies the thesis's ERP-schema checks and calculations to example data; results describe the currently loaded dataset.</li>
+<li>Preserved all section 6 decisions and code. Explained how to review, confirm and regenerate the completion assessment.</li>
+</ul>
+<h3 id="changes-findings_5">Changes &amp; Findings</h3>
+<ul>
+<li>Corrected a remaining introductory sentence that contradicted confirmed interval coverage and the reported absence of customer/type/status filters.</li>
+<li>Section 6 now explicitly instructs the researcher to review sections 5–8 and the six section 3 summaries, then set the confirmation flag and rerun. The flag cannot bypass failed prerequisites or resolve Phase 2 restrictions.</li>
+</ul>
+<h3 id="end-session-status_5">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>; no commit or push, existing user edits preserved.</li>
+<li>Notebook schema and every code cell's syntax checked; comparison confirms all code cells unchanged and saved outputs empty. Whitespace check passed. No analysis executed or datasets changed.</li>
+</ul>
+<h3 id="next-step_5">Next Step</h3>
+<ul>
+<li>User: rerun and review sections 5–8; confirm only when the summaries accurately reflect the assessment. Rerun after confirmation and check every completion criterion.</li>
+<li>Address the still-open P1.T2 presentation correction before declaring all Phase 1 implementation tasks finished.</li>
+</ul>
+<h3 id="important-decisions-with-justification_5">Important Decisions with Justification</h3>
+<ul>
+<li>Explain the common ERP-schema procedure at the notebook introduction while keeping all findings scoped to the loaded dataset.</li>
+<li>Keep final researcher confirmation False until actual review; assessment completion and resolution of downstream restrictions remain distinct.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_5">Gotchas and Pitfalls</h3>
+<ul>
+<li>Merely changing the flag does not regenerate reports or satisfy failed prerequisites.</li>
+<li>Read-only mirrors remain user-managed; documentation builds require an isolated allowed-source copy.</li>
+</ul>
+<h3 id="modified-and-new-memories_5">Modified and new Memories</h3>
+<ul>
+<li>Conventions: retain the distinction between example-data demonstration, common ERP-schema logic and run-specific findings.</li>
+</ul>
+<h3 id="open-or-unresolved_5">Open or Unresolved</h3>
+<ul>
+<li>Manual execution/review/sign-off, P1.T2 and recorded Phase 2 restrictions remain pending.</li>
+</ul>
+<hr />
+<h2 id="2026-12-08-gpt-6-standardize-example-data-terminology">2026-12-08 - GPT-6: Standardize example-data terminology</h2>
+<h3 id="session-summary_6">Session Summary</h3>
+<ul>
+<li>Standardized repository dataset naming as example data across documentation, notebook text, utility help and Serena guidance.</li>
+<li>Centralized the example preparation description in the data description; retained explicit distinctions for invented automated-test fixtures.</li>
+</ul>
+<h3 id="changes-findings_6">Changes &amp; Findings</h3>
+<ul>
+<li>Aligned README, AGENTS, backlog, historical handover wording, setup guidance and the source notebook. Preserved scientific references, private-path restrictions, computation and existing user edits.</li>
+<li>Audited allowed authored text and notebook content; independently reviewed the edited source wording. Generated documentation is rebuilt only from an isolated copy of allowed Markdown sources.</li>
+</ul>
+<h3 id="end-session-status_6">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>32ce7c9</code>; no commit or push.</li>
+<li>All 41 focused example-preparation/documentation tests passed. Notebook schema, code syntax, cleared saved outputs and whitespace checks passed.</li>
+<li>No analysis execution or dataset changes. Existing Git commits are outside this working-tree update.</li>
+</ul>
+<h3 id="next-step_6">Next Step</h3>
+<ul>
+<li>User: rerun the source notebook manually and review section 6 before final researcher sign-off.</li>
+</ul>
+<h3 id="important-decisions-with-justification_6">Important Decisions with Justification</h3>
+<ul>
+<li>Keep preparation details in <code>docs/project/data_description.md</code> so other documents use consistent, concise example-data naming.</li>
+<li>Keep invented verification fixtures explicitly identified to distinguish software checks from empirical findings.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_6">Gotchas and Pitfalls</h3>
+<ul>
+<li>Build generated documentation in an isolated source copy; the generator traverses before applying exclusions.</li>
+<li>Source notebook remains authoritative; mirror generation remains user-managed.</li>
+</ul>
+<h3 id="modified-and-new-memories_6">Modified and new Memories</h3>
+<ul>
+<li>Align core, conventions, suggested commands and completion guidance with the example-data convention through Serena memory operations.</li>
+</ul>
+<h3 id="open-or-unresolved_6">Open or Unresolved</h3>
+<ul>
+<li>Phase 1 manual rerun/sign-off and P1.T2 remain pending; this wording update does not establish empirical completion.</li>
+</ul>
+<hr />
+<h2 id="2026-12-08-gpt-6-record-explicit-confirmation-of-complete-month-coverage">2026-12-08 - GPT-6: Record explicit confirmation of complete month coverage</h2>
+<h3 id="session-summary_7">Session Summary</h3>
+<ul>
+<li>User explicitly confirmed that all orders in the 24-month analysis interval are included and a customer-month without orders reflects no recorded orders.</li>
+<li>Updated notebook coverage configuration and section 6 to reflect this confirmation. Final researcher sign-off and unresolved eligibility remain separate.</li>
+<li>Verified with invented inputs only; no repository datasets or saved exports were executed or changed.</li>
+</ul>
+<h3 id="changes-findings_7">Changes &amp; Findings</h3>
+<ul>
+<li>Set all 24 month starts from 2024-10-01 through 2026-09-01 to <code>covered</code>, with the exclusive interval end 2026-10-01. The interval/coverage evidence is attributed to the user's explicit confirmation.</li>
+<li>Removed superseded claims that this interval's completeness is unknown from settings, the review summary and section 6 decision prose. No omitted metadata or guessed values were reintroduced.</li>
+<li>Preserved conditional safeguards for future unknown/incomplete coverage, unresolved rejection status and missing amounts. Covered zero-eligible months have zero count/total and undefined average only where other requirements hold.</li>
+<li>Kept customer selection, evidence assignments and <code>RESEARCHER_REVIEW_CONFIRMED = False</code> unchanged. The decision table now passes confirmed coverage into Phase 2 and requests reassessment if input scope/bounds change.</li>
+<li>Synthetic unknown-coverage workflow now explicitly supplies unknown fixture coverage; added a separate invented covered run and a configuration regression check.</li>
+</ul>
+<h3 id="end-session-status_7">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>32ce7c9</code>; no commit or push, unrelated user changes and staged state preserved.</li>
+<li>Eight focused notebook/snapshot tests passed, including repeated synthetic runs, explicit review gating, unknown versus covered measures and zero-period semantics. Embedded synthetic checks pass within these workflows.</li>
+<li>Notebook schema/code syntax, cleared saved outputs and whitespace checks passed. The full utility suite was not repeated for this metadata change; the preceding 66-test result remains recorded below.</li>
+<li>Current/archive exports still describe their preceding execution until the user reruns. No evidence reassignment or input conversion is necessary.</li>
+</ul>
+<h3 id="next-step_7">Next Step</h3>
+<ul>
+<li>User: restart kernel and Run All to regenerate profiles, comparisons, figures and report with confirmed coverage. Review section 6, then record final sign-off if accurate.</li>
+<li>Continue unresolved rejection/amount treatment and P1.T2; coverage confirmation does not resolve these independently.</li>
+</ul>
+<h3 id="important-decisions-with-justification_7">Important Decisions with Justification</h3>
+<ul>
+<li>Explicit source-completeness confirmation is sufficient to record the supplied coverage declaration. It was not inferred from purchase extrema or from the absence of export filters alone.</li>
+<li>Scope the declaration to the exact confirmed interval; do not automatically extend covered status to other dates or changed source scope.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_7">Gotchas and Pitfalls</h3>
+<ul>
+<li>Some complete values/comparisons may remain unavailable because unresolved eligibility and missing amounts are assessed independently from extraction coverage.</li>
+<li>Tests must override source coverage when using a different invented interval; otherwise fixture month keys would conflict with settings.</li>
+</ul>
+<h3 id="modified-and-new-memories_7">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> with the distinction between explicit coverage confirmation, filter statements and final assessment review.</li>
+</ul>
+<h3 id="open-or-unresolved_7">Open or Unresolved</h3>
+<ul>
+<li>Manual regenerated outputs, final researcher sign-off, unresolved rejection semantics and presentation corrections remain pending. The prior unknown-coverage blocker is superseded for the confirmed interval.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-consolidate-phase-1-findings-and-agreed-decisions">2026-12-08 - GPT-6: Consolidate Phase 1 findings and agreed decisions</h2>
+<h3 id="session-summary_8">Session Summary</h3>
+<ul>
+<li>Replaced the section 6 placeholder with the agreed preparation recommendations, scientific interpretation and Phase 2 handoff.</li>
+<li>Recorded the user's report of no customer/type/status filters, without promoting it to confirmed date coverage. Removed user-omitted metadata from notebook configuration and issue generation; no guessed values were recorded.</li>
+<li>Prepared the six review summaries and separated them from explicit final researcher confirmation. Existing current/archive artifacts were left untouched.</li>
+</ul>
+<h3 id="changes-findings_8">Changes &amp; Findings</h3>
+<ul>
+<li>Section 6 now explains consistent once-per-order representation, full-row deduplication, validated left joins, working OR/A/C rules, unresolved B/unknown rejection statuses, missing/unusual amounts, sparse-customer retention, currency separation and persistent evaluation boundaries.</li>
+<li>Retained the provisional 24-calendar-month observation interval and unknown coverage. Sparse customers, including those with at most two eligible orders, remain in the assessment; evidence thresholds/windows are deferred to Phase 3 development work.</li>
+<li>Added numerical findings generated from the current in-memory tables: structural inventory, eligibility, customer activity, concentration, coverage-qualified measure availability and comparison support. The report includes these findings alongside decision evidence and concrete next actions.</li>
+<li>Six substantive interpretation summaries are now prepared. <code>RESEARCHER_REVIEW_CONFIRMED = False</code> keeps review/completion pending until the researcher checks the revised sections. Confirmation can complete a restricted assessment but never changes unknown coverage or unresolved ERP semantics.</li>
+<li>Updated section 8 instructions and regression assertions for draft versus confirmed review, omitted metadata, reported filters and preserved unknown coverage. Cleared all saved notebook outputs/counts after editing.</li>
+</ul>
+<h3 id="end-session-status_8">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>32ce7c9</code>; no commit or push, staged state unchanged. Preserved the user's notebook introduction/headings and unrelated BACKLOG, project-plan, literature and bootstrap edits.</li>
+<li>Seven focused synthetic notebook/snapshot tests and all 66 setup tests passed. Full suite used <code>OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/fuucce-mpl MPLBACKEND=Agg</code>; runtime about 54 seconds.</li>
+<li>Notebook schema/syntax, cleared-output check, absence of the omitted field and whitespace validation passed. Independent read-only review found no actionable issues.</li>
+<li>No repository-data execution, conversion, evidence migration or export/archive replacement by the agent. Source changes await the user's manual run.</li>
+</ul>
+<h3 id="next-step_8">Next Step</h3>
+<ul>
+<li>User: restart kernel and Run All, then read the updated section 6 and report. If the assessment is accurate, set <code>RESEARCHER_REVIEW_CONFIRMED = True</code> in section 3 and rerun to record final sign-off.</li>
+<li>Complete source-coverage confirmation and partially rejected amount treatment before primary Phase 2 profiles; P1.T2 presentation corrections remain open.</li>
+</ul>
+<h3 id="important-decisions-with-justification_8">Important Decisions with Justification</h3>
+<ul>
+<li>Attribute supplied extraction information separately from observed properties and verified coverage. An absent filter does not establish that every relevant record/month is present.</li>
+<li>Keep prepared interpretation distinct from researcher sign-off so prefilled nonempty strings cannot silently mark the phase complete.</li>
+<li>Generate numerical findings from the active run rather than embedding fixed prepared-example counts in narrative or review configuration.</li>
+<li>Continue in the existing feature workspace because it contains unrelated user edits and the authoritative current notebook; no checkout/reset or commit was requested.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_8">Gotchas and Pitfalls</h3>
+<ul>
+<li>Confirmation closes the suitability assessment only. Open coverage/eligibility restrictions continue to apply to later profiles and comparisons.</li>
+<li>Existing exports still describe the preceding saved execution until the user reruns. The evidence manifest content is unchanged and does not need regeneration or reassignment.</li>
+</ul>
+<h3 id="modified-and-new-memories_8">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> with the explicit review flag, generated findings/report contract and optional supplied-metadata handling. Confirmed both repository path spellings identify the same filesystem directory before memory writes.</li>
+</ul>
+<h3 id="open-or-unresolved_8">Open or Unresolved</h3>
+<ul>
+<li>Manual execution and final researcher sign-off, coverage confirmation, unresolved rejection semantics and P1.T2 remain pending. No empirical completion or complete activity is asserted by this edit.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-add-customer-activity-and-monthly-eligibility-figures">2026-12-08 - GPT-6: Add customer activity and monthly eligibility figures</h2>
+<h3 id="session-summary_9">Session Summary</h3>
+<ul>
+<li>Added the two user-approved Phase 1 figures to the authoritative notebook: customer activity distribution/concentration and monthly eligibility with a detail panel.</li>
+<li>Verified rendering and counts using invented fixtures; existing synthetic notebook/export checks passed. Saved notebook outputs were cleared for the user's manual rerun.</li>
+<li>The user reports successfully running the current/archive workflow and deleting the old timestamp folders. This session did not execute against repository data or alter existing current/archive artifacts.</li>
+</ul>
+<h3 id="changes-findings_9">Changes &amp; Findings</h3>
+<ul>
+<li><code>development_customer_activity.png</code> shows distinct eligible orders per development customer in descriptive bins and cumulative order concentration. Customers with recorded in-window orders but no eligible orders remain in the zero bin. Counts combine currencies with one contribution per order; no money is combined.</li>
+<li><code>monthly_development_eligibility.png</code> shows stacked observed eligible/excluded/unresolved order counts and a separate-scale detail panel for excluded/unresolved counts. Monthly category totals must reconcile with recorded orders.</li>
+<li>Both figures state the development population, declared observation interval and coverage limitation. Bins are descriptive, not selection rules; zero observed eligible orders do not establish inactivity.</li>
+<li>Added plotting helpers and section 4.4 explanation in the source notebook. The existing FIGURES registry automatically publishes both PNGs, links them in the report and includes their hashes in the artifact manifest. No schema or preparation policy changed.</li>
+</ul>
+<h3 id="end-session-status_9">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>51d6596</code>; no commit or push, existing unrelated edits/deletions preserved.</li>
+<li>Synthetic checks verified hand-specified bin counts, cross-currency customer counts, concentration shares, monthly category totals and zero/empty cases. Inspected both rendered figures for layout/readability.</li>
+<li>All seven existing Phase 1 snapshot tests passed, including repeated complete synthetic notebook runs and 30 embedded synthetic checks. Notebook schema/syntax and whitespace validation passed. The full utility suite was not repeated for this presentation-only change; preceding full-suite result is recorded below.</li>
+<li>Source notebook outputs/counts are cleared. Actual four-figure exports await the user's manual run; existing current/archive files remain untouched.</li>
+</ul>
+<h3 id="next-step_9">Next Step</h3>
+<ul>
+<li>User: restart kernel and Run All in <code>src/notebooks/001_F_phase_notebook.ipynb</code>. Inspect the four PNGs under <code>outputs/exports/phase1/current/figures/</code>.</li>
+<li>Optionally update the output archive with <code>uv run --locked python setup/archive_snapshot.py --target phase1-outputs --overwrite</code>. The unchanged evidence reservation does not require another archive.</li>
+<li>Continue substantive findings/review and P1.T2; these two additions do not resolve extraction coverage or complete Phase 1.</li>
+</ul>
+<h3 id="important-decisions-with-justification_9">Important Decisions with Justification</h3>
+<ul>
+<li>Use one customer across currencies for these count-only summaries, explicitly stating the population and counting each order once. This avoids counting multi-currency customers twice in the distribution while keeping monetary histories separate.</li>
+<li>Include a concentration panel and eligibility detail panel because a few large customers and small excluded/unresolved groups can be hidden by simple overall plots.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_9">Gotchas and Pitfalls</h3>
+<ul>
+<li>Distribution population includes only development customers with recorded orders in the observation window. Customers with exclusively outside-window records are not represented; absence is not an acquisition/inactivity claim.</li>
+<li>No eligible orders means concentration is unavailable, rather than zero concentration. Unknown coverage is not shown as verified zero activity.</li>
+</ul>
+<h3 id="modified-and-new-memories_9">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> with the figure population, distinct count/currency contract and interpretation limits.</li>
+</ul>
+<h3 id="open-or-unresolved_9">Open or Unresolved</h3>
+<ul>
+<li>Manual four-figure run, notebook interpretation/review, P1.T2, extraction coverage and partially rejected amounts remain open.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-stable-phase-1-outputs-and-manual-archive-snapshots">2026-12-08 - GPT-6: Stable Phase 1 outputs and manual archive snapshots</h2>
+<h3 id="session-summary_10">Session Summary</h3>
+<ul>
+<li>Implemented the user-approved current/archive layout in the source notebook and a standalone archive utility.</li>
+<li>Routine assessment exports replace one current directory; evaluation evidence remains persistent and validated. Existing example inputs, evidence folders and saved runs were not changed or executed.</li>
+<li>Added synthetic regression coverage, updated README commands and completed independent review without actionable findings.</li>
+</ul>
+<h3 id="changes-findings_10">Changes &amp; Findings</h3>
+<ul>
+<li>Notebook exports stage a complete <code>outputs/exports/phase1/current/</code> containing tables, figures, artifacts, report and run record. Whole-folder publication removes stale output files and restores the preceding current if publication fails.</li>
+<li>Moved the manifest into <code>artifacts/</code> and expanded it to relative file paths, byte counts and SHA-256 hashes for tables, sidecars, figures, report and run record. Its own three files are explicitly excluded from self-hashing.</li>
+<li>Evidence now uses <code>interim/phase1_evidence/current/</code>. Existing current files are checked without rewriting; conflicting inputs, settings, assignments, schema or CSV/Parquet content stop execution. Compatible legacy reservations are copied on first use and retained; conflicting legacy folders block migration.</li>
+<li>Added <code>setup/archive_snapshot.py --target phase1-outputs|phase1-evidence</code>, example paths by default and optional <code>--prd</code>. Copying current into sibling archive is manual; an existing archive requires <code>--overwrite</code>. Missing/empty sources, symlinks, changed/corrupt copies and special files are rejected. Publication rollback retains the previous archive.</li>
+<li>Cleared saved notebook outputs/counts after source edits. README and notebook explain the layout, commands, persistent evidence and working-tree versus Git/LFS history.</li>
+</ul>
+<h3 id="end-session-status_10">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>51d6596</code>; no commit or push, no staged changes. Preserved unrelated edits and user deletions, including legacy notebook/mirror and output placeholder deletions.</li>
+<li>Eight archive utility tests and seven notebook snapshot tests passed, including two synthetic complete notebook executions, publication rollback and compatible/conflicting legacy reservations. Independent reviewer reran all 15 focused tests successfully.</li>
+<li>Full suite: 66 tests passed with <code>OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/fuucce-mpl MPLBACKEND=Agg</code>. Initial unrestricted suite had memory-allocation errors importing plotly/JupyterLab; isolated dependency checks passed with limited threads. The passing full rerun emitted a non-fatal Matplotlib font callback memory warning. No dependency changes were made.</li>
+<li>Notebook schema/syntax, data-free archive CLI help and whitespace checks passed. New layout awaits the user's manual prepared example run; existing runs remain in their original directories.</li>
+</ul>
+<h3 id="next-step_10">Next Step</h3>
+<ul>
+<li>User: restart kernel and Run All in <code>src/notebooks/001_F_phase_notebook.ipynb</code> to create current output/evidence directories. No CSV conversion is needed for this output-layout change.</li>
+<li>Save optional snapshots with <code>uv run --locked python setup/archive_snapshot.py --target phase1-outputs</code> and the corresponding <code>--target phase1-evidence</code>; add <code>--overwrite</code> for subsequent replacements.</li>
+<li>Continue Phase 1 interpretation, P1.T2 presentation corrections and coverage/eligibility restrictions from the preceding review.</li>
+</ul>
+<h3 id="important-decisions-with-justification_10">Important Decisions with Justification</h3>
+<ul>
+<li>Implemented in the existing feature workspace because the current source notebook is uncommitted; an isolated checkout would omit the authoritative work. No unrelated state was moved or reset.</li>
+<li>Evidence current is validated rather than routinely overwritten to preserve the reserved evaluation boundary. Archive is never an automatic evidence fallback.</li>
+<li>Kept old output/evidence directories intact because the requested behavior governs future runs; historical cleanup was not requested. No automatic archive is created.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_10">Gotchas and Pitfalls</h3>
+<ul>
+<li>Archive commands fail until the selected current directory exists. Production routing is only for user-run commands; tests used invented temporary trees for both profiles.</li>
+<li>A completed assessment with analytical blockers can replace current and records its blocked status. An export/publication failure retains the preceding current.</li>
+<li>Manifest schema changed from a table-only inventory to a file inventory; consumers must use FILE/KIND/BYTES/SHA256 and the new artifacts path.</li>
+<li>Replacing one archive bounds local files, not Git/LFS historical storage. Do not remove evidence current to obtain a new split.</li>
+</ul>
+<h3 id="modified-and-new-memories_10">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> with current/archive paths, expanded manifest contract, legacy evidence migration and archive CLI behavior. Run history remains here.</li>
+</ul>
+<h3 id="open-or-unresolved_10">Open or Unresolved</h3>
+<ul>
+<li>New layout manual execution, Phase 1 substantive review, P1.T2, extraction coverage and partially rejected amounts remain open. No empirical phase completion is claimed by this software change.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-review-successful-phase-1-rerun-and-suitability-restrictions">2026-12-08 - GPT-6: Review successful Phase 1 rerun and suitability restrictions</h2>
+<h3 id="session-summary_11">Session Summary</h3>
+<ul>
+<li>Reviewed the user's saved notebook execution, latest example exports, monthly/industry summaries and five selected development histories against the framework.</li>
+<li>Run <code>20261208T133327Z-47905818</code> succeeded with no execution blockers; phase completion remains false because substantive researcher reviews are empty.</li>
+<li>No notebook, input or generated artifact was changed or re-executed by the agent. Updated session/task records only.</li>
+</ul>
+<h3 id="changes-findings_11">Changes &amp; Findings</h3>
+<ul>
+<li>Confirmed 10,000 consistent order headers, 410 ordering customers, complete customer matches, no parsing failures and no conflicting reference assignments. Exact source duplicates are reported and collapsed in memory; missing reason/industry context does not remove usable orders.</li>
+<li>Verified all 28 export tables: hashes, schemas, CSV/Parquet values and missingness, unchanged input hashes, evidence manifest identity, unique profile keys, currency-specific exact totals and order-count reconciliation. All 28 tables equal the preceding successful run.</li>
+<li>Evidence split reserves 83 customers and uses 327 for development; 312 development histories have records inside the provisional October 2024–September 2026 interval. Fifteen development customers have only outside-window records; no join loss is implied.</li>
+<li>In-window development inventory: 7,021 recorded orders, 6,936 eligible, 75 excluded and 10 unresolved. Of 312 histories, 104 have at most two eligible orders; nine have eligible records in all 24 observed months. The largest customer contributes 31.96% of eligible orders and the largest five 50.26%, so aggregate movements cannot represent every customer.</li>
+<li>All month coverage remains unknown. Complete core measures are missing for all 7,488 monthly profile rows; no complete 1/3/6-month comparison windows are available. Observed summaries remain useful for suitability assessment, not verified complete activity.</li>
+<li>EUR dominates; the sole GBP order is zero-valued and cannot support meaningful GBP comparisons. Five selected histories include frequent, sparse and excluded-only examples. A flat eligible curve in the excluded-only example does not mean no recorded orders.</li>
+<li>Logged P1.T2: unknown-coverage gap counters currently display zero rather than unavailable; isolated GBP points/empty complete series need clearer plotting. These reporting limitations do not invalidate exported count/amount reconciliation.</li>
+</ul>
+<h3 id="end-session-status_11">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>51d6596</code>; no commit or push, existing staged state and legacy deletions preserved.</li>
+<li>Review verification passed; prior software checks remain 30 embedded synthetic checks, 13 isolated workflows and 51 utility tests. No new implementation requires repeating those suites.</li>
+<li>Notebook execution succeeds; methodological completion and full Phase 2 comparison readiness remain restricted.</li>
+</ul>
+<h3 id="next-step_11">Next Step</h3>
+<ul>
+<li>Correct P1.T2 using invented fixtures, consolidate the reviewed findings and specific preparation decisions in the source notebook, then complete the six substantive researcher reviews and evaluate framework completion honestly.</li>
+<li>Keep extraction date/filters/coverage explicitly unknown until supported by extraction evidence. Clarify partially rejected amounts before adopting final eligibility. An unchanged rerun is unnecessary.</li>
+</ul>
+<h3 id="important-decisions-with-justification_11">Important Decisions with Justification</h3>
+<ul>
+<li>Assess a successful execution separately from phase completion: generated artifacts and passing validations cannot replace interpretation or establish complete extraction coverage.</li>
+<li>Phase 1 can conclude with a reviewed restricted suitability assessment; full primary Phase 2 profiles require supported coverage and resolved preparation rules. Do not invent coverage from source date extrema.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_11">Gotchas and Pitfalls</h3>
+<ul>
+<li>Unknown coverage means unavailable primary activity measures, not zero activity or proof of inadequate purchase frequency. The current zero-gap diagnostic must not be interpreted as verified absence of gaps.</li>
+<li>Existing observed summaries exclude reserved evaluation customers; preserve these boundaries during subsequent exploration.</li>
+</ul>
+<h3 id="modified-and-new-memories_11">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> with interpretation requirements for unknown-coverage gap diagnostics and isolated-observation plots; numerical run findings remain in this handover.</li>
+</ul>
+<h3 id="open-or-unresolved_11">Open or Unresolved</h3>
+<ul>
+<li>Notebook interpretation/review, P1.T2, extraction evidence, partially rejected amount semantics and final Phase 1 handoff remain open.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-fix-raw-input-compatibility-and-enable-restricted-assessment">2026-12-08 - GPT-6: Fix raw input compatibility and enable restricted assessment</h2>
+<h3 id="session-summary_12">Session Summary</h3>
+<ul>
+<li>Confirmed the second saved run remained blocked on numeric item identifiers; implemented the software corrections rather than asking for another unchanged rerun.</li>
+<li>Corrected raw conversion, explicit duplicate handling, source-date parsing, evidence diagnostics and observed-inventory displays while retaining coverage restrictions.</li>
+<li>User confirmed structural-only prior exposure and the documented provisional eligibility rules. Unknown extraction facts remain unknown; no records or original data files were changed.</li>
+</ul>
+<h3 id="changes-findings_12">Changes &amp; Findings</h3>
+<ul>
+<li><code>setup/csv_to_parquet.py --folder raw</code> now stores every raw field as text, preserving exact monetary/date representations, literal codes and leading zeros. Interim/processed inference, skip/update routing and temporary-file replacement remain intact.</li>
+<li>Added converter-to-notebook integration tests using invented CSVs, including high-precision money and DD.MM.YYYY dates. The approved example CSV date format was verified across every row, with no format errors.</li>
+<li>Notebook preparation reports/removes only exact full normalized source-row copies in memory, including extra source columns in equality checks. Differing reference rows with the same key still fail. Original extracts remain unchanged.</li>
+<li>Recorded duplicate-removal effects separately from order-header consistency and once-per-order amounts. An independent source review found an extra-column equality edge case; fixed it with a failing-then-passing regression.</li>
+<li>Configured DATE_FORMAT as DD.MM.YYYY and the user's exposure/eligibility confirmations. Chose 2024-10-01 inclusive to 2026-10-01 exclusive as a provisional window: the latest 24 whole calendar months before the last recorded month. Its rationale is explicit; it does not assert complete coverage.</li>
+<li>Added observed eligible totals/averages and labelled plot lines so an assessment can inspect the supplied inventory while complete measures remain unavailable under unknown coverage. Fully reviewed Phase 1 restrictions need not invent unavailable metadata; primary Phase 2 profiles remain restricted.</li>
+<li>Cleared stale notebook outputs/counts after editing source. Both historical saved run directories were preserved, along with all CSV/Parquet inputs. No analysis notebook was executed against repository data.</li>
+</ul>
+<h3 id="end-session-status_12">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>51d6596</code>; no commit or push, staged state preserved. User legacy deletions remain untouched.</li>
+<li>Verification: 30 embedded invented-fixture checks, 13 isolated workflows including corrected conversion/current settings/unknown coverage/reviewed restrictions, all 51 setup tests, notebook schema/syntax and whitespace checks passed.</li>
+<li>Notebook source is ready for the user's next execution. Existing raw Parquet still contains the old inferred types and requires the user-run refresh below.</li>
+</ul>
+<h3 id="next-step_12">Next Step</h3>
+<ul>
+<li>User: run <code>uv run --locked python setup/csv_to_parquet.py --folder raw --update</code> from the repository root, then restart the kernel and run all notebook cells.</li>
+<li>Review newly generated observed-data summaries, measure support and preparation recommendations. Extraction timestamp, filters and full month coverage remain unavailable from the input columns; retain explicit restrictions and resolve them before complete primary comparisons/profiles.</li>
+</ul>
+<h3 id="important-decisions-with-justification_12">Important Decisions with Justification</h3>
+<ul>
+<li>Preserve source values as raw text instead of attempting to restore exact values from existing floats. Explicit notebook parsing handles the verified source format.</li>
+<li>Collapse only complete duplicate source rows under a documented policy; never choose between differing reference assignments. Extra columns participate in duplicate equality even when outside analytical features.</li>
+<li>Use a provisional calendar window with an explicit basis because the user cannot supply an intended interval. Do not equate observed date extrema with extraction completeness.</li>
+<li>Treat unavailable metadata as a documented suitability restriction, not a reason to fabricate facts or falsely report complete activity. Researcher review and later preparation requirements remain distinct.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_12">Gotchas and Pitfalls</h3>
+<ul>
+<li><code>--update</code> is essential: the converter otherwise skips old Parquet and the same type error will persist. Raw dates now retain DD.MM.YYYY text, so the configured parser must match.</li>
+<li>Solid plot lines show complete measures; dashed/dotted inventory lines describe observed records only. Unknown coverage never creates complete zero months or assessable complete comparisons.</li>
+<li>A successful execution does not automatically complete Phase 1: the researcher interpretation fields and handoff still require review.</li>
+</ul>
+<h3 id="modified-and-new-memories_12">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> with the corrected raw-text conversion, full-row duplicate policy and observed-versus-complete assessment contract. Task/run status remains in BACKLOG/HANDOVER.</li>
+</ul>
+<h3 id="open-or-unresolved_12">Open or Unresolved</h3>
+<ul>
+<li>User refresh/run, extraction/coverage facts, partially rejected amount clarification, interpretation and empirical phase completion remain pending. P1.T1 software compatibility is fixed and tested.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-example-data-review-and-remaining-phase-1-work">2026-12-08 - GPT-6: Example data review and remaining Phase 1 work</h2>
+<h3 id="session-summary_13">Session Summary</h3>
+<ul>
+<li>Reviewed the example data, saved run metadata and assessment tables.</li>
+<li>Confirmed the saved run was blocked before behavioural analysis: both readiness/completion flags are false and all completion criteria remain unsupported.</li>
+<li>Identified concrete conversion, duplicate-handling, observation-window and ERP clarification tasks. No notebook execution or data-file changes were performed.</li>
+</ul>
+<h3 id="changes-findings_13">Changes &amp; Findings</h3>
+<ul>
+<li>The four sources loaded; the immediate preparation error is numeric <code>SALESORDERITEM</code> where string representation is required. <code>TOTALNETAMOUNT</code> is also stored as binary floating point; original CSV monetary text consistently has two decimal places.</li>
+<li>Structural inventory: 146,447 raw rows, 10,000 distinct orders and 410 ordering customers. Repeated headers have no conflicts, and all ordering customers match the master.</li>
+<li>There are 18,308 distinct complete source rows and 128,139 exact duplicate surplus rows. Order/item pairs appear 7–9 times; 16 rows lack item IDs and belong to two orders. Resolve/report these explicitly without changing original extracts.</li>
+<li>Customer master has 441 rows but 410 keys: 31 exact duplicate surplus rows and no conflicting customer/industry assignments. Lookup keys are unique and populated mappings match. One customer lacks industry.</li>
+<li>Recorded dates range from 2024-05-23 to 2026-10-12, exceeding the planned 24 months; extraction evidence must establish the intended bounds and month coverage.</li>
+<li>Distinct-order rejection inventory: A=9,866, B=17, C=115, missing=2. Currency inventory: EUR=9,999, GBP=1. These are structural extract counts, not behavioural findings or final eligible counts.</li>
+<li>Replaced the access-related wording added in the preceding handover entry with neutral wording; saved analysis outputs were preserved.</li>
+</ul>
+<h3 id="end-session-status_13">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>51d6596</code>; no commit or push, staged state preserved.</li>
+<li>Read-only inspection of example files and saved artifacts only. Protected production roots and raw notebook mirrors remain untouched. No analysis notebook execution or dataset conversion.</li>
+<li>No code changed; verification consists of source/run inspection, structural consistency/duplicate/mapping counts and whitespace validation.</li>
+</ul>
+<h3 id="next-step_13">Next Step</h3>
+<ul>
+<li>Implement P1.T1 plus explicit exact-duplicate policies and consolidated structural reporting, verified using invented fixtures. Regenerate affected raw Parquet through the corrected user-run conversion workflow.</li>
+<li>Obtain exact 24-month bounds, extraction date/filters/coverage, prior-exposure declaration and ERP policy confirmation. Reserve customer-level evidence before behavioural exploration; rerun manually and review all six Phase 1 output groups.</li>
+</ul>
+<h3 id="important-decisions-with-justification_13">Important Decisions with Justification</h3>
+<ul>
+<li>Inspected general structure only across the full extract. Customer-level behavioural exploration remains deferred until the evidence manifest is persisted, protecting later evaluation boundaries.</li>
+<li>Exact duplicate master rows can be collapsed under an explicit documented rule; conflicting assignments must still fail. Item duplicates and missing items need a recorded treatment but do not imply conflicting order headers.</li>
+<li>Preserve the original CSVs and regenerate typed Parquet rather than silently reconstructing precision from floats. Missing reasons/industry alone must not remove otherwise usable orders.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_13">Gotchas and Pitfalls</h3>
+<ul>
+<li>The current run contains inventory, checks and generic recommendations only; it has no provisional profiles, customer-history figures or completed findings.</li>
+<li>Configuration defaults are still unset. Source date extrema do not establish complete extraction coverage or select the intended observation interval.</li>
+</ul>
+<h3 id="modified-and-new-memories_13">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> with the distinction between exact duplicate lookup rows and conflicting assignments, and the need to preserve raw sources during typed conversion.</li>
+</ul>
+<h3 id="open-or-unresolved_13">Open or Unresolved</h3>
+<ul>
+<li>P1.T1, duplicate treatment, extraction metadata/window, ERP interpretation, evidence reservation, substantive exploration and researcher review remain open.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-review-run-prerequisites-and-converter-compatibility">2026-12-08 - GPT-6: Review run prerequisites and converter compatibility</h2>
+<h3 id="session-summary_14">Session Summary</h3>
+<ul>
+<li>Reviewed notebook source/configuration after the user's manual run. Example-data and saved-result review remained a follow-up.</li>
+<li>Found unset observation/extraction/coverage/exposure settings and unconfirmed provisional ERP policy, which deliberately prevent behavioural exploration.</li>
+<li>Reproduced an external-converter/notebook type incompatibility using wholly invented records; empirical assessment remains pending.</li>
+</ul>
+<h3 id="changes-findings_14">Changes &amp; Findings</h3>
+<ul>
+<li>The documented CSV converter successfully converted invented sources but inferred <code>TOTALNETAMOUNT</code> as float64; the notebook then rejected the resulting Parquet because binary floating money cannot establish original decimal precision.</li>
+<li>Earlier isolated tests exercised converter and notebook separately; their combined input contract needs a regression test and correction. Logged as P1.T1.</li>
+<li>Preserved notebook source, saved outputs, run directories, raw inputs, user deletions and staged state. Only handover/backlog/memory guidance was updated.</li>
+</ul>
+<h3 id="end-session-status_14">End-Session Status</h3>
+<ul>
+<li>Branch <code>feat/phase-1-data-understanding</code>, HEAD <code>51d6596</code>; no commit or push.</li>
+<li>Data-free source syntax inspection and an isolated invented-CSV conversion/loading reproduction completed. No repository datasets or data-derived outputs were analysed.</li>
+</ul>
+<h3 id="next-step_14">Next Step</h3>
+<ul>
+<li>Fix P1.T1 with explicit raw identifier/code and monetary schema preservation, tested through the documented converter into notebook preparation using invented fixtures. Do not repair lost precision with silent casts or overwrite user data.</li>
+<li>User: provide extraction evidence, exact boundaries, coverage, exposure declaration and ERP confirmation before substantive execution. Review the example data and saved results after source preparation is corrected.</li>
+</ul>
+<h3 id="important-decisions-with-justification_14">Important Decisions with Justification</h3>
+<ul>
+<li>Kept the initial review limited to software and configuration before the subsequent example-data assessment.</li>
+<li>Kept a software/configuration diagnosis separate from claims about the underlying orders, customers or patterns; no empirical findings were established.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_14">Gotchas and Pitfalls</h3>
+<ul>
+<li>Successful conversion and passing embedded synthetic tests do not establish that actual input types are acceptable or that behavioural analysis ran.</li>
+</ul>
+<h3 id="modified-and-new-memories_14">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> with the converter-to-notebook compatibility requirement and removed transient unexecuted-source wording from <code>core</code>.</li>
+</ul>
+<h3 id="open-or-unresolved_14">Open or Unresolved</h3>
+<ul>
+<li>P1.T1, run prerequisites and empirical P1.03–P1.18 remain open. No assessment of data quality, distributions or behavioural patterns was made during that initial review.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-require-externally-prepared-raw-parquet-inputs">2026-12-08 - GPT-6: Require externally prepared raw Parquet inputs</h2>
+<h3 id="session-summary_15">Session Summary</h3>
+<ul>
+<li>Removed optional raw CSV conversion from the Phase 1 notebook following the user's completed external conversion and clarification of the framework workflow.</li>
+<li>Analysis inputs are exclusively the four documented raw Parquet files. Assessment exports retain CSV-to-Parquet round-trip verification.</li>
+</ul>
+<h3 id="changes-findings_15">Changes &amp; Findings</h3>
+<ul>
+<li>Removed raw-conversion flags, helper, synthetic conversion case and run-record settings; documented the external <code>--folder raw</code> prerequisite and improved missing-input guidance.</li>
+<li>The analysis loader already used <code>pd.read_parquet</code>; the removed raw conversion path was disabled by default. No repository datasets were inspected or executed in either implementation session.</li>
+</ul>
+<h3 id="end-session-status_15">End-Session Status</h3>
+<ul>
+<li>Existing feature branch and staged state preserved; no commit/push. User-created raw Parquet files and earlier notebook/mirror deletions remain untouched.</li>
+<li>Notebook schema/syntax, 25 embedded synthetic checks, all 10 isolated Parquet-input workflows and all 49 utility tests passed. Whitespace validation passed. Source notebook remains unexecuted for the user.</li>
+</ul>
+<h3 id="next-step_15">Next Step</h3>
+<ul>
+<li>User: complete the remaining extraction/coverage/exposure/ERP settings, restart the kernel and run the notebook against the prepared Parquet sources.</li>
+</ul>
+<h3 id="important-decisions-with-justification_15">Important Decisions with Justification</h3>
+<ul>
+<li>Raw conversion belongs to the documented external utility, keeping notebook inputs unambiguously Parquet. CSV read-back in assessment export verification serves the framework's export/conversion checks.</li>
+<li>Retained identifier and monetary-type validation: external conversion success alone does not prove preservation of leading zeros or source monetary precision.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_15">Gotchas and Pitfalls</h3>
+<ul>
+<li>The general converter infers types; numeric identifiers or binary floating amounts may be flagged by existing structural checks. Do not recover lost representation by silently casting to strings.</li>
+</ul>
+<h3 id="modified-and-new-memories_15">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>conventions</code> to replace the obsolete raw-conversion instructions with the Parquet-only input contract.</li>
+</ul>
+<h3 id="open-or-unresolved_15">Open or Unresolved</h3>
+<ul>
+<li>Empirical Phase 1 findings, remaining configuration and researcher review remain pending the user's manual run.</li>
+</ul>
+<h2 id="2026-12-08-gpt-6-current-scope-phase-1-notebook-for-manual-execution">2026-12-08 - GPT-6: Current-scope Phase 1 notebook for manual execution</h2>
+<h3 id="session-summary_16">Session Summary</h3>
+<ul>
+<li>Planned and implemented <code>src/notebooks/001_F_phase_notebook.ipynb</code> against the current framework, plan, data description, template and P1.01–P1.18.</li>
+<li>Delivered an unexecuted 25-cell notebook with all eight sections, the six assessment output groups, evidence reservation, provisional development views, report and conservative completion checklist.</li>
+<li>Verified only with wholly invented temporary fixtures. Actual extraction facts, ERP confirmation, manual execution and researcher interpretation remain user-managed; empirical Phase 1 is not marked complete.</li>
+</ul>
+<h3 id="changes-findings_16">Changes &amp; Findings</h3>
+<ul>
+<li>Added design and implementation plan under <code>docs/superpowers/</code>. Updated stale notebook references in README.md and AGENTS.md; preserved the user's legacy notebook/mirror deletions.</li>
+<li>Implemented source/type/null/key/item/header audits, validated left joins, conservative parsing, provisional eligibility, distinct recorded/eligible/excluded/unresolved inventories, currency-specific monthly views, comparison support and selected development histories/plots.</li>
+<li>Customer-level SHA-256 assignments keep currencies together and force declared previously explored customers into development. A verified evidence manifest is persisted before behavioural output, including when general exports are disabled.</li>
+<li>Found only the four CSV filenames in the example raw directory; no dataset records were inspected or executed. Added opt-in schema-controlled raw CSV-to-Parquet preparation for the user's run. It preserves CSV originals and string IDs/amount text; format confirmation is required.</li>
+<li>CSV/Parquet assessment exports retain Decimal precision and nullable logical types, with schema/hash references. All run artifacts, including completion, are staged before publication.</li>
+<li>An independent source review found three issues, all fixed with failing-then-passing regression checks: unknown coverage extending apparent zero-activity gaps, all-null money losing Decimal types, and absent recorded monthly monetary inventory. Integration additionally caught timestamp-unit conversion and incomplete artifact-manifest coverage; both were corrected.</li>
+</ul>
+<h3 id="end-session-status_16">End-Session Status</h3>
+<ul>
+<li>Branch: <code>feat/phase-1-data-understanding</code>; HEAD: <code>51d6596</code>. No commit or push requested or performed.</li>
+<li>Working tree includes the requested new notebook, planning documents, documentation/session/memory updates and the two pre-existing legacy deletions. Staged state preserved; raw mirrors were not written or regenerated.</li>
+<li>Verification: notebook schema and all code-cell syntax; 26 embedded synthetic checks; 11 isolated workflows (empty, populated, CSV-only preparation, withheld settings, exports off, unknown/incomplete coverage, conflicting headers, duplicate lookups, invalid dates and numeric IDs); all 49 existing utility tests; whitespace validation.</li>
+<li>No real-checkout analysis execution, dataset conversion, docsite build, dependency changes or Jupyter launch. Source notebook has no execution counts or saved outputs.</li>
+</ul>
+<h3 id="next-step_16">Next Step</h3>
+<ul>
+<li>User: open the new notebook, complete Section 3, enable raw preparation only after confirming the actual CSV format, and run manually. Review the six outputs and fill the researcher interpretations; resolve/restrict blockers before primary Phase 2 preparation.</li>
+<li>Keep P1.03–P1.18 pending until corresponding run evidence and review exist. Phase 2 should reuse the evidence manifest and verified preparation rules, not treat provisional assessment exports as definitive profiles.</li>
+</ul>
+<h3 id="important-decisions-with-justification_16">Important Decisions with Justification</h3>
+<ul>
+<li>Implemented in the requested checkout on the existing Phase 1 feature branch, preserving user deletions and avoiding incidental commits/configuration changes.</li>
+<li>Missing extraction boundaries, coverage, prior exposure or ERP confirmation remain explicit inputs because neither source documentation nor order occurrence can establish those facts.</li>
+<li>Conflicting or unassignable records block behavioural summaries instead of disappearing into apparent zero activity. Missing industry/text alone retains orders; missing eligible amounts retain counts and withhold affected complete money measures.</li>
+<li>Used an explicit-schema CSV conversion inside the notebook because the general converter infers types and can lose leading zeros. Decimal256 CSV fields are parsed as strings and cast with their declared Decimal type because Arrow CSV does not directly parse Decimal256.</li>
+</ul>
+<h3 id="gotchas-and-pitfalls_16">Gotchas and Pitfalls</h3>
+<ul>
+<li>Defaults intentionally produce a structural assessment with blockers; substantive execution needs declared 24-month bounds, prior exposure, verified ERP policy and usable development/evaluation customers. Coverage map omissions mean unknown, never covered zeros.</li>
+<li><code>PREPARE_RAW_PARQUET</code> and <code>RAW_CSV_FORMAT_CONFIRMED</code> must both be enabled for CSV-only sources. Existing Parquet is skipped unless <code>UPDATE_RAW_PARQUET</code> is explicitly enabled. Select the actual raw delimiter, encoding, null tokens, date format and decimal mark.</li>
+<li>General exports use <code>CONFIG.output_dir / phase1 / RUN_ID</code>; evidence reservations use <code>CONFIG.data_dir / interim / phase1_evidence / reservation_id</code>. They are mandatory before behavioural exploration even with general exports off.</li>
+<li>Phase 1 completion means a reviewed suitability assessment, not resolved preparation blockers or completed later research phases. Do not copy private run outputs/findings into public files.</li>
+</ul>
+<h3 id="modified-and-new-memories_16">Modified and new Memories</h3>
+<ul>
+<li>Updated <code>core</code>, <code>conventions</code> and <code>task_completion</code> through Serena memory operations to replace obsolete notebook references and document the new helper/test tags, evidence gating and typed preparation/export contracts.</li>
+</ul>
+<h3 id="open-or-unresolved_16">Open or Unresolved</h3>
+<ul>
+<li>Empirical P1.03–P1.18, extraction/coverage facts, observed ERP code validation, partially rejected amount semantics and researcher interpretation await the user's manual run. No empirical findings were invented.</li>
+</ul>
+<h2 id="2026-11-30-gpt-6-serena-onboarding-refresh">2026-11-30 - GPT-6: Serena onboarding refresh</h2>
+<h3 id="session-summary_17">Session Summary</h3>
 <ul>
 <li>Ran the requested deliberate Serena onboarding refresh for this repository and reviewed all six existing memories against public guidance and configuration.</li>
 <li>Retained current technical guidance; refreshed the five onboarding memories with focused corrections where needed. Production data, datasets and notebook mirrors were not accessed.</li>
 </ul>
-<h3 id="changes-findings">Changes &amp; Findings</h3>
+<h3 id="changes-findings_17">Changes &amp; Findings</h3>
 <ul>
 <li>Serena initially selected another project; activated this checkout before accessing project memories.</li>
 <li>Current plan, data description and README specify header-based analysis with <code>ORDERCOUNT</code>, <code>TOTALORDERNETVALUE</code>, <code>AVGORDERNETVALUE</code> and monthly customer/currency profiles. The older AGENTS.md overview and Phase 1 backlog still describe the earlier assortment scope and measure names.</li>
 <li><code>.github/workflows/ci.yml</code> and <code>setup/tests/</code> now provide automated syntax and invented-fixture utility checks, despite older AGENTS.md text saying no suite exists.</li>
 <li>Existing memories already describe these newer contracts. Added source-discrepancy guidance and corrected notebook syntax-check advice to handle IPython magics.</li>
 </ul>
-<h3 id="end-session-status">End-Session Status</h3>
+<h3 id="end-session-status_17">End-Session Status</h3>
 <ul>
 <li>Branch: <code>feat/phase-1-data-understanding</code>; HEAD: <code>6a55cea</code>. No commit or push requested.</li>
 <li>Preserved pre-existing modifications to the literature overview, bibliography and generated literature page.</li>
 <li>Documentation/memory maintenance only; no application build, analytical execution, dataset conversion or dependency installation required. Closeout checks: memory-reference report and whitespace validation.</li>
 </ul>
-<h3 id="next-step">Next Step</h3>
+<h3 id="next-step_17">Next Step</h3>
 <ul>
 <li>Reconcile BACKLOG.md and descriptive AGENTS.md sections with the authoritative plan/schema, then align <code>src/notebooks/001_f_phase_1.ipynb</code> with the current scope and notebook template before relying on its outputs.</li>
 </ul>
-<h3 id="important-decisions-with-justification">Important Decisions with Justification</h3>
+<h3 id="important-decisions-with-justification_17">Important Decisions with Justification</h3>
 <ul>
 <li>Preserved historical task checkboxes and source notebooks because onboarding does not establish empirical completion or authorize an analytical redesign.</li>
 <li>Kept durable guidance in Serena memories and recorded the documentation discrepancy here and in BACKLOG.md rather than silently rewriting research task requirements.</li>
 </ul>
-<h3 id="gotchas-and-pitfalls">Gotchas and Pitfalls</h3>
+<h3 id="gotchas-and-pitfalls_17">Gotchas and Pitfalls</h3>
 <ul>
 <li>Confirm the active project on the exact Serena MCP connection before memory writes.</li>
 <li>No real-checkout docsite build or broad project indexing: existing traversal restrictions remain applicable.</li>
 </ul>
-<h3 id="modified-and-new-memories">Modified and new Memories</h3>
+<h3 id="modified-and-new-memories_17">Modified and new Memories</h3>
 <ul>
 <li>Refreshed <code>core</code>, <code>tech_stack</code>, <code>suggested_commands</code>, <code>conventions</code> and <code>task_completion</code> through Serena memory operations; retained the existing compact graph and <code>memory_maintenance</code> policy.</li>
 </ul>
-<h3 id="open-or-unresolved">Open or Unresolved</h3>
+<h3 id="open-or-unresolved_17">Open or Unresolved</h3>
 <ul>
 <li>Backlog/source-guidance reconciliation and notebook alignment remain open; no research-phase completion status changed.</li>
 </ul>
 <h2 id="2026-11-04-gpt-6-implement-phase-1-assessment-notebook">2026-11-04 - GPT-6: Implement Phase 1 assessment notebook</h2>
-<h3 id="session-summary_1">Session Summary</h3>
+<h3 id="session-summary_18">Session Summary</h3>
 <ul>
 <li>Implemented <code>src/notebooks/001_f_phase_1.ipynb</code> as a self-contained 25-cell Phase 1 workflow with explicit example configuration, instructions, five required output sections and backlog mapping.</li>
 <li>Implemented all currently feasible code; empirical Phase 1 findings, domain confirmations and P1.18 remain pending populated inputs and researcher review.</li>
 <li>All 16 embedded synthetic checks passed. Isolated code-cell workflows passed for empty sources, populated synthetic sources with exports, populated sources without general exports, and conflicting headers that must block analysis.</li>
 </ul>
-<h3 id="changes-findings_1">Changes &amp; Findings</h3>
+<h3 id="changes-findings_18">Changes &amp; Findings</h3>
 <ul>
 <li>Added field/type/null/key/relationship audits, order-header consistency checks, structural date/code/value reports and an optional price-feasibility screen.</li>
 <li>Added customer-level evidence assignment/exposure tracking, durable pre-exploration role freeze, explicit 24-month/eligibility gates, coverage-aware monthly/quarterly profiles, history/population assessments, focused plots and partial-rejection sensitivity.</li>
@@ -75,81 +819,81 @@
 <li>Added implementation plan at <code>docs/superpowers/plans/2026-11-04-phase-1-notebook.md</code>; no dependency/configuration changes.</li>
 <li>Independent read-only review identified false inactivity after quarantining uncertain orders and role persistence after exploration; both were corrected with regressions.</li>
 </ul>
-<h3 id="end-session-status_1">End-Session Status</h3>
+<h3 id="end-session-status_18">End-Session Status</h3>
 <ul>
 <li>Branch: <code>feat/phase-1-data-understanding</code>; HEAD: <code>87d2b5d</code>. No commit or push performed.</li>
 <li>Source notebook remains untracked and has no saved outputs/execution counts. Pre-existing <code>.gitkeep</code> deletion and eight untracked Parquet inputs were preserved.</li>
 <li>Notebook schema/code syntax checks and <code>git diff --check</code> passed. No project-wide test suite exists. No real extract notebook execution, bootstrap, production access or mirror regeneration occurred.</li>
 <li>Verification used the existing project interpreter and invented fixtures under <code>/tmp/erp-phase1-work/</code>; fixture raw-file hashes remained unchanged.</li>
 </ul>
-<h3 id="next-step_1">Next Step</h3>
+<h3 id="next-step_18">Next Step</h3>
 <ul>
 <li>User reviews notebook settings, supplies populated extracts in their own environment, confirms extraction metadata/coverage, parsing/identifier semantics, eligible reason codes/currency and evidence-use plan, then restarts the kernel and runs the notebook.</li>
 <li>Review generated evidence, enter evidence-linked preparation recommendations and assess all Phase 1 completion criteria before marking P1.18 complete.</li>
 </ul>
-<h3 id="important-decisions-with-justification_1">Important Decisions with Justification</h3>
+<h3 id="important-decisions-with-justification_18">Important Decisions with Justification</h3>
 <ul>
 <li>Unknown coverage leaves primary measures undefined; recorded counts/values remain separate. Excluding uncertain headers must not imply zero purchasing, so unresolved development order attribution/eligibility blocks analysis.</li>
 <li>Confirmed analysis persists CSV/Parquet evidence roles before behavioural calculations even when general exports are disabled: later splits cannot silently reserve previously explored customers.</li>
 <li>Scoped export reads CSV fields as strings through DuckDB, restores the explicit Arrow schema and verifies the round trip. The general converter's inferred types could lose leading zeros or reinterpret null-like strings. Seconds-resolution dates are stored losslessly as nanoseconds because Parquet lacks timestamp[s].</li>
 <li>Only P1.01 and P1.02 are checked complete; implementation/synthetic verification of remaining tasks is distinguished from empirical results and private-environment reproduction.</li>
 </ul>
-<h3 id="gotchas-and-pitfalls_1">Gotchas and Pitfalls</h3>
+<h3 id="gotchas-and-pitfalls_18">Gotchas and Pitfalls</h3>
 <ul>
 <li>Default settings intentionally block behavioural analysis until dates, currency, reason eligibility, identifier semantics and evidence/exposure confirmations are supplied. General exports default off; a confirmed analysis still writes the mandatory evidence manifest under the configured interim directory.</li>
 <li>Filenames in <code>SOURCES</code> and explicit parsing formats must match the user's extracts; changing the config import changes roots, not filenames or ERP semantics.</li>
 <li>Product keys must be unique/non-null before joins. Missing amounts/items/classifications leave affected measures undefined; no annual order-count minimum or automatic currency/unit conversion is imposed.</li>
 <li>Notebook Python mirrors remain user-managed and were not inspected or modified.</li>
 </ul>
-<h3 id="modified-and-new-memories_1">Modified and new Memories</h3>
+<h3 id="modified-and-new-memories_18">Modified and new Memories</h3>
 <ul>
 <li>Updated <code>core</code> with the Phase 1 source location and current implementation boundary.</li>
 <li>Updated <code>conventions</code> with pre-exploration evidence persistence, unresolved-order gating and schema-preserving export guidance.</li>
 </ul>
-<h3 id="open-or-unresolved_1">Open or Unresolved</h3>
+<h3 id="open-or-unresolved_18">Open or Unresolved</h3>
 <ul>
 <li>Data-dependent P1.03–P1.18 outputs, actual extraction coverage, final temporal/suitability rules and Phase 2 recommendations remain pending.</li>
 <li>Discount assignment/overlap/unit feasibility and optional subgroup/quantity exploration remain deferred unless justified by an explicit analytical question.</li>
 </ul>
 <h2 id="2026-11-04-gpt-6-phase-1-feasibility-review">2026-11-04 - GPT-6: Phase 1 feasibility review</h2>
-<h3 id="session-summary_2">Session Summary</h3>
+<h3 id="session-summary_19">Session Summary</h3>
 <ul>
 <li>Reviewed AGENTS.md, the plan, FUUCCE framework, Phase 1 backlog, data documentation, configuration and relevant Serena memories.</li>
 <li>Confirmed that all eight example CSV/Parquet pairs contain zero records and documented columns; the requested notebook is a zero-byte file.</li>
 <li>Implementation is feasible from the schema, but empirical Phase 1 completion requires populated data and user review. User requested assessment first and a pause before implementation.</li>
 </ul>
-<h3 id="changes-findings_2">Changes &amp; Findings</h3>
+<h3 id="changes-findings_19">Changes &amp; Findings</h3>
 <ul>
 <li>No notebook, data, configuration or mirror changes. Added this handover and a Phase 1 backlog status note.</li>
 <li>Empty Parquet fields are strings: future parsing must validate dates/numbers explicitly and preserve identifier semantics.</li>
 <li>Exact observation dates, extraction coverage/filters, prior evidence exposure and unresolved eligibility treatments require explicit inputs or pending decisions.</li>
 </ul>
-<h3 id="end-session-status_2">End-Session Status</h3>
+<h3 id="end-session-status_19">End-Session Status</h3>
 <ul>
 <li>Branch: <code>feat/phase-1-data-understanding</code>; HEAD: <code>87d2b5d</code>. No commit or push performed.</li>
 <li>Pre-existing work: deleted notebook <code>.gitkeep</code>, untracked empty target notebook and eight untracked Parquet files; preserved.</li>
 <li>Read-only schema/row-count inspection used the project interpreter. No notebook execution or build performed.</li>
 </ul>
-<h3 id="next-step_2">Next Step</h3>
+<h3 id="next-step_19">Next Step</h3>
 <ul>
 <li>Await the user's response before implementing <code>src/notebooks/001_f_phase_1.ipynb</code> against P1.01–P1.18.</li>
 </ul>
-<h3 id="important-decisions-with-justification_2">Important Decisions with Justification</h3>
+<h3 id="important-decisions-with-justification_19">Important Decisions with Justification</h3>
 <ul>
 <li>Distinguish complete notebook implementation from empirical phase completion: header-only files cannot establish behavioural findings or preparation recommendations.</li>
 <li>Use <code>from config.example import CONFIG</code> with an explanatory comment and configured paths; private production execution remains user-managed.</li>
 <li>Preserve evaluation boundaries before behavioural exploration; do not invent extraction coverage or eligibility semantics.</li>
 </ul>
-<h3 id="gotchas-and-pitfalls_2">Gotchas and Pitfalls</h3>
+<h3 id="gotchas-and-pitfalls_19">Gotchas and Pitfalls</h3>
 <ul>
 <li>Missing coverage must not become zero activity; repeated header amounts must be counted once per consistent order, and currencies kept compatible.</li>
 <li>Monthly aggregation and two-to-four annual orders are exploratory orientations, not fixed inclusion requirements.</li>
 </ul>
-<h3 id="modified-and-new-memories_2">Modified and new Memories</h3>
+<h3 id="modified-and-new-memories_19">Modified and new Memories</h3>
 <ul>
 <li>Updated <code>core</code> to remove the stale claim that public notebook directories contain only <code>.gitkeep</code> placeholders.</li>
 </ul>
-<h3 id="open-or-unresolved_2">Open or Unresolved</h3>
+<h3 id="open-or-unresolved_19">Open or Unresolved</h3>
 <ul>
 <li>No Phase 1 checklist task marked complete. Empirical assessment, metadata clarification and final Phase 2 recommendations remain pending.</li>
 </ul>

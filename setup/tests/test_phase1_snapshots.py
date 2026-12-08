@@ -46,6 +46,14 @@ class Phase1SnapshotTests(unittest.TestCase):
             self.evidence(current, {**self.record, "seed": 43})
         self.assertEqual(self.contents(current), before)
 
+    def test_declared_months_have_user_confirmed_coverage(self):
+        settings = {}
+        exec("".join(self.notebook["cells"][4]["source"]), settings)
+        expected = set(self.pd.date_range("2024-10-01", "2026-09-01", freq="MS").strftime("%Y-%m-%d"))
+        self.assertEqual(set(settings["MONTH_COVERAGE"]), expected)
+        self.assertEqual(set(settings["MONTH_COVERAGE"].values()), {"covered"})
+        self.assertIn("user confirmed", settings["EXTRACTION"]["coverage_evidence"].lower())
+
     def test_legacy_evidence_is_copied_without_reassignment_or_deletion(self):
         parent = self.root / "phase1_evidence"
         legacy = parent / "abc123"
@@ -145,7 +153,10 @@ class Phase1SnapshotTests(unittest.TestCase):
                     exec("".join(cell["source"]), ns)
                     ns.update(DATE_FORMAT="%Y-%m-%d", EVALUATION_FRACTION=.5,
                               OBSERVATION_START="2024-01-01", OBSERVATION_END="2026-01-01",
-                              OBSERVATION_WINDOW_BASIS="Invented fixture interval", PRIOR_EXPOSURE="Invented structural-only exposure")
+                              OBSERVATION_WINDOW_BASIS="Invented fixture interval", MONTH_COVERAGE={},
+                              PRIOR_EXPOSURE="Invented structural-only exposure",
+                              RESEARCHER_REVIEW_CONFIRMED=False)
+                    ns["EXTRACTION"] = {**ns["EXTRACTION"], "coverage_evidence": None}
                     continue
                 exec("".join(cell["source"]), ns)
                 ns["display"] = lambda *args, **kwargs: None
@@ -157,6 +168,40 @@ class Phase1SnapshotTests(unittest.TestCase):
             else:
                 self.assertEqual(self.contents(ns["evidence_path"]), first)
         self.assertEqual(sorted(p.name for p in (ns["CONFIG"].output_dir / "phase1").iterdir()), ["current"])
+        # Prepared interpretation is not a recorded researcher sign-off.
+        self.assertNotIn("extraction_date", ns["EXTRACTION"])
+        self.assertIn("User reports", ns["EXTRACTION"]["filters"])
+        self.assertEqual(ns["MONTH_COVERAGE"], {})
+        self.assertTrue(all(value.strip() for value in ns["RESEARCHER_REVIEW"].values()))
+        self.assertFalse(ns["RESEARCHER_REVIEW_CONFIRMED"])
+        self.assertFalse(ns["phase_complete"])
+        self.assertFalse(ns["TABLES"]["researcher_review"].REVIEWED.any())
+        self.assertIn("Observed findings", ns["report_text"])
+        self.assertNotIn("Extraction metadata missing: filters", ns["report_text"])
+        self.assertNotIn("extraction_date", ns["report_text"])
+        ns["RESEARCHER_REVIEW_CONFIRMED"] = True
+        exec("".join(self.notebook["cells"][20]["source"]), ns)
+        exec("".join(self.notebook["cells"][22]["source"]), ns)
+        self.assertTrue(ns["phase_complete"])
+        self.assertTrue(ns["TABLES"]["researcher_review"].REVIEWED.all())
+        self.assertTrue(ns["profiles"].ORDERCOUNT.isna().all())
+        # A separate, invented confirmation enables covered measures, not unknown statuses.
+        ns["MONTH_COVERAGE"] = {m.strftime("%Y-%m-%d"): "covered"
+                                for m in self.pd.date_range("2024-01-01", "2025-12-01", freq="MS")}
+        ns["EXTRACTION"]["coverage_evidence"] = "Invented fixture confirms complete coverage"
+        for index in [13, 15, 18, 20, 22]:
+            exec("".join(self.notebook["cells"][index]["source"]), ns)
+        profiles = ns["profiles"]
+        known_status = profiles.UNRESOLVED_ORDERCOUNT.eq(0)
+        self.assertTrue(profiles.COVERAGE.eq("covered").all())
+        self.assertTrue(profiles.loc[known_status, "ORDERCOUNT"].notna().all())
+        zero = known_status & profiles.ELIGIBLE_ORDERCOUNT.eq(0)
+        self.assertTrue(zero.any())
+        self.assertTrue(profiles.loc[zero, "ORDERCOUNT"].eq(0).all())
+        self.assertTrue(profiles.loc[zero, "TOTALORDERNETVALUE"].eq(0).all())
+        self.assertTrue(profiles.loc[zero, "AVGORDERNETVALUE"].isna().all())
+        self.assertTrue(profiles.loc[~known_status, "ORDERCOUNT"].isna().all())
+        self.assertNotIn("Some months lack complete coverage", ns["report_text"])
 
 
 if __name__ == "__main__":

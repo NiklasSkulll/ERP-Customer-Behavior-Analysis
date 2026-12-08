@@ -291,7 +291,7 @@ main() {
     [[ -s .python-version && -s pyproject.toml && -s uv.lock ]] || die 'Missing .python-version, pyproject.toml or uv.lock. Restore the committed setup files.'
     PYTHON_VERSION=$(tr -d '[:space:]' < .python-version)
     [[ "$PYTHON_VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || die 'Expected a Python major.minor or major.minor.patch version in .python-version.'
-    printf '\nERP Customer Behavior Analysis — Contributor Setup\n'
+    printf '\nERP Customer Behavior Analysis - Contributor Setup\n'
     show_status
     if (( CHECK_ONLY )); then
         message "$BLUE" INFO 'Read-only check finished. This checks installed tools and package presence; it does not verify lockfile synchronization or remote LFS availability.'

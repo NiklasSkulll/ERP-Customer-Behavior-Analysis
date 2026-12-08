@@ -16,12 +16,12 @@
   },
   {
     "field": "TOTALORDERNETVALUE",
-    "arrow_type": "decimal256(76, 0)",
+    "arrow_type": "decimal128(10, 2)",
     "nullable": true
   },
   {
     "field": "AVGORDERNETVALUE",
-    "arrow_type": "decimal256(76, 50)",
+    "arrow_type": "decimal256(50, 45)",
     "nullable": true
   },
   {

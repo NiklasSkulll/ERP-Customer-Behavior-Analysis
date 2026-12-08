@@ -60,6 +60,7 @@
 <li><strong>Interim:</strong> Validated order-level records enriched with descriptions and customer industry information.</li>
 <li><strong>Processed:</strong> Monthly customer profiles derived from the interim data, containing order counts, total net order values and average net order values for each customer, calendar month and transaction currency. The schema and calculation rules are specified in Section 3.1.</li>
 </ul>
+<p><strong>Example data:</strong> The repository uses example data designed to resemble production ERP structures and randomized with <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/create_example_dataset.py" target="_blank" rel="noopener noreferrer">setup/create_example_dataset.py</a>. The script replaces identifiers consistently across the four tables and randomizes monetary amounts while preserving zero values, signs and missingness. Amount replacement does not preserve monetary rankings or trends.</p>
 <p>The documented file paths refer to the example-data environment. Human-readable ERP descriptions are provided in German.</p>
 <hr />
 <h2 id="documentation-background">Documentation background</h2>

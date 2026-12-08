@@ -198,7 +198,7 @@ Onboarding is performed by the connected AI agent using Serena, resulting in [.s
 >
 > Identify the analysis environment and Jupyter kernel, data inputs, preprocessing steps, analysis entry points, outputs and existing validation commands. Distinguish confirmed facts from assumptions. Follow Serena's memory-maintenance instructions. Create concise memories covering the project overview, useful commands, analysis workflow and conventions. Reference `HANDOVER.md` and `BACKLOG.md` rather than duplicating their contents.
 >
-> Production data and production-derived artifacts are stored exclusively in `outputs/.exports/`, `src/.notebooks/`, and `data/data-prd/`. Do not inspect these directories. Notebooks in `src/notebooks/` contain no production data or production-derived outputs and may be inspected, including their saved outputs.
+> Private production data and artifacts belong in `outputs/.exports/`, `src/.notebooks/`, and `data/data-prd/`. Do not inspect these directories. Public source notebooks use example data and their example outputs may be inspected.
 >
 > Finish by reporting what you inspected, what remains unknown, and whether Python symbol navigation and Markdown heading navigation work.
 
@@ -251,21 +251,20 @@ initial_prompt: |
   Production-data boundary:
   - Never inspect, load, search, execute against, or modify
     data/data-prd/ or production data located elsewhere.
-  - This also applies to production-derived profiles, aggregates,
+  - This also applies to private profiles, aggregates,
     notebook outputs, plots, reports, logs, and model artifacts.
   - Do not copy production information into chat responses, code
     examples, documentation, handovers, or Serena memories.
   - Do not bypass exclusions through Python, shell commands,
     alternative tools, symlinks, or Git history.
-  - Work only with code, approved data-free schema documentation,
-    and explicitly identified fully synthetic fixtures.
-  - Modified or pseudonymized real records are not fully synthetic.
+  - Work with code, schema documentation and example-data notebooks.
+    Automated execution checks use explicitly invented fixtures.
   - If a task requires production access, stop and request a
     synthetic reproduction or data-free specification.
   - Production data and derived artifacts are stored exclusively in
     outputs/.exports/, src/.notebooks/ and data/data-prd/.
-  - Notebooks in src/notebooks/ contain no production data or
-    production-derived outputs. Their saved outputs may be inspected.
+  - Public source notebooks use example data. Their example outputs
+    may be inspected; private copies follow the protected-path rules.
 
   Development:
   - Use Serena's tools for efficient Python and Markdown navigation,

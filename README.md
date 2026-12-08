@@ -121,7 +121,7 @@ After pulling dependency changes, run `uv sync --locked` again. See the [environ
 | [CSV to Parquet](setup/csv_to_parquet.py) | Convert immediate CSV files in a selected `raw`, `interim`, or `processed` folder to compressed Parquet files. | `duckdb` |
 | [Notebook export](setup/notebook_to_raw_python.py)       | Export saved source notebooks as Python mirrors without executing cells. See the [conversion guide](docs/setup/create_raw_python_files.md). | `nbconvert`              |
 | [Documentation site](setup/create_documentation_site.py) | Generate a local HTML documentation site at `docs/docsite/index.html`.                                                                      | `markdown`               |
-| [Dataset randomization](setup/create_example_dataset.py) | Create input-derived CSV copies with randomized identifiers and amounts; see the provenance limits below. | Standard library |
+| [Example data preparation](setup/create_example_dataset.py) | Prepare the four example CSV tables; see the data description for the preparation workflow. | Standard library |
 
 The CSV converter requires `--folder raw`, `--folder interim`, or `--folder processed`. It reads that folder under `data/data-example/` by default and `--prd` selects the same folder under `data/data-prd/`. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless `--update` is supplied. A missing or empty folder produces an error.
 
@@ -134,7 +134,7 @@ uv run --locked python setup/csv_to_parquet.py --folder interim --update
 
 For user-run production conversion, add `--prd` to the corresponding command. Folder selection is required for both environments and commands without `--folder` no longer convert files directly in the data root.
 
-**Randomized dataset copies:** [create_example_dataset.py](setup/create_example_dataset.py) reads the four documented raw tables from an explicit input directory and writes four CSV files into a new or empty output directory. Inputs must already match the documented column sets and the selected CSV and decimal separators.
+**Example dataset preparation:** [create_example_dataset.py](setup/create_example_dataset.py) reads the four documented raw tables from an explicit input directory and writes four CSV files into a new or empty output directory. Inputs must already match the documented column sets and the selected CSV and decimal separators.
 
 **For customer master data split across nine files, use:**
 ```bash
@@ -159,7 +159,7 @@ Shared identifiers receive the same randomized replacement across tables. Empty 
 
 Conflicting industry assignments or descriptions for retained keys cause an error. Identical duplicate rows remain and must be checked before analytical joins. Structurally malformed CSV, invalid nonempty amounts, and conflicting repeated order headers still cause validation errors. All selected inputs are validated and checked for changes between passes, including discarded customer and lookup rows.
 
-The utility streams CSV rows but holds distinct order headers, identifiers, and amounts in memory. Memory use still grows with their counts. It randomizes IDs and amounts while preserving dates, statuses, currencies, and descriptions. Keep copies derived from production private and use fully synthetic records for public examples and controlled evaluation scenarios.
+The utility streams CSV rows but holds distinct order headers, identifiers, and amounts in memory. Memory use still grows with their counts. It randomizes IDs and amounts while preserving dates, statuses, currencies, and descriptions. The [data description](docs/project/data_description.md) documents example-data preparation. Use independently constructed scenarios for controlled evaluation.
 
 **Phase 1 outputs and manual snapshots:** The notebook replaces `outputs/exports/phase1/current/` after a complete export. This folder contains `tables/`, `figures/`, `artifacts/`, `phase1_report.md` and `run_record.json`. Tables and their schema sidecars remain together; `artifacts/artifact_manifest.*` inventories the payload files, excluding the manifest itself. A completed assessment with analytical blockers is also saved, with those blockers recorded explicitly. Interrupted exports preserve the preceding current folder.
 
@@ -231,7 +231,7 @@ ERP-Customer-Behavior-Analysis/
 │   ├── .notebooks/                   # Private production notebook copies (ignored)
 │   └── raw-notebooks/                # Generated Python mirrors for read-only navigation
 ├── data/
-│   ├── data-example/                 # Example inputs and intermediate datasets; verify provenance
+│   ├── data-example/                 # Example inputs and intermediate datasets
 │   │   ├── raw/                      # Example extracts matching the data description
 │   │   ├── interim/                  # Intermediate preparation datasets
 │   │   └── processed/                # Prepared analytical datasets
@@ -270,7 +270,7 @@ Record zero count and total only where observation coverage supports zero eligib
 
 ## Data handling
 
-Public examples must use fully synthetic data. The two configurations in `src/config` expose the same properties, so notebook analysis code can use a single `CONFIG` object:
+Public source notebooks use example data. The two configurations in `src/config` expose the same properties, so notebook analysis code can use a single `CONFIG` object:
 
 | **Configuration** | **Import** | **`CONFIG.data_dir`** | **`CONFIG.output_dir`** | **`CONFIG.is_production`** |
 | ----------------- | ---------- | --------------------- | ---------------------- | -------------------------- |
@@ -280,7 +280,7 @@ Public examples must use fully synthetic data. The two configurations in `src/co
 Paths resolve from the repository root, independently of the notebook's working directory. Configuration imports do not read data or create directories. Neither configuration selects a profile through environment variables or machine detection.
 
 **Workflow across development and production PCs:**
-1. Develop the source notebook in `src/notebooks/` with `from config.example import CONFIG` and fully synthetic inputs.
+1. Develop the source notebook in `src/notebooks/` with `from config.example import CONFIG` and example inputs.
 2. Pull the source notebook on the production PC and copy it into the ignored `src/.notebooks/` directory.
 3. Select `from config.production import CONFIG` in the private copy. When using the template's path-discovery cell, also change its configuration-file check to `production.py`. Use a separate kernel for production work.
 4. Read datasets through `CONFIG.data_dir` and save intermediate datasets there or generated artifacts under `CONFIG.output_dir`. Create any required output subdirectories explicitly.

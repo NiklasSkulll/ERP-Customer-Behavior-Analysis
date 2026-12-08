@@ -43,6 +43,8 @@ Two lookup datasets provide human-readable descriptions of order reasons and cus
 - **Interim:** Validated order-level records enriched with descriptions and customer industry information.
 - **Processed:** Monthly customer profiles derived from the interim data, containing order counts, total net order values and average net order values for each customer, calendar month and transaction currency. The schema and calculation rules are specified in Section 3.1.
 
+**Example data:** The repository uses example data designed to resemble production ERP structures and randomized with [setup/create_example_dataset.py](setup/create_example_dataset.py). The script replaces identifiers consistently across the four tables and randomizes monetary amounts while preserving zero values, signs and missingness. Amount replacement does not preserve monetary rankings or trends.
+
 The documented file paths refer to the example-data environment. Human-readable ERP descriptions are provided in German.
 
 ---

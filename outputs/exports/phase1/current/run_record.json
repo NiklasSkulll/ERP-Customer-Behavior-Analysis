@@ -1,6 +1,6 @@
 {
-  "run_id": "20261208T150851Z-34208dfd",
-  "executed_at_utc": "2026-12-08T15:09:36.614762+00:00",
+  "run_id": "20261208T213309Z-5ad1c04b",
+  "executed_at_utc": "2026-12-08T21:33:44.187247+00:00",
   "python": "3.12.3",
   "packages": {
     "pandas": "3.1.0",
@@ -10,8 +10,8 @@
   },
   "specification_sha256": {
     "docs/framework/fuucce_framework.md": "723271197b68776be7a322ff38f65c1e511955391d3e35860f5cb69b4f1c8050",
-    "docs/project/bachelor_thesis_project_plan.md": "4214ae230cafb4d636b0bb22cef5c34ccb8186df849fb8ac68a88ffabb7cc5b3",
-    "docs/project/data_description.md": "739e6dfbd48123c6bcd8085d54a3b700b5efbb3e872cfe0d40c001c5883820fc",
+    "docs/project/bachelor_thesis_project_plan.md": "f241e88fb44b4b1b90f2dce4df3abbd7facae5419ea57ae300dee944b939e928",
+    "docs/project/data_description.md": "67b218820051a361977e23043edc53225483edc53f116440041c203eee44f6c7",
     "docs/project/notebook_template.md": "9ff28620f90c604601cc83633f11b213de18d4892f1f9d94c3907d3ab832f3e3"
   },
   "inputs": [
@@ -48,18 +48,42 @@
       "EXTRA_FIELDS": ""
     }
   ],
-  "source_notebook_sha256": "87d151ee7f33633020ca554dbf84c17603d99506f5f6a2ee73f79b583ad1fcad",
+  "source_notebook_sha256": "a3a45d163dd9bc927a2ceeea01860c645deba54698ba47fc26d5065b020ed2b8",
   "observation_start": "2024-10-01",
   "observation_end_exclusive": "2026-10-01",
-  "observation_window_basis": "Exploratory choice from recorded dates 2024-05-23 to 2026-10-12; not confirmed extraction coverage.",
+  "observation_window_basis": "User confirmed that all orders in 2024-10-01 inclusive to 2026-10-01 exclusive are included; the interval covers 24 complete calendar months.",
   "extraction": {
-    "extraction_date": null,
     "source_formats": "Observed CSV: UTF-8, semicolon delimiter, DD.MM.YYYY dates, decimal-point amounts with two decimal places, empty missing fields. Raw Parquet preserves text.",
-    "filters": null,
-    "coverage_evidence": null,
+    "filters": "User reports no customer, sales-order-type or status filters.",
+    "coverage_evidence": "User confirmed that all orders from 2024-10-01 through 2026-09-30 are included. A customer-month without orders represents no recorded orders, rather than a missing extract period.",
     "snapshot_limitations": "Customer industry and order statuses are extract snapshots, not verified historical assignments."
   },
-  "coverage": {},
+  "coverage": {
+    "2024-10-01": "covered",
+    "2024-11-01": "covered",
+    "2024-12-01": "covered",
+    "2025-01-01": "covered",
+    "2025-02-01": "covered",
+    "2025-03-01": "covered",
+    "2025-04-01": "covered",
+    "2025-05-01": "covered",
+    "2025-06-01": "covered",
+    "2025-07-01": "covered",
+    "2025-08-01": "covered",
+    "2025-09-01": "covered",
+    "2025-10-01": "covered",
+    "2025-11-01": "covered",
+    "2025-12-01": "covered",
+    "2026-01-01": "covered",
+    "2026-02-01": "covered",
+    "2026-03-01": "covered",
+    "2026-04-01": "covered",
+    "2026-05-01": "covered",
+    "2026-06-01": "covered",
+    "2026-07-01": "covered",
+    "2026-08-01": "covered",
+    "2026-09-01": "covered"
+  },
   "date_format": "%d.%m.%Y",
   "decimal_mark": ".",
   "erp_policy_confirmed": true,
@@ -85,7 +109,7 @@
     "roles": "Structural checks: all extracts. Behavioural development: development customers only. Final evaluation: reserved customers after method freeze.",
     "independence_limits": "Currencies of one customer stay together. Shared customer events and overlapping windows are dependent. Prior exposure restricts independence."
   },
-  "evidence_manifest_directory": "/mnt/d/gitProjekte/ERP-Customer-Behavior-Analysis/data/data-example/interim/phase1_evidence/current",
+  "evidence_manifest_directory": "data/data-example/interim/phase1_evidence/current",
   "selected_development_customers": [
     "CU233782483266",
     "CU630341545504",
@@ -94,15 +118,16 @@
     "CU310020489821"
   ],
   "behaviour_ready": true,
-  "phase_complete": false,
+  "phase_complete": true,
   "blockers": [],
+  "review_confirmed": true,
   "review": {
-    "structure_and_relationships": "",
-    "coverage_and_eligibility": "",
-    "development_findings": "",
-    "measures_and_comparison_support": "",
-    "phase2_recommendations_and_blockers": "",
-    "evidence_roles_and_independence": ""
+    "structure_and_relationships": "Use one consistently represented SALESORDER, with its header amount retained once. Collapse only identical full rows; verify unique mapping keys and left joins. Preserve originals and otherwise usable orders with missing context.",
+    "coverage_and_eligibility": "The user reports no customer/type/status filters. The user explicitly confirmed complete inclusion of orders throughout the declared 24-month interval; all 24 months are marked covered on that basis. Apply the agreed OR/A rule, exclude C, keep B and unknown rejection statuses unresolved, and distinguish no recorded orders from zero eligible orders affected by excluded or unresolved statuses.",
+    "development_findings": "Use overall/industry summaries and varied selected development histories to assess suitability. Keep sparse customers, including those with at most two eligible orders, and distinguish low activity, excluded-only records and insufficient evidence. Aggregate concentration cannot establish an individual change.",
+    "measures_and_comparison_support": "Distinct eligible orders, once-per-order amounts and total/count averages describe the observed inventory. Complete monthly measures and comparisons remain unavailable where coverage or eligibility is unresolved. The three measures are dependent; monetary histories remain currency-specific.",
+    "phase2_recommendations_and_blockers": "Adopt the documented parsing, duplicate, join, eligibility and missing-value rules. Carry the user-confirmed coverage into Phase 2, reassess it if the source scope changes, and settle partially rejected amount treatment before primary profiles. Select evidence thresholds/windows on development evidence in Phase 3; do not impose an arbitrary customer-wide activity cutoff now.",
+    "evidence_roles_and_independence": "Reuse the persisted customer-level reservation with all currencies together. Development findings must not inspect reserved evaluation behaviour. Freeze preparation, detection, taxonomy and description rules before final evaluation; overlapping comparisons are dependent."
   },
   "interpretation_limits": "Recorded order values are not realised revenue; exploration is not detection, taxonomy or causal explanation."
 }

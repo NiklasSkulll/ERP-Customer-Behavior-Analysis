@@ -1,5 +1,5 @@
 # Phase 1 assessment report
-Run: `20261208T150851Z-34208dfd`
+Run: `20261208T213309Z-5ad1c04b`
 Behavioural procedures executed: **True**
 This report records an assessment run. Empirical completion additionally requires researcher review.
 ## Required outputs
@@ -29,37 +29,46 @@ This report records an assessment run. Empirical completion additionally require
 - [validation_results](tables/validation_results.csv): 2 rows
 ### Preparation decisions and open issues
 - [preparation_decisions](tables/preparation_decisions.csv): 9 rows
-- [open_issues](tables/open_issues.csv): 5 rows
+- [open_issues](tables/open_issues.csv): 1 rows
 - [researcher_review](tables/researcher_review.csv): 6 rows
 - [completion_checklist](tables/completion_checklist.csv): 7 rows
 ### Evidence-use record
 - [evidence_manifest](tables/evidence_manifest.csv): 410 rows
 - [evidence_role_counts](tables/evidence_role_counts.csv): 2 rows
 ## Findings and interpretation
-- structure_and_relationships: Pending researcher interpretation.
-- coverage_and_eligibility: Pending researcher interpretation.
-- development_findings: Pending researcher interpretation.
-- measures_and_comparison_support: Pending researcher interpretation.
-- phase2_recommendations_and_blockers: Pending researcher interpretation.
-- evidence_roles_and_independence: Pending researcher interpretation.
+### Observed findings from the current run
+- Structure: 146,447 source rows, 128,139 identical surplus rows, 10,000 represented orders and 410 ordering customers. Consistent repeated header amounts are retained once, not summed across items.
+- Relationships: 0 customer-master misses; 0 conflicting header records and 0 parsing issues. Missing optional context remains visible in the relationship tables.
+- Evidence: 327 development customers and 83 reserved evaluation customers; behavioural findings exclude the latter.
+- In-window development inventory: 7,021 recorded orders; 6,936 eligible, 75 excluded and 10 unresolved. These are observed records under the working policy.
+- Customer activity: 312 customers have recorded in-window orders; 104 have at most two eligible orders. They remain in the assessment; low activity does not establish stability or inactivity.
+- Concentration: the largest customer contributes 32.0% of observed eligible orders; the largest five contribute 50.3%. Overall movements therefore do not establish a typical customer's change.
+- Coverage and measures: 24 month(s) have declared complete coverage. Of 7,488 customer-month-currency rows, complete ORDERCOUNT is available for 7,478, complete TOTALORDERNETVALUE for 7,478, and complete AVGORDERNETVALUE for 1,978. Covered months follow the declared coverage evidence; unresolved eligibility and missing amounts are assessed separately.
+- 1-month comparison diagnostics: 7,159 complete frequency pairs and 7,159 complete monetary pairs. Lack of complete pairs is not evidence that no behavioural change exists.
+- 3-month comparison diagnostics: 5,888 complete frequency pairs and 5,888 complete monetary pairs. Lack of complete pairs is not evidence that no behavioural change exists.
+- 6-month comparison diagnostics: 4,011 complete frequency pairs and 4,011 complete monetary pairs. Lack of complete pairs is not evidence that no behavioural change exists.
+
+Researcher sign-off recorded: **True**. Prepared summaries require final review when False.
+- structure_and_relationships: Use one consistently represented SALESORDER, with its header amount retained once. Collapse only identical full rows; verify unique mapping keys and left joins. Preserve originals and otherwise usable orders with missing context.
+- coverage_and_eligibility: The user reports no customer/type/status filters. The user explicitly confirmed complete inclusion of orders throughout the declared 24-month interval; all 24 months are marked covered on that basis. Apply the agreed OR/A rule, exclude C, keep B and unknown rejection statuses unresolved, and distinguish no recorded orders from zero eligible orders affected by excluded or unresolved statuses.
+- development_findings: Use overall/industry summaries and varied selected development histories to assess suitability. Keep sparse customers, including those with at most two eligible orders, and distinguish low activity, excluded-only records and insufficient evidence. Aggregate concentration cannot establish an individual change.
+- measures_and_comparison_support: Distinct eligible orders, once-per-order amounts and total/count averages describe the observed inventory. Complete monthly measures and comparisons remain unavailable where coverage or eligibility is unresolved. The three measures are dependent; monetary histories remain currency-specific.
+- phase2_recommendations_and_blockers: Adopt the documented parsing, duplicate, join, eligibility and missing-value rules. Carry the user-confirmed coverage into Phase 2, reassess it if the source scope changes, and settle partially rejected amount treatment before primary profiles. Select evidence thresholds/windows on development evidence in Phase 3; do not impose an arbitrary customer-wide activity cutoff now.
+- evidence_roles_and_independence: Reuse the persisted customer-level reservation with all currencies together. Development findings must not inspect reserved evaluation behaviour. Freeze preparation, detection, taxonomy and description rules before final evaluation; overlapping comparisons are dependent.
 ## Consequential blockers and restrictions
-- Extraction metadata missing: extraction_date; supply and review its consequences.
-- Extraction metadata missing: filters; supply and review its consequences.
-- Extraction metadata missing: coverage_evidence; supply and review its consequences.
-- Some months lack complete coverage: verify or explicitly restrict comparisons in Phase 2.
 - Unresolved eligibility affects development months: obtain ERP clarification before primary profiles.
 ## Preparation recommendations
 ```
-                      TOPIC                        DECISION_STATUS                                                                                                                      RULE_AND_RATIONALE                                    EVIDENCE_REFERENCE                                                                                                                                                                      NEXT_ACTION
-       Observation/coverage          Await extraction confirmation                                                            Use exact declared 24-month bounds; unknown/incomplete months are not zeros. P1.09 / date_inventory / provisional_monthly_profiles                                                                                             Verify extraction date, filters, gaps and MONTH_COVERAGE against extraction records.
-       Order representation             Provisional technical rule             Only consistent headers; retain amount once. Quarantine contradictions; investigate missing identities and item duplicates.              P1.04–05 / structural / header_conflicts                                            Exact full-row duplicates are collapsed in memory and counted; resolve conflicting headers and investigate repetition before Phase 2.
-                   Mappings                        Documented rule                                         Unique lookup keys, no missing-key matches, validated left joins; retain unknown industry/text.                P1.05 / relationships / lookup_quality Remove only identical complete reference rows and report effects; resolve conflicting mappings. Investigate unmatched assignments without excluding solely for missing industry.
-    Document/status/reasons Provisional, requires ERP confirmation    OR and rejection A provisionally included; C excluded; B/unknown codes unresolved. Processing incompleteness alone is not exclusion. P1.06 / code_inventory / development_order_assessment                                                                                                  Confirm observed ERP meanings and any reason exclusions with business evidence.
- Partially rejected amounts             ERP blocker where B occurs                       B stays outside provisional eligible measures, explicitly unresolved until TOTALNETAMOUNT semantics are verified.        P1.14–15 / code_inventory / comparison_support                                                                         Ask ERP owner whether stored header values include rejected portions and specify a consistent treatment.
-      Missing/unusual money                Documented measure rule     Missing eligible amounts leave counts available and complete total/average unavailable; retain zero/negative/large values as flags.    P1.11 / amount_flags / selected_development_orders                                                                                              Investigate invalid parsing and unusual values without unsupported blanket filters.
-Customer/currency histories            Provisional assessment rule    Grid observed pairs across declared interval; continue after last purchase; keep EUR/GBP separate and unknown industry in summaries.      P1.10–12 / history_assessment / monthly_industry                                                                                        Verify relevant observation intervals; do not impose annual/recent activity requirements.
-         Comparison support         Diagnostic, not detection rule Inspect 1/3/6-month adjacent windows; distinguish frequency/money support and zero denominators. Measures are mathematically dependent.                         P1.11–13 / comparison_support                                                                                       Choose and justify detection windows/evidence criteria on development evidence in Phase 3.
-        Evidence boundaries                Persisted when declared                              Customer-level hash partition; all currencies together; behavioural exploration restricted to development.   P1.07–08 / evidence_manifest / evidence_record.json                                                                     Load the manifest in later phases; preserve prior-exposure limitations and freeze methods before evaluation.
+                      TOPIC                                    DECISION_STATUS                                                                                                                                                                                  RULE_AND_RATIONALE                                                                         EVIDENCE_REFERENCE                                                                                                                                                       NEXT_ACTION
+       Observation/coverage        Confirmed by user for the declared interval                                Use 2024-10-01 through 2026-09-30 with all 24 months covered, based on the user confirmation that every order is included and no customer/type/status filters apply. P1.09 / provisional_monthly_profiles / explicit user confirmation of interval completeness                  Carry this coverage declaration into Phase 2; reassess if inputs or bounds change. Resolve eligibility/missing-value restrictions independently.
+       Order representation                 Adopted preparation recommendation                                               Collapse only identical full normalized source rows; require consistent headers and retain each order/header amount once. Preserve original extracts.                                                   P1.04–05 / structural / header_conflicts                      Implement and reconcile the unique Phase 2 order table; investigate repeated rows and resolve any conflicting identities/headers before use.
+                   Mappings                 Adopted preparation recommendation                                                              Use unique reference keys and validated left joins; never match missing keys. Keep otherwise usable orders with missing industry/text.                                                     P1.05 / relationships / lookup_quality                                              Report unmatched context and deduplication effects; investigate conflicting assignments without arbitrary selection.
+    Document/status/reasons   Agreed working policy; exceptions remain visible                         Use OR/A; exclude C. B and missing/unknown rejection remain unresolved. Processing incompleteness alone does not exclude; reasons are contextual unless verified otherwise.      P1.06 / code_inventory / development_order_assessment / user-confirmed working policy                                                Apply consistently to the three measures; review new codes and document any verified additional reason exclusions.
+ Partially rejected amounts Unresolved inclusion; outside provisional measures                                                       Keep B outside eligible summaries and report its extent. Do not reconstruct non-rejected amounts or merge unresolved B with fully rejected C.                                             P1.14–15 / code_inventory / comparison_support              Clarify TOTALNETAMOUNT semantics with the ERP owner; record the adopted primary-population treatment and effects before generating primary profiles.
+      Missing/unusual money                               Adopted measure rule                                       An eligible missing amount remains counted but invalidates its complete total/average. No zero imputation or blanket exclusion of zero/negative/large values.                                         P1.11 / amount_flags / selected_development_orders                                       Carry measure-specific missingness and investigate unusual values; justify corrections using evidence, not magnitude alone.
+Customer/currency histories         Adopted retention and assessment principle Retain sparse customers, including at most two eligible orders. Assess each comparison; keep unknown industry, continue justified observation after last purchase and separate monetary currencies.           P1.10–12 / history_assessment / monthly_industry / development_customer_activity   Define covered customer-currency intervals in Phase 2; retain insufficient-evidence outcomes and do not claim meaningful GBP comparisons from isolated records.
+         Comparison support   Diagnostics retained; detection choices deferred                                                                     Keep 1/3/6-month support diagnostics; do not adopt a fixed customer activity cutoff. Counts, totals and averages are dependent.                            P1.11–13 / comparison_support / monthly_development_eligibility             Develop and justify comparison windows, magnitude/variability criteria and minimum evidence on development data in Phase 3; freeze before evaluation.
+        Evidence boundaries                     Adopted persistent reservation                                                               Reuse the existing customer-level manifest, keeping all currencies together; behavioural exploration uses development customers only.                                        P1.07–08 / evidence_manifest / evidence_record.json Preserve roles in later phases; freeze preparation, detection, taxonomy and descriptions before reserved evaluation. Report dependence and prior-exposure limits.
 ```
 ## Validation
 ```
@@ -68,7 +77,7 @@ Customer/currency histories            Provisional assessment rule    Grid obser
 development membership, keys, counts, currency sums, zero/missing and formula reconciliation    True Assertions passed
 ```
 ## Evidence and reproducibility
-Evidence manifest: `/mnt/d/gitProjekte/ERP-Customer-Behavior-Analysis/data/data-example/interim/phase1_evidence/current`
+Evidence manifest: `data/data-example/interim/phase1_evidence/current`
 See run_record.json and artifacts/artifact_manifest.csv for input, specification, software, configuration and artifact references.
 No held-out customer behaviour is used for exploration. Previously exposed evidence is not untouched evaluation evidence.
 ## Phase 2 handoff
@@ -76,15 +85,15 @@ Confirm source/coverage/eligibility decisions and resolve the listed blockers be
 ## Completion checklist
 ```
                                             CRITERION  REVIEWED_AND_SUPPORTED                                                                        EVIDENCE
-      Source granularity and relationships understood                   False                                       structural, relationships, lookup_quality
-       Quality, code meanings and coverage documented                   False                         code_inventory, date_inventory, run_record, open_issues
-                              Three measures assessed                   False                                provisional_monthly_profiles, validation_results
+      Source granularity and relationships understood                    True                                       structural, relationships, lookup_quality
+       Quality, code meanings and coverage documented                    True                         code_inventory, date_inventory, run_record, open_issues
+                              Three measures assessed                    True                                provisional_monthly_profiles, validation_results
 Recorded/eligible/excluded/unresolved distinguishable                    True                      development_order_assessment, provisional_monthly_profiles
-                Varied development histories reviewed                   False selected_development_histories, selected_development_orders, comparison_support
-         Evidence roles and prior exposure documented                   False                                         evidence_manifest, evidence_record.json
-          Actionable Phase 2 recommendations reviewed                   False                                              preparation_decisions, open_issues
+                Varied development histories reviewed                    True selected_development_histories, selected_development_orders, comparison_support
+         Evidence roles and prior exposure documented                    True                                         evidence_manifest, evidence_record.json
+          Actionable Phase 2 recommendations reviewed                    True                                              preparation_decisions, open_issues
 ```
-Phase completion supported: False.
+Phase completion supported: True.
 
 ![monthly_development_measures](figures/monthly_development_measures.png)
 

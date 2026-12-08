@@ -73,7 +73,7 @@ The user-facing documentation build command is `uv run --locked python setup/cre
 - [setup/](setup/) contains the Bash bootstrap and standalone Python utilities for CSV conversion, dataset randomization, notebook export and documentation generation, with automated checks in `setup/tests/`. There is no installed application package or deployment service.
 - [src/config/](src/config/) contains the frozen `AnalysisConfig` type and explicit example/production profiles. Paths derive from the repository location; imports perform no data reads or directory creation.
 - [src/notebooks/001_F_phase_notebook.ipynb](src/notebooks/001_F_phase_notebook.ipynb) implements the current Phase 1 assessment with the four documented sources, eight template sections and embedded synthetic checks. Extraction facts, ERP confirmation, manual execution and researcher interpretation are required for empirical completion. The user removed the legacy notebook and mirror; do not restore them. Later phase notebooks and evaluation results are not yet included. [src/raw-notebooks/](src/raw-notebooks/) remains reserved for user-generated, read-only mirrors.
-- Example inputs and intermediate datasets belong under `data/data-example/` (`raw/`, `interim/`, `processed/`); public synthetic artifacts belong under `outputs/exports/`. Production roots remain subject to the restrictions above.
+- Example inputs and intermediate datasets belong under `data/data-example/` (`raw/`, `interim/`, `processed/`); example artifacts belong under `outputs/exports/`. Production roots remain subject to the restrictions above.
 - [docs/docsite/](docs/docsite/) is generated output. Its generator and shared CSS live in [setup/create_documentation_site.py](setup/create_documentation_site.py). Local thesis sources in `docs/.bachelor-thesis/` and literature originals in `docs/literature/.literature-source-files/` are ignored and excluded from conversion.
 
 <!-- END AUTO-MANAGED -->
@@ -83,6 +83,7 @@ The user-facing documentation build command is `uv run --locked python setup/cre
 <!-- AUTO-MANAGED: conventions -->
 ## Code Conventions
 
+- Refer to the repository datasets as example data. Keep their preparation description in [data_description.md](docs/project/data_description.md); identify invented automated-test fixtures separately.
 - Follow existing utility structure: `argparse`, `pathlib`, paths rooted at `__file__`, `main() -> int`, and `raise SystemExit(main())`. Load third-party dependencies after argument parsing so `--help` remains data-free.
 - Preserve temporary-file/build-directory writes and replacement behaviour; do not replace them with partial in-place output writes.
 - Public notebooks explicitly import `from config.example import CONFIG`. Only user-managed private copies select production. Use `CONFIG.data_dir` and `CONFIG.output_dir`; avoid machine detection, environment-based profile switching and hard-coded absolute paths.
@@ -128,11 +129,11 @@ The user-facing documentation build command is `uv run --locked python setup/cre
 ## Best Practices
 
 - Use focused source inspection and Serena navigation; confirm the active project before memory or symbol writes. Never use broad searches, indexing or traversal that enters protected production paths.
-- Verify that any execution requires no data or uses explicitly fully synthetic fixtures. A directory named `data-example` alone does not establish synthetic provenance; pseudonymized real records are not synthetic.
+- Use example data for manual notebook work. Automated verification must require no data or use explicitly invented fixtures; never execute against protected production paths.
 - For utility changes, use isolated temporary fixtures. For documentation changes, check links, anchors and generated output as relevant. Report checks actually run and their limitations.
 - CSV conversion requires `--folder {raw,interim,processed}` and scans only immediate CSV files in the selected folder under the example root (`--prd` selects the production root for user-run conversion). Existing Parquet files are skipped unless `--update` is supplied; agents must verify conversion only in isolated synthetic fixtures.
 - Raw CSV conversion preserves fields as strings, including original date and amount text; notebooks parse them explicitly with verified source formats. Interim/processed conversion retains type inference and needs schema verification. Refresh old inferred raw Parquet with the user-run `--folder raw --update` command, never by silently casting lost precision in analysis.
-- [setup/create_example_dataset.py](setup/create_example_dataset.py) randomizes IDs and amounts from four documented raw tables; it does not create fully synthetic data. Reference filtering retains customers and lookups referenced by upstream records while preserving all orders. `--customer-master-parts N` explicitly selects numbered customer inputs. Production-derived copies remain private regardless of their output directory.
+- [setup/create_example_dataset.py](setup/create_example_dataset.py) prepares the four documented example tables. Reference filtering retains customers and lookups referenced by upstream records while preserving all orders. `--customer-master-parts N` explicitly selects numbered customer inputs. The example-data preparation workflow is documented in [data_description.md](docs/project/data_description.md).
 - Known docsite limits: the converter assumes repository-root-relative links and its generated heading IDs differ from some GitHub-style anchors. Do not silently assume these cases work.
 - Describe recorded net order values accurately; do not equate them with realised revenue. Descriptions explain observed changes and assignment evidence, not customer motives. Without a user study, factual correctness and traceability do not demonstrate user comprehensibility or usefulness.
 - Keep durable technical guidance in Serena memories, session history in HANDOVER.md and task status in BACKLOG.md, subject to explicit user overrides. Do not copy historical claims into current guidance without verifying them against the plan and source files.
