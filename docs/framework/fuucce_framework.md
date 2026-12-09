@@ -109,12 +109,14 @@ Parquet is the standard input format for loading, processing and analysing tabul
 1. **Load:** Read the required datasets from their Parquet files.
 2. **Analyse:** Perform preparation, calculations and analyses in the relevant notebook or script.
 3. **Export:** Save newly created or updated datasets as CSV.
-4. **Convert:** Convert the exported CSV files to Parquet using [setup/csv_to_parquet.py](setup/csv_to_parquet.py), retaining both formats.
+4. **Convert:** Convert the exported CSV files to Parquet, retaining both formats. Phase 2 uses schema-bound conversion inside its notebook; the general [CSV converter](setup/csv_to_parquet.py) remains available for other documented inputs/stages.
 5. **Reuse:** Load the resulting Parquet files in subsequent processing steps or phases.
 
 After conversion, verify that both files represent the same dataset and that the Parquet version preserves the intended schema and missing values. Regenerate the corresponding Parquet file whenever an exported CSV dataset changes.
 
 Select the conversion stage explicitly with `--folder raw`, `--folder interim` or `--folder processed`, for example `uv run --locked python setup/csv_to_parquet.py --folder raw`. The converter reads only immediate CSV files in the selected folder under `data/data-example/`; it does not scan nested folders. Add `--update` to refresh existing Parquet files. For user-run production conversion, `--prd` selects the corresponding folder under `data/data-prd/`.
+
+The general converter preserves raw fields as text but uses type inference for interim/processed stages. Do not use that inference to overwrite Phase 2's schema-verified outputs; its notebook already creates and reloads both CSV and Parquet with explicit types.
 
 Use the configured data and output directories consistently and preserve the original extracts.
 
@@ -296,7 +298,7 @@ Define reproducible rules for parsing identifiers, dates, codes, currencies and 
 2. **Analytical eligibility:** Does that order belong to the defined population for purchasing-change analysis?
 3. **Measure assessability:** Can the relevant count, monetary measure or comparison be calculated from the available evidence?
 
-Translate the project plan's working eligibility policy into an explicit, verified configuration:
+Translate the project plan's adopted eligibility policy into an explicit configuration, distinguishing verified code meanings, researcher decisions and unresolved semantics:
 
 - Treat `OR` as the documented sales-order type. Include another type only after its meaning and suitability have been verified.
 - Include orders with rejection status `A` when other requirements are met.

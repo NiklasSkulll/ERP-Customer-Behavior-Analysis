@@ -24,12 +24,19 @@
 - CSV/Parquet nulls, literal codes, leading zeros and exact money survive conversion.
 - Failed publication must preserve the prior canonical files and complete current run.
 
-## Execution record
+## Implementation verification checkpoint
 
 - Planning completed before implementation; no additional plan approval required by the researcher.
 - Existing feature checkout retained because the user explicitly designated its untracked notebook for implementation; no extra checkout or Git changes are needed.
 - No commits, phase-completion claims or routine backlog/handover/memory updates are part of this implementation.
-- Implemented all five technical tasks in the source notebook and the three methodological specifications. The notebook contains 24 cells, all eight required sections and no saved execution/output.
+- Implemented all five technical tasks in the source notebook and the three methodological specifications. At the implementation checkpoint the notebook contained 24 cells, all eight required sections and no saved execution/output.
 - Verified 22 standalone invented-fixture contracts extracted from definition-only helpers, plus 68 existing setup tests. Excluded documentation-generator tests to respect the researcher's explicit execution prohibition. Notebook schema, every code cell's syntax, local authored link targets and `git diff --check` passed.
 - Independent read-only code review found and prompted an additional approved-reservation equality check; its regression test passes. Final review reported no outstanding findings.
-- Empirical execution, selected-profile inspection, substantive researcher review and phase completion remain unperformed. The initial confirmation flag is False and review summaries are empty.
+- At that checkpoint, manual execution and researcher review were still pending; the initial confirmation flag was False and review summaries were empty.
+
+## Verified researcher-run outcome
+
+- The user subsequently executed and reviewed run `20261209T183226Z-2f9a33d4`: 13 code cells completed without error, all eight completion criteria are supported, and researcher confirmation is True. The six summaries record the accepted restrictions.
+- The post-run string-key join correction is covered by 23 invented-fixture contracts. Read-only artifact review verified all 38 CSV/Parquet/schema triplets, canonical reconciliation and the unchanged evidence reservation.
+- Phase 2 output/quality archive targets were added afterward; all 69 allowed setup tests passed. Documentation-generator tests remained excluded. Snapshots and generated documentation were created by the user.
+- Documentation consistency corrections do not revise the historical run artifacts or the accepted analytical policy. Future runs record their current source/specification fingerprints.

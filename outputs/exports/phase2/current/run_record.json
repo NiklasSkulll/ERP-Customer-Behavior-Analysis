@@ -1,6 +1,6 @@
 {
-  "run_id": "20261209T183226Z-2f9a33d4",
-  "executed_at_utc": "2026-12-09T18:33:07.527590+00:00",
+  "run_id": "20261209T185626Z-c75173e1",
+  "executed_at_utc": "2026-12-09T18:57:11.324777+00:00",
   "python": "3.12.3",
   "packages": {
     "pandas": "3.1.0",
@@ -39,13 +39,13 @@
     }
   ],
   "source_notebook": "src/notebooks/002_U_phase_notebook.ipynb",
-  "source_notebook_sha256": "a22421cb3e8b1cc1ab75bec057eb6c86135e9a502646562c2b643c28ce3e87b1",
+  "source_notebook_sha256": "33197c6f842b33316a2084b75a5f15205445c411e1959dfdbf367fa9923c9e9d",
   "source_fingerprint_scope": "Ordered authored Markdown/code cell contents, excluding saved outputs/execution counters",
   "specification_sha256": {
     "docs/project/bachelor_thesis_project_plan.md": "882086e01ad92bc302888cc035c63feb82c1066dad01b7cf38b7ec352c566c85",
-    "docs/framework/fuucce_framework.md": "20f6852b8dc11904360c56281c8fb99687f6082ab73c4409a48cd51a3a7b23b7",
+    "docs/framework/fuucce_framework.md": "70ee3ddf382d956bbc2beb2d4d4cea02ddf854ffaa32df3343455e057927fc60",
     "docs/project/data_description.md": "c16ccc7268cefc755c9e45d3442f0b87192b28b3c4af7b4cf9f4b0accb94cb78",
-    "docs/project/notebook_template.md": "a4458969adbe56892b39f7bb50513fda0edb666dc389082e471a4cf568cfc5da"
+    "docs/project/notebook_template.md": "cec19015746d149ad1199d7ccb3e52b58d812682fac15e29747edf549624e8fd"
   },
   "phase1_run_id": "20261208T224414Z-318f2659",
   "phase1_run_record_sha256": "8dda1b067d82e073b0f7a2567a24c5dec967b220261bd140c5719c4d729bdd1d",
@@ -131,7 +131,7 @@
   },
   "interpretation_limits": "Recorded nominal values; no delivery, revenue, customer motives or independent corroboration from dependent measures",
   "phase6_sensitivity": "Predeclared complete B exclusion from the common order population; compare with fixed A/B primary policy",
-  "archive_status": "No automatic archive; Phase 2 target not supported by snapshot helper",
+  "archive_status": "Manual phase2-outputs and phase2-quality snapshots supported; canonical order/profile files are not included",
   "roundtrip_verified": true,
   "phase_complete": true,
   "reusable_artifacts": [

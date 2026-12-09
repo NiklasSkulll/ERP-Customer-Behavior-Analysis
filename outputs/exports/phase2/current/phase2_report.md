@@ -1,5 +1,5 @@
 # Phase 2 preparation report
-Run: `20261209T183226Z-2f9a33d4`
+Run: `20261209T185626Z-c75173e1`
 Phase 1 reference: `20261208T224414Z-318f2659`
 ## Findings
 - Structure: 10,000 unique represented orders across the full extract; technically valid excluded/out-of-window records remain in interim.
