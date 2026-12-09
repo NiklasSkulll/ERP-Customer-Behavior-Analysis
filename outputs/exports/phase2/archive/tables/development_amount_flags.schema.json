@@ -1,0 +1,32 @@
+[
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RECORDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_AMOUNTS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ZERO_AMOUNTS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "NEGATIVE_AMOUNTS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MAX_ABSOLUTE_AMOUNT",
+    "arrow_type": "decimal128(7, 2)",
+    "nullable": true
+  }
+]

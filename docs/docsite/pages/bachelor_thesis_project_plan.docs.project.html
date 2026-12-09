@@ -488,7 +488,7 @@
 </table>
 <p>Technical issues and their effects are recorded separately from business exclusions. Source rows, distinct orders and customers affected by each treatment are distinguished in the preparation report.</p>
 <h4 id="822-analytical-inclusion-and-exclusion-rules">8.2.2 Analytical inclusion and exclusion rules</h4>
-<p>The following specification retains non-cancelled sales orders as the primary analytical population. It is a documented working policy to validate against the ERP definitions before generating the primary profiles; it does not assert that uninspected source codes have already been verified.</p>
+<p>The primary analytical population consists of not fully rejected sales orders. The researcher adopted the A/B inclusion policy below for Phase 2 on 2026-12-09. It describes recorded ordering activity and stored net header values, without assuming that partial rejection has already reduced the amount or that an order was delivered.</p>
 <table>
 <thead>
 <tr>
@@ -515,7 +515,7 @@
 </tr>
 <tr>
 <td>Rejection status <code>B</code> - partially rejected</td>
-<td>Inclusion requires verification that the retained header amount supports the intended interpretation of the non-rejected order value. Until resolved, keep these orders outside the primary profile population and report their extent. Any adopted treatment applies consistently to the population underlying counts, totals and averages.</td>
+<td>Include when otherwise eligible and use the recorded TOTALNETAMOUNT unchanged, consistently for counts, totals and averages. Whether the amount includes rejected portions is unknown. Retain linked B-order counts and recorded amounts; do not interpret these as exclusively non-rejected or delivered values.</td>
 </tr>
 <tr>
 <td>Missing or unknown rejection status</td>
@@ -535,7 +535,7 @@
 </tr>
 </tbody>
 </table>
-<p>The partially rejected-order rule is conditional on ERP clarification. No proportion of rejected items is inferred from header data, and no missing adjusted amount is reconstructed from unavailable item-level prices. An inclusion rule must be settled before primary profiles are generated and before final evaluation. Alternative, defensible treatments may be examined in a limited sensitivity analysis.</p>
+<p>This is a methodological choice under unresolved B-amount semantics, not an ERP confirmation. No rejected proportion or adjusted amount is reconstructed. The monetary measures describe stored nominal net order values of the selected population, not delivered or realised values. Before final evaluation, predeclare a limited sensitivity comparison excluding B orders from all three measures; report its effects separately without retrospectively replacing the primary policy. Missing or unknown rejection eligibility remains distinct: withhold complete affected monthly counts, totals and averages while retaining observed eligible contributions separately.</p>
 <p>Eligibility defines a common order population for <code>ORDERCOUNT</code>, <code>TOTALORDERNETVALUE</code> and <code>AVGORDERNETVALUE</code>. An otherwise eligible order with a missing monetary amount remains counted; the total and average for the affected profile remain missing. This separates business eligibility from monetary assessability.</p>
 <h4 id="823-reporting-selection-effects">8.2.3 Reporting selection effects</h4>
 <p>Report recorded orders, eligible orders and excluded or unresolved orders, with reasons and monthly distributions. Where appropriate, also report affected customers and monetary coverage within each currency. Overlapping reasons must not be summed as though they represented disjoint order sets.</p>
@@ -572,7 +572,7 @@
 </tr>
 <tr>
 <td>Partially rejected orders and their stored amounts</td>
-<td>Clarify ERP amount semantics and adopt the conditional policy in Section 8.2.2 before generating primary profiles.</td>
+<td>Apply the researcher-adopted recorded-value policy in Section 8.2.2; retain the unknown amount semantics and predeclare B-exclusion sensitivity.</td>
 </tr>
 <tr>
 <td>Missing, conflicting or unusual values</td>

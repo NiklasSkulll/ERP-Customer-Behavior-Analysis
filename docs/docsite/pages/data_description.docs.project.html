@@ -432,7 +432,7 @@
 <p><strong>Missing values and interpretation:</strong></p>
 <ul>
 <li>Missing customer or mapping records do not automatically remove an order. Unavailable industry assignments and descriptions remain missing and are reported. Missing monetary values are not replaced with zero.</li>
-<li><code>TOTALNETAMOUNT</code> represents the recorded net order amount. It is not automatically equivalent to invoiced or realised revenue. For partially rejected orders, the meaning of the stored amount must be clarified before it is used in affected analytical measures.</li>
+<li><code>TOTALNETAMOUNT</code> represents the recorded net order amount. It is not automatically equivalent to invoiced or realised revenue. Under the researcher-adopted Phase 2 policy, otherwise eligible partially rejected B orders enter all three measures using this stored amount unchanged. Whether it includes rejected portions is unknown. Preserve linked B-order counts and amounts and do not describe the resulting values as exclusively non-rejected or delivered amounts; the project plan specifies a separate B-exclusion sensitivity comparison.</li>
 <li>Amounts in different currencies must not be summed without a documented conversion or restriction to a common currency. The original currency remains available in this table.</li>
 <li>Open or in-progress orders are not considered invalid solely because processing is incomplete. The treatment of fully and partially rejected orders in analytical measures follows the documented order-eligibility rules.</li>
 </ul>
@@ -446,6 +446,7 @@
 <li><strong>Identifiers and codes:</strong> loaded explicitly as strings to preserve leading zeros and valid code values.</li>
 </ul>
 <p>After export and reloading, verify that identifiers, dates, monetary values and missing values are preserved.</p>
+<p>Phase 2 performs schema-bound CSV-to-Parquet conversion and reload verification inside its notebook for prepared datasets. The general converter's interim/processed type inference is not a substitute for this contract; do not overwrite verified prepared Parquet files with inferred conversions.</p>
 <hr />
 <h2 id="3-processed-datasets">3 Processed datasets</h2>
 <p>Processed datasets contain analytical measures derived from the enriched order-level interim dataset. They provide the basis for descriptive summaries, comparisons between observation periods and the subsequent detection and classification of purchasing behaviour changes.</p>
@@ -550,7 +551,7 @@
 </tbody>
 </table>
 <p>If an eligible order has an unavailable net amount, do not silently calculate a complete total from the remaining orders. The order count may remain available, while the affected total and average are recorded as missing.</p>
-<p>The exact eligibility settings, observation boundaries and treatment of partially rejected orders must be documented before generating the analytical dataset.</p>
+<p>The exact eligibility settings, observation boundaries and treatment of partially rejected orders must be documented before generating the analytical dataset. The adopted primary policy includes OR orders with rejection A or B and excludes C. Missing or unknown rejection status remains unresolved: affected complete monthly counts, totals and averages remain missing, while observed eligible contributions are recorded separately. B orders use stored amounts without an inferred reduction; linked quality information records their contribution and unknown amount semantics.</p>
 <p><strong>Periods without orders and missing coverage:</strong></p>
 <ul>
 <li><em>Construct monthly profiles for relevant customer-currency combinations within a justified observation interval:</em><ul>
@@ -563,6 +564,7 @@
 </li>
 </ul>
 <p>A zero count in one currency does not establish inactivity across all currencies.</p>
+<p><strong>Linked preparation evidence:</strong> Phase 2 preserves the eight-column profile schema. Companion <code>order_eligibility</code> and <code>monthly_quality</code> tables are stored under <code>data/data-example/processed/phase2_quality/current/</code> as CSV/Parquet with schema sidecars. Order eligibility is keyed by <code>SALESORDER</code>; monthly quality uses the profile composite key. They retain evidence roles, eligibility reasons, coverage, recorded/eligible/excluded/unresolved counts, missing-amount counts, B-order counts and recorded B amounts, and measure restrictions. Subsequent phases must use these companions with the profiles and the existing Phase 1 evidence reservation. B amounts describe the included recorded contribution, not the rejected portion. Overall, industry and longer-window evidence must carry the relevant restrictions forward.</p>
 <p><strong>Currency and industry treatment:</strong></p>
 <ul>
 <li>Keep EUR and GBP separate. Monetary totals and averages may only be combined after a documented conversion to a common currency. Order counts can be summed across currencies where each order occurs in exactly one currency group.</li>

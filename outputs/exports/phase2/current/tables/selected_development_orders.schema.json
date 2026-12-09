@@ -1,0 +1,77 @@
+[
+  {
+    "field": "SALESORDER",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SALESORDERTYPE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SALESORDERTYPE_TEXT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OVERALLSDPROCESSSTATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OVERALLSDPROCESSSTATUS_TEXT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SDDOCUMENTREASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SDDOCUMENTREASON_TEXT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OVERALLSDDOCUMENTREJECTIONSTS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OVERALLSDDOCUMENTREJECTIONSTS_TEXT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SALESORDERDATE",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "TOTALNETAMOUNT",
+    "arrow_type": "decimal128(7, 2)",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOLDTOPARTY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "INDUSTRY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "INDUSTRY_TEXT",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

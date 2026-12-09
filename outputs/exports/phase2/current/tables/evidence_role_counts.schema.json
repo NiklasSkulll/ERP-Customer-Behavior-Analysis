@@ -1,0 +1,12 @@
+[
+  {
+    "field": "ROLE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMERS",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

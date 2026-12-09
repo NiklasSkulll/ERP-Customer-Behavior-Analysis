@@ -5,19 +5,55 @@
 
 This file provides guidance to AI coding agents when working with code in this repository.
 
-**Instructions for AI agents working on this project:** Keep it brief and follow conventions. See [BACKLOG.md](BACKLOG.md) for open tasks.
+**Instructions for AI agents working on this project:** Keep it brief and follow conventions. Follow the [Session Lifecycle](#session-lifecycle-always-read-this-first) section below.
 
-## Shift Handoff (ALWAYS read this first)
+</div>
 
-**Before each new session:** _First_, read this `AGENTS.md`. _Afterward_, read [HANDOVER.md](HANDOVER.md) (the top entry) in its entirety. It contains the status of the last session, the next planned step, decisions made along with their rationale and potential pitfalls. _After that_, consult the phase-based task checklists in [BACKLOG.md](BACKLOG.md) and MCP Serena-Memory files (in [.serena/](.serena/)).
+## Session Lifecycle (ALWAYS read this first)
+
+### Session Definition
+
+**What is a session:** A session is a user-defined period of work that may span multiple prompts, tasks, implementations, reviews and corrections. A session ends ONLY when the user explicitly requests to end the session or create a handover. Completing a task, responding to a prompt, running tests, creating a commit or compacting the context does NOT constitute the end of a session. Never infer or automatically initiate a session handoff.
+
+### Session Initialization
+
+**Before each new session:** _First_, read this `AGENTS.md`. _Afterward_, read the latest entry in [HANDOVER.md](HANDOVER.md) in its entirety. _After that_, consult the relevant phase-based task checklists in [BACKLOG.md](BACKLOG.md) and relevant [MCP Serena memories](.serena/memories). Perform this initialization once per session, not once per prompt or task. Revisit these sources only when relevant or when their contents have changed.
+
+Read only the introductory instructions and the latest handover entry, not the entire [HANDOVER.md](HANDOVER.md) file. Consult older entries or [HANDOVER_ARCHIVE.md](HANDOVER_ARCHIVE.md) only when specific historical information is required. Use targeted file reads or searches.
+
+### Session Execution
+
+**During the session:**
+- Focus on the current task and its verification.
+- Do not create individual handover entries after prompts, tasks, reviews or corrections.
+- Do not perform routine backlog or Serena memory maintenance after individual tasks unless explicitly requested by the user.
+- Retain relevant changes, decisions and their rationale, verification results, pitfalls and unresolved issues in the available session context for the final consolidated handover.
+- All development and data protection rules remain applicable throughout the session.
 
 > **Important notes for development:**
 >- For notebook-related changes, _edit only_ the source notebooks in [src/notebooks/](src/notebooks/). Python files in [src/raw-notebooks/](src/raw-notebooks/) are _read-only mirrors_ of notebook code. Use them for navigation and inspection only. Never edit, overwrite, regenerate, delete or synchronize these mirror files. Their generation is handled separately by the user. If a mirror differs from its source notebook, treat the notebook as authoritative and report the mismatch.
 >- Never inspect, load, search, execute against or modify production data located [src/.notebooks/](src/.notebooks/), [data/data-prd/](data/data-prd/) and [outputs/.exports/](outputs/.exports/). Do not copy production information into chat responses, code examples, documentation, handovers or Serena memories. If a task requires production access, stop and request a synthetic reproduction or data-free specification.
 
-**At the end of the session:** _First_, add a new entry at the top of [HANDOVER.md](HANDOVER.md). A template is provided at the bottom of this `AGENTS.md`. _Afterward_, update the [BACKLOG.md](BACKLOG.md). _At the end_, update relevant Serena memories using its memory operations. Run onboarding only for initial setup or when a deliberate refresh is needed.
+### Session Closure
 
-</div>
+**At the end of the session (ONLY when explicitly requested by the user):** The user should commit all relevant session changes before requesting a handover. Use an incremental, Git-based approach to minimize context and token consumption:
+- **Identify the session scope:** Use the `Handover HEAD` recorded in the latest entry of [HANDOVER.md](HANDOVER.md) as the baseline and the current Git HEAD as the endpoint.
+- **Review changes efficiently:** Inspect commit summaries, diff statistics and changed-file lists between the baseline and current HEAD first. Inspect individual diffs and source files only when necessary. Avoid full repository scans, full diffs and redundant context retrieval.
+- **Check the working tree:** Identify relevant uncommitted changes and distinguish them from committed work and unrelated user changes.
+- **Use session context selectively:** Supplement Git information with relevant decisions, rationale, verification results, findings and unresolved issues from the available session context. Do not reconstruct the entire conversation.
+- **Handle invalid baselines:** If the previous `Handover HEAD` is missing, unavailable or not an ancestor of the current HEAD, report the issue and use a narrowly scoped, verified fallback. Never silently review the entire Git history.
+- All inspection must respect the development and data protection rules above
+- _First_, add exactly one consolidated entry at the top of [HANDOVER.md](HANDOVER.md), using the [Handover Entry Template](#handover-entry-template).
+    - Cover the entire session, not just the latest task.
+    - Summarize the final state rather than intermediate changes.
+    - Preserve important decisions, their rationale and unresolved issues.
+    - Record the current full commit hash as `Handover HEAD` for the next session.
+    - Do not treat Git changes alone as evidence of successful verification or task completion.
+    - Report missing context or unverifiable information instead of inventing details.
+    - Apply the [Archiving Policy](HANDOVER.md#archiving-policy) if its entry threshold is reached.
+- _Afterward_, update [BACKLOG.md](BACKLOG.md) to reflect the verified current task status.
+- _Finally_, update relevant [MCP Serena memories](.serena/memories) only when durable, reusable project knowledge has changed. Avoid duplicating session history. Run onboarding only for initial setup or when a deliberate refresh is needed.
+- After completing the handoff, consider the session closed. Do not start a new session automatically. Do not commit or push unless explicitly requested by the user.
 
 <!-- END MANUAL -->
 
@@ -72,7 +108,7 @@ The user-facing documentation build command is `uv run --locked python setup/cre
 - [docs/literature/](docs/literature/) contains research notes and bibliography; [docs/prompts/](docs/prompts/) records historical AI prompts. Preserve original prompt text when updating navigation or annotations.
 - [setup/](setup/) contains the Bash bootstrap and standalone Python utilities for CSV conversion, dataset randomization, notebook export and documentation generation, with automated checks in `setup/tests/`. There is no installed application package or deployment service.
 - [src/config/](src/config/) contains the frozen `AnalysisConfig` type and explicit example/production profiles. Paths derive from the repository location; imports perform no data reads or directory creation.
-- [src/notebooks/001_F_phase_notebook.ipynb](src/notebooks/001_F_phase_notebook.ipynb) implements the current Phase 1 assessment with the four documented sources, eight template sections and embedded synthetic checks. Extraction facts, ERP confirmation, manual execution and researcher interpretation are required for empirical completion. The user removed the legacy notebook and mirror; do not restore them. Later phase notebooks and evaluation results are not yet included. [src/raw-notebooks/](src/raw-notebooks/) remains reserved for user-generated, read-only mirrors.
+- [Phase 1](src/notebooks/001_F_phase_notebook.ipynb) and [Phase 2](src/notebooks/002_U_phase_notebook.ipynb) are implemented, manually executed and researcher-reviewed for the example-data workflow. Phase 1 retains its provisional suitability policy; Phase 2 applies the adopted A/B recorded-value policy and exports canonical orders, monthly profiles and linked quality evidence. Current/archive run records identify the reviewed versions. Phase 3 onward and final evaluation remain unimplemented. The user removed the legacy notebook and mirror; do not restore them. [src/raw-notebooks/](src/raw-notebooks/) remains reserved for user-generated, read-only mirrors.
 - Example inputs and intermediate datasets belong under `data/data-example/` (`raw/`, `interim/`, `processed/`); example artifacts belong under `outputs/exports/`. Production roots remain subject to the restrictions above.
 - [docs/docsite/](docs/docsite/) is generated output. Its generator and shared CSS live in [setup/create_documentation_site.py](setup/create_documentation_site.py). Local thesis sources in `docs/.bachelor-thesis/` and literature originals in `docs/literature/.literature-source-files/` are ignored and excluded from conversion.
 
@@ -101,7 +137,7 @@ The user-facing documentation build command is `uv run --locked python setup/cre
 
 - Explicit configuration keeps the same analysis code usable on development and production PCs. Switching profiles is a deliberate import change in a private notebook copy, not an automatic fallback.
 - Verify repeated-header consistency and lookup-key uniqueness before constructing the order table. Enrich with left joins, never match missing keys, and retain otherwise usable orders with missing customer/industry/text assignments.
-- Keep technical representation, analytical eligibility and measure assessability distinct. Validate the plan's working policy against ERP meanings: `OR` is the documented order type; fully rejected `C` orders are excluded from primary measures; partially rejected `B` orders await amount clarification. Incomplete processing or unusual amounts alone do not justify exclusion.
+- Keep technical representation, analytical eligibility and measure assessability distinct. Apply the researcher-adopted Phase 2 policy: otherwise eligible `OR` orders with rejection `A` or `B` enter all three measures using recorded header amounts; fully rejected `C` orders are excluded. B amount semantics remain unknown and must accompany later evidence. Unknown rejection/processing eligibility withholds complete affected monthly measures; it is not zero activity. Incomplete processing or unusual amounts alone do not justify exclusion.
 - Use one eligible order population for all three measures. An eligible order with a missing amount remains counted but leaves its total and average unavailable; propagate missing required totals into broader monetary aggregates. Recompute aggregate averages from totals and counts. Covered zero-order periods have zero count/total and undefined average; unknown coverage is not zero activity.
 - Assess suitability per comparison. Do not require orders every month/year, recent or later purchases, a known industry or an aggregate industry change. Keep no detection distinct from insufficient evidence.
 - Candidate detection, taxonomy development, automatic assignment and explanation are separate steps. Preserve supporting observations and represent combined changes, ambiguity and insufficient evidence explicitly.
@@ -132,7 +168,7 @@ The user-facing documentation build command is `uv run --locked python setup/cre
 - Use example data for manual notebook work. Automated verification must require no data or use explicitly invented fixtures; never execute against protected production paths.
 - For utility changes, use isolated temporary fixtures. For documentation changes, check links, anchors and generated output as relevant. Report checks actually run and their limitations.
 - CSV conversion requires `--folder {raw,interim,processed}` and scans only immediate CSV files in the selected folder under the example root (`--prd` selects the production root for user-run conversion). Existing Parquet files are skipped unless `--update` is supplied; agents must verify conversion only in isolated synthetic fixtures.
-- Raw CSV conversion preserves fields as strings, including original date and amount text; notebooks parse them explicitly with verified source formats. Interim/processed conversion retains type inference and needs schema verification. Refresh old inferred raw Parquet with the user-run `--folder raw --update` command, never by silently casting lost precision in analysis.
+- Raw CSV conversion preserves fields as strings, including original date and amount text; notebooks parse them explicitly with verified source formats. The general interim/processed converter retains type inference. Phase 2 instead converts exported CSV with explicit schemas and verifies Parquet reloads inside the notebook; do not overwrite its verified outputs with inferred conversion. Refresh old inferred raw Parquet with the user-run `--folder raw --update` command, never by silently casting lost precision in analysis.
 - [setup/create_example_dataset.py](setup/create_example_dataset.py) prepares the four documented example tables. Reference filtering retains customers and lookups referenced by upstream records while preserving all orders. `--customer-master-parts N` explicitly selects numbered customer inputs. The example-data preparation workflow is documented in [data_description.md](docs/project/data_description.md).
 - Known docsite limits: the converter assumes repository-root-relative links and its generated heading IDs differ from some GitHub-style anchors. Do not silently assume these cases work.
 - Describe recorded net order values accurately; do not equate them with realised revenue. Descriptions explain observed changes and assignment evidence, not customer motives. Without a user study, factual correctness and traceability do not demonstrate user comprehensibility or usefulness.
@@ -141,9 +177,18 @@ The user-facing documentation build command is `uv run --locked python setup/cre
 <!-- END AUTO-MANAGED -->
 
 <!-- MANUAL -->
-## Template for a HANDOVER.md-Entry
+## Handover Entry Template
 
 Copy and paste this template below for the next entry in [HANDOVER.md](HANDOVER.md).
+
+**Handover writing rules:**
+- Be concise, information-dense and non-redundant.
+- Document the final outcome of the entire session.
+- Prioritize decisions and their rationale over implementation details that are evident from code.
+- Do not repeat information already documented in [BACKLOG.md](BACKLOG.md) or [MCP Serena memories](.serena/memories) unless essential for the next session.
+- Reference files and backlog IDs instead of copying their contents.
+- Omit irrelevant or empty sections.
+- Record only verification results actually observed.
 
 ```markdown
 ## YYYY-MM-DD - <AI model name>: <Short Overview-Title>
@@ -159,11 +204,13 @@ Copy and paste this template below for the next entry in [HANDOVER.md](HANDOVER.
 - Discovered that Y depends on ...
 
 ### End-Session Status
-- Branch / Push Status / HEAD Hash
-- Working Tree Status
-- Build Status
-- App launchability
-- Other conditions relevant to the next session
+- Branch: `<branch-name>`
+- Previous Handover HEAD: `<full-commit-hash>`
+- Handover HEAD: `<full-commit-hash>`
+- Push Status: ...
+- Working Tree Status: ...
+- Verification Status: ...
+- Other relevant conditions: ...
 
 ### Next Step
 - Specific, with reference to the backlog or code location.

@@ -1,0 +1,47 @@
+[
+  {
+    "field": "SALESORDER",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBILITY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBILITY_REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ALL_ISSUES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCE_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "IS_B",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ROLE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "IN_OBSERVATION_WINDOW",
+    "arrow_type": "bool",
+    "nullable": true
+  }
+]

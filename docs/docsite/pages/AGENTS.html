@@ -15,9 +15,23 @@
 <div align="center">
 <h1 id="agentsmd">AGENTS.md</h1>
 <p>This file provides guidance to AI coding agents when working with code in this repository.</p>
-<p><strong>Instructions for AI agents working on this project:</strong> Keep it brief and follow conventions. See <a href="BACKLOG.html" target="_self">BACKLOG.md</a> for open tasks.</p>
-<h2 id="shift-handoff-always-read-this-first">Shift Handoff (ALWAYS read this first)</h2>
-<p><strong>Before each new session:</strong> <em>First</em>, read this <code>AGENTS.md</code>. <em>Afterward</em>, read <a href="HANDOVER.html" target="_self">HANDOVER.md</a> (the top entry) in its entirety. It contains the status of the last session, the next planned step, decisions made along with their rationale and potential pitfalls. <em>After that</em>, consult the phase-based task checklists in <a href="BACKLOG.html" target="_self">BACKLOG.md</a> and MCP Serena-Memory files (in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/.serena" target="_blank" rel="noopener noreferrer">.serena/</a>).</p>
+<p><strong>Instructions for AI agents working on this project:</strong> Keep it brief and follow conventions. Follow the <a href="#session-lifecycle-always-read-this-first" target="_self">Session Lifecycle</a> section below.</p>
+</div>
+<h2 id="session-lifecycle-always-read-this-first">Session Lifecycle (ALWAYS read this first)</h2>
+<h3 id="session-definition">Session Definition</h3>
+<p><strong>What is a session:</strong> A session is a user-defined period of work that may span multiple prompts, tasks, implementations, reviews and corrections. A session ends ONLY when the user explicitly requests to end the session or create a handover. Completing a task, responding to a prompt, running tests, creating a commit or compacting the context does NOT constitute the end of a session. Never infer or automatically initiate a session handoff.</p>
+<h3 id="session-initialization">Session Initialization</h3>
+<p><strong>Before each new session:</strong> <em>First</em>, read this <code>AGENTS.md</code>. <em>Afterward</em>, read the latest entry in <a href="HANDOVER.html" target="_self">HANDOVER.md</a> in its entirety. <em>After that</em>, consult the relevant phase-based task checklists in <a href="BACKLOG.html" target="_self">BACKLOG.md</a> and relevant <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.serena/memories" target="_blank" rel="noopener noreferrer">MCP Serena memories</a>. Perform this initialization once per session, not once per prompt or task. Revisit these sources only when relevant or when their contents have changed.</p>
+<p>Read only the introductory instructions and the latest handover entry, not the entire <a href="HANDOVER.html" target="_self">HANDOVER.md</a> file. Consult older entries or <a href="HANDOVER_ARCHIVE.html" target="_self">HANDOVER_ARCHIVE.md</a> only when specific historical information is required. Use targeted file reads or searches.</p>
+<h3 id="session-execution">Session Execution</h3>
+<p><strong>During the session:</strong></p>
+<ul>
+<li>Focus on the current task and its verification.</li>
+<li>Do not create individual handover entries after prompts, tasks, reviews or corrections.</li>
+<li>Do not perform routine backlog or Serena memory maintenance after individual tasks unless explicitly requested by the user.</li>
+<li>Retain relevant changes, decisions and their rationale, verification results, pitfalls and unresolved issues in the available session context for the final consolidated handover.</li>
+<li>All development and data protection rules remain applicable throughout the session.</li>
+</ul>
 <blockquote>
 <p><strong>Important notes for development:</strong></p>
 <ul>
@@ -25,8 +39,25 @@
 <li>Never inspect, load, search, execute against or modify production data located <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/src/.notebooks" target="_blank" rel="noopener noreferrer">src/.notebooks/</a>, <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/data/data-prd" target="_blank" rel="noopener noreferrer">data/data-prd/</a> and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/outputs/.exports" target="_blank" rel="noopener noreferrer">outputs/.exports/</a>. Do not copy production information into chat responses, code examples, documentation, handovers or Serena memories. If a task requires production access, stop and request a synthetic reproduction or data-free specification.</li>
 </ul>
 </blockquote>
-<p><strong>At the end of the session:</strong> <em>First</em>, add a new entry at the top of <a href="HANDOVER.html" target="_self">HANDOVER.md</a>. A template is provided at the bottom of this <code>AGENTS.md</code>. <em>Afterward</em>, update the <a href="BACKLOG.html" target="_self">BACKLOG.md</a>. <em>At the end</em>, update relevant Serena memories using its memory operations. Run onboarding only for initial setup or when a deliberate refresh is needed.</p>
-</div>
+<h3 id="session-closure">Session Closure</h3>
+<p><strong>At the end of the session (ONLY when explicitly requested by the user):</strong> The user should commit all relevant session changes before requesting a handover. Use an incremental, Git-based approach to minimize context and token consumption:
+- <strong>Identify the session scope:</strong> Use the <code>Handover HEAD</code> recorded in the latest entry of <a href="HANDOVER.html" target="_self">HANDOVER.md</a> as the baseline and the current Git HEAD as the endpoint.
+- <strong>Review changes efficiently:</strong> Inspect commit summaries, diff statistics and changed-file lists between the baseline and current HEAD first. Inspect individual diffs and source files only when necessary. Avoid full repository scans, full diffs and redundant context retrieval.
+- <strong>Check the working tree:</strong> Identify relevant uncommitted changes and distinguish them from committed work and unrelated user changes.
+- <strong>Use session context selectively:</strong> Supplement Git information with relevant decisions, rationale, verification results, findings and unresolved issues from the available session context. Do not reconstruct the entire conversation.
+- <strong>Handle invalid baselines:</strong> If the previous <code>Handover HEAD</code> is missing, unavailable or not an ancestor of the current HEAD, report the issue and use a narrowly scoped, verified fallback. Never silently review the entire Git history.
+- All inspection must respect the development and data protection rules above
+- <em>First</em>, add exactly one consolidated entry at the top of <a href="HANDOVER.html" target="_self">HANDOVER.md</a>, using the <a href="#handover-entry-template" target="_self">Handover Entry Template</a>.
+    - Cover the entire session, not just the latest task.
+    - Summarize the final state rather than intermediate changes.
+    - Preserve important decisions, their rationale and unresolved issues.
+    - Record the current full commit hash as <code>Handover HEAD</code> for the next session.
+    - Do not treat Git changes alone as evidence of successful verification or task completion.
+    - Report missing context or unverifiable information instead of inventing details.
+    - Apply the <a href="HANDOVER.html#archiving-policy" target="_self">Archiving Policy</a> if its entry threshold is reached.
+- <em>Afterward</em>, update <a href="BACKLOG.html" target="_self">BACKLOG.md</a> to reflect the verified current task status.
+- <em>Finally</em>, update relevant <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.serena/memories" target="_blank" rel="noopener noreferrer">MCP Serena memories</a> only when durable, reusable project knowledge has changed. Avoid duplicating session history. Run onboarding only for initial setup or when a deliberate refresh is needed.
+- After completing the handoff, consider the session closed. Do not start a new session automatically. Do not commit or push unless explicitly requested by the user.</p>
 <!-- END MANUAL -->
 
 <hr />
@@ -116,7 +147,7 @@
 <li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/docs/literature" target="_blank" rel="noopener noreferrer">docs/literature/</a> contains research notes and bibliography; <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/docs/prompts" target="_blank" rel="noopener noreferrer">docs/prompts/</a> records historical AI prompts. Preserve original prompt text when updating navigation or annotations.</li>
 <li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/setup" target="_blank" rel="noopener noreferrer">setup/</a> contains the Bash bootstrap and standalone Python utilities for CSV conversion, dataset randomization, notebook export and documentation generation, with automated checks in <code>setup/tests/</code>. There is no installed application package or deployment service.</li>
 <li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/src/config" target="_blank" rel="noopener noreferrer">src/config/</a> contains the frozen <code>AnalysisConfig</code> type and explicit example/production profiles. Paths derive from the repository location; imports perform no data reads or directory creation.</li>
-<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/001_F_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">src/notebooks/001_F_phase_notebook.ipynb</a> implements the current Phase 1 assessment with the four documented sources, eight template sections and embedded synthetic checks. Extraction facts, ERP confirmation, manual execution and researcher interpretation are required for empirical completion. The user removed the legacy notebook and mirror; do not restore them. Later phase notebooks and evaluation results are not yet included. <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/src/raw-notebooks" target="_blank" rel="noopener noreferrer">src/raw-notebooks/</a> remains reserved for user-generated, read-only mirrors.</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/001_F_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">Phase 1</a> and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/002_U_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">Phase 2</a> are implemented, manually executed and researcher-reviewed for the example-data workflow. Phase 1 retains its provisional suitability policy; Phase 2 applies the adopted A/B recorded-value policy and exports canonical orders, monthly profiles and linked quality evidence. Current/archive run records identify the reviewed versions. Phase 3 onward and final evaluation remain unimplemented. The user removed the legacy notebook and mirror; do not restore them. <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/src/raw-notebooks" target="_blank" rel="noopener noreferrer">src/raw-notebooks/</a> remains reserved for user-generated, read-only mirrors.</li>
 <li>Example inputs and intermediate datasets belong under <code>data/data-example/</code> (<code>raw/</code>, <code>interim/</code>, <code>processed/</code>); example artifacts belong under <code>outputs/exports/</code>. Production roots remain subject to the restrictions above.</li>
 <li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/docs/docsite" target="_blank" rel="noopener noreferrer">docs/docsite/</a> is generated output. Its generator and shared CSS live in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/create_documentation_site.py" target="_blank" rel="noopener noreferrer">setup/create_documentation_site.py</a>. Local thesis sources in <code>docs/.bachelor-thesis/</code> and literature originals in <code>docs/literature/.literature-source-files/</code> are ignored and excluded from conversion.</li>
 </ul>
@@ -143,7 +174,7 @@
 <ul>
 <li>Explicit configuration keeps the same analysis code usable on development and production PCs. Switching profiles is a deliberate import change in a private notebook copy, not an automatic fallback.</li>
 <li>Verify repeated-header consistency and lookup-key uniqueness before constructing the order table. Enrich with left joins, never match missing keys, and retain otherwise usable orders with missing customer/industry/text assignments.</li>
-<li>Keep technical representation, analytical eligibility and measure assessability distinct. Validate the plan's working policy against ERP meanings: <code>OR</code> is the documented order type; fully rejected <code>C</code> orders are excluded from primary measures; partially rejected <code>B</code> orders await amount clarification. Incomplete processing or unusual amounts alone do not justify exclusion.</li>
+<li>Keep technical representation, analytical eligibility and measure assessability distinct. Apply the researcher-adopted Phase 2 policy: otherwise eligible <code>OR</code> orders with rejection <code>A</code> or <code>B</code> enter all three measures using recorded header amounts; fully rejected <code>C</code> orders are excluded. B amount semantics remain unknown and must accompany later evidence. Unknown rejection/processing eligibility withholds complete affected monthly measures; it is not zero activity. Incomplete processing or unusual amounts alone do not justify exclusion.</li>
 <li>Use one eligible order population for all three measures. An eligible order with a missing amount remains counted but leaves its total and average unavailable; propagate missing required totals into broader monetary aggregates. Recompute aggregate averages from totals and counts. Covered zero-order periods have zero count/total and undefined average; unknown coverage is not zero activity.</li>
 <li>Assess suitability per comparison. Do not require orders every month/year, recent or later purchases, a known industry or an aggregate industry change. Keep no detection distinct from insufficient evidence.</li>
 <li>Candidate detection, taxonomy development, automatic assignment and explanation are separate steps. Preserve supporting observations and represent combined changes, ambiguity and insufficient evidence explicitly.</li>
@@ -172,7 +203,7 @@
 <li>Use example data for manual notebook work. Automated verification must require no data or use explicitly invented fixtures; never execute against protected production paths.</li>
 <li>For utility changes, use isolated temporary fixtures. For documentation changes, check links, anchors and generated output as relevant. Report checks actually run and their limitations.</li>
 <li>CSV conversion requires <code>--folder {raw,interim,processed}</code> and scans only immediate CSV files in the selected folder under the example root (<code>--prd</code> selects the production root for user-run conversion). Existing Parquet files are skipped unless <code>--update</code> is supplied; agents must verify conversion only in isolated synthetic fixtures.</li>
-<li>Raw CSV conversion preserves fields as strings, including original date and amount text; notebooks parse them explicitly with verified source formats. Interim/processed conversion retains type inference and needs schema verification. Refresh old inferred raw Parquet with the user-run <code>--folder raw --update</code> command, never by silently casting lost precision in analysis.</li>
+<li>Raw CSV conversion preserves fields as strings, including original date and amount text; notebooks parse them explicitly with verified source formats. The general interim/processed converter retains type inference. Phase 2 instead converts exported CSV with explicit schemas and verifies Parquet reloads inside the notebook; do not overwrite its verified outputs with inferred conversion. Refresh old inferred raw Parquet with the user-run <code>--folder raw --update</code> command, never by silently casting lost precision in analysis.</li>
 <li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/create_example_dataset.py" target="_blank" rel="noopener noreferrer">setup/create_example_dataset.py</a> prepares the four documented example tables. Reference filtering retains customers and lookups referenced by upstream records while preserving all orders. <code>--customer-master-parts N</code> explicitly selects numbered customer inputs. The example-data preparation workflow is documented in <a href="data_description.docs.project.html" target="_self">data_description.md</a>.</li>
 <li>Known docsite limits: the converter assumes repository-root-relative links and its generated heading IDs differ from some GitHub-style anchors. Do not silently assume these cases work.</li>
 <li>Describe recorded net order values accurately; do not equate them with realised revenue. Descriptions explain observed changes and assignment evidence, not customer motives. Without a user study, factual correctness and traceability do not demonstrate user comprehensibility or usefulness.</li>
@@ -181,8 +212,18 @@
 <!-- END AUTO-MANAGED -->
 
 <!-- MANUAL -->
-<h2 id="template-for-a-handovermd-entry">Template for a HANDOVER.md-Entry</h2>
+<h2 id="handover-entry-template">Handover Entry Template</h2>
 <p>Copy and paste this template below for the next entry in <a href="HANDOVER.html" target="_self">HANDOVER.md</a>.</p>
+<p><strong>Handover writing rules:</strong></p>
+<ul>
+<li>Be concise, information-dense and non-redundant.</li>
+<li>Document the final outcome of the entire session.</li>
+<li>Prioritize decisions and their rationale over implementation details that are evident from code.</li>
+<li>Do not repeat information already documented in <a href="BACKLOG.html" target="_self">BACKLOG.md</a> or <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.serena/memories" target="_blank" rel="noopener noreferrer">MCP Serena memories</a> unless essential for the next session.</li>
+<li>Reference files and backlog IDs instead of copying their contents.</li>
+<li>Omit irrelevant or empty sections.</li>
+<li>Record only verification results actually observed.</li>
+</ul>
 <div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #79C0FF">## YYYY-MM-DD - &lt;AI model name&gt;: &lt;Short Overview-Title&gt;</span>
 
 <span style="color: #79C0FF">### Session Summary</span>
@@ -196,11 +237,13 @@
 <span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Discovered that Y depends on ...
 
 <span style="color: #79C0FF">### End-Session Status</span>
-<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Branch / Push Status / HEAD Hash
-<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Working Tree Status
-<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Build Status
-<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>App launchability
-<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Other conditions relevant to the next session
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Branch: <span style="color: #A5D6FF">`&lt;branch-name&gt;`</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Previous Handover HEAD: <span style="color: #A5D6FF">`&lt;full-commit-hash&gt;`</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Handover HEAD: <span style="color: #A5D6FF">`&lt;full-commit-hash&gt;`</span>
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Push Status: ...
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Working Tree Status: ...
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Verification Status: ...
+<span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Other relevant conditions: ...
 
 <span style="color: #79C0FF">### Next Step</span>
 <span style="color: #FF7B72">-</span><span style="color: #6E7681"> </span>Specific, with reference to the backlog or code location.

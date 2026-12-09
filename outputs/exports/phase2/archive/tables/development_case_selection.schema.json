@@ -1,0 +1,12 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SELECTION_REASON",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

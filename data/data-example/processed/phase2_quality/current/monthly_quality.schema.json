@@ -1,0 +1,82 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "COVERAGE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RECORDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBLE_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "EXCLUDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNRESOLVED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_AMOUNT_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_RECORDED_TOTAL",
+    "arrow_type": "decimal128(7, 2)",
+    "nullable": true
+  },
+  {
+    "field": "OBSERVED_ELIGIBLE_TOTAL",
+    "arrow_type": "decimal128(9, 2)",
+    "nullable": true
+  },
+  {
+    "field": "COUNT_ASSESSABLE",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "MONEY_ASSESSABLE",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ROLE",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "TOTALORDERNETVALUE",
+    "arrow_type": "decimal128(11, 2)",
+    "nullable": true
+  },
+  {
+    "field": "AVGORDERNETVALUE",
+    "arrow_type": "decimal256(50, 45)",
+    "nullable": true
+  },
+  {
+    "field": "CONTRIBUTING_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNASSESSABLE_COUNT_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNASSESSABLE_MONEY_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "WINDOWSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "WINDOWEND_EXCLUSIVE",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  }
+]

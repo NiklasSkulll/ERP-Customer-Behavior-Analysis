@@ -30,10 +30,15 @@ class ArchiveSnapshotTests(unittest.TestCase):
                               cwd=self.root, capture_output=True, text=True)
 
     def fixture(self, target="phase1-outputs", prd=False):
-        if target == "phase1-outputs":
-            parent = self.root / "outputs" / (".exports" if prd else "exports") / "phase1"
-        else:
+        if target.endswith("-outputs"):
+            phase = target.removesuffix("-outputs")
+            parent = self.root / "outputs" / (".exports" if prd else "exports") / phase
+        elif target == "phase1-evidence":
             parent = self.root / "data" / ("data-prd" if prd else "data-example") / "interim/phase1_evidence"
+        elif target == "phase2-quality":
+            parent = self.root / "data" / ("data-prd" if prd else "data-example") / "processed/phase2_quality"
+        else:
+            raise ValueError(f"Unknown invented-fixture target: {target}")
         current = parent / "current"
         current.mkdir(parents=True)
         (current / "record.json").write_text('{"fixture":true}\n')
@@ -95,8 +100,8 @@ class ArchiveSnapshotTests(unittest.TestCase):
         self.assertFalse((self.root / "outputs").exists())
         self.assertFalse((self.root / "data").exists())
 
-    def test_copy_both_targets_and_profiles_preserves_current(self):
-        for target in ["phase1-outputs", "phase1-evidence"]:
+    def test_copy_all_targets_and_profiles_preserves_current(self):
+        for target in ["phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality"]:
             for prd in [False, True]:
                 with self.subTest(target=target, prd=prd):
                     parent = self.fixture(target, prd)
@@ -105,6 +110,51 @@ class ArchiveSnapshotTests(unittest.TestCase):
                     for file in ["record.json", "nested/table.csv"]:
                         self.assertEqual((parent / "current" / file).read_bytes(),
                                          (parent / "archive" / file).read_bytes())
+
+    def test_phase2_report_rebases_assets_and_preserves_canonical_links(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        for prd in [False, True]:
+            with self.subTest(prd=prd):
+                parent = self.fixture("phase2-outputs", prd)
+                current = parent / "current"
+                prefix = current.relative_to(self.root).as_posix() + "/"
+                canonical = "data/data-example/processed/001_customer_monthly_profiles.parquet"
+                report = current / "phase2_report.md"
+                report.write_text(f"# Invented Phase 2\n[Table]({prefix}nested/table.csv)\n[Profiles]({canonical})\n")
+                entries = [dict(FILE=f.relative_to(current).as_posix(), KIND="fixture",
+                                BYTES=f.stat().st_size, SHA256=hashlib.sha256(f.read_bytes()).hexdigest())
+                           for f in current.rglob("*") if f.is_file()]
+                (current / "artifacts").mkdir()
+                table = pa.Table.from_pylist(entries)
+                pq.write_table(table, current / "artifacts/artifact_manifest.parquet")
+                with (current / "artifacts/artifact_manifest.csv").open("w", newline="") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=table.column_names, delimiter=";")
+                    writer.writeheader()
+                    writer.writerows(entries)
+                before = self.load_module().tree_signature(current)
+                result = self.run_script("--target", "phase2-outputs", *(["--prd"] if prd else []))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                archive = parent / "archive"
+                archived_text = (archive / "phase2_report.md").read_text()
+                self.assertIn(prefix.replace("/current/", "/archive/") + "nested/table.csv", archived_text)
+                self.assertIn(canonical, archived_text)
+                self.assertNotIn(prefix, archived_text)
+                self.assertEqual(self.load_module().tree_signature(current), before)
+                archived_entries = pq.read_table(archive / "artifacts/artifact_manifest.parquet").to_pylist()
+                with (archive / "artifacts/artifact_manifest.csv").open(newline="") as stream:
+                    csv_entries = list(csv.DictReader(stream, delimiter=";"))
+                for entry, csv_entry in zip(archived_entries, csv_entries, strict=True):
+                    payload = archive / entry["FILE"]
+                    self.assertEqual(payload.stat().st_size, entry["BYTES"])
+                    self.assertEqual(hashlib.sha256(payload.read_bytes()).hexdigest(), entry["SHA256"])
+                    self.assertEqual({key: str(value) for key, value in entry.items()}, csv_entry)
+                archive_before = self.load_module().tree_signature(archive)
+                report.write_text(report.read_text() + "Invented unmanifested change\n")
+                failed = self.run_script("--target", "phase2-outputs", "--overwrite", *(["--prd"] if prd else []))
+                self.assertNotEqual(failed.returncode, 0)
+                self.assertEqual(self.load_module().tree_signature(archive), archive_before)
 
     def test_existing_archive_requires_overwrite_and_replaces_whole_tree(self):
         parent = self.fixture()

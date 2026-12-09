@@ -1,0 +1,27 @@
+[
+  {
+    "field": "FEATURE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "FORMULA",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "UNIT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "MISSINGNESS_AND_LIMITATIONS",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

@@ -45,7 +45,9 @@ Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_pro
 
 ## Project status
 
-**Research planning and data specifications are established; the current Phase 1 notebook is implemented for manual execution and review.** The repository contains the project plan, six-phase FUUCCE framework, raw and target dataset specifications, a notebook template, literature notes, prompt records, and utility scripts. The [Phase 1 notebook](src/notebooks/001_F_phase_notebook.ipynb) follows the current header-based scope and eight-section template, with structural assessment, reserved evaluation evidence, provisional development summaries, synthetic checks and a report. Set its extraction, coverage and evidence-use configuration before substantive execution; empirical Phase 1 completion requires the resulting findings and researcher review. Later phase notebooks, an end-to-end analysis pipeline, and evaluation results are not yet included. Documented methods describe planned work, not validated findings.
+**Phases 1 and 2 are complete and researcher-reviewed for the public example-data workflow.** The [Phase 1 notebook](src/notebooks/001_F_phase_notebook.ipynb) records data suitability, provisional eligibility and the reserved evaluation evidence. The [Phase 2 notebook](src/notebooks/002_U_phase_notebook.ipynb) produces the enriched order table, monthly customer-currency profiles and linked quality records under the adopted A/B recorded-value policy. The reviewed Phase 1 reference run is `20261208T224414Z-318f2659`; the [backlog](BACKLOG.md) identifies the latest confirmed Phase 2 run. Current/archive reports retain the exact versions and decisions used by each run.
+
+Phase 2 includes partially rejected B orders using stored header amounts with explicit unknown-amount-semantics limitations; unknown rejection/processing eligibility restricts complete affected monthly measures. The extraction timestamp remains unknown. These accepted restrictions are not claimed to be ERP clarifications. Phase 3 detection development is next; detection, taxonomy, assignment, descriptions and final evaluation are not yet implemented. Example-data execution does not establish findings about production customer behaviour.
 
 Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config/).
 
@@ -127,9 +129,10 @@ The CSV converter requires `--folder raw`, `--folder interim`, or `--folder proc
 
 Raw conversion preserves every field as text in Parquet, including identifiers, dates and monetary representations. This protects leading zeros and exact amount text for explicit parsing in the phase notebook. Interim and processed conversion retain type inference; verify their resulting schema and missing values before reuse. When refreshing raw files created by the earlier inferred-type converter, run with `--folder raw --update`.
 
+**Phase 2 exception:** Its notebook exports and converts prepared CSV files using explicit schemas, then verifies Parquet reloads. No external interim/processed conversion is needed. Do not overwrite its canonical order/profile Parquet files with the general converter's type inference.
+
 ```bash
 uv run --locked python setup/csv_to_parquet.py --folder raw
-uv run --locked python setup/csv_to_parquet.py --folder interim --update
 ```
 
 For user-run production conversion, add `--prd` to the corresponding command. Folder selection is required for both environments and commands without `--folder` no longer convert files directly in the data root.
@@ -173,6 +176,15 @@ uv run --locked python setup/archive_snapshot.py --target phase1-evidence
 ```
 
 Each command copies the complete `current/` into its sibling `archive/`. Add `--overwrite` to replace an existing archive, and `--prd` for user-run production paths. Missing/empty current folders and symlinks are rejected; copies are verified before replacement. The script leaves current unchanged. Archive replacement limits working-tree size; Git/LFS may retain committed historical versions. Old timestamp output folders are not removed automatically.
+
+**Phase 2 snapshots:** Save the report outputs and linked preparation-quality evidence with:
+
+```bash
+uv run --locked python setup/archive_snapshot.py --target phase2-outputs
+uv run --locked python setup/archive_snapshot.py --target phase2-quality
+```
+
+These targets copy `outputs/exports/phase2/current/` and `data/data-example/processed/phase2_quality/current/` to their respective sibling `archive/` folders. Phase 2 output report links to its own tables and figures are rebased and manifest checksums reconciled. The same `--overwrite` and `--prd` options apply. The canonical order and monthly-profile datasets are not copied by these targets; their links and run-record fingerprints remain references to the original paths. Phase 2 reuses the Phase 1 evidence reservation, so there is no separate Phase 2 assignment target.
 
 ## Automated checks
 
@@ -282,21 +294,21 @@ Paths resolve from the repository root, independently of the notebook's working 
 **Workflow across development and production PCs:**
 1. Develop the source notebook in `src/notebooks/` with `from config.example import CONFIG` and example inputs.
 2. Pull the source notebook on the production PC and copy it into the ignored `src/.notebooks/` directory.
-3. Select `from config.production import CONFIG` in the private copy. When using the template's path-discovery cell, also change its configuration-file check to `production.py`. Use a separate kernel for production work.
+3. Select `from config.production import CONFIG` in the private copy. When using the template's path-discovery cell, also change its configuration-file check to `production.py`. In Phase 2, explicitly set `SOURCE_NOTEBOOK` to the saved private notebook being executed so its fingerprint identifies that copy. Use a separate kernel for production work.
 4. Read datasets through `CONFIG.data_dir` and save intermediate datasets there or generated artifacts under `CONFIG.output_dir`. Create any required output subdirectories explicitly.
 
-**For example, the same analysis code can use either configuration:**
+**For example, downstream code can load the same prepared artifacts through either configuration:**
 ```python
 orders = pd.read_parquet(CONFIG.data_dir / "interim/001_order_header_data.parquet")
-# Construct monthly_profiles from eligible orders using the documented schema.
-processed_dir = CONFIG.data_dir / "processed"
-processed_dir.mkdir(parents=True, exist_ok=True)
-monthly_profiles.to_csv(
-    processed_dir / "001_customer_monthly_profiles.csv", sep=";", index=False
+monthly_profiles = pd.read_parquet(
+    CONFIG.data_dir / "processed/001_customer_monthly_profiles.parquet"
+)
+monthly_quality = pd.read_parquet(
+    CONFIG.data_dir / "processed/phase2_quality/current/monthly_quality.parquet"
 )
 ```
 
-This snippet assumes `pandas` is imported as `pd`, the interim Parquet input has been prepared, and `monthly_profiles` has been computed. Convert the exported CSV with `--folder processed` (adding `--update` when refreshing an existing Parquet file and `--prd` for user-run production conversion), then verify schema, identifiers, monetary precision, and missingness before reuse. Both configurations are version-controlled and contain generic paths; production data and results stay in the ignored directories. The repository does not use an `.env` file for this switch.
+This snippet assumes `pandas` is imported as `pd` and Phase 2 has generated the schema-verified artifacts. Its monthly quality companion and the original evidence reservation remain required for downstream interpretation and evidence selection. To regenerate canonical data, rerun Phase 2's schema-bound export/reload workflow rather than applying the general converter to these prepared files. Both configurations are version-controlled and contain generic paths; production data and results stay in the ignored directories. The repository does not use an `.env` file for this switch.
 
 **Private production notebooks, datasets, and derived exports are excluded through [.gitignore](.gitignore):**
 - `src/.notebooks/`
@@ -309,7 +321,7 @@ Edit source notebooks in `src/notebooks/`. Python files in `src/raw-notebooks/` 
 
 ## AI assistance
 
-AI tools have supported literature research, framework development, repository tooling, and the Phase 1 notebook. The [AI tool disclosure](AI_TOOL_DISCLOSURE.md) records tools, purposes, context, verification, and responsibility. The [prompt records](docs/prompts/) preserve available literature-research prompts; their historical scope does not override the current project plan.
+AI tools have supported literature research, framework development, repository tooling, and the Phase 1 and Phase 2 notebooks. The [AI tool disclosure](AI_TOOL_DISCLOSURE.md) records tools, purposes, context, verification, and responsibility. The [prompt records](docs/prompts/) preserve available literature-research prompts; their historical scope does not override the current project plan.
 
 ## License
 
