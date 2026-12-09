@@ -19,6 +19,52 @@
 
 ---
 
+## 2026-12-09 - Codex (GPT-6): Complete and review Phase 2 preparation
+
+### Session Summary
+- Implemented and researcher-reviewed FUUCCE Phase 2 for the public example-data workflow; P2.01–P2.19 and all eight framework completion criteria are supported.
+- Established the primary A/B recorded-value policy, retained the existing customer-level evidence reservation, and published canonical orders, monthly profiles and linked quality records.
+- Added Phase 2 snapshot targets and reconciled current project guidance while preserving historical Phase 1 findings and run artifacts. Phase 3 is the next research task.
+
+### Changes & Findings
+- Commit `1b22825`: Phase 2 notebook, schema-bound exports, synthetic verification, reviewed outputs, snapshots and aligned methodological specifications.
+- Commit `9e46856`: reconciled completion/eligibility/conversion guidance, notebook metadata, AI disclosure and user-refreshed reports, archives and generated documentation.
+- Final reviewed run: `20261209T185626Z-c75173e1`; researcher confirmation, phase completion and round-trip verification are True. This supersedes the earlier confirmed run references in the implementation history.
+- Fixed a real-run join mismatch: Arrow Parquet text reloaded as object and changed a quality-table customer key from explicit string. Validate persisted assignments first, then normalise text dtypes before joins; the regression fixture exercises this boundary without running analytical cells.
+
+### End-Session Status
+- Branch: `feat/phase-2-data-preparation`
+- Previous Handover HEAD: `70ad256bc007e2ef33184d7518f72b6e556f4a19`
+- Handover HEAD: `9e46856777a9f32ae519ea838ac14b5a56ead88e`
+- Push Status: User reports both commits pushed; HEAD matches the locally recorded upstream ref, with 0 ahead / 0 behind. No network refresh was performed.
+- Working Tree Status: Clean before closure. This consolidated handover, backlog/reference updates and the new Serena memory are closure changes, not committed or pushed by the agent.
+- Verification Status: During implementation, 23 standalone invented-fixture contracts and 69 allowed setup tests passed; documentation-generator tests were excluded under the user's execution prohibition. Final read-only inspection confirmed 13 ordered notebook code-cell executions without errors, 23 saved synthetic checks, ten run validations, 35 logged round trips and eight supported/reviewed criteria.
+- Final artifact inspection independently verified all 38 CSV/Parquet/schema triplets, canonical monthly reconciliation, development-only report membership, unchanged evidence roles and current source/specification/input fingerprints. Current and archive output manifests each validate 102 payload entries; all twelve reusable artifact fingerprints match. Phase 2 quality and Phase 1 evidence current/archive snapshots match exactly.
+- The agent did not execute analysis notebooks, access protected production roots, regenerate documentation or mirrors, or create commits.
+
+### Next Step
+- Start with P3.01–P3.04 in `BACKLOG.md`: load profiles together with linked quality and the unchanged evidence reservation, then specify development-only comparison windows, evidence support and detection inputs. Phase 1's 1/3/6-month diagnostics are not adopted detection parameters.
+
+### Important Decisions with Justification
+- Include otherwise eligible OR/A and OR/B orders with unchanged stored header amounts; exclude C. B membership is decided, but rejected-portion semantics are unknown. This supports a recorded-value analysis without claiming delivery or realised revenue; carry B limitations into later evidence and the separately reported Phase 6 B-exclusion sensitivity.
+- Unknown rejection/processing eligibility withholds complete affected monthly measures and propagates into required aggregates. An eligible missing amount preserves count but withholds complete money. These cases must not become zero activity.
+- Reuse the confirmed 2024-10-01 inclusive to 2026-10-01 exclusive coverage and original customer reservation. Relevant recorded in-window customer-currency pairs span all 24 months; no unobserved currency pair or customer tenure is inferred. Extraction timestamp remains explicitly unknown.
+
+### Gotchas and Pitfalls
+- Read canonical profiles with `processed/phase2_quality/current/` companions and the original Phase 1 reservation. Preparation covers fixed-policy assigned customers; tuning and exploratory outputs use development customers only.
+- Phase 2 already performs schema-bound CSV-to-Parquet conversion. Do not overwrite its outputs using general interim/processed type inference. Private copies must explicitly change both the configuration import/check and `SOURCE_NOTEBOOK`.
+- Snapshot targets are `phase2-outputs` and `phase2-quality`; canonical order/profile files are not included. Archive report links/manifests intentionally differ from current, while payload data remain unchanged. The preserved run record fingerprints canonical files at their original paths.
+- Phase 1 retains its provisional B-as-unresolved assessment. Its different counts are historical evidence, not the current Phase 2 rule. Notebook Pylance forward-reference warnings for the test helper were reviewed; the full run defines its dependencies before calling it.
+
+### Modified and new Memories
+- New Serena memory `phase2_preparation_contracts`: durable population, quality/evidence, schema-preservation, private-copy and snapshot contracts for later phases; no customer findings or session history.
+
+### Open or Unresolved
+- No mandatory Phase 2 blocker remains for the accepted example-data scope. B amount semantics and extraction timing remain accepted limitations; one development month with unknown eligibility remains restricted. Optional P2.O1/P2.O2 are not required for completion.
+- Detection, taxonomy, assignment, descriptions and final evaluation remain unimplemented. Preserve the final-evaluation boundary and predeclared B sensitivity; example-data results do not establish production findings.
+
+---
+
 ## 2026-12-09 - GPT-6 / GPT-6.2: Finalize Phase 1 links and optimize AI session lifecycle
 
 ### Session Summary
