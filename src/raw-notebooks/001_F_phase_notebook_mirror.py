@@ -33,6 +33,9 @@
 # **Run status:** saved outputs describe the last execution. After source changes or raw
 # Parquet updates, restart the kernel and rerun to refresh them. Phase completion requires
 # actual findings and researcher review.
+# 
+# **Assessment scope:** This completed Phase 1 notebook preserves the provisional population used for its suitability assessment. Its provisional treatment of B orders as unresolved and its status recommendations describe that phase, not the subsequently adopted Phase 2 primary policy. [Phase 2](src/notebooks/002_U_phase_notebook.ipynb) includes otherwise eligible B orders using stored amounts with an explicit semantic limitation and preserves unknown-status restrictions. The original reservation remains authoritative for both phases.
+# 
 
 # ## 2 Inputs and prerequisites
 # 
@@ -1505,8 +1508,9 @@ display(TABLES["validation_results"])
 # unresolved eligibility. Keep a linked account of exclusions, missingness and restrictions.
 # The decision table below records each recommendation's evidence and concrete next action.
 # 
-# The six review summaries in section 3 are prepared from these agreed decisions.
-# `RESEARCHER_REVIEW_CONFIRMED` remains `False` until the researcher has checked the
+# The six review summaries in section 3 record the reviewed Phase 1 decisions, and the
+# saved assessment has researcher confirmation. For a new or materially revised assessment,
+# keep `RESEARCHER_REVIEW_CONFIRMED = False` until the researcher has checked the
 # updated findings, validation and handoff. Confirming the assessment does not declare
 # unknown months covered or settle unresolved ERP semantics. The separate open-issue list
 # remains applicable after assessment completion.
