@@ -1,0 +1,62 @@
+[
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RECORDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBLE_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "EXCLUDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNRESOLVED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_AMOUNT_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_RECORDED_TOTAL",
+    "arrow_type": "decimal128(8, 2)",
+    "nullable": true
+  },
+  {
+    "field": "UNASSESSABLE_COUNT_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNASSESSABLE_MONEY_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

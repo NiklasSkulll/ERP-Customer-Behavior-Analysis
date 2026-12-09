@@ -1,0 +1,199 @@
+{
+  "run_id": "20261209T183226Z-2f9a33d4",
+  "executed_at_utc": "2026-12-09T18:33:07.527590+00:00",
+  "python": "3.12.3",
+  "packages": {
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "ipykernel": "7.4.0"
+  },
+  "inputs": [
+    {
+      "SOURCE": "orders",
+      "FILE": "001_order_header_pos_data.parquet",
+      "SHA256": "d1829c3bbd1cd8ce28cbf73c024919a427d7ea44379fd58a4c07082dff8d1243",
+      "ROWS": 146447,
+      "COLUMNS": 10
+    },
+    {
+      "SOURCE": "customers",
+      "FILE": "002_customer_master_data.parquet",
+      "SHA256": "3141afe68d564b0d7e7eab47b68beca9ab73aa417ac1b4e156c9fa6d153357b7",
+      "ROWS": 441,
+      "COLUMNS": 2
+    },
+    {
+      "SOURCE": "reasons",
+      "FILE": "003_order_sddocumentreason_mapping.parquet",
+      "SHA256": "e6cd4d44c877e265525d79049aeb925bd881fe942d29d9414e0ea6df4797314d",
+      "ROWS": 8,
+      "COLUMNS": 2
+    },
+    {
+      "SOURCE": "industries",
+      "FILE": "004_customer_industry_mapping.parquet",
+      "SHA256": "1be32812ac1d2948010ffc8b384653da8bbafed543fe0799a996305985d94ed6",
+      "ROWS": 4,
+      "COLUMNS": 2
+    }
+  ],
+  "source_notebook": "src/notebooks/002_U_phase_notebook.ipynb",
+  "source_notebook_sha256": "a22421cb3e8b1cc1ab75bec057eb6c86135e9a502646562c2b643c28ce3e87b1",
+  "source_fingerprint_scope": "Ordered authored Markdown/code cell contents, excluding saved outputs/execution counters",
+  "specification_sha256": {
+    "docs/project/bachelor_thesis_project_plan.md": "882086e01ad92bc302888cc035c63feb82c1066dad01b7cf38b7ec352c566c85",
+    "docs/framework/fuucce_framework.md": "20f6852b8dc11904360c56281c8fb99687f6082ab73c4409a48cd51a3a7b23b7",
+    "docs/project/data_description.md": "c16ccc7268cefc755c9e45d3442f0b87192b28b3c4af7b4cf9f4b0accb94cb78",
+    "docs/project/notebook_template.md": "a4458969adbe56892b39f7bb50513fda0edb666dc389082e471a4cf568cfc5da"
+  },
+  "phase1_run_id": "20261208T224414Z-318f2659",
+  "phase1_run_record_sha256": "8dda1b067d82e073b0f7a2567a24c5dec967b220261bd140c5719c4d729bdd1d",
+  "phase1_artifact_manifest_sha256": "823a7fc76f6cb9a1038fd422f6e7291ff2c681aba2d45a6c8a388334261c8f32",
+  "observation_start": "2024-10-01",
+  "observation_end_exclusive": "2026-10-01",
+  "coverage": {
+    "2024-10-01": "covered",
+    "2024-11-01": "covered",
+    "2024-12-01": "covered",
+    "2025-01-01": "covered",
+    "2025-02-01": "covered",
+    "2025-03-01": "covered",
+    "2025-04-01": "covered",
+    "2025-05-01": "covered",
+    "2025-06-01": "covered",
+    "2025-07-01": "covered",
+    "2025-08-01": "covered",
+    "2025-09-01": "covered",
+    "2025-10-01": "covered",
+    "2025-11-01": "covered",
+    "2025-12-01": "covered",
+    "2026-01-01": "covered",
+    "2026-02-01": "covered",
+    "2026-03-01": "covered",
+    "2026-04-01": "covered",
+    "2026-05-01": "covered",
+    "2026-06-01": "covered",
+    "2026-07-01": "covered",
+    "2026-08-01": "covered",
+    "2026-09-01": "covered"
+  },
+  "observation_window_basis": "User confirmed that all orders in 2024-10-01 inclusive to 2026-10-01 exclusive are included; the interval covers 24 complete calendar months.",
+  "extraction_timestamp": null,
+  "source_snapshot_relation": "unknown",
+  "policy_version": "phase2-recorded-nonfully-rejected-v1",
+  "primary_rejection_statuses": [
+    "A",
+    "B"
+  ],
+  "B_limitation": "Partially rejected B orders use recorded header amounts. Whether rejected portions are included is unknown. These values do not establish non-rejected, delivered or realised amounts.",
+  "date_format": "%d.%m.%Y",
+  "decimal_mark": ".",
+  "verified_excluded_reasons": {},
+  "evidence_directory": "data/data-example/interim/phase1_evidence/current",
+  "evidence_file_sha256": {
+    "evidence_manifest.csv": "28fe8f9179cd2879d00ad7058ee1a984cf17804acf4929d612b1213ea5a901c8",
+    "evidence_manifest.parquet": "d4fa635cfed81c425682cd8676da9ee31ccd32683f41d52461937c48fc6864ad",
+    "evidence_manifest.schema.json": "a004a2f20a7512ff31be9a84f2b1e2ef63030dda878034bc43258287c9097840",
+    "evidence_record.json": "e1cdd083c160ad4484d4e74252c6fc505b77d49cc0c6d6f08b6e46574fedc11e"
+  },
+  "evidence_record": {
+    "assignment_rule": "fuucce-customer-v1",
+    "seed": 42,
+    "evaluation_fraction": 0.2,
+    "prior_exposure": "User confirmed only structural checks before this assessment; no individual customer histories or purchasing patterns inspected.",
+    "all_customers_previously_exposed": false,
+    "known_exposed_customers": [],
+    "input_hashes": {
+      "orders": "d1829c3bbd1cd8ce28cbf73c024919a427d7ea44379fd58a4c07082dff8d1243",
+      "customers": "3141afe68d564b0d7e7eab47b68beca9ab73aa417ac1b4e156c9fa6d153357b7",
+      "reasons": "e6cd4d44c877e265525d79049aeb925bd881fe942d29d9414e0ea6df4797314d",
+      "industries": "1be32812ac1d2948010ffc8b384653da8bbafed543fe0799a996305985d94ed6"
+    },
+    "roles": "Structural checks: all extracts. Behavioural development: development customers only. Final evaluation: reserved customers after method freeze.",
+    "independence_limits": "Currencies of one customer stay together. Shared customer events and overlapping windows are dependent. Prior exposure restricts independence."
+  },
+  "selected_development_customers": [
+    "CU310020489821",
+    "CU576068320933",
+    "CU233782483266",
+    "CU110202434478",
+    "CU474120259307"
+  ],
+  "review_confirmed": true,
+  "researcher_review": {
+    "population_and_B_limitation": "Accept the primary population of otherwise eligible OR orders with rejection A or B, using recorded header amounts unchanged, and exclude fully rejected C orders. B amount semantics remain unknown; amounts do not establish non-rejected, delivered or realised values. Preserve the linked B contribution and the separately reported Phase 6 B-exclusion sensitivity.",
+    "coverage_and_history_scope": "Accept the carried-forward, user-confirmed coverage from 2024-10-01 inclusive to 2026-10-01 exclusive. Retain all 24 monthly rows for each recorded in-window customer-currency pair, including periods before first and after last observed orders. These zeros do not establish customer tenure or overall inactivity across currencies. Extraction timestamp and source snapshot timing remain explicitly unknown.",
+    "technical_quality_and_selection_effects": "Accept the reviewed unique order representation, header consistency, left joins, canonical schemas and recorded selection effects. The reviewed example run has no header conflicts or parse issues. Missing contextual assignments do not exclude otherwise usable orders. Unknown rejection/processing eligibility remains distinct from exclusions; overlapping issue counts must not be added as disjoint populations.",
+    "measures_and_development_case_review": "Accept the reconciled counts, exact recorded monetary totals, total/count averages, zero-month treatment and missing-value propagation. The five selected development cases cover B contributions, unresolved eligibility, excluded-only records, sparse activity and high activity. The February 2025 customer-month with three eligible orders and one unresolved order correctly withholds complete measures and affected broader aggregates. Sparse histories remain retained; the three measures are dependent.",
+    "evidence_reservation_and_reproducibility": "Accept the verified source/specification fingerprints, artifact integrity, CSV/Parquet/schema agreement and original customer-level evidence reservation. All currencies of each customer retain one role; customer-bearing report tables and case selection use development evidence only. Reserved histories remain unavailable for tuning before method freeze. The reviewed artifacts consistently reference run 20261209T170718Z-e505bb02.",
+    "phase3_handoff_and_remaining_restrictions": "Accept the prepared example-data handoff with the canonical order table, monthly profiles, linked eligibility/quality evidence and unchanged reservation. Phase 3 must propagate unknown eligibility, B amount limitations and missing totals, keep currencies separate and derive comparison evidence requirements on development data. Detection settings are not adopted here. The documented B semantics, unresolved-status month and unknown extraction timestamp are accepted restrictions, not silently resolved facts."
+  },
+  "interpretation_limits": "Recorded nominal values; no delivery, revenue, customer motives or independent corroboration from dependent measures",
+  "phase6_sensitivity": "Predeclared complete B exclusion from the common order population; compare with fixed A/B primary policy",
+  "archive_status": "No automatic archive; Phase 2 target not supported by snapshot helper",
+  "roundtrip_verified": true,
+  "phase_complete": true,
+  "reusable_artifacts": [
+    {
+      "FILE": "data/data-example/interim/001_order_header_data.csv",
+      "BYTES": 1329312,
+      "SHA256": "e2b6355dd08a4d2ab180ddf1944ab41e609c8907817c0ecf5929bb782b75b900"
+    },
+    {
+      "FILE": "data/data-example/interim/001_order_header_data.parquet",
+      "BYTES": 144896,
+      "SHA256": "6348fb1c47c6ce25fe90a564307f19df1655eec370a29e00c8f97d19d984df49"
+    },
+    {
+      "FILE": "data/data-example/interim/001_order_header_data.schema.json",
+      "BYTES": 1416,
+      "SHA256": "997995f934a239ff3685c34a374d872cf311ccdb76d5013d860521e40359b3c1"
+    },
+    {
+      "FILE": "data/data-example/processed/001_customer_monthly_profiles.csv",
+      "BYTES": 735162,
+      "SHA256": "2e87360ba3bde2f782cde548ab729da0cfb3b1a38046aabf907e0d9c696bb70b"
+    },
+    {
+      "FILE": "data/data-example/processed/001_customer_monthly_profiles.parquet",
+      "BYTES": 69913,
+      "SHA256": "7ca231e8e05f05221d446425c3b17e9f65f7401c8d7085d066487a899c66a3f3"
+    },
+    {
+      "FILE": "data/data-example/processed/001_customer_monthly_profiles.schema.json",
+      "BYTES": 737,
+      "SHA256": "cd53a56b12a2705bb6dd856ee5fbc468ac64843d7043ef2fe92a94d16e0da6d6"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/monthly_quality.csv",
+      "BYTES": 738657,
+      "SHA256": "a7009548dc6741ea1f2f858cbc4861d36fb0b91d3a6de655e558430a0d650d82"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/monthly_quality.parquet",
+      "BYTES": 29474,
+      "SHA256": "a00fc6caf523ee26672a6e420c31d0a9740e3936d10936d0c5e530512679a402"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/monthly_quality.schema.json",
+      "BYTES": 1466,
+      "SHA256": "1a5e5f1947ff8eb767acfd5e21e8e38822cd1b82d47ea9aec619c7aafb1a782c"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/order_eligibility.csv",
+      "BYTES": 893045,
+      "SHA256": "2c85fb3d0cfd21416a19f1d4021eab21e83589303de509fec64059121f92604e"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/order_eligibility.parquet",
+      "BYTES": 99976,
+      "SHA256": "e7d7557b6f06e2cdf757133ccb0330688cc5c2af0d7915780562acbb63f1b016"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/order_eligibility.schema.json",
+      "BYTES": 773,
+      "SHA256": "30b1f1a00e434d1a196a4e1d7f67f7dbe135f46ef7fc2e515ff9036503f05a9e"
+    }
+  ]
+}

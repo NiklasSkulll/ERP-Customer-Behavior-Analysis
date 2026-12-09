@@ -64,7 +64,7 @@ def publish_directory(stage: Path, destination: Path) -> None:
 
 def rebase_report_links(stage: Path, current: Path, archive: Path, root: Path) -> None:
     """Keep archived report links within its own snapshot and reconcile integrity metadata."""
-    report = stage / "phase1_report.md"
+    report = stage / f"{current.parent.name}_report.md"
     if not report.is_file():
         return
     before = report.read_text(encoding="utf-8")
@@ -84,7 +84,7 @@ def rebase_report_links(stage: Path, current: Path, archive: Path, root: Path) -
         csv_rows = list(csv.DictReader(stream, delimiter=";"))
     if [{key: str(value) for key, value in row.items()} for row in rows] != csv_rows:
         raise ValueError("Artifact manifest CSV/Parquet mismatch before report rebasing")
-    matches = [row for row in rows if row["FILE"] == "phase1_report.md"]
+    matches = [row for row in rows if row["FILE"] == report.name]
     if len(matches) != 1:
         raise ValueError("Artifact manifest must identify exactly one phase report")
     for row in rows:
@@ -135,7 +135,8 @@ def archive_snapshot(parent: Path, *, overwrite: bool = False, repository_root: 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", required=True, choices=("phase1-outputs", "phase1-evidence"),
+    parser.add_argument("--target", required=True,
+                        choices=("phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality"),
                         help="Select the current directory to copy; arbitrary paths are not accepted")
     parser.add_argument("--prd", action="store_true", help="Use production paths instead of example paths")
     parser.add_argument("--overwrite", action="store_true", help="Replace the existing archive snapshot")
@@ -144,10 +145,12 @@ def main() -> int:
     parents = {
         "phase1-outputs": root / "outputs" / (".exports" if args.prd else "exports") / "phase1",
         "phase1-evidence": root / "data" / ("data-prd" if args.prd else "data-example") / "interim/phase1_evidence",
+        "phase2-outputs": root / "outputs" / (".exports" if args.prd else "exports") / "phase2",
+        "phase2-quality": root / "data" / ("data-prd" if args.prd else "data-example") / "processed/phase2_quality",
     }
     try:
         destination = archive_snapshot(parents[args.target], overwrite=args.overwrite,
-                                       repository_root=root if args.target == "phase1-outputs" else None)
+                                       repository_root=root if args.target in ("phase1-outputs", "phase2-outputs") else None)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Snapshot not saved: {exc}\n")
     print(f"Snapshot saved: {destination}")

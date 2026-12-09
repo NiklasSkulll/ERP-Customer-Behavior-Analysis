@@ -1,0 +1,17 @@
+[
+  {
+    "field": "CHECK",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PASSED",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "DETAIL",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

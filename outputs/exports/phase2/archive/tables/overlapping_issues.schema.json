@@ -1,0 +1,22 @@
+[
+  {
+    "field": "ISSUE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCE_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMERS",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

@@ -27,49 +27,78 @@
 <li>Do not read the entire handover or archive into context for archival maintenance. Use deterministic file operations instead.</li>
 </ul>
 <hr />
-<h2 id="2026-12-08-gpt-6-align-notebook-and-report-links-with-repository-root-convention">2026-12-08 - GPT-6: Align notebook and report links with repository-root convention</h2>
+<h2 id="2026-12-09-gpt-6-gpt-62-finalize-phase-1-links-and-optimize-ai-session-lifecycle">2026-12-09 - GPT-6 / GPT-6.2: Finalize Phase 1 links and optimize AI session lifecycle</h2>
 <h3 id="session-summary">Session Summary</h3>
 <ul>
-<li>Corrected generated notebook/report destinations to the user's repository-root-based Markdown convention. Existing document links were already compliant.</li>
-<li>Updated shared template guidance and ensured HTML images and archived reports resolve their assets consistently. Phase 1's scientific decisions and review confirmation remain unchanged.</li>
+<li>Corrected notebook and report links to follow the repository-root-based Markdown convention, including generated HTML and archived reports.</li>
+<li>Established a user-controlled session lifecycle with consolidated handovers, incremental Git-based session closure and selective context retrieval to reduce redundant work and token consumption.</li>
+<li>Introduced batch archiving for historical handover entries and reorganized the agent documentation.</li>
+<li>Phase 1's scientific decisions and researcher confirmation remain unchanged. The repository has transitioned to the Phase 2 feature branch.</li>
 </ul>
 <h3 id="changes-findings">Changes &amp; Findings</h3>
 <ul>
-<li>Notebook report links now use <code>outputs/exports/phase1/current/phase1_report.md</code>; report table/image targets include their complete repository-relative directory. Removed notebook-relative and report-relative destinations.</li>
-<li>Documentation conversion now maps root-based image paths to the correct asset location from a generated HTML page, preserving encoded names, queries/fragments and external URLs.</li>
-<li>The output snapshot command verifies its copied source, rebases report targets to <code>outputs/exports/phase1/archive/</code>, reconciles manifest CSV/Parquet byte counts/hashes, and refuses inconsistent manifests without replacing an existing archive. Current, analysis tables/figures and evidence content remain unchanged. Output report/manifest bytes may intentionally differ from current; evidence snapshots retain exact-copy semantics.</li>
-<li>Updated template and README so later phases follow the same root-based convention. Saved notebook outputs were cleared; existing reports, archives and generated HTML remain untouched pending user execution.</li>
+<li>Notebook report links now use <code>outputs/exports/phase1/current/phase1_report.md</code>; report table and image targets use complete repository-relative paths.</li>
+<li>Documentation conversion maps root-based image paths to their correct locations from generated HTML pages, preserving encoded names, queries, fragments and external URLs.</li>
+<li>The output snapshot command verifies its copied source, rebases archived report links, reconciles manifest byte counts and hashes, and rejects inconsistent manifests without replacing existing archives. Evidence snapshots retain exact-copy semantics.</li>
+<li>Updated the shared notebook template and README to establish consistent link conventions for later phases.</li>
+<li>Updated <code>AGENTS.md</code> with explicit session boundaries, one-time session initialization, session execution rules, incremental Git-based closure and a standardized handover template.</li>
+<li>Updated <code>HANDOVER.md</code> and <code>HANDOVER_ARCHIVE.md</code> with a batch archiving policy: at 30 or more entries, archive the oldest entries and retain the 10 most recent. Historical entries are preserved without rewriting or deletion.</li>
+<li>Moved 20 historical entries to <code>HANDOVER_ARCHIVE.md</code>, retaining the two most recent entries in <code>HANDOVER.md</code>.</li>
+<li>Improved Markdown heading hierarchy and direct section links across all three agent documentation files.</li>
+<li>Commit <code>b77f89c</code>: completed the Phase 1 data suitability assessment and reproducible analysis workflow on <code>main</code>.</li>
+<li>Commit <code>70ad256</code>: streamlined the session lifecycle and handover workflow, including the corresponding generated HTML documentation pages.</li>
 </ul>
 <h3 id="end-session-status">End-Session Status</h3>
 <ul>
-<li>Branch <code>feat/phase-1-data-understanding</code>, starting HEAD <code>ee360b7</code>; no commit or push.</li>
-<li>Targeted invented-fixture checks cover root report targets, generated HTML images, archive self-links and reconciled manifests. Notebook/code syntax, static link target checks, data-free archive help and whitespace checks passed.</li>
-<li>All 74 setup tests passed through ordinary unittest discovery; 17 targeted tests passed during development. New image/archive regression cases failed before their fixes and now pass.</li>
-<li>No analysis executed against repository inputs and no HTML build in the real checkout. User explicitly owns rerun, archive overwrite and HTML conversion.</li>
+<li>Branch: <code>feat/phase-2-data-preparation</code></li>
+<li>Handover HEAD: <code>70ad256bc007e2ef33184d7518f72b6e556f4a19</code></li>
+<li>Push Status: Successfully pushed. Local and remote feature branches were synchronized at the recorded HEAD.</li>
+<li>Working Tree Status: Clean at the recorded HEAD. This updated handover entry remains uncommitted.</li>
+<li>Verification Status:<ul>
+<li>All 74 setup tests passed during the preceding link-correction work.</li>
+<li>17 targeted tests passed during development, including report links, generated HTML images, archive self-links and manifest reconciliation.</li>
+<li>Notebook/code syntax, static link checks, data-free archive help and whitespace checks passed during the preceding implementation.</li>
+<li>Reviewed the updated agent documentation, heading hierarchy, GitHub-style section anchors and archiving policy.</li>
+<li>No additional automated tests or analytical executions were performed during the agent workflow revision.</li>
+</ul>
+</li>
+<li>Phase 1 remains researcher-confirmed. Phase 2 implementation is the next development focus.</li>
 </ul>
 <h3 id="next-step">Next Step</h3>
 <ul>
-<li>User: reload notebook, restart kernel and Run All; overwrite the phase1-outputs archive, then run <code>uv run --locked python setup/create_documentation_site.py</code> from the repository root.</li>
-<li>Evidence assignments and their snapshot did not change; no evidence archive refresh is needed solely for this link correction.</li>
+<li>Initialize the next session according to the Session Lifecycle in <code>AGENTS.md</code>.</li>
+<li>Confirm the status of the previously requested Phase 1 notebook rerun, output archive refresh and HTML documentation rebuild; do not repeat completed work unnecessarily.</li>
+<li>Continue Phase 2 using P2.01/P2.03/P2.05 in <code>BACKLOG.md</code> and the shared notebook template.</li>
+<li>Clarify partially rejected B-order amount semantics and missing rejection-status treatment before generating primary monthly profiles.</li>
+<li>Reuse the existing customer-level evidence reservation rather than creating a new split.</li>
 </ul>
 <h3 id="important-decisions-with-justification">Important Decisions with Justification</h3>
 <ul>
-<li>All authored local Markdown destinations use repository-root paths, including notebook and report links/images. Renderer-specific path adjustment belongs to the HTML converter.</li>
-<li>Rebase archived report links so a preserved report does not silently use newer current figures/tables. Reconcile its manifest rather than preserving obsolete checksums or assuming byte-identical metadata.</li>
+<li>All authored local Markdown destinations use repository-root-relative paths. Renderer-specific path adjustment belongs to the HTML converter.</li>
+<li>Archived report links must reference their own archived assets to prevent historical reports from silently displaying newer results. Manifest metadata must reflect the archived representation.</li>
+<li>Session boundaries are explicitly controlled by the user. Individual prompts, tasks, commits, reviews and context compaction do not end a session.</li>
+<li>Use the latest recorded <code>Handover HEAD</code> as the baseline for incremental Git comparisons. Review commit summaries and changed-file lists before inspecting individual diffs to avoid unnecessary context retrieval.</li>
+<li>Create exactly one consolidated handover per completed session. Update backlog status and durable Serena knowledge during session closure rather than after every individual task.</li>
+<li>Archive historical handovers in batches using deterministic file operations to minimize recurring maintenance and unnecessary model-context consumption.</li>
+<li>Keep Git responsible for technical change history, HANDOVER.md for session outcomes and rationale, BACKLOG.md for task status, and Serena memories for durable project knowledge.</li>
 </ul>
 <h3 id="gotchas-and-pitfalls">Gotchas and Pitfalls</h3>
 <ul>
-<li>Prior notebook-relative link guidance is superseded by this entry and the corrected template.</li>
-<li>Current/archive output reports are no longer necessarily byte-identical after rebasing. Compare payloads and validate each manifest; evidence snapshots are still direct copies.</li>
-<li>Existing analysis/report files retain their preceding links until the user reruns and overwrites. Researcher confirmation remains True.</li>
+<li>Previous notebook-relative link guidance is superseded by the repository-root-relative convention.</li>
+<li>Current and archived output reports are not necessarily byte-identical after link rebasing. Validate their respective manifests; evidence snapshots remain exact copies.</li>
+<li>Git history does not necessarily capture decision rationale, manual verification results or unresolved research questions. Supplement Git comparisons selectively with available session context.</li>
+<li>Read only the introductory instructions and latest handover entry during routine initialization. Consult historical entries only when specifically relevant.</li>
+<li>The recorded Handover HEAD identifies the committed reference state before subsequent handover documentation changes.</li>
 </ul>
 <h3 id="modified-and-new-memories">Modified and new Memories</h3>
 <ul>
-<li>Conventions, suggested commands and completion guidance: root-based links, HTML image handling and archive report/manifest rebasing.</li>
+<li>Previous session: updated conventions, suggested commands and completion guidance concerning repository-root-relative links, HTML image handling and archive report/manifest rebasing.</li>
+<li>No Serena memory modifications were performed during the agent workflow revision. Session lifecycle and archiving rules are maintained in the authoritative agent documentation.</li>
 </ul>
 <h3 id="open-or-unresolved">Open or Unresolved</h3>
 <ul>
-<li>User rerun/archive/HTML refresh. Phase 2 semantic prerequisites remain as documented in BACKLOG.md.</li>
+<li>Confirm whether the previously requested Phase 1 notebook rerun and output archive refresh have been completed.</li>
+<li>Phase 2 semantic prerequisites and preparation tasks remain as documented in <code>BACKLOG.md</code>.</li>
 </ul>
 <hr />
 <h2 id="2026-12-08-gpt-6-final-phase-1-handoff-and-shared-notebook-standards">2026-12-08 - GPT-6: Final Phase 1 handoff and shared notebook standards</h2>

@@ -1,0 +1,17 @@
+[
+  {
+    "field": "ISSUE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "NEXT_ACTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

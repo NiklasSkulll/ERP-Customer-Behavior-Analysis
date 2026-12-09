@@ -1,0 +1,57 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ROLE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ASSESSABLE_COUNT_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ASSESSABLE_MONEY_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "POSITIVE_COUNT_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "OBSERVED_ELIGIBLE_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNRESOLVED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

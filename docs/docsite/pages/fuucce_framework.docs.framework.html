@@ -292,7 +292,7 @@
 <p>Resolve issues affecting the construction or interpretation of the primary profiles before generating them. Record any remaining restrictions explicitly.</p>
 <h3 id="23-core-procedure">2.3 Core procedure</h3>
 <h4 id="231-finalise-technical-and-analytical-preparation-rules">2.3.1 Finalise technical and analytical preparation rules</h4>
-<p>Specify the exact 24-month observation boundaries using <code>SALESORDERDATE</code>. Record the extraction date, available coverage and treatment of incomplete calendar months.</p>
+<p>Specify the exact 24-month observation boundaries using <code>SALESORDERDATE</code>. Record the extraction date, available coverage and treatment of incomplete calendar months. An unavailable extraction timestamp remains explicitly unknown; it does not replace or negate independently confirmed interval coverage.</p>
 <p>Define reproducible rules for parsing identifiers, dates, codes, currencies and monetary values. Preserve leading zeros in identifiers and codes. Investigate missing order identities and conflicting header values before representing an affected record as a unique order. Do not replace missing monetary values with zero.</p>
 <p><strong>Keep three decisions separate:</strong></p>
 <ol>
@@ -305,8 +305,8 @@
 <li>Treat <code>OR</code> as the documented sales-order type. Include another type only after its meaning and suitability have been verified.</li>
 <li>Include orders with rejection status <code>A</code> when other requirements are met.</li>
 <li>Exclude fully rejected orders with rejection status <code>C</code> from the primary analytical population.</li>
-<li>Settle the treatment of partially rejected orders with status <code>B</code> only after clarifying what <code>TOTALNETAMOUNT</code> represents for those orders. Until then, exclude them from the primary profiles and report their extent.</li>
-<li>Do not interpret a missing or unknown rejection status as <code>A</code>; resolve it or record the order as outside the primary eligible population.</li>
+<li>Include partially rejected orders with status <code>B</code> when otherwise eligible, using their recorded <code>TOTALNETAMOUNT</code> unchanged under the researcher's adopted recorded-value policy. The inclusion decision is resolved; whether rejected portions remain in that amount is unknown. Preserve linked B counts/amounts and the interpretation limitation. Predeclare a Phase 6 sensitivity comparison excluding B consistently from all three measures.</li>
+<li>Do not interpret a missing or unknown rejection status as <code>A</code>. Keep its eligibility unresolved and withhold complete affected monthly counts, totals and averages; retain observed eligible contributions separately. Such months are not zero activity.</li>
 <li>Do not exclude open or in-progress orders solely because processing is incomplete. Review unrecognised processing statuses.</li>
 <li>Use <code>SDDOCUMENTREASON</code> as context unless a verified reason code identifies a business process outside the analytical scope.</li>
 <li>Do not use order magnitude or a zero or negative amount as an automatic exclusion rule. Investigate unusual values and document any justified treatment.</li>

@@ -287,7 +287,7 @@ Resolve issues affecting the construction or interpretation of the primary profi
 
 #### 2.3.1 Finalise technical and analytical preparation rules
 
-Specify the exact 24-month observation boundaries using `SALESORDERDATE`. Record the extraction date, available coverage and treatment of incomplete calendar months.
+Specify the exact 24-month observation boundaries using `SALESORDERDATE`. Record the extraction date, available coverage and treatment of incomplete calendar months. An unavailable extraction timestamp remains explicitly unknown; it does not replace or negate independently confirmed interval coverage.
 
 Define reproducible rules for parsing identifiers, dates, codes, currencies and monetary values. Preserve leading zeros in identifiers and codes. Investigate missing order identities and conflicting header values before representing an affected record as a unique order. Do not replace missing monetary values with zero.
 
@@ -301,8 +301,8 @@ Translate the project plan's working eligibility policy into an explicit, verifi
 - Treat `OR` as the documented sales-order type. Include another type only after its meaning and suitability have been verified.
 - Include orders with rejection status `A` when other requirements are met.
 - Exclude fully rejected orders with rejection status `C` from the primary analytical population.
-- Settle the treatment of partially rejected orders with status `B` only after clarifying what `TOTALNETAMOUNT` represents for those orders. Until then, exclude them from the primary profiles and report their extent.
-- Do not interpret a missing or unknown rejection status as `A`; resolve it or record the order as outside the primary eligible population.
+- Include partially rejected orders with status `B` when otherwise eligible, using their recorded `TOTALNETAMOUNT` unchanged under the researcher's adopted recorded-value policy. The inclusion decision is resolved; whether rejected portions remain in that amount is unknown. Preserve linked B counts/amounts and the interpretation limitation. Predeclare a Phase 6 sensitivity comparison excluding B consistently from all three measures.
+- Do not interpret a missing or unknown rejection status as `A`. Keep its eligibility unresolved and withhold complete affected monthly counts, totals and averages; retain observed eligible contributions separately. Such months are not zero activity.
 - Do not exclude open or in-progress orders solely because processing is incomplete. Review unrecognised processing statuses.
 - Use `SDDOCUMENTREASON` as context unless a verified reason code identifies a business process outside the analytical scope.
 - Do not use order magnitude or a zero or negative amount as an automatic exclusion rule. Investigate unusual values and document any justified treatment.

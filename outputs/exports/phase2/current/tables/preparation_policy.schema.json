@@ -1,0 +1,27 @@
+[
+  {
+    "field": "TOPIC",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RULE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVIDENCE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "LIMITATION_OR_NEXT_ACTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

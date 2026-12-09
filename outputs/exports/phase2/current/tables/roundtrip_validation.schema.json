@@ -1,0 +1,27 @@
+[
+  {
+    "field": "TABLE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "CSV_SHA256",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PARQUET_SHA256",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ROUNDTRIP_VERIFIED",
+    "arrow_type": "bool",
+    "nullable": true
+  }
+]

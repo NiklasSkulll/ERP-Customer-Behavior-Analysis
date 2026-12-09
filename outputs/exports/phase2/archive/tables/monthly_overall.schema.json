@@ -1,0 +1,42 @@
+[
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "TOTALORDERNETVALUE",
+    "arrow_type": "decimal128(10, 2)",
+    "nullable": true
+  },
+  {
+    "field": "AVGORDERNETVALUE",
+    "arrow_type": "decimal256(50, 45)",
+    "nullable": true
+  },
+  {
+    "field": "CONTRIBUTING_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNASSESSABLE_COUNT_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNASSESSABLE_MONEY_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

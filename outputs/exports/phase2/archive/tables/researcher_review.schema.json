@@ -1,0 +1,17 @@
+[
+  {
+    "field": "TOPIC",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REVIEW",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONFIRMED",
+    "arrow_type": "bool",
+    "nullable": true
+  }
+]

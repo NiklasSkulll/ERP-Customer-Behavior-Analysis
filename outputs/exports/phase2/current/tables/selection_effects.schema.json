@@ -1,0 +1,37 @@
+[
+  {
+    "field": "IN_OBSERVATION_WINDOW",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBILITY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBILITY_REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCE_ROWS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMERS",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

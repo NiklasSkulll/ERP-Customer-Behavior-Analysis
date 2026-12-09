@@ -174,6 +174,15 @@ uv run --locked python setup/archive_snapshot.py --target phase1-evidence
 
 Each command copies the complete `current/` into its sibling `archive/`. Add `--overwrite` to replace an existing archive, and `--prd` for user-run production paths. Missing/empty current folders and symlinks are rejected; copies are verified before replacement. The script leaves current unchanged. Archive replacement limits working-tree size; Git/LFS may retain committed historical versions. Old timestamp output folders are not removed automatically.
 
+**Phase 2 snapshots:** Save the report outputs and linked preparation-quality evidence with:
+
+```bash
+uv run --locked python setup/archive_snapshot.py --target phase2-outputs
+uv run --locked python setup/archive_snapshot.py --target phase2-quality
+```
+
+These targets copy `outputs/exports/phase2/current/` and `data/data-example/processed/phase2_quality/current/` to their respective sibling `archive/` folders. Phase 2 output report links to its own tables and figures are rebased and manifest checksums reconciled. The same `--overwrite` and `--prd` options apply. The canonical order and monthly-profile datasets are not copied by these targets; their links and run-record fingerprints remain references to the original paths. Phase 2 reuses the Phase 1 evidence reservation, so there is no separate Phase 2 assignment target.
+
 ## Automated checks
 
 The [CI workflow](.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main`, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in [setup/tests](setup/tests/).
