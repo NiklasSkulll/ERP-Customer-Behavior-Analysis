@@ -1,0 +1,17 @@
+[
+  {
+    "field": "METRIC",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "COUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  }
+]

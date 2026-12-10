@@ -1,0 +1,52 @@
+[
+  {
+    "field": "CASE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "COUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ABSOLUTE_AMOUNT_SUM",
+    "arrow_type": "decimal256(9, 2)",
+    "nullable": true
+  },
+  {
+    "field": "LARGEST_ABSOLUTE_AMOUNT",
+    "arrow_type": "decimal256(7, 2)",
+    "nullable": true
+  },
+  {
+    "field": "LARGEST_ABSOLUTE_AMOUNT_SHARE",
+    "arrow_type": "decimal256(51, 51)",
+    "nullable": true
+  },
+  {
+    "field": "REVIEW_NOTE",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

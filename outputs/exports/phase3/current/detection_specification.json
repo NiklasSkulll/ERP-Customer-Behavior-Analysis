@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "version": "phase3-window-aad-v1",
+    "window_months": 6,
+    "variability_multiplier": "2",
+    "relative": "0.50",
+    "count_absolute": "0.50",
+    "money_absolute": {
+      "EUR": "100",
+      "GBP": "100"
+    },
+    "relative_floor": {
+      "ORDERCOUNT": "0.50",
+      "EUR": "100",
+      "GBP": "100"
+    },
+    "average_relative_floor": {
+      "EUR": "1",
+      "GBP": "1"
+    },
+    "reference_active_months": 3,
+    "reference_orders_count": 3,
+    "reference_orders_money": 6,
+    "merge_radius": 5,
+    "followup_months": 3,
+    "review_cases": 12,
+    "max_cases_per_customer": 2,
+    "data_version": "20261209T185626Z-c75173e1"
+  },
+  "config_id": "cfg-d972b36f895c22072b3c9a0c",
+  "parameter_status": "calibrated",
+  "inputs": [
+    "ORDERCOUNT",
+    "TOTALORDERNETVALUE"
+  ],
+  "descriptive": [
+    "AVGORDERNETVALUE"
+  ],
+  "variability": "Reference monthly mean absolute deviation (AAD); strict exceedance",
+  "magnitude": "Inclusive absolute AND relative if reference is positive and above floor; absolute-only otherwise",
+  "evidence": "Complete windows; reference activity/order minima; zero reference unassessable",
+  "consolidation": "Count-first largest absolute contrast, earliest tie, bounded radius, compatible directions, no chaining",
+  "followup": "Complete disjoint follow-up window assessed against same baseline; no continuous duration inferred",
+  "limitations": [
+    "Operational significance, no p-values",
+    "24 months; local descriptive variability",
+    "Seasonality not adjusted",
+    "Recorded nominal values; B semantics unknown",
+    "Count/total dependence",
+    "Sparse/zero references restricted",
+    "Average-only changes may be missed",
+    "Overlapping comparisons dependent"
+  ]
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "INDUSTRY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "INDUSTRY_TEXT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "TOTALORDERNETVALUE",
+    "arrow_type": "decimal256(9, 2)",
+    "nullable": true
+  },
+  {
+    "field": "AVGORDERNETVALUE",
+    "arrow_type": "decimal256(51, 46)",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "COVERAGE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RECORDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "ELIGIBLE_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "EXCLUDED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "UNRESOLVED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "MISSING_AMOUNT_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_RECORDED_TOTAL",
+    "arrow_type": "decimal256(7, 2)",
+    "nullable": true
+  },
+  {
+    "field": "OBSERVED_ELIGIBLE_TOTAL",
+    "arrow_type": "decimal256(9, 2)",
+    "nullable": true
+  },
+  {
+    "field": "COUNT_ASSESSABLE",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "MONEY_ASSESSABLE",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ROLE",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

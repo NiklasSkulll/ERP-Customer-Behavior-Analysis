@@ -37,6 +37,8 @@ class ArchiveSnapshotTests(unittest.TestCase):
             parent = self.root / "data" / ("data-prd" if prd else "data-example") / "interim/phase1_evidence"
         elif target == "phase2-quality":
             parent = self.root / "data" / ("data-prd" if prd else "data-example") / "processed/phase2_quality"
+        elif target == "phase3-evidence":
+            parent = self.root / "data" / ("data-prd" if prd else "data-example") / "processed/phase3_evidence"
         else:
             raise ValueError(f"Unknown invented-fixture target: {target}")
         current = parent / "current"
@@ -101,7 +103,7 @@ class ArchiveSnapshotTests(unittest.TestCase):
         self.assertFalse((self.root / "data").exists())
 
     def test_copy_all_targets_and_profiles_preserves_current(self):
-        for target in ["phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality"]:
+        for target in ["phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality", "phase3-outputs", "phase3-evidence"]:
             for prd in [False, True]:
                 with self.subTest(target=target, prd=prd):
                     parent = self.fixture(target, prd)
@@ -111,17 +113,17 @@ class ArchiveSnapshotTests(unittest.TestCase):
                         self.assertEqual((parent / "current" / file).read_bytes(),
                                          (parent / "archive" / file).read_bytes())
 
-    def test_phase2_report_rebases_assets_and_preserves_canonical_links(self):
+    def test_phase2_and_phase3_report_rebases_assets_and_preserves_canonical_links(self):
         import pyarrow as pa
         import pyarrow.parquet as pq
 
-        for prd in [False, True]:
-            with self.subTest(prd=prd):
-                parent = self.fixture("phase2-outputs", prd)
+        for phase, prd in [(phase, prd) for phase in (2, 3) for prd in (False, True)]:
+            with self.subTest(phase=phase, prd=prd):
+                parent = self.fixture(f"phase{phase}-outputs", prd)
                 current = parent / "current"
                 prefix = current.relative_to(self.root).as_posix() + "/"
                 canonical = "data/data-example/processed/001_customer_monthly_profiles.parquet"
-                report = current / "phase2_report.md"
+                report = current / f"phase{phase}_report.md"
                 report.write_text(f"# Invented Phase 2\n[Table]({prefix}nested/table.csv)\n[Profiles]({canonical})\n")
                 entries = [dict(FILE=f.relative_to(current).as_posix(), KIND="fixture",
                                 BYTES=f.stat().st_size, SHA256=hashlib.sha256(f.read_bytes()).hexdigest())
@@ -134,10 +136,10 @@ class ArchiveSnapshotTests(unittest.TestCase):
                     writer.writeheader()
                     writer.writerows(entries)
                 before = self.load_module().tree_signature(current)
-                result = self.run_script("--target", "phase2-outputs", *(["--prd"] if prd else []))
+                result = self.run_script("--target", f"phase{phase}-outputs", *(["--prd"] if prd else []))
                 self.assertEqual(result.returncode, 0, result.stderr)
                 archive = parent / "archive"
-                archived_text = (archive / "phase2_report.md").read_text()
+                archived_text = (archive / f"phase{phase}_report.md").read_text()
                 self.assertIn(prefix.replace("/current/", "/archive/") + "nested/table.csv", archived_text)
                 self.assertIn(canonical, archived_text)
                 self.assertNotIn(prefix, archived_text)
@@ -152,7 +154,7 @@ class ArchiveSnapshotTests(unittest.TestCase):
                     self.assertEqual({key: str(value) for key, value in entry.items()}, csv_entry)
                 archive_before = self.load_module().tree_signature(archive)
                 report.write_text(report.read_text() + "Invented unmanifested change\n")
-                failed = self.run_script("--target", "phase2-outputs", "--overwrite", *(["--prd"] if prd else []))
+                failed = self.run_script("--target", f"phase{phase}-outputs", "--overwrite", *(["--prd"] if prd else []))
                 self.assertNotEqual(failed.returncode, 0)
                 self.assertEqual(self.load_module().tree_signature(archive), archive_before)
 
