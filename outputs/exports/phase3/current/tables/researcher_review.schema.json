@@ -1,0 +1,17 @@
+[
+  {
+    "field": "TOPIC",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ASSESSMENT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REVIEWED",
+    "arrow_type": "bool",
+    "nullable": true
+  }
+]

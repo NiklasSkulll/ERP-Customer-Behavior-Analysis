@@ -136,7 +136,8 @@ def archive_snapshot(parent: Path, *, overwrite: bool = False, repository_root: 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True,
-                        choices=("phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality"),
+                        choices=("phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality",
+                                 "phase3-outputs", "phase3-evidence"),
                         help="Select the current directory to copy; arbitrary paths are not accepted")
     parser.add_argument("--prd", action="store_true", help="Use production paths instead of example paths")
     parser.add_argument("--overwrite", action="store_true", help="Replace the existing archive snapshot")
@@ -147,10 +148,12 @@ def main() -> int:
         "phase1-evidence": root / "data" / ("data-prd" if args.prd else "data-example") / "interim/phase1_evidence",
         "phase2-outputs": root / "outputs" / (".exports" if args.prd else "exports") / "phase2",
         "phase2-quality": root / "data" / ("data-prd" if args.prd else "data-example") / "processed/phase2_quality",
+        "phase3-outputs": root / "outputs" / (".exports" if args.prd else "exports") / "phase3",
+        "phase3-evidence": root / "data" / ("data-prd" if args.prd else "data-example") / "processed/phase3_evidence",
     }
     try:
         destination = archive_snapshot(parents[args.target], overwrite=args.overwrite,
-                                       repository_root=root if args.target in ("phase1-outputs", "phase2-outputs") else None)
+                                       repository_root=root if args.target.endswith("-outputs") else None)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Snapshot not saved: {exc}\n")
     print(f"Snapshot saved: {destination}")

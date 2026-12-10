@@ -19,6 +19,55 @@
 
 ---
 
+## 2026-12-10 - Codex (GPT-6): Complete Phase 3 detection and reviewed evidence
+
+### Session Summary
+- Implemented and completed FUUCCE Phase 3 for the analysis of ERP-structured example data. The accepted detector, linked candidate/feature evidence, selected-case review, current reports and manual archives are ready for Phase 4.
+- Investigated real-run export failures and subsequent consistency/review-selection issues; fixes preserve exact values, event membership and explicit review provenance. All mandatory P3.01–P3.19 tasks are complete; optional P3.O1 is deferred.
+- The researcher accepted the operational settings and restrictions; findings describe example data with randomized monetary amounts, not original ERP monetary trends or detection accuracy.
+
+### Changes & Findings
+- Commit `facda0b`: Phase 3 notebook, detection/characterisation, evidence exports, snapshot targets and initial tests. Commit `561d0e7`: review reconciliation, regression checks, completed publication, archives and documentation. Commit `543c7fe`: user-generated read-only notebook mirror.
+- Final reviewed run: `20261210T135943Z-19a2b465`; calibrated parameters, review confirmation, round-trip verification and phase completion are True. It preserves the approved Phase 2 input `20261209T185626Z-c75173e1` and original Phase 1 reservation.
+- Final evidence: 71 qualifying metric comparisons, 30 events in 27 customers and 90 linked feature rows. The selected collection has 12 cases from 12 customers; all have substantive observations, including one ambiguous and one insufficient-evidence case. One retired review remains documented separately.
+- Closure aligns stale Phase 3 status in README/AGENTS and records verified archive completion in BACKLOG. Generated documentation is not rebuilt during closure.
+
+### End-Session Status
+- Branch: `feat/phase-3-change-detection`
+- Previous Handover HEAD: `9e46856777a9f32ae519ea838ac14b5a56ead88e`
+- Handover HEAD: `543c7fe3648aa148eb4518a8137824c587dfb479`
+- Baseline qualification: the previous baseline exists but is not an ancestor after the Phase 2 squash/merge. Used ancestor `3a7a17cfe0e4dca3fa468e8267293243539e2a3d` as the narrow fallback. Targeted comparison confirmed identical Phase 1/2 notebooks, setup code and methodological specifications; differences in the checked predecessor sources were two status/reference edits in BACKLOG/README. Reviewed the three subsequent commits rather than the entire history.
+- Push Status: local HEAD and recorded upstream ref match (0 ahead / 0 behind); no network refresh or agent push.
+- Working Tree Status: clean before closure. HANDOVER, BACKLOG, README and AGENTS are uncommitted closure changes. The new Serena memory is saved locally under the Git-ignored .serena/memories directory. The agent created no commit.
+- Verification Status: 44 Phase 3 invented-fixture contracts passed after the final code fix; ten archive tests passed during implementation. Notebook syntax/structure and targeted whitespace checks passed. The agent never executed analytical cells or generators; analytical runs, archive creation, docsite builds and mirror generation were user-managed.
+- Final read-only inspection verified 17 executed cells without errors, six supported/confirmed criteria, eight run checks, ten saved invented-fixture checks, 19 CSV/Parquet/schema table triplets, 22 input hashes, 17 reusable-artifact references and 15 byte-identical reusable table files. Current/archive report manifests each validate 73 entries and identify the same final run; evidence archive exactly matches current.
+
+### Next Step
+- Start P4.01 in BACKLOG using the complete event register, original detection links, feature evidence, reviewed case collection and report. Carry actual per-feature window dates, review status, manually noticed observations and all applicability restrictions into taxonomy design. Reserved evaluation customers remain unavailable for tuning.
+
+### Important Decisions with Justification
+- Either ORDERCOUNT or TOTALORDERNETVALUE can qualify; AVGORDERNETVALUE characterises events without becoming an independent trigger. This supports zero-order declines while avoiding independent-confirmation claims for mathematically dependent measures.
+- Retain 6+6 complete-month windows, local reference AAD and the accepted evidence/magnitude gates as operational research choices, not significance tests or optimal thresholds. Conservative reference support prevents sparse histories from being described as well-established usual behaviour; insufficient evidence is distinct from stability.
+- Preserve bounded count-priority consolidation and disjoint three-month follow-up. Rolling comparisons are dependent; neither a detected contrast nor supported follow-up establishes exact onset or continuous persistence.
+- Exact case-ID reviews may survive selection changes; retired reviews remain in a reconciliation ledger and new cases require substantive inspection. Evidence publication may succeed while phase completion remains False, making review gaps inspectable without silently approving them.
+- Leave approved Phase 2 source and outputs unchanged at the user's request. Its older narrative run identifier is historical approval provenance; verified run records/fingerprints identify the actual upstream publication.
+
+### Gotchas and Pitfalls
+- Decimal columns beyond decimal256 fixed-scale capacity use exact text with logical-type metadata; downstream consumers must use read_typed or honour that metadata. Nullable integers must be normalised before CSV export to avoid values such as 6.0 in integer columns.
+- A feature can use its strongest linked comparison rather than the event-anchor window. Average evidence, figures and order-review summaries use the anchor; do not combine differently dated feature values as one count-total-average identity. Detections belonging to another event are contextual only and cannot qualify this event's follow-up.
+- Full-history concentration/B markers can differ from anchor-window diagnostics. Limited-follow-up markers apply only to qualifying member metrics, not unqualified descriptive dimensions.
+- Do not silently relax evidence boundaries, reread reserved histories, regenerate read-only mirrors or alter artifacts/manifests to match revised source. Source changes require a new user-run publication and any affected review; preserve Phase 6 B-exclusion sensitivity.
+
+### Modified and new Memories
+- New Serena memory `phase3_detection_contracts`: reusable detector, evidence, reconciliation, decimal/integer export and snapshot contracts. Current run references and session history remain in BACKLOG/HANDOVER rather than memory.
+
+### Open or Unresolved
+- No mandatory Phase 3 task remains open. Limited reference support leaves 178/312 histories wholly unassessable; selected evidence is EUR-only, GBP threshold adequacy is unestablished, and average-only shifts can be omitted. Randomized monetary trends, limited follow-up, B semantics and extraction timing remain accepted interpretation limits, not newly solved ERP facts.
+- Taxonomy construction, automatic assignment, descriptions and final evaluation remain later work. The complete later-phase method freeze has not occurred.
+- Closure Markdown changes need the user's commit; Serena memories remain locally Git-ignored by repository policy. Generated docsite pages predate these closure-only updates. No rebuild or push was performed by the agent.
+
+---
+
 ## 2026-12-09 - Codex (GPT-6): Complete and review Phase 2 preparation
 
 ### Session Summary

@@ -45,9 +45,9 @@ Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_pro
 
 ## Project status
 
-**Phases 1 and 2 are complete and researcher-reviewed for the public example-data workflow.** The [Phase 1 notebook](src/notebooks/001_F_phase_notebook.ipynb) records data suitability, provisional eligibility and the reserved evaluation evidence. The [Phase 2 notebook](src/notebooks/002_U_phase_notebook.ipynb) produces the enriched order table, monthly customer-currency profiles and linked quality records under the adopted A/B recorded-value policy. The reviewed Phase 1 reference run is `20261208T224414Z-318f2659`; the [backlog](BACKLOG.md) identifies the latest confirmed Phase 2 run. Current/archive reports retain the exact versions and decisions used by each run.
+**Phases 1–3 are complete and accepted for the analysis of example data in the documented ERP structures.** The [Phase 1 notebook](src/notebooks/001_F_phase_notebook.ipynb) records data suitability, provisional eligibility and the reserved evaluation evidence. The [Phase 2 notebook](src/notebooks/002_U_phase_notebook.ipynb) produces the enriched order table, monthly customer-currency profiles and linked quality records under the adopted A/B recorded-value policy. The reviewed Phase 1 reference run is `20261208T224414Z-318f2659`; the [backlog](BACKLOG.md) identifies the latest confirmed phase runs. The [Phase 3 notebook](src/notebooks/003_U_phase_notebook.ipynb) detects and characterises change candidates, retains linked comparison evidence and supplies the reviewed case collection for taxonomy development. Current/archive reports retain the exact versions and decisions used by each run.
 
-Phase 2 includes partially rejected B orders using stored header amounts with explicit unknown-amount-semantics limitations; unknown rejection/processing eligibility restricts complete affected monthly measures. The extraction timestamp remains unknown. These accepted restrictions are not claimed to be ERP clarifications. Phase 3 detection development is next; detection, taxonomy, assignment, descriptions and final evaluation are not yet implemented. Example-data execution does not establish findings about production customer behaviour.
+Phase 2 includes partially rejected B orders using stored header amounts with explicit unknown-amount-semantics limitations; unknown rejection/processing eligibility restricts complete affected monthly measures. The extraction timestamp remains unknown. These accepted restrictions are not claimed to be ERP clarifications. Phase 4 taxonomy development is next; taxonomy construction, automatic assignment, descriptions and final evaluation remain unimplemented. Example identifiers and monetary amounts are randomized; monetary rankings and trends are not preserved, so the findings do not establish original ERP monetary behaviour.
 
 Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config/).
 
@@ -185,6 +185,15 @@ uv run --locked python setup/archive_snapshot.py --target phase2-quality
 ```
 
 These targets copy `outputs/exports/phase2/current/` and `data/data-example/processed/phase2_quality/current/` to their respective sibling `archive/` folders. Phase 2 output report links to its own tables and figures are rebased and manifest checksums reconciled. The same `--overwrite` and `--prd` options apply. The canonical order and monthly-profile datasets are not copied by these targets; their links and run-record fingerprints remain references to the original paths. Phase 2 reuses the Phase 1 evidence reservation, so there is no separate Phase 2 assignment target.
+
+**Phase 3 snapshots:** Save the reviewed report bundle and reusable detection evidence together:
+
+```bash
+.venv/bin/python -B setup/archive_snapshot.py --target phase3-outputs
+.venv/bin/python -B setup/archive_snapshot.py --target phase3-evidence
+```
+
+These targets copy `outputs/exports/phase3/current/` and `data/data-example/processed/phase3_evidence/current/` into their sibling `archive/` folders. Output report links/manifests are rebased; reusable evidence remains an exact copy. The same deliberate `--overwrite` and user-managed `--prd` options apply.
 
 ## Automated checks
 

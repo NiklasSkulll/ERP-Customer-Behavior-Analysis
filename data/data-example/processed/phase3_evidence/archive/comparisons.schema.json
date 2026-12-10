@@ -1,0 +1,202 @@
+[
+  {
+    "field": "DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONFIG_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "METRIC",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "UNIT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_START",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_END",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_ACTIVE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_ACTIVE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_TOTAL",
+    "arrow_type": "decimal256(10, 2)",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_TOTAL",
+    "arrow_type": "decimal256(10, 2)",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_AVERAGE",
+    "arrow_type": "decimal256(51, 46)",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_AVERAGE",
+    "arrow_type": "decimal256(50, 45)",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_MEAN",
+    "arrow_type": "decimal256(57, 50)",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_MEAN",
+    "arrow_type": "decimal256(57, 50)",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_AAD",
+    "arrow_type": "decimal256(56, 50)",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_ABSOLUTE_DEVIATION_NUMERATOR",
+    "arrow_type": "decimal256(10, 2)",
+    "nullable": true
+  },
+  {
+    "field": "ABSOLUTE_CHANGE",
+    "arrow_type": "decimal256(57, 50)",
+    "nullable": true
+  },
+  {
+    "field": "RELATIVE_CHANGE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "encoding": "python-decimal-string",
+      "logical_type": "decimal-text",
+      "reason": "fixed-scale precision exceeds decimal256 capacity"
+    }
+  },
+  {
+    "field": "RELATIVE_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DIRECTION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ABSOLUTE_THRESHOLD",
+    "arrow_type": "decimal256(5, 2)",
+    "nullable": true
+  },
+  {
+    "field": "RELATIVE_THRESHOLD",
+    "arrow_type": "decimal256(2, 2)",
+    "nullable": true
+  },
+  {
+    "field": "VARIABILITY_MULTIPLIER",
+    "arrow_type": "decimal256(1, 0)",
+    "nullable": true
+  },
+  {
+    "field": "EVIDENCE_MET",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "VARIABILITY_MET",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "MAGNITUDE_MET",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "B_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "B_RECORDED_TOTAL",
+    "arrow_type": "decimal256(8, 2)",
+    "nullable": true
+  },
+  {
+    "field": "UNRESOLVED_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "QUALITY_RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

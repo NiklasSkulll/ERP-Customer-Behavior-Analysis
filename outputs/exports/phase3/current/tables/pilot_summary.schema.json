@@ -1,0 +1,17 @@
+[
+  {
+    "field": "SCENARIO",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "COUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "REVIEW_NOTE",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

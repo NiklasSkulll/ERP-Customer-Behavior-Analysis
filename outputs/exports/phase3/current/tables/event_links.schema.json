@@ -1,0 +1,12 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

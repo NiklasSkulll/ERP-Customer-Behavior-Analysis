@@ -1,0 +1,127 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "METRIC",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "UNIT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_START",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_END",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_VALUE",
+    "arrow_type": "decimal256(56, 50)",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_VALUE",
+    "arrow_type": "decimal256(56, 50)",
+    "nullable": true
+  },
+  {
+    "field": "ABSOLUTE_CHANGE",
+    "arrow_type": "decimal256(56, 50)",
+    "nullable": true
+  },
+  {
+    "field": "RELATIVE_CHANGE",
+    "arrow_type": "decimal256(53, 52)",
+    "nullable": true
+  },
+  {
+    "field": "RELATIVE_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ANCHOR_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_START",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_END",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_VALUE",
+    "arrow_type": "decimal256(55, 49)",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_B_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_QUALITY_RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "B_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "QUALITY_RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

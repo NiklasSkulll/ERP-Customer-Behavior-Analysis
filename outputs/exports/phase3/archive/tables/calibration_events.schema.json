@@ -1,0 +1,42 @@
+[
+  {
+    "field": "VARIANT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONFIG_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "METRICS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DIRECTIONS",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]
