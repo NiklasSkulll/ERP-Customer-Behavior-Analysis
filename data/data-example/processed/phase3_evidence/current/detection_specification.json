@@ -37,7 +37,8 @@
     "AVGORDERNETVALUE"
   ],
   "variability": "Reference monthly mean absolute deviation (AAD); strict exceedance",
-  "magnitude": "Inclusive absolute AND relative if reference is positive and above floor; absolute-only otherwise",
+  "magnitude": "Inclusive absolute AND relative if reference is positive and at or above floor; absolute-only otherwise",
+  "data_basis": "ERP-structured example data; identifiers and monetary amounts randomized; monetary rankings and trends not preserved",
   "evidence": "Complete windows; reference activity/order minima; zero reference unassessable",
   "consolidation": "Count-first largest absolute contrast, earliest tie, bounded radius, compatible directions, no chaining",
   "followup": "Complete disjoint follow-up window assessed against same baseline; no continuous duration inferred",
@@ -49,6 +50,7 @@
     "Count/total dependence",
     "Sparse/zero references restricted",
     "Average-only changes may be missed",
-    "Overlapping comparisons dependent"
+    "Overlapping comparisons dependent",
+    "Randomized example amounts do not preserve original monetary rankings or trends"
   ]
 }

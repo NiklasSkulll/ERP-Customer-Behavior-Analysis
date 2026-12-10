@@ -1,0 +1,247 @@
+{
+  "run_id": "20261210T135943Z-19a2b465",
+  "executed_at_utc": "2026-12-10T14:01:34.613615+00:00",
+  "phase2_run_id": "20261209T185626Z-c75173e1",
+  "phase1_run_id": "20261208T224414Z-318f2659",
+  "source_notebook": "src/notebooks/003_U_phase_notebook.ipynb",
+  "source_notebook_sha256": "097575cdab0fa02db05716c43829f58667f69b3792bda778d6e8a8d87849d96a",
+  "source_fingerprint_scope": "Ordered authored Markdown/code cells; outputs and execution counters excluded",
+  "input_files": [
+    {
+      "FILE": "data/data-example/interim/001_order_header_data.csv",
+      "SHA256": "e2b6355dd08a4d2ab180ddf1944ab41e609c8907817c0ecf5929bb782b75b900"
+    },
+    {
+      "FILE": "data/data-example/interim/001_order_header_data.parquet",
+      "SHA256": "6348fb1c47c6ce25fe90a564307f19df1655eec370a29e00c8f97d19d984df49"
+    },
+    {
+      "FILE": "data/data-example/interim/001_order_header_data.schema.json",
+      "SHA256": "997995f934a239ff3685c34a374d872cf311ccdb76d5013d860521e40359b3c1"
+    },
+    {
+      "FILE": "data/data-example/processed/001_customer_monthly_profiles.csv",
+      "SHA256": "2e87360ba3bde2f782cde548ab729da0cfb3b1a38046aabf907e0d9c696bb70b"
+    },
+    {
+      "FILE": "data/data-example/processed/001_customer_monthly_profiles.parquet",
+      "SHA256": "7ca231e8e05f05221d446425c3b17e9f65f7401c8d7085d066487a899c66a3f3"
+    },
+    {
+      "FILE": "data/data-example/processed/001_customer_monthly_profiles.schema.json",
+      "SHA256": "cd53a56b12a2705bb6dd856ee5fbc468ac64843d7043ef2fe92a94d16e0da6d6"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/monthly_quality.csv",
+      "SHA256": "a7009548dc6741ea1f2f858cbc4861d36fb0b91d3a6de655e558430a0d650d82"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/monthly_quality.parquet",
+      "SHA256": "a00fc6caf523ee26672a6e420c31d0a9740e3936d10936d0c5e530512679a402"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/monthly_quality.schema.json",
+      "SHA256": "1a5e5f1947ff8eb767acfd5e21e8e38822cd1b82d47ea9aec619c7aafb1a782c"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/order_eligibility.csv",
+      "SHA256": "2c85fb3d0cfd21416a19f1d4021eab21e83589303de509fec64059121f92604e"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/order_eligibility.parquet",
+      "SHA256": "e7d7557b6f06e2cdf757133ccb0330688cc5c2af0d7915780562acbb63f1b016"
+    },
+    {
+      "FILE": "data/data-example/processed/phase2_quality/current/order_eligibility.schema.json",
+      "SHA256": "30b1f1a00e434d1a196a4e1d7f67f7dbe135f46ef7fc2e515ff9036503f05a9e"
+    },
+    {
+      "FILE": "data/data-example/interim/phase1_evidence/current/evidence_manifest.csv",
+      "SHA256": "28fe8f9179cd2879d00ad7058ee1a984cf17804acf4929d612b1213ea5a901c8"
+    },
+    {
+      "FILE": "data/data-example/interim/phase1_evidence/current/evidence_manifest.parquet",
+      "SHA256": "d4fa635cfed81c425682cd8676da9ee31ccd32683f41d52461937c48fc6864ad"
+    },
+    {
+      "FILE": "data/data-example/interim/phase1_evidence/current/evidence_manifest.schema.json",
+      "SHA256": "a004a2f20a7512ff31be9a84f2b1e2ef63030dda878034bc43258287c9097840"
+    },
+    {
+      "FILE": "data/data-example/interim/phase1_evidence/current/evidence_record.json",
+      "SHA256": "e1cdd083c160ad4484d4e74252c6fc505b77d49cc0c6d6f08b6e46574fedc11e"
+    },
+    {
+      "FILE": "outputs/exports/phase1/current/run_record.json",
+      "SHA256": "8dda1b067d82e073b0f7a2567a24c5dec967b220261bd140c5719c4d729bdd1d"
+    },
+    {
+      "FILE": "outputs/exports/phase2/current/run_record.json",
+      "SHA256": "d7e81c01744f2c0285c66ca7b22607c51b8570d48abcd1a25e31f2a6632e38da"
+    },
+    {
+      "FILE": "docs/project/bachelor_thesis_project_plan.md",
+      "SHA256": "882086e01ad92bc302888cc035c63feb82c1066dad01b7cf38b7ec352c566c85"
+    },
+    {
+      "FILE": "docs/framework/fuucce_framework.md",
+      "SHA256": "70ee3ddf382d956bbc2beb2d4d4cea02ddf854ffaa32df3343455e057927fc60"
+    },
+    {
+      "FILE": "docs/project/data_description.md",
+      "SHA256": "c16ccc7268cefc755c9e45d3442f0b87192b28b3c4af7b4cf9f4b0accb94cb78"
+    },
+    {
+      "FILE": "docs/project/notebook_template.md",
+      "SHA256": "cec19015746d149ad1199d7ccb3e52b58d812682fac15e29747edf549624e8fd"
+    }
+  ],
+  "observation_start": "2024-10-01",
+  "observation_end_exclusive": "2026-10-01",
+  "policy_version": "phase2-recorded-nonfully-rejected-v1",
+  "B_limitation": "Partially rejected B orders use recorded header amounts. Whether rejected portions are included is unknown. These values do not establish non-rejected, delivered or realised amounts.",
+  "evidence_directory": "data/data-example/interim/phase1_evidence/current",
+  "reusable_directory": "data/data-example/processed/phase3_evidence/current",
+  "parameter_status": "calibrated",
+  "review_confirmed": true,
+  "researcher_review": {
+    "design": "Researcher accepted settings and documented restrictions in chat on 2026-12-10; evidence review assisted by Codex. Previously adopted count OR money detection, descriptive average, customer-currency scope, AAD and 6+6 complete-month comparisons are retained. The researcher accepted conservative support requirements and restricted applicability in chat on 2026-12-10. No comparison implies statistical significance; adjacent rolling comparisons are dependent. GBP remains separate and is not empirically established by the available development evidence.",
+    "calibration": "Researcher accepted settings and documented restrictions in chat on 2026-12-10; evidence review assisted by Codex. Retain 6+6 months, variability multiplier 2, 50% relative magnitude above the stated floors, monthly absolute minima 0.5 orders and 100 units of the respective currency, and reference support of three active months / three count orders / six money orders. These are operational choices, not estimated optimal or economically validated cutoffs. Multipliers 1.5/2/2.5 yield 47/30/19 events; event count is not an objective. The 3+3 configuration changes several coupled requirements and does not establish superiority. The 100-unit monetary minimum is a pragmatic safeguard combined with relative magnitude and AAD; no domain-validated financial materiality claim is made. Retention and its limitations are recorded in CALIBRATION_DECISIONS.",
+    "event_review": "Researcher accepted settings and documented restrictions in chat on 2026-12-10; evidence review assisted by Codex. Inspected all 12 selected customers using full 24-month profiles and underlying selected orders; available monthly counts/totals reconcile. Reviewed all five available broad groups, sparse support, isolated-order concentration, excluded/unresolved orders, B contributions, opposite-direction events and follow-up. Reviewed saved plots for the newly added money/no-detection/insufficient-evidence cases. Case observations are explicitly analyst-authored in CASE_REVIEWS, separate from automatic candidates; they establish traceability/plausibility, not detection accuracy. One rebound case remains ambiguous. No reserved histories were inspected. The corrected selection in run 20261210T134904Z-921f11dd introduced CU602478734397; its full history and ten underlying eligible orders were additionally inspected and monthly values reconciled. The count-only decline is retained with single-order monetary/average support and unavailable follow-up explicitly noted. The retired CU703630681710 review remains historical evidence in the reconciliation ledger.",
+    "taxonomy_readiness": "Researcher accepted settings and documented restrictions in chat on 2026-12-10; evidence review assisted by Codex. Twelve cases from twelve customers now include count-only, money-only and combined detections, both directions, a rebound/ambiguous case, assessable non-detection and wholly unassessable histories. The full 30-candidate register remains unchanged. This is sufficient to start exploratory taxonomy construction with explicit restrictions: 178/312 histories wholly unassessable, EUR-only selected collection, no established opposite-dimension combination, no standalone average trigger, no validated activation rule from zero reference, limited follow-up and unknown B amount semantics. Missing diversity is not evidence that a type does not exist. Phase 4 must preserve these limits; final evaluation remains reserved."
+  },
+  "figure_names": [
+    "comparison_assessability",
+    "case-041f5cd7a331170af3055060",
+    "case-f424c07e78dcf7291501a7aa",
+    "case-ccefddad7c88b234b44c6296",
+    "case-e88424590422e38866ad4013",
+    "case-7228e1312868a045f57a7b58",
+    "case-277b2f0493e468a839c965b4"
+  ],
+  "packages": {
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "ipykernel": "7.4.0"
+  },
+  "final_evaluation_released": false,
+  "roundtrip_verified": true,
+  "phase_complete": true,
+  "config_id": "cfg-d972b36f895c22072b3c9a0c",
+  "configuration": {
+    "version": "phase3-window-aad-v1",
+    "window_months": 6,
+    "variability_multiplier": "2",
+    "relative": "0.50",
+    "count_absolute": "0.50",
+    "money_absolute": {
+      "EUR": "100",
+      "GBP": "100"
+    },
+    "relative_floor": {
+      "ORDERCOUNT": "0.50",
+      "EUR": "100",
+      "GBP": "100"
+    },
+    "average_relative_floor": {
+      "EUR": "1",
+      "GBP": "1"
+    },
+    "reference_active_months": 3,
+    "reference_orders_count": 3,
+    "reference_orders_money": 6,
+    "merge_radius": 5,
+    "followup_months": 3,
+    "review_cases": 12,
+    "max_cases_per_customer": 2,
+    "data_version": "20261209T185626Z-c75173e1"
+  },
+  "reusable_artifacts": [
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/cases.csv",
+      "BYTES": 9777,
+      "SHA256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/cases.parquet",
+      "BYTES": 10571,
+      "SHA256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/cases.schema.json",
+      "BYTES": 878,
+      "SHA256": "e052d336445296e282d950c7a2b4dec22d7ede3dc71b356d18c6a4c119b514b6"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/comparisons.csv",
+      "BYTES": 3730971,
+      "SHA256": "c191f43ce6bfc33cfda028d9c882c755cc176809d4391197873d0efa478dc5d1"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/comparisons.parquet",
+      "BYTES": 451931,
+      "SHA256": "7f1e09e70946da3c96d3468def2671bac0aacb44d79c507af74815a4a4239f6c"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/comparisons.schema.json",
+      "BYTES": 3835,
+      "SHA256": "0c04bf8a1445ff4a575fa384b5c35c13cb168e6610679f8f3a824b70d8d9eabe"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/detection_specification.json",
+      "BYTES": 1993,
+      "SHA256": "97f7c017baf7336a50ca902ae413e3142df499aaeeee8050a3e191c123e7fdb2"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/event_links.csv",
+      "BYTES": 4140,
+      "SHA256": "ba60eb4562d43a7133e0ca46223cb2a980ca57ab200371e9db7247b0b1ec8bfa"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/event_links.parquet",
+      "BYTES": 2450,
+      "SHA256": "2e562d93aa314d31507f25498aa8e2d38d8a0c1cd48e0d32d877814104a2d434"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/event_links.schema.json",
+      "BYTES": 173,
+      "SHA256": "e33e49a5175cadc69d357203b8a24026bbf521327a5946f738878b1cf028f464"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/events.csv",
+      "BYTES": 9496,
+      "SHA256": "b37a7bf52777ebef02846c1941fc9f6d011b8619f5b7699344af304edda00aae"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/events.parquet",
+      "BYTES": 7408,
+      "SHA256": "5a830b62d9c2568e4974a8c7b357c511bee34bc31a16bb369ed2013ef1fe0108"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/events.schema.json",
+      "BYTES": 1360,
+      "SHA256": "777e414dc04859265d077e5247f26d8f13e99a0b0b45acabe62fad399dc963e3"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/feature_evidence.csv",
+      "BYTES": 39698,
+      "SHA256": "08cf693fd987e732e10e62325090b409036fcc28a42698db8358d1739fa02015"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/feature_evidence.parquet",
+      "BYTES": 20336,
+      "SHA256": "2f708652fe6b67b70c1db06d7e87aab1b37cc48ffba055efb383bafd582a4c13"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/feature_evidence.schema.json",
+      "BYTES": 2313,
+      "SHA256": "265d0c62db74997d71b3590f29d6999a89ab9ea67f4d856a20f9352a83d7ded7"
+    },
+    {
+      "FILE": "data/data-example/processed/phase3_evidence/current/run_reference.json",
+      "BYTES": 290,
+      "SHA256": "4121efaadfe690886df7299c8495d3079d9fb82e0d06e46ea2cef8f95931b00a"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "field": "CASE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SELECTION_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REVIEW_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REVIEW_NOTES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "MANUAL_OBSERVATION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

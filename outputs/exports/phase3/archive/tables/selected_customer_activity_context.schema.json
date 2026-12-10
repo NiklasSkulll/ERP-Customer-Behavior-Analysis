@@ -1,0 +1,22 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "QUALITY_RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

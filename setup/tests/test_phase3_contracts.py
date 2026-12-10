@@ -687,6 +687,51 @@ class Phase3PublicationContracts(_Phase3Fixture):
             ["design", "calibration", "event_review", "taxonomy_readiness"], "Invented reviewed evidence"))
         self.assertTrue(self.ns["completion_phase3"](record, checks, cases, True).REVIEWED_AND_SUPPORTED.all())
 
+    def test_changed_selection_keeps_old_reviews_and_requires_review_of_new_cases(self):
+        self.assertIn("reconcile_case_reviews", self.ns,
+                      "Changed case selection needs explicit reconciliation rather than an abort")
+        cases = pd.DataFrame({"CASE_ID":["invented-retained","invented-new"],
+            "REVIEW_STATUS":["unreviewed","unreviewed"],"REVIEW_NOTES":["",""],
+            "MANUAL_OBSERVATION":["",""]})
+        reviews = {
+            "invented-retained":dict(status="ambiguous",notes="Invented ambiguity",manual_observation="Invented note"),
+            "invented-retired":dict(status="reviewed",notes="Invented historical review")}
+        updated, ledger = self.ns["reconcile_case_reviews"](cases, reviews)
+        updated = updated.set_index("CASE_ID")
+        self.assertEqual(updated.loc["invented-retained","REVIEW_STATUS"],"ambiguous")
+        self.assertEqual(updated.loc["invented-retained","MANUAL_OBSERVATION"],"Invented note")
+        self.assertEqual(updated.loc["invented-new","REVIEW_STATUS"],"unreviewed")
+        self.assertEqual(updated.loc["invented-new","REVIEW_NOTES"],"")
+        evidence = ledger.set_index("CASE_ID")
+        self.assertEqual(evidence.loc["invented-retired","SELECTION_STATUS"],"not_selected")
+        self.assertEqual(evidence.loc["invented-retired","REVIEW_NOTES"],"Invented historical review")
+        self.assertEqual(evidence.loc["invented-new","SELECTION_STATUS"],"selected_unreviewed")
+        self.assertTrue(cases.REVIEW_STATUS.eq("unreviewed").all(),"Input selection must remain unchanged")
+        record = dict(review_confirmed=True,parameter_status="calibrated",researcher_review=dict.fromkeys(
+            ["design","calibration","event_review","taxonomy_readiness"],"Invented accepted review"))
+        checks = pd.DataFrame({"CHECK":["Invented check"],"PASSED":[True]})
+        completion = self.ns["completion_phase3"](record,checks,updated.reset_index(),True)
+        self.assertFalse(completion.REVIEWED_AND_SUPPORTED.all())
+        reviews["invented-new"] = dict(status="reviewed",notes="Invented new case inspection")
+        updated, ledger = self.ns["reconcile_case_reviews"](cases,reviews)
+        self.assertTrue(self.ns["completion_phase3"](record,checks,updated,True).REVIEWED_AND_SUPPORTED.all())
+        with tempfile.TemporaryDirectory() as temporary:
+            stem = Path(temporary)/"case_review_reconciliation"
+            # Publication consistently represents empty review text as null in both formats.
+            clean = ledger.replace({"":None})
+            self.ns["export_typed"](clean,stem,self.ns["schema_for"](clean))
+            reloaded = self.ns["read_typed"](stem)
+            self.assertEqual(len(reloaded),3)
+            self.assertIn("not_selected",set(reloaded.SELECTION_STATUS))
+
+    def test_reconciliation_rejects_false_review_status_or_missing_notes(self):
+        self.assertIn("reconcile_case_reviews", self.ns)
+        cases = pd.DataFrame({"CASE_ID":["invented-new"],"REVIEW_STATUS":["unreviewed"],
+            "REVIEW_NOTES":[""],"MANUAL_OBSERVATION":[""]})
+        for status,notes in [("automatic_accept","Invented"),("reviewed","")]:
+            with self.subTest(status=status,notes=notes), self.assertRaises(ValueError):
+                self.ns["reconcile_case_reviews"](cases,{"invented-new":dict(status=status,notes=notes)})
+
     def test_plot_marks_missing_values_and_windows_without_extending_observation(self):
         import matplotlib.dates as mdates
         result = self.ns["detect_changes"](self.development(), self.cfg)

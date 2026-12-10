@@ -1,0 +1,27 @@
+[
+  {
+    "field": "ITEM",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "COUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "DENOMINATOR",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "VARIANT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONFIG_ID",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

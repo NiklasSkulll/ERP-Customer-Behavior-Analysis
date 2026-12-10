@@ -1,0 +1,27 @@
+[
+  {
+    "field": "OLD_SETTING",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "NEW_SETTING",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVIDENCE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EXPECTED_EFFECT",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

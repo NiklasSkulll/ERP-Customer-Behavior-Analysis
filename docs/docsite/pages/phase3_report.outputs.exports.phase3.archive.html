@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>phase3_report</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="page-nav" aria-label="Site navigation">
+        <a class="back-link" href="../index.html" target="_self"><span aria-hidden="true">&larr;</span> Documentation overview</a>
+    </nav>
+    <main>
+        <h1 id="phase-3-detection-and-characterisation-report">Phase 3 detection and characterisation report</h1>
+<p>Run: <code>20261210T135943Z-19a2b465</code>; Phase 2: <code>20261209T185626Z-c75173e1</code>.
+Scope: analysis of ERP-structured example data. Calibration and review use only the persisted development subset; the evaluation subset remains reserved.
+Data origin: identifiers are consistently replaced and monetary amounts randomized, preserving zeros, signs and missingness. Original monetary rankings and trends are not preserved. Findings describe these example data.
+No final evaluation or taxonomy assignment is performed in this phase.</p>
+<h2 id="findings-from-this-run">Findings from this run</h2>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>                                   ITEM  COUNT                                                       DENOMINATOR
+                              customers    312                     development customers represented in profiles
+            customer_currency_histories    312                                             development histories
+                     metric_comparisons   8112               two primary metric comparisons per full window pair
+                    original_detections     71                                     qualifying metric comparisons
+                                 events     30                                   bounded consolidated candidates
+             possible_full_window_pairs   4056                calendar-grid support before metric/evidence gates
+boundary_positions_without_full_windows   3120               monthly split positions outside full-window support
+                           window_pairs   4056 full adjacent window pairs; mutually exclusive outcome categories
+                         detected_pairs     53 full adjacent window pairs; mutually exclusive outcome categories
+    fully_assessable_no_detection_pairs    522 full adjacent window pairs; mutually exclusive outcome categories
+partially_assessable_no_detection_pairs    417 full adjacent window pairs; mutually exclusive outcome categories
+                     unassessable_pairs   3064 full adjacent window pairs; mutually exclusive outcome categories
+                    ORDERCOUNT:detected     32                                                metric comparisons
+                ORDERCOUNT:no_detection    960                                                metric comparisons
+                ORDERCOUNT:unassessable   3064                                                metric comparisons
+            TOTALORDERNETVALUE:detected     39                                                metric comparisons
+        TOTALORDERNETVALUE:no_detection    532                                                metric comparisons
+        TOTALORDERNETVALUE:unassessable   3485                                                metric comparisons
+</code></pre></div>
+
+<h2 id="adopted-method">Adopted method</h2>
+<p>Adjacent complete windows; ORDERCOUNT OR TOTALORDERNETVALUE; AVGORDERNETVALUE descriptive.
+Local reference AAD; strict variability exceedance; inclusive magnitude gates; conservative reference support.
+Bounded count-priority peak grouping is operational and may leave close changes ambiguous.
+Parameter status: calibrated. Numerical settings are study-specific operational choices, not statistically established critical values.</p>
+<h2 id="restrictions">Restrictions</h2>
+<p>Sparse/zero references may be unassessable. A missing complete metric is never zero. No detection does not prove stability.
+Recorded nominal example values; B amount semantics unknown; no revenue, motive, churn or acquisition claims.
+Seasonality is not adjusted. A window difference or follow-up aggregate does not establish a continuous duration.
+Average-only changes may be missed; selected non-detections and the offsetting invented pilot document this limitation.
+Feature rows retain their own comparison windows. Plots and order-review summaries use the event anchor windows; they do not summarise every member-metric window.</p>
+<h2 id="researcher-interpretation-and-decisions">Researcher interpretation and decisions</h2>
+<p>design: Researcher accepted settings and documented restrictions in chat on 2026-12-10; evidence review assisted by Codex. Previously adopted count OR money detection, descriptive average, customer-currency scope, AAD and 6+6 complete-month comparisons are retained. The researcher accepted conservative support requirements and restricted applicability in chat on 2026-12-10. No comparison implies statistical significance; adjacent rolling comparisons are dependent. GBP remains separate and is not empirically established by the available development evidence.
+calibration: Researcher accepted settings and documented restrictions in chat on 2026-12-10; evidence review assisted by Codex. Retain 6+6 months, variability multiplier 2, 50% relative magnitude above the stated floors, monthly absolute minima 0.5 orders and 100 units of the respective currency, and reference support of three active months / three count orders / six money orders. These are operational choices, not estimated optimal or economically validated cutoffs. Multipliers 1.5/2/2.5 yield 47/30/19 events; event count is not an objective. The 3+3 configuration changes several coupled requirements and does not establish superiority. The 100-unit monetary minimum is a pragmatic safeguard combined with relative magnitude and AAD; no domain-validated financial materiality claim is made. Retention and its limitations are recorded in CALIBRATION_DECISIONS.
+event_review: Researcher accepted settings and documented restrictions in chat on 2026-12-10; evidence review assisted by Codex. Inspected all 12 selected customers using full 24-month profiles and underlying selected orders; available monthly counts/totals reconcile. Reviewed all five available broad groups, sparse support, isolated-order concentration, excluded/unresolved orders, B contributions, opposite-direction events and follow-up. Reviewed saved plots for the newly added money/no-detection/insufficient-evidence cases. Case observations are explicitly analyst-authored in CASE_REVIEWS, separate from automatic candidates; they establish traceability/plausibility, not detection accuracy. One rebound case remains ambiguous. No reserved histories were inspected. The corrected selection in run 20261210T134904Z-921f11dd introduced CU602478734397; its full history and ten underlying eligible orders were additionally inspected and monthly values reconciled. The count-only decline is retained with single-order monetary/average support and unavailable follow-up explicitly noted. The retired CU703630681710 review remains historical evidence in the reconciliation ledger.
+taxonomy_readiness: Researcher accepted settings and documented restrictions in chat on 2026-12-10; evidence review assisted by Codex. Twelve cases from twelve customers now include count-only, money-only and combined detections, both directions, a rebound/ambiguous case, assessable non-detection and wholly unassessable histories. The full 30-candidate register remains unchanged. This is sufficient to start exploratory taxonomy construction with explicit restrictions: 178/312 histories wholly unassessable, EUR-only selected collection, no established opposite-dimension combination, no standalone average trigger, no validated activation rule from zero reference, limited follow-up and unknown B amount semantics. Missing diversity is not evidence that a type does not exist. Phase 4 must preserve these limits; final evaluation remains reserved.</p>
+<h2 id="evidence-tables">Evidence tables</h2>
+<ul>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/comparisons.csv" target="_blank" rel="noopener noreferrer">comparisons</a>: 8112 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/events.csv" target="_blank" rel="noopener noreferrer">events</a>: 30 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/event_links.csv" target="_blank" rel="noopener noreferrer">event_links</a>: 71 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/feature_evidence.csv" target="_blank" rel="noopener noreferrer">feature_evidence</a>: 90 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/processing_summary.csv" target="_blank" rel="noopener noreferrer">processing_summary</a>: 18 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/unassessable_reasons.csv" target="_blank" rel="noopener noreferrer">unassessable_reasons</a>: 7 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/pilot_summary.csv" target="_blank" rel="noopener noreferrer">pilot_summary</a>: 9 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/calibration_summary.csv" target="_blank" rel="noopener noreferrer">calibration_summary</a>: 72 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/calibration_events.csv" target="_blank" rel="noopener noreferrer">calibration_events</a>: 214 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/calibration_decisions.csv" target="_blank" rel="noopener noreferrer">calibration_decisions</a>: 3 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/cases.csv" target="_blank" rel="noopener noreferrer">cases</a>: 12 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/case_review_reconciliation.csv" target="_blank" rel="noopener noreferrer">case_review_reconciliation</a>: 13 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/order_review_evidence.csv" target="_blank" rel="noopener noreferrer">order_review_evidence</a>: 12 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/selected_development_profiles.csv" target="_blank" rel="noopener noreferrer">selected_development_profiles</a>: 288 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/selected_development_orders.csv" target="_blank" rel="noopener noreferrer">selected_development_orders</a>: 623 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/selected_customer_activity_context.csv" target="_blank" rel="noopener noreferrer">selected_customer_activity_context</a>: 288 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/synthetic_validation.csv" target="_blank" rel="noopener noreferrer">synthetic_validation</a>: 10 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/validation_results.csv" target="_blank" rel="noopener noreferrer">validation_results</a>: 8 rows</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase3/archive/tables/researcher_review.csv" target="_blank" rel="noopener noreferrer">researcher_review</a>: 4 rows</li>
+</ul>
+<h2 id="figures">Figures</h2>
+<p><img alt="comparison_assessability" src="https://raw.githubusercontent.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/outputs/exports/phase3/archive/figures/comparison_assessability.png" />
+<img alt="case-041f5cd7a331170af3055060" src="https://raw.githubusercontent.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/outputs/exports/phase3/archive/figures/case-041f5cd7a331170af3055060.png" />
+<img alt="case-f424c07e78dcf7291501a7aa" src="https://raw.githubusercontent.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/outputs/exports/phase3/archive/figures/case-f424c07e78dcf7291501a7aa.png" />
+<img alt="case-ccefddad7c88b234b44c6296" src="https://raw.githubusercontent.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/outputs/exports/phase3/archive/figures/case-ccefddad7c88b234b44c6296.png" />
+<img alt="case-e88424590422e38866ad4013" src="https://raw.githubusercontent.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/outputs/exports/phase3/archive/figures/case-e88424590422e38866ad4013.png" />
+<img alt="case-7228e1312868a045f57a7b58" src="https://raw.githubusercontent.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/outputs/exports/phase3/archive/figures/case-7228e1312868a045f57a7b58.png" />
+<img alt="case-277b2f0493e468a839c965b4" src="https://raw.githubusercontent.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/outputs/exports/phase3/archive/figures/case-277b2f0493e468a839c965b4.png" /></p>
+<h2 id="phase-4-handoff">Phase 4 handoff</h2>
+<p>Reusable CSV/Parquet/schema evidence: <code>data/data-example/processed/phase3_evidence/current</code>.</p>
+<h2 id="review-status-and-next-phase">Review status and next phase</h2>
+<p>The selected-case review, parameter decisions and documented restrictions are confirmed. Publication appends the verified completion checklist.
+Proceed to Phase 4 using the complete candidate register, original links and reviewed case collection. Unselected candidates retain their actual review status; candidate dimensions are not final taxonomy types.
+Keep manual observations distinct from automatic detections and preserve ambiguity and applicability limits.
+B-exclusion sensitivity remains predeclared for Phase 6. Reserved evaluation histories remain untouched until the complete method is frozen.</p>
+<h2 id="completion-checklist">Completion checklist</h2>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>                                              CRITERION  SUPPORTED                                     EVIDENCE  REVIEWED_AND_SUPPORTED
+ Comparison and operational significance rules explicit       True  detection_specification.json, configuration                    True
+                     Reproducible development execution       True       validation_results, input fingerprints                    True
+Unavailable comparisons and repeated detections handled       True comparisons, event_links, processing_summary                    True
+       Traceable candidate measurements and limitations       True      feature_evidence, order_review_evidence                    True
+            Consequential development checks documented       True       calibration_summary, researcher_review                    True
+      Usable or explicitly restricted taxonomy evidence       True                     cases, researcher_review                    True
+</code></pre></div>
+
+<p>Phase completion supported: True. Empirical calibration and researcher review remain distinct from technical checks.</p>
+    </main>
+</body>
+</html>
