@@ -1,0 +1,37 @@
+[
+  {
+    "field": "PARAMETER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "VALUE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "UNIT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OPERATOR",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RATIONALE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONFIG_ID",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

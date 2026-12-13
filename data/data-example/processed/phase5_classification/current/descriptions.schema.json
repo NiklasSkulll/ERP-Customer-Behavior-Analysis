@@ -1,0 +1,22 @@
+[
+  {
+    "field": "DESCRIPTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TEXT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TEXT_SHA256",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

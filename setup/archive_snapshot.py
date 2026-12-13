@@ -137,7 +137,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True,
                         choices=("phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality",
-                                 "phase3-outputs", "phase3-evidence", "phase4-outputs", "phase4-taxonomy"),
+                                 "phase3-outputs", "phase3-evidence", "phase4-outputs", "phase4-taxonomy",
+                                 "phase5-outputs", "phase5-classification"),
                         help="Select the current directory to copy; arbitrary paths are not accepted")
     parser.add_argument("--prd", action="store_true", help="Use production paths instead of example paths")
     parser.add_argument("--overwrite", action="store_true", help="Replace the existing archive snapshot")
@@ -152,6 +153,8 @@ def main() -> int:
         "phase3-evidence": root / "data" / ("data-prd" if args.prd else "data-example") / "processed/phase3_evidence",
         "phase4-outputs": root / "outputs" / (".exports" if args.prd else "exports") / "phase4",
         "phase4-taxonomy": root / "data" / ("data-prd" if args.prd else "data-example") / "processed/phase4_taxonomy",
+        "phase5-outputs": root / "outputs" / (".exports" if args.prd else "exports") / "phase5",
+        "phase5-classification": root / "data" / ("data-prd" if args.prd else "data-example") / "processed/phase5_classification",
     }
     try:
         destination = archive_snapshot(parents[args.target], overwrite=args.overwrite,

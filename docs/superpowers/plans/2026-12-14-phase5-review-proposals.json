@@ -1,0 +1,228 @@
+{
+  "status": "AI-assisted review proposals; researcher confirmation absent",
+  "run_id": "20261213T230335Z-57c7a339",
+  "source_notebook_sha256": "03e07ebffc0c54ad34cfc40113f235fdca7053265b31ea443bd4049fff09efbb",
+  "method_hash": "2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef",
+  "EVENT_REVIEWS": [
+    {
+      "EVENT_ID": "evt-0fe24b73c99f39393c97bb5b",
+      "REVIEW_BINDING": "587a41ffdd81f5809708c5c068a47e6611add342c537ebec8f8c7b9fb96774b3",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP, VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-1507f6ede82d018e845db591",
+      "REVIEW_BINDING": "1a9eeb8c8e1e7757da42262c85e87fedce7bf3470a6728331d517784666b9758",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: supported_in_followup_window; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-1711052391e1561206e268e5",
+      "REVIEW_BINDING": "fd9de9ce75d9b053bf18d08ff4422bfc318d88c16b7b3f8c243f05761f204d52",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-2c3bfcdee401ee25e6c29ab9",
+      "REVIEW_BINDING": "fa90f28cdcfe0c681d9bb49ef11f0785f8d3927e6eb8306c324d32f16a1fdf34",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP, VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-303159adc3a7ee86c31c6f3e",
+      "REVIEW_BINDING": "9ab7a99f9f5471ccf2c96449ba71c5c42b9c4ffec84d1bcccf03cbcaf07e38cf",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence. Monetary types indeterminate: reference orders below 6; activity assignment remains assessable. Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-3679afdcff050b96e378ab01",
+      "REVIEW_BINDING": "4deb38e6328a80ff8c8f51323c2b372e9ebb88d3ba07e1819a557ae8f3fa0030",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_DOWN, VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-3e30d5048f8f1ecf38ce6304",
+      "REVIEW_BINDING": "9eb4683257ab9a3427056a04f97584570e125fc42c5ee58f5275a0cc9c74b16a",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP, VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-4594ff84106669beff2af8ee",
+      "REVIEW_BINDING": "f52c24dd211abd78b92cbed1fce9d6a26c4a2f40a7a079e97c6014d3f3d1dd77",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-474ef2d463ce8b0de5c9b3e0",
+      "REVIEW_BINDING": "7c4b673e8b3f467914a9cd7b08c7575a90b9964a43c9a2bf39881aec6d5c093e",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_ZERO, VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence. ACT_DOWN directly met and implied; parent omitted from display; comparison average undefined. Follow-up: ORDERCOUNT: supported_in_followup_window; TOTALORDERNETVALUE: supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-4959399e37af82663c980a3a",
+      "REVIEW_BINDING": "68db4c6ed0cce29c09f1d6fd9391ce4895d7c110d5ae16edc2367539977045aa",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_DOWN, VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: supported_in_followup_window; TOTALORDERNETVALUE: supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-541d8baad905f0cbce56063d",
+      "REVIEW_BINDING": "d77e8c1833368de59380e0dade0d7a6fbb40ad5ccd5d268f4d7ace3b221eb183",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence. Monetary types indeterminate: reference orders below 6; activity assignment remains assessable. Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-6042e72a491028228c430b40",
+      "REVIEW_BINDING": "a80bf39e5338d4548baa310cccfb683db04f25f134c016adc239897278a3cf6f",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP, VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-6060ff6137d72e382f566160",
+      "REVIEW_BINDING": "bcbda9cfb059d7af1b8d15dbe0e524199f8b300671aba4d129891a00b17082bc",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_ZERO; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence. ACT_DOWN directly met and implied; parent omitted from display; comparison average undefined. Follow-up: ORDERCOUNT: supported_in_followup_window; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-80b756fe71f6e92686b2f8b8",
+      "REVIEW_BINDING": "e5b9f663c8923a18f5df2b301304051723aeddbb46d44afb7fee44006eccde16",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_DOWN, VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence. Earlier ambiguous review retained; numerical matching does not resolve it. Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-8140783bba450a8ff72be266",
+      "REVIEW_BINDING": "c8ee81d41b62ea0b5f1c4b1ff7b8312da3163810f2a99a9c282c4a38d6dee7c7",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence. Monetary types indeterminate: reference orders below 6; activity assignment remains assessable. Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-81e3dbfac9edba2b2a747cb5",
+      "REVIEW_BINDING": "1ee63d9e3d641655be8ad46457b22c100f97ae87813bf1ac897aa24474701c08",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP, VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-8eb2bcefcd05d784de0a8cf2",
+      "REVIEW_BINDING": "52aef2c01c44a84d941f78cef61cea6106d13bfddd69c8b46e9cf0fc1fb70241",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_DOWN, VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-98acfb04ad5433c86efc6945",
+      "REVIEW_BINDING": "c6fa1c2d2ce20058a2e5a5397863491f146dc1d7e0ad23a077d0c21e5bb2a970",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-9fc56865ded13232640a9f1a",
+      "REVIEW_BINDING": "2f5c37c929f3e062b69e0b93d8cd178edff8348a4a4dd2e1b7e6ece02bcc252e",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-a00de4e7b3b4d7a88d041cdc",
+      "REVIEW_BINDING": "c32efe7ecb586e7da52d979d35c0dfde1490f4b9c6f78762fa911cfc1dc4fd13",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP, VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-a3fee248846caa857d84ce73",
+      "REVIEW_BINDING": "74295c40dc6e33234033151526ff525aec6ba3bdf69f2174c944773004ed65d0",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-b3ebd651eb70d12fa8528ae5",
+      "REVIEW_BINDING": "23466e99ffaf6a50ad2d16ef0aaf8534e3e54049e0fa0051432e0d3fe215a826",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-bd8df3ecfb40c707dcdce952",
+      "REVIEW_BINDING": "6801d3e0ab0c99345f9f50a580720a472a820ad79a1a4d01b37db23a4a1b9c79",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_DOWN, VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-d60ec4ea37358eb665565174",
+      "REVIEW_BINDING": "564222aff6be03616837b2eef867d2a03b957089d8cb31372dd743f5752196c0",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-d9ddc3e8d69a7d3eb61586dc",
+      "REVIEW_BINDING": "c3b047dcab110cf92024a8da9de61fb4e7536ce4ceae8e5ceb005ec7f299da52",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_DOWN, VAL_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: supported_in_followup_window; TOTALORDERNETVALUE: supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-e09378b3e7f118fd91fe43dc",
+      "REVIEW_BINDING": "06f3a359af3bab4f9371caf62fcd29ac046a142d5384265c820b667f017aa32a",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP, VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence. B recorded-amount semantics explicitly unresolved. Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-e0b11e26c5b681097589d178",
+      "REVIEW_BINDING": "8dd514b797bb47d3d8bc7e9f79305e6678898ba76225cae7cedad4325fd0aaab",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-eb2e75fae1b8669398ae8b11",
+      "REVIEW_BINDING": "8755f39ba088d0618e9708f160f6569f394f87195b9a70655f4292b17af90353",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence. Monetary types indeterminate: reference orders below 6; activity assignment remains assessable. Follow-up: ORDERCOUNT: not_supported_in_followup_window; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-ed31fb9d8cd886aec66a5f45",
+      "REVIEW_BINDING": "80774d786e97d51effc35c3ea3de10f1fdb20130d48fcbb5e5d1daef3857ea05",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels ACT_DOWN; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_assessable. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    },
+    {
+      "EVENT_ID": "evt-ffd554535c1f03669a2ecb74",
+      "REVIEW_BINDING": "e02107d8edd855530d0e41b242b99bff2d1830e13e7e632b05854105b9238d8a",
+      "STATUS": "pending",
+      "NOTES": "Development consistency review of run 20261213T230335Z-57c7a339: displayed labels VAL_UP; all five direct outcomes checked against the released codebook and retained comparison gates; numbers, units and actual windows checked against exported evidence.  Follow-up: ORDERCOUNT: not_assessable; TOTALORDERNETVALUE: not_supported_in_followup_window. No independent Phase 6 reference labels or performance claim.",
+      "REVIEWER": null
+    }
+  ],
+  "RESEARCHER_SUMMARIES": {
+    "codebook_conformity": "All 150 development type outcomes agree with a separate direct reading of the five released RULE_JSON definitions and retained comparison gates. The 87 selected comparisons preserve the accepted support, strict variability and magnitude rules; no taxonomy or numerical calibration changed. This establishes development conformance, not independent classification performance.",
+    "event_accounting_and_combinations": "All 30 input events have five outcomes, one assignment record, three core evidence rows and one description. There are 26 completely and four partially assessable events; all four partial cases retain indeterminate monetary outcomes. Both ACT_ZERO cases directly satisfy ACT_DOWN, store its implication separately and suppress only the redundant display parent. No conflicting assignment was observed. Full assignment coverage follows the detected-event input scope and is not accuracy evidence.",
+    "trace_faithfulness": "All 2382 evaluated exported conditions agree with their explicit operands and operators; 48 conditions are explicitly not evaluated. Independently reconstructed support, variability and magnitude gates agree with the stored comparisons. All 60 automatic Phase 4 development probes reconcile. These checks do not turn development probes into independent ground truth.",
+    "description_correctness_and_completeness": "All 30 rendered descriptions were examined. The 44 qualifying dimension statements preserve values, units, actual six-month windows, directions and valid percentages; all 90 evidence rows retain three core measures and their actual sources. Anchor averages use total/count and remain undefined for zero orders. Single-dimension texts state the other dimension status, five combined cases flag different windows, both zero cases preserve the undefined average, and consequential B and earlier ambiguous-review restrictions remain visible. Minor grammar and repeated limitations could be polished, but no material factual correction was identified. Readability and usefulness are not established.",
+    "restrictions_and_provenance": "The authored notebook fingerprint, all 271 recorded input hashes, 79 reusable-artifact hashes and 85 published manifest entries match the saved run. Customer identifiers in reviewed evidence and the selected monthly context map to development in the original reservation. Twelve already-selected customer histories support additional monthly aggregate checks for 33 comparisons. No held-out behavioural history was inspected. Randomized monetary examples, dependent measures, EUR-only empirical support, unknown B semantics and bounded follow-up remain limitations. Texts make data/rule claims and no causal customer interpretation.",
+    "method_freeze_and_phase6_readiness": "The saved technical checks, typed round trips and invented contract suite pass. This run remains pending_researcher_review with phase_complete=False and released_for_phase6=False. These proposed summaries and event notes require substantive researcher examination and explicit confirmation before binding them into the notebook, fixing the primary method and releasing Phase 6. No independent final evaluation has occurred."
+  },
+  "RESEARCHER_REVIEW_CONFIRMED": false,
+  "FINAL_REVIEW_BINDING": null
+}

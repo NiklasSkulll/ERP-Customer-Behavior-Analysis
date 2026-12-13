@@ -1,0 +1,62 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TYPE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRACE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONDITION_ORDER",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONDITION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "LEFT_VALUE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OPERATOR",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RIGHT_VALUE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONDITION_RESULT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "GROUP_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "BRANCH",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

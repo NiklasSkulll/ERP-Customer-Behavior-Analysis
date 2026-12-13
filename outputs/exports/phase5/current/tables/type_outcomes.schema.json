@@ -1,0 +1,97 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TYPE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRACE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OUTCOME",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DIRECT_MATCH",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "METRIC",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "UNIT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_START",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_END",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_VALUE",
+    "arrow_type": "decimal256(56, 50)",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_VALUE",
+    "arrow_type": "decimal256(56, 50)",
+    "nullable": true
+  },
+  {
+    "field": "QUALITY_RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "FOLLOWUP_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EMPIRICAL_SCOPE",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

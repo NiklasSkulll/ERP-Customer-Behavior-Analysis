@@ -1,0 +1,67 @@
+[
+  {
+    "field": "DESCRIPTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVIDENCE_PARTITION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_ANCHOR",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "LOGICAL_LABELS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DISPLAY_LABELS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ASSESSABILITY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "VERSIONS_JSON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "POLICY_HASH",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TEMPLATE_VERSION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OMITTED_ITEMS_JSON",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]
