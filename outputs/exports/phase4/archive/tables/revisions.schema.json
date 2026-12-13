@@ -1,0 +1,62 @@
+[
+  {
+    "field": "REVISION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "FROM_VERSION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TO_VERSION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PREVIOUS_DEFINITION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "IDENTIFIED_WEAKNESS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "NEW_DEFINITION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RATIONALE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "AFFECTED_TYPES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "AFFECTED_CASES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ASSIGNMENT_IMPACT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REASSESSMENT_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONFIRMATION_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

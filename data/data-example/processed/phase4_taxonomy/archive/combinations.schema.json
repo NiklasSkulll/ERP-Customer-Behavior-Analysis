@@ -1,0 +1,32 @@
+[
+  {
+    "field": "CASE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "MATCHED_LABELS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DISPLAY_LABELS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONFLICT",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "CONFLICT_REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ASSESSABILITY",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

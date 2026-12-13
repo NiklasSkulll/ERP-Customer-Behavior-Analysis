@@ -1,0 +1,37 @@
+[
+  {
+    "field": "TYPE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CASE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RELATION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PHASE4_REVIEW_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "LIMITATION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

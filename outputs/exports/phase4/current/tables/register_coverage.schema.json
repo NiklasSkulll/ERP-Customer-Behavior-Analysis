@@ -1,0 +1,37 @@
+[
+  {
+    "field": "METRICS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DIRECTIONS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_COUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_COUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "CASE_COUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "COVERAGE_NOTE",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

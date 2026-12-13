@@ -1,0 +1,27 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PASSED",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

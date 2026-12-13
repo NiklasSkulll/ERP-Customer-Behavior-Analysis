@@ -1,0 +1,52 @@
+[
+  {
+    "field": "DECISION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DATE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ITERATION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PREVIOUS_OPTION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DECISION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RATIONALE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PROVENANCE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "AFFECTED_TYPES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REASSESSMENT",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

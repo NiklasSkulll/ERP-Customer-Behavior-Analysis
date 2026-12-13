@@ -1,0 +1,22 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "WINDOW_RELATION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SELECTED",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]
