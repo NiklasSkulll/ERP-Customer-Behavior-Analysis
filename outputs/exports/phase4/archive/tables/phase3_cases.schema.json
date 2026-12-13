@@ -1,0 +1,52 @@
+[
+  {
+    "field": "CASE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SELECTION_GROUP",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SELECTION_REASON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REVIEW_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REVIEW_NOTES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "MANUAL_OBSERVATION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

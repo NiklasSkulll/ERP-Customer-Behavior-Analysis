@@ -1,0 +1,22 @@
+[
+  {
+    "field": "CRITERION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SUPPORTED",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "REVIEWED_AND_SUPPORTED",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

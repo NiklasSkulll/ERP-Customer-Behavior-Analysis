@@ -16,6 +16,14 @@ SCRIPT = Path(__file__).resolve().parents[1] / "archive_snapshot.py"
 
 
 class ArchiveSnapshotTests(unittest.TestCase):
+    def test_phase4_snapshot_targets_use_isolated_example_trees(self):
+        for target in ('phase4-outputs','phase4-taxonomy'):
+            with self.subTest(target=target):
+                parent=self.fixture(target)
+                result=self.run_script('--target',target)
+                self.assertEqual(result.returncode,0,result.stderr)
+                self.assertEqual((parent/'archive/nested/table.csv').read_bytes(),b'ID;VALUE\n0001;2.50\n')
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -37,8 +45,9 @@ class ArchiveSnapshotTests(unittest.TestCase):
             parent = self.root / "data" / ("data-prd" if prd else "data-example") / "interim/phase1_evidence"
         elif target == "phase2-quality":
             parent = self.root / "data" / ("data-prd" if prd else "data-example") / "processed/phase2_quality"
-        elif target == "phase3-evidence":
-            parent = self.root / "data" / ("data-prd" if prd else "data-example") / "processed/phase3_evidence"
+        elif target in ("phase3-evidence", "phase4-taxonomy"):
+            folder = "phase3_evidence" if target == "phase3-evidence" else "phase4_taxonomy"
+            parent = self.root / "data" / ("data-prd" if prd else "data-example") / f"processed/{folder}"
         else:
             raise ValueError(f"Unknown invented-fixture target: {target}")
         current = parent / "current"

@@ -1,0 +1,47 @@
+[
+  {
+    "field": "CASE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCE_RUN_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCE_REVIEW_BINDING",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CODEBOOK_HASH",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PHASE3_RUN_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RECOMMENDED_TYPES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "NOTES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "AUTHOR",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

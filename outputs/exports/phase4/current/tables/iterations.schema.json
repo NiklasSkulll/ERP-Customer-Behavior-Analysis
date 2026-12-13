@@ -1,0 +1,22 @@
+[
+  {
+    "field": "ITERATION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "APPROACH",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OBJECTIVE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

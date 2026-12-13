@@ -45,9 +45,9 @@ Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_pro
 
 ## Project status
 
-**Phases 1–3 are complete and accepted for the analysis of example data in the documented ERP structures.** The [Phase 1 notebook](src/notebooks/001_F_phase_notebook.ipynb) records data suitability, provisional eligibility and the reserved evaluation evidence. The [Phase 2 notebook](src/notebooks/002_U_phase_notebook.ipynb) produces the enriched order table, monthly customer-currency profiles and linked quality records under the adopted A/B recorded-value policy. The reviewed Phase 1 reference run is `20261208T224414Z-318f2659`; the [backlog](BACKLOG.md) identifies the latest confirmed phase runs. The [Phase 3 notebook](src/notebooks/003_U_phase_notebook.ipynb) detects and characterises change candidates, retains linked comparison evidence and supplies the reviewed case collection for taxonomy development. Current/archive reports retain the exact versions and decisions used by each run.
+**Phases 1–4 are complete and accepted for the analysis of example data in the documented ERP structures.** The [Phase 1 notebook](src/notebooks/001_F_phase_notebook.ipynb) records data suitability, provisional eligibility and the reserved evaluation evidence. The [Phase 2 notebook](src/notebooks/002_U_phase_notebook.ipynb) produces the enriched order table, monthly customer-currency profiles and linked quality records under the adopted A/B recorded-value policy. The reviewed Phase 1 reference run is `20261208T224414Z-318f2659`; the [backlog](BACKLOG.md) identifies the latest confirmed phase runs. The [Phase 3 notebook](src/notebooks/003_U_phase_notebook.ipynb) detects and characterises change candidates, retains linked comparison evidence and supplies the reviewed case collection for taxonomy development. The [Phase 4 notebook](src/notebooks/004_C_phase_notebook.ipynb) constructs the researcher-confirmed taxonomy `phase4-taxonomy-v0.1.0`, released for Phase 5 in run `20261213T143844Z-5a568dd5`. Current/archive reports retain the exact versions and decisions used by each run.
 
-Phase 2 includes partially rejected B orders using stored header amounts with explicit unknown-amount-semantics limitations; unknown rejection/processing eligibility restricts complete affected monthly measures. The extraction timestamp remains unknown. These accepted restrictions are not claimed to be ERP clarifications. Phase 4 taxonomy development is next; taxonomy construction, automatic assignment, descriptions and final evaluation remain unimplemented. Example identifiers and monetary amounts are randomized; monetary rankings and trends are not preserved, so the findings do not establish original ERP monetary behaviour.
+Phase 2 includes partially rejected B orders using stored header amounts with explicit unknown-amount-semantics limitations; unknown rejection/processing eligibility restricts complete affected monthly measures. The extraction timestamp remains unknown. These accepted restrictions are not claimed to be ERP clarifications. Phase 5 automatic assignment and descriptions are next; final evaluation remains unimplemented. The released taxonomy distinguishes ordering-activity increases/decreases (`ACT_UP`, `ACT_DOWN`), recorded net order value increases/decreases (`VAL_UP`, `VAL_DOWN`) and the zero-order subtype (`ACT_ZERO`). Fourteen development-case assessments support the documented definitions and restrictions; they are not independent evaluation labels. Empirical taxonomy support is EUR-only, actual per-metric windows remain explicit and average order value remains descriptive. Example identifiers and monetary amounts are randomized; monetary rankings and trends are not preserved, so the findings do not establish original ERP monetary behaviour.
 
 Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config/).
 
@@ -195,6 +195,15 @@ These targets copy `outputs/exports/phase2/current/` and `data/data-example/proc
 
 These targets copy `outputs/exports/phase3/current/` and `data/data-example/processed/phase3_evidence/current/` into their sibling `archive/` folders. Output report links/manifests are rebased; reusable evidence remains an exact copy. The same deliberate `--overwrite` and user-managed `--prd` options apply.
 
+**Phase 4 snapshots:** Save the confirmed report bundle and reusable taxonomy together:
+
+```bash
+.venv/bin/python -B setup/archive_snapshot.py --target phase4-outputs
+.venv/bin/python -B setup/archive_snapshot.py --target phase4-taxonomy
+```
+
+These targets copy `outputs/exports/phase4/current/` and `data/data-example/processed/phase4_taxonomy/current/` into their sibling `archive/` folders. Output report links/manifests are rebased; reusable taxonomy files remain exact copies. The same deliberate `--overwrite` and user-managed `--prd` options apply. The verified completion run has both archives. Phase 5 consumes the [released handoff](outputs/exports/phase4/current/phase5_handoff.md), including exact schemas, relationships, review provenance and scope restrictions; no new numerical calibration is deferred.
+
 ## Automated checks
 
 The [CI workflow](.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main`, and manual dispatch. It uses Python 3.12 and the committed uv lockfile, checks Python/notebook-cell and Bash syntax, and runs the tests in [setup/tests](setup/tests/).
@@ -206,7 +215,7 @@ uv sync --locked
 .venv/bin/python -B -m unittest discover -s setup/tests -v
 ```
 
-The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapshots, Phase 1 publication/evidence preservation, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. Phase 1 execution checks run only against invented temporary inputs; no checks use repository datasets or regenerate repository mirrors. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.
+The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapshots, Phase 1 publication/evidence preservation, Phase 2 preparation, Phase 3 detection and Phase 4 taxonomy/review contracts, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. Phase 1 execution checks run only against invented temporary inputs; no checks use repository datasets or regenerate repository mirrors. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.
 
 ## Documentation
 

@@ -19,6 +19,52 @@
 
 ---
 
+## 2026-12-13 - Codex (GPT-6): Complete and release Phase 4 taxonomy
+
+### Session Summary
+- Implemented FUUCCE Phase 4, reviewed the saved example-data runs and documented the researcher's explicit approval of all fourteen case assessments and six scientific summaries. The five-type taxonomy is released for Phase 5; independent evaluation remains reserved.
+- Published and verified the confirmed current/archive results and reusable taxonomy. All mandatory P4.01–P4.17 tasks are complete; optional P4.O1 remains unnecessary for the approved core.
+
+### Changes & Findings
+- Commit `af52580`: source notebook, codebook and criteria probes, separate analyst/researcher review ledgers, contract tests, snapshot targets, reviewed results/archives and user-refreshed documentation. The docsite generator now excludes archived output reports for Phases 1–4; generated archive report pages were removed.
+- Final reviewed run: `20261213T143844Z-5a568dd5`; upstream Phase 3 `20261210T135943Z-19a2b465`; taxonomy `phase4-taxonomy-v0.1.0`, codebook hash `2aa01a352014663131c20331870d8aa0512198979c5a82f16c48e3deb14be152`. Researcher confirmation, final-review support, technical/round-trip verification, phase completion and Phase 5 release are True. Final-evaluation release remains False.
+- Fourteen cases from fourteen development customers comprise the original twelve-case collection and two targeted increase examples; twelve cases have automatic events, two retain history-level non-detection/manual observations. Seventy probes yield 20 met, 38 not-met, two indeterminate and ten not-applicable outcomes. All five types have supporting examples; no conflicting combination or required semantic revision was identified. No new calibration task is deferred.
+- Fixed missing-parent rendering without changing type meaning; preserved source-run analyst drafts separately from binding-specific researcher confirmations. Phase 1–3 sources, assignments and outputs remain unchanged.
+
+### End-Session Status
+- Branch: `feat/phase-4-taxonomy-development`
+- Previous Handover HEAD: `543c7fe3648aa148eb4518a8137824c587dfb479`
+- Handover HEAD: `af5258008dac4991d8e2d1b63e38f24027c6f83f`
+- Baseline qualification: previous HEAD exists but is not an ancestor after the Phase 3 squash/merge. Used verified session-start commit `49d55dfb9337eb5d1132b372df61476cd6ded989` as the narrow fallback. Targeted comparison of predecessor notebooks, setup and methodological sources found no differences; differences in AGENTS/BACKLOG/README record the preceding Phase 3 closure. Reviewed the single subsequent Phase 4 commit, not the full history.
+- Push Status: local HEAD matches the recorded upstream ref, 0 ahead / 0 behind; no network refresh or agent push.
+- Working Tree Status: clean before closure. HANDOVER, BACKLOG, README and AGENTS are uncommitted closure changes; the new Serena memory is local/Git-ignored. No agent commit or staging.
+- Verification Status: 148 permitted tests passed during implementation; seven documentation-generator/notebook-export tests were deliberately excluded. All 35 Phase 4 contracts passed again after entering final confirmations. Notebook schema/syntax and whitespace checks passed. User managed analytical execution, snapshots and docsite generation; agents did not execute analytical orchestration or generators.
+- Final read-only inspection verified thirteen sequential code-cell executions without errors, 14 confirmed cases, six confirmed summaries, six supported/reviewed completion criteria, five technical checks, 336 successful monthly context checks and 28 logged round trips. Source/library fingerprints, 115 input hashes, 43 reusable-artifact references and 44 CSV/Parquet pairs agree. Current/archive output manifests each validate 110 entries across 113 files; only archived report links/manifests differ. All 43 reusable taxonomy files match their archive exactly.
+
+### Next Step
+- Start P5.01 in BACKLOG using the released Phase 4 codebook, parameters, relationships, restrictions and versioned handoff. Implement full-register assignment and explanations separately; selected development probes are not independent reference labels. There are no deferred Phase 4 numerical calibration tasks.
+
+### Important Decisions with Justification
+- Retain ACT_UP/ACT_DOWN for ordering activity and VAL_UP/VAL_DOWN for recorded net order value per month; ACT_ZERO is the ACT_DOWN subtype for a qualifying decline to exactly zero orders in its complete six-month comparison window. Neither money qualification nor additional follow-up is required for that subtype; no churn claim follows.
+- Allow compatible event-level labels and keep each metric's actual windows. Two selected combinations use different strongest feature windows; common event membership does not prove common onset. ACT_ZERO suppresses duplicate parent wording in display while preserving the logical relationship.
+- Keep average order value, magnitude and follow-up descriptive. No independent confirmation follows from dependent measures, and a one-order average does not justify another type. Retain four outcomes and explicit unrepresented cases rather than forcing coverage or an undefined Other type.
+- Researcher approval is tied to case collection, evidence, codebook and library bindings. Changed review prose does not invalidate bindings, but changed definitions/library/evidence/selection does. Explicit chat approval was recorded as researcher attribution without inventing a personal identity. D07 is historical candidate retention; D08 records final confirmation.
+
+### Gotchas and Pitfalls
+- ANALYST_CASE_REVIEWS intentionally retains historical pending wording and old source bindings. Current confirmation lives in CASE_REVIEWS, review_history, cases and researcher_review; do not rewrite historical drafts to imply original researcher authorship.
+- Keep logical decimal-text metadata, exact schemas, actual metric windows, event-level quality and full-history diagnostics distinct. Reuse typed Parquet and preserve missing values versus zero activity.
+- Snapshot targets are `phase4-outputs` and `phase4-taxonomy`; archives are explicit, not automatically refreshed by Run All. Do not edit manifests or regenerate read-only mirrors. The user-managed docsite predates closure Markdown changes; no closure rebuild was performed.
+
+### Modified and new Memories
+- New `phase4_taxonomy_contracts`: reusable type, window, review-binding, release and Phase 5 consumption contracts; no customer findings or session history.
+
+### Open or Unresolved
+- No mandatory Phase 4 task remains open. Empirical support is EUR example evidence only; GBP applicability is specified but empirical support is unestablished. Randomized monetary amounts do not preserve original ERP trends. B semantics, sparse evidence, limited follow-up and detector omissions remain explicit restrictions; preserve Phase 6 B-exclusion sensitivity.
+- Full-register classification, explanations, final method freeze and independent evaluation remain Phase 5/6 work. The intentionally nonexhaustive, event-multilabel taxonomy adapts the conceptual framework; no representativeness, saturation or accuracy score is claimed.
+- Closure documentation needs the user's commit; do not commit, push or begin a new session automatically.
+
+---
+
 ## 2026-12-10 - Codex (GPT-6): Complete Phase 3 detection and reviewed evidence
 
 ### Session Summary

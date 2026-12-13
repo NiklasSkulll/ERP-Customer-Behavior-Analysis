@@ -1,0 +1,107 @@
+[
+  {
+    "field": "TYPE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TYPE_VERSION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "NAME",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DIMENSION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DEFINITION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DISTINCTION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "METRIC",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "UNIT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CURRENCIES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EMPIRICAL_SUPPORT_SCOPE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PARENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RULE_JSON",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "WINDOW_POLICY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVIDENCE_REQUIREMENT",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PARAMETER_REFERENCE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RATIONALE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "SOURCES",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DECISION_IDS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DEFINITION_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CALIBRATION_TASK",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "LIMITATIONS",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

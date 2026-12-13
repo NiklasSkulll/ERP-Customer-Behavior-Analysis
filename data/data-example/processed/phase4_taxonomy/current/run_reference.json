@@ -1,0 +1,9 @@
+{
+  "run_id": "20261213T143844Z-5a568dd5",
+  "phase3_run_id": "20261210T135943Z-19a2b465",
+  "codebook_version": "phase4-taxonomy-v0.1.0",
+  "codebook_hash": "2aa01a352014663131c20331870d8aa0512198979c5a82f16c48e3deb14be152",
+  "codebook_status": "released_for_phase5",
+  "released_for_phase5": true,
+  "final_evaluation_released": false
+}

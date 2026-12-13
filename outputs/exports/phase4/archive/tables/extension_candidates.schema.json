@@ -1,0 +1,17 @@
+[
+  {
+    "field": "CANDIDATE",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

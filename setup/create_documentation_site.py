@@ -285,6 +285,10 @@ def main() -> int:
         project_root / "docs" / ".bachelor-thesis",
         project_root / "docs" / "literature" / ".literature-source-files",
         project_root / ".serena" / "memories",
+        project_root / "outputs" / "exports" / "phase1" / "archive",
+        project_root / "outputs" / "exports" / "phase2" / "archive",
+        project_root / "outputs" / "exports" / "phase3" / "archive",
+        project_root / "outputs" / "exports" / "phase4" / "archive",
     }
 
     sources = sorted(

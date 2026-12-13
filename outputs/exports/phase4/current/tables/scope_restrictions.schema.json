@@ -1,0 +1,12 @@
+[
+  {
+    "field": "RESTRICTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DESCRIPTION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]
