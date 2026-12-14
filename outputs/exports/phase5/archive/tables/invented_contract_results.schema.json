@@ -1,0 +1,27 @@
+[
+  {
+    "field": "CHECK",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PASSED",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "COUNT",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "INTERPRETATION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DETAILS",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

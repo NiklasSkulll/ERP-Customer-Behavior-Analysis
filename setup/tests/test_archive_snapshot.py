@@ -45,8 +45,9 @@ class ArchiveSnapshotTests(unittest.TestCase):
             parent = self.root / "data" / ("data-prd" if prd else "data-example") / "interim/phase1_evidence"
         elif target == "phase2-quality":
             parent = self.root / "data" / ("data-prd" if prd else "data-example") / "processed/phase2_quality"
-        elif target in ("phase3-evidence", "phase4-taxonomy"):
-            folder = "phase3_evidence" if target == "phase3-evidence" else "phase4_taxonomy"
+        elif target in ("phase3-evidence", "phase4-taxonomy", "phase5-classification"):
+            folder = {"phase3-evidence": "phase3_evidence", "phase4-taxonomy": "phase4_taxonomy",
+                      "phase5-classification": "phase5_classification"}[target]
             parent = self.root / "data" / ("data-prd" if prd else "data-example") / f"processed/{folder}"
         else:
             raise ValueError(f"Unknown invented-fixture target: {target}")
@@ -112,7 +113,8 @@ class ArchiveSnapshotTests(unittest.TestCase):
         self.assertFalse((self.root / "data").exists())
 
     def test_copy_all_targets_and_profiles_preserves_current(self):
-        for target in ["phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality", "phase3-outputs", "phase3-evidence"]:
+        for target in ["phase1-outputs", "phase1-evidence", "phase2-outputs", "phase2-quality",
+                       "phase3-outputs", "phase3-evidence", "phase5-outputs", "phase5-classification"]:
             for prd in [False, True]:
                 with self.subTest(target=target, prd=prd):
                     parent = self.fixture(target, prd)
@@ -122,18 +124,18 @@ class ArchiveSnapshotTests(unittest.TestCase):
                         self.assertEqual((parent / "current" / file).read_bytes(),
                                          (parent / "archive" / file).read_bytes())
 
-    def test_phase2_and_phase3_report_rebases_assets_and_preserves_canonical_links(self):
+    def test_later_phase_reports_rebase_assets_and_preserve_canonical_links(self):
         import pyarrow as pa
         import pyarrow.parquet as pq
 
-        for phase, prd in [(phase, prd) for phase in (2, 3) for prd in (False, True)]:
+        for phase, prd in [(phase, prd) for phase in (2, 3, 4, 5) for prd in (False, True)]:
             with self.subTest(phase=phase, prd=prd):
                 parent = self.fixture(f"phase{phase}-outputs", prd)
                 current = parent / "current"
                 prefix = current.relative_to(self.root).as_posix() + "/"
                 canonical = "data/data-example/processed/001_customer_monthly_profiles.parquet"
                 report = current / f"phase{phase}_report.md"
-                report.write_text(f"# Invented Phase 2\n[Table]({prefix}nested/table.csv)\n[Profiles]({canonical})\n")
+                report.write_text(f"# Invented Phase {phase}\n[Table]({prefix}nested/table.csv)\n[Profiles]({canonical})\n")
                 entries = [dict(FILE=f.relative_to(current).as_posix(), KIND="fixture",
                                 BYTES=f.stat().st_size, SHA256=hashlib.sha256(f.read_bytes()).hexdigest())
                            for f in current.rglob("*") if f.is_file()]

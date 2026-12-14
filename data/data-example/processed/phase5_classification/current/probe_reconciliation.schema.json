@@ -1,0 +1,42 @@
+[
+  {
+    "field": "CASE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TYPE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PHASE4_OUTCOME",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "OUTCOME",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRACE_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "PASSED",
+    "arrow_type": "bool",
+    "nullable": true
+  },
+  {
+    "field": "INTERPRETATION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

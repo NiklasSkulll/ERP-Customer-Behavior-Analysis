@@ -19,6 +19,53 @@
 
 ---
 
+## 2026-12-14 - Codex (GPT-6): Complete and freeze Phase 5 classification and descriptions
+
+### Session Summary
+- Implemented FUUCCE Phase 5, inspected the user-executed example-data results, incorporated the researcher's explicit confirmation and verified the final frozen publication. P5.01–P5.18 are complete; independent evaluation remains Phase 6 work.
+- Added manual snapshot targets and verified the user-created current/archive outputs and reusable classification/description handoff. Preserve the primary method and original customer reservation before starting the evaluation protocol.
+
+### Changes & Findings
+- Commit `902963c`: Phase 5 notebook, explicit classification/condition traces, structured and rendered descriptions, invented-fixture contracts, confirmed reviews, frozen Phase 6 handoff, results/archives and documentation. Snapshot targets are `phase5-outputs` and `phase5-classification`; the user also excluded Phase 5 archives from docsite generation and refreshed generated pages.
+- Final run `20261213T232713Z-34aa53f6` consumes Phase 4 `20261213T143844Z-5a568dd5` and `phase4-taxonomy-v0.1.0`. Method `phase5-assignment-description-v0.1.0`, description policy `phase5-description-v0.1.0`; no new numerical calibration or upstream semantic change.
+- Final method hash `2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef`; accepted assessment binding `56d68c65a145a91f7d5611eb7fa198cd33ac23738a6fc1072a12cccb1dc77a6b`. The confirmed rerun preserves the reviewed automatic results and operational method.
+- Reviewed full-register evidence and all 30 texts, separately checking codebook outcomes, numerical gates, trace operands, displayed values/windows and selected monthly context. No material factual/codebook discrepancy required a post-run methodological change. Detailed evidence and retained limitations are in BACKLOG and the run-review document.
+
+### End-Session Status
+- Branch: `feat/phase-5-classification-and-explanation`
+- Previous Handover HEAD: `af5258008dac4991d8e2d1b63e38f24027c6f83f`
+- Handover HEAD: `902963c6735b9e1bff44f72193bac7bf17edcf9e`
+- Baseline qualification: previous HEAD exists but is not an ancestor after the Phase 4 squash/merge. Used verified session-start ancestor `e00cdf049156308fd5761d5b8ee9c984b9e74c39`; targeted predecessor comparison found identical notebooks, setup and methodological sources, with preceding Phase 4 closure/status updates confined to AGENTS/BACKLOG/README. Reviewed the single subsequent Phase 5 commit, not full history.
+- Push Status: user reports pushed; HEAD matches the locally recorded upstream, 0 ahead / 0 behind. No network refresh, agent staging, commit or push.
+- Working Tree Status: clean before closure. HANDOVER, BACKLOG, README and AGENTS are uncommitted closure documentation; Serena memories are local/Git-ignored. Generated documentation predates these closure-only edits.
+- Verification Status: 189 permitted tests passed during this session, including 41 Phase 5 contracts and eleven snapshot tests. Seven generator/export tests were explicitly excluded. Notebook schema/syntax, data-free helper help and whitespace checks passed. User managed analytical execution, real archives and generated documentation; no agent analytical orchestration or generator execution.
+- Final read-only inspection: thirteen sequential code-cell executions without errors; 30 current event confirmations, six scientific assessments and seven completion criteria supported. Technical/round-trip verification, phase completion and Phase 6 release are True; method is frozen and independent evaluation unperformed. Authored source, 271 input hashes, 79 reusable-artifact references and 27 CSV/Parquet pairs agree. Current/archive manifests each validate 85 payload entries across 88 files; only report links and CSV/Parquet manifests differ. All 79 reusable files match their archive exactly.
+
+### Next Step
+- Start P6.01–P6.04 in BACKLOG: confirm frozen inputs and genuine reservation/exposure, predefine evaluation representation, matching/tolerance, denominators, independent reference labels and description requirements before revealing outputs. Separate detection, taxonomy applicability, assignment and descriptions; preserve planned B-exclusion sensitivity and customer-level dependence.
+
+### Important Decisions with Justification
+- Preserve all five logical labels. ACT_DOWN is checked directly even for ACT_ZERO; store hierarchy implications separately and suppress only the redundant display parent. This preserves the primary evaluation label space without duplicate wording.
+- Use compact measurement/rule descriptions with mandatory linked three-measure evidence, each in its actual window. Explicitly report the other dimension's nonqualification or insufficient evidence; average remains anchor-descriptive. Do not infer customer causes/motives, churn, revenue or uninterrupted persistence; generic literature does not establish an individual customer's cause.
+- Use pure definition-only interfaces for separately supplied reference events; the classifier does not rerun detection or create reference labels. Development-probe agreement, full assignment coverage and deterministic self-reproduction are not independent performance evidence.
+- Bind the entire operational/Markdown source and frozen inputs; exclude only four documented review-input assignments from that operational binding. Bind accepted event notes, reviewer attribution and six summaries separately in the final assessment. Researcher confirmation cannot override technical failures or stale bindings.
+
+### Gotchas and Pitfalls
+- Retain the tested legacy codebook hash adapter: restore only CALIBRATION_TASK's object/None representation after Parquet; broad null normalization changes the released hash.
+- Average evidence uses the count comparison at the event-anchor dates, even for a monetary anchor. Different qualifying feature windows cannot be combined into one arithmetic identity. Preserve original ambiguous reviews, B semantics and bounded follow-up restrictions despite numerical matches.
+- The notebook's initial pending-status prose and original review proposals are historical; final configuration, Sections 6–8 and the verified run record define completion. Do not edit frozen authored Markdown, test sources or bound methodology documents merely to polish status: bindings would change and require a new user-run publication/review. The current review configuration keeps `EVENT_REVIEWS = [] + [...]` so the existing source-binding regression test also works after reviews are populated.
+- Never patch old records/manifests to fit changed sources. Snapshot copies do not refresh automatically; output metadata preserves original execution provenance while archive report links are rebased. No raw mirror was added in this session; mirrors remain user-managed and read-only.
+
+### Modified and new Memories
+- New `phase5_classification_description_contracts`: reusable classifier/description interfaces, direct/implied labels, exact evidence, review/freeze, serialization and Phase 6 consumption contracts.
+- Updated core discovery, commands, conventions and completion guidance; aligned Phase 4's downstream references. Run IDs and session findings remain in BACKLOG/HANDOVER rather than memories.
+
+### Open or Unresolved
+- No mandatory Phase 5 work remains. P5.O1 is optional; Phase 6 is unimplemented. Empirical support remains EUR example evidence only; randomized monetary trends, unknown B semantics/extraction timing, sparse support, detector omissions, dependent measures and limited follow-up constrain interpretation. No independent classification performance, comprehensibility or stakeholder usefulness has been demonstrated.
+- Closure documentation needs the user's commit. No docsite/mirror/archive rebuild or push was performed during closure; do not begin another session automatically.
+
+---
+
 ## 2026-12-13 - Codex (GPT-6): Complete and release Phase 4 taxonomy
 
 ### Session Summary

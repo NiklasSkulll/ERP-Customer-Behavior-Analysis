@@ -1,0 +1,77 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONFIG_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "ANCHOR_DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "REFERENCE_START",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "COMPARISON_END",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "FIRST_BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "LAST_BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true
+  },
+  {
+    "field": "METRICS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "DIRECTIONS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RAW_DETECTIONS",
+    "arrow_type": "int64",
+    "nullable": true
+  },
+  {
+    "field": "REVIEW_STATUS",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "CONSOLIDATION_LIMITATION",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]

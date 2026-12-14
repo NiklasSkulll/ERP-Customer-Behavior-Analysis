@@ -1,0 +1,22 @@
+[
+  {
+    "field": "TYPE_A",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TYPE_B",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "RELATION",
+    "arrow_type": "string",
+    "nullable": true
+  },
+  {
+    "field": "TEMPORAL_REQUIREMENT",
+    "arrow_type": "string",
+    "nullable": true
+  }
+]
