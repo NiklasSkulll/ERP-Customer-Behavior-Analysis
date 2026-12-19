@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SKILL</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="page-nav" aria-label="Site navigation">
+        <a class="back-link" href="../index.html" target="_self"><span aria-hidden="true">&larr;</span> Documentation overview</a>
+    </nav>
+    <main>
+        <hr />
+<p>name: docs-audit
+description: Thorough audit of all documentation in this repo - checks every claim against the current code, finds stale, wrong, contradictory, duplicated and missing docs, asks about anything the code cannot settle, then fixes the docs in place after approval. Keeps the repo's existing doc structure. Resumable. Use when asked to check whether the docs are up to date.</p>
+<hr />
+<h1 id="docs-audit">Docs audit</h1>
+<p>Thorough by design: it may take long and use many tokens. Correctness over speed.</p>
+<p>Ground rules for the whole audit:
+- <strong>Keep the repo's own structure.</strong> Fix docs where they are. Do not reorganise folders, rename files or introduce a new docs layout. If you think a structural change would help, list it as a suggestion in the report, nothing more.
+- <strong>Read-only until approval.</strong> Steps 0-5 change nothing in the repo except the checklist. Edit docs only in step 6, after I approved the plan.
+- <strong>Never commit, push, or run anything that deploys, deletes, installs or writes outside the repo.</strong> Ask before running tests or builds.
+- <strong>Thesis or paper text</strong> (e.g. LaTeX, <code>.docx</code> exports) that describes the code: include its claims about the implementation in the audit, but never edit those files; report findings for them only.
+- <strong>Never guess intent.</strong> If the code cannot decide whether the doc or the code is right, ask.</p>
+<h2 id="0-resume-or-start">0. Resume or start</h2>
+<ul>
+<li>If <code>.docs-audit/</code> contains a checklist, resume it from the first unchecked item.</li>
+<li>Otherwise create <code>.docs-audit/&lt;YYYY-MM-DD&gt;.md</code> and add the line <code>.docs-audit/</code> to <code>.git/info/exclude</code> (local only, nothing committed; do not touch <code>.gitignore</code>).</li>
+<li>Update the checklist after every step, so the audit survives context compaction or a new session.</li>
+</ul>
+<h2 id="1-inventory">1. Inventory</h2>
+<p>List every documentation artifact: <code>README*</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>CONTRIBUTING*</code>, <code>CHANGELOG*</code>, <code>docs/**</code>, other <code>*.md</code> / <code>*.rst</code> / <code>*.txt</code> docs outside dependency and build folders (<code>node_modules</code>, <code>.venv</code>, <code>target</code>, <code>dist</code>, <code>build</code>, ...), docstrings or doc comments only where docs reference them, and thesis/paper text as described above. Record each in the checklist with its path and size.</p>
+<h2 id="2-extract-claims">2. Extract claims</h2>
+<p>For each artifact, extract atomic claims into the checklist:
+- commands (install, run, test, build)
+- file and folder paths
+- symbols (functions, classes, modules, config keys, env vars)
+- parameters, defaults, versions
+- behaviour and architecture statements
+- decisions and their rationale
+- status claims ("implemented", "TODO", "deprecated", "planned")</p>
+<p>Note where each claim lives (file and line).</p>
+<h2 id="3-verify-against-the-current-code">3. Verify against the current code</h2>
+<p>If you can run subagents, split the claims by doc area (about 30 claims each) and verify in parallel; otherwise verify them one area at a time. Rules:
+- <strong>Symbols and structure:</strong> search the code (<code>rg</code>, reading the files); confirm the symbol exists and does what the doc says.
+- <strong>Paths:</strong> check they exist.
+- <strong>Commands:</strong> verify only with harmless forms (<code>--help</code>, <code>--version</code>, dry run, listing tests without running them). Check that scripts named in the docs exist (<code>package.json</code>, <code>Makefile</code>, <code>pyproject.toml</code>, ...).
+- <strong>Behaviour:</strong> read the implementing code; quote the lines that confirm or refute the claim.
+- <strong>Classify</strong> every claim, with evidence: <code>correct</code> | <code>stale</code> | <code>wrong</code> | <code>unclear</code> | <code>contradictory</code> (name the other claim's location) | <code>duplicated</code> | <code>unverifiable</code>.</p>
+<p>Then find <strong>missing</strong> documentation: modules, entry points, CLI commands, config options and env vars that no doc mentions but that a user or contributor would need.</p>
+<p>Record all results in the checklist.</p>
+<h2 id="4-ask">4. Ask</h2>
+<p>Collect everything the code cannot settle:
+- intent ("the docs say X, the code does Y: which one is intended?");
+- contradictions between docs;
+- <code>unverifiable</code> claims;
+- planned-but-unimplemented features (keep, mark as planned, or remove?).</p>
+<p>Ask in batches of related questions, numbered, multiple choice where possible, with your recommended option first. Record the answers in the checklist.</p>
+<h2 id="5-plan-the-fixes">5. Plan the fixes</h2>
+<p>Propose, per file:
+- which claims you correct (wrong -&gt; right, with evidence);
+- what you add for missing documentation, and where in the existing structure;
+- which duplicates you remove and which copy stays (prefer one place per fact, linked from the others);
+- separately: optional structure suggestions you will NOT carry out.</p>
+<p>Wait for my approval. I may approve only parts.</p>
+<h2 id="6-fix">6. Fix</h2>
+<ul>
+<li>Make minimal, targeted edits in the approved files; keep each file's tone, language and formatting.</li>
+<li>Do not rewrite sections that were correct.</li>
+<li>Do not touch thesis/paper files.</li>
+</ul>
+<h2 id="7-validate">7. Validate</h2>
+<ul>
+<li>Every relative link and referenced path resolves.</li>
+<li>Every symbol mentioned exists.</li>
+<li>Every remaining claim is either verified or confirmed by me.</li>
+</ul>
+<p>Re-run the checks on the edited files.</p>
+<h2 id="8-report">8. Report</h2>
+<p>Present:
+- counts per classification;
+- the list of corrections (wrong -&gt; right, with evidence);
+- findings in files you did not edit (thesis text, deferred items);
+- open items I deferred;
+- <code>git diff --stat</code> and a short summary per file.</p>
+<p>Do not commit; I review and commit myself. Finally delete <code>.docs-audit/</code> and remove its line from <code>.git/info/exclude</code>.</p>
+    </main>
+</body>
+</html>
