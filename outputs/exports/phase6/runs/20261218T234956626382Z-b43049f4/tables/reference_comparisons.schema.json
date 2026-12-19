@@ -1,0 +1,278 @@
+[
+  {
+    "field": "DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CONFIG_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "METRIC",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "UNIT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_START",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "COMPARISON_END",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "COMPARISON_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "COMPARISON_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_ACTIVE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "COMPARISON_ACTIVE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_TOTAL",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "COMPARISON_TOTAL",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "REFERENCE_AVERAGE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "COMPARISON_AVERAGE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "REFERENCE_MEAN",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "COMPARISON_MEAN",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "REFERENCE_AAD",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "REFERENCE_ABSOLUTE_DEVIATION_NUMERATOR",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "ABSOLUTE_CHANGE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "RELATIVE_CHANGE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "RELATIVE_STATUS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "DIRECTION",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ABSOLUTE_THRESHOLD",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "RELATIVE_THRESHOLD",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "VARIABILITY_MULTIPLIER",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "EVIDENCE_MET",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "VARIABILITY_MET",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "MAGNITUDE_MET",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "B_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "B_RECORDED_TOTAL",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "UNRESOLVED_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "QUALITY_RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  }
+]

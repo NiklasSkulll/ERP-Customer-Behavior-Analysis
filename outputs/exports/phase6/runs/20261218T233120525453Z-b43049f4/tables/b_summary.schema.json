@@ -1,0 +1,26 @@
+[
+  {
+    "field": "EXCLUDED_B_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CUSTOMERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "HISTORIES",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "MONTHS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  }
+]

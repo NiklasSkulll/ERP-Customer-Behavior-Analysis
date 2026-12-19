@@ -1,0 +1,37 @@
+{
+  "status": "open; scoring correction required before accepting exact-match results or final completion",
+  "source_run": "20261218T223721109069Z-a3849f29",
+  "function": "classification_scores",
+  "cause": "str(None).split(';') produces {'None'} instead of an empty type set for a correctly unassigned event",
+  "observed": {
+    "exact_correct": 0,
+    "exact_denominator": 1,
+    "exact_match": 0,
+    "predicted_labels_text": "None"
+  },
+  "evidence": {
+    "manual_positives": [],
+    "automatic_positive_outcomes": [],
+    "automatic_logical_labels": null,
+    "automatic_assignment_status": "unassigned",
+    "all_five_automatic_outcomes": "criteria_not_met",
+    "automatic_abstention": false
+  },
+  "expected_by_set_comparison": {
+    "exact_correct": 1,
+    "exact_denominator": 1,
+    "exact_match": 1
+  },
+  "invented_fixture_reproduction": "Five negative reference/automatic outcomes and LOGICAL_LABELS=None yield EXACT=False; identical fixture with empty string yields EXACT=True.",
+  "impact": "Only the verified fully determinate negative reference case is discussed here. This does not establish positive-type accuracy. Source defect is not a classification disagreement.",
+  "handling": "Original publication and scores retained unchanged. Published exact score must not be used as a valid evaluation finding. Item preparation and sealing do not correct or approve this score; source correction and provenance reconciliation remain required before final completion.",
+  "resolution": {
+    "status": "Source corrected, fixture-tested and researcher-managed reevaluation verified.",
+    "repair_record": "docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json",
+    "actual_new_implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
+    "note": "Original erroneous output remains unchanged. The review run publishes matching empty type sets and EXACT=True. No positive-reference accuracy is established.",
+    "verified_reevaluation_run": "20261218T225909381091Z-df807bc2",
+    "verified_exact_correct": 1,
+    "verified_exact_denominator": 1
+  }
+}

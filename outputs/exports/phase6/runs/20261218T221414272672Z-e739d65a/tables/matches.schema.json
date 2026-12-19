@@ -1,0 +1,80 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SCENARIO_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REALIZATION",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_START",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_END",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "BOUNDARY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "DISTANCE",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SIGNED_DISTANCE",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TOLERANCE",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  }
+]

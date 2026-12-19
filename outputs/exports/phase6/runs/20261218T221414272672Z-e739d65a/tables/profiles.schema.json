@@ -1,0 +1,134 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "INDUSTRY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "INDUSTRY_TEXT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TOTALORDERNETVALUE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "AVGORDERNETVALUE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "COVERAGE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "COUNT_ASSESSABLE",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "MONEY_ASSESSABLE",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "B_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "B_RECORDED_TOTAL",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "UNRESOLVED_ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "MISSING_AMOUNT_ORDERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "OBSERVED_ELIGIBLE_TOTAL",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "EVIDENCE_ROLE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SCENARIO_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REALIZATION",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  }
+]

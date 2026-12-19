@@ -1,0 +1,26 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SCENARIO_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REALIZATION",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  }
+]

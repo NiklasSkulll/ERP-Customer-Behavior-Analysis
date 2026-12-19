@@ -1,0 +1,123 @@
+{
+  "histories": [
+    {
+      "CUSTOMER_ID": "CU548703820187",
+      "STATUS": "uncertain",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. Nur zwei eligible Aufträge in 24 Monaten: je einer im Mai 2025 (55143.50 EUR) und Oktober 2025 (59365.76 EUR). Sonst sind bei bekannter Abdeckung null Aufträge erfasst. Auch vor den Einzelkäufen liegen längere Nullphasen vor; die elf Nullmonate November 2025 bis September 2026 belegen deshalb keinen eindeutig datierbaren Abbruch eines etablierten Bestellrhythmus. Der Durchschnitt ist nur in den beiden Kaufmonaten definiert. Kein Referenzereignis, weil ein belastbarer Ausgangszustand und eine eindeutige Veränderungsgrenze fehlen; keine vollständige negative Referenz. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU570555929181",
+      "STATUS": "uncertain",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. 21 aktive Monate und 51 eligible Aufträge. Oktober/November 2024 haben 7/4 Aufträge, danach Dezember 2024 bis Mai 2025 die Folge 1/2/1/1/1/0. Ab Juni 2025 treten wieder mehrfach 2 bis 4 Aufträge pro Monat auf. Einzelne Nullmonate im Dezember 2025 und Juni 2026 werden von Käufen gefolgt. Anzahl, erfasster Nettobestellwert und durchschnittlicher Auftragswert schwanken; ein dauerhaft neuer Zustand ist nicht eindeutig abzugrenzen. Der frühe Rückgang hat nur zwei beobachtete Monate als Ausgangsbasis und kann ein Rand-/Einzeleffekt sein. Keine belastbare Referenzgrenze festgelegt; Unsicherheit ist keine Stabilitätsfeststellung. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU748025113659",
+      "STATUS": "reviewed",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. In allen 24 Monaten aktiv, insgesamt 163 eligible Aufträge. Meist 4 bis 12 Aufträge pro Monat; im Oktober 2025 fallen Anzahl und erfasster Nettobestellwert auf 1 Auftrag und 94258.96 EUR, nach 7 Aufträgen im September und vor 6 im November. Der Oktober-Durchschnitt entspricht dabei dem einen Auftragswert und liefert keine unabhängige Bestätigung eines Werteffekts. Im weiteren Verlauf besteht wieder die zuvor beobachtete Größenordnung der Anzahl. Der isolierte Einbruch wird als Beobachtung dokumentiert, aber ohne Beleg eines über die Einzelschwankung hinausgehenden Wechsels nicht als Referenzereignis festgelegt. Kein Nachweis vollständiger Stabilität oder vollständiger Ereignisfreiheit. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU999224041728",
+      "STATUS": "uncertain",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. Sechs eligible Einzelaufträge in sechs aktiven Monaten: November 2024, Februar/Oktober 2025 sowie Februar/Mai/September 2026; alle anderen Monate haben null Aufträge. Die erfassten Werte je aktivem Monat sind 96404.65, 41495.88, 22465.79, 54006.33, 14878.92 und 17389.85 EUR. Spätere Werte wirken teilweise niedriger, steigen im Februar 2026 jedoch wieder an. Weil jeder aktive Monat nur einen Auftrag enthält, sind Gesamt- und Durchschnittswert dort identisch und keine voneinander unabhängigen Belege. Für eine datierbare Wert- oder Aktivitätsänderung reicht diese sporadische Historie nicht; kein Referenzereignis, keine vollständige negative Referenz. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU987253511383",
+      "STATUS": "reviewed",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. 103 eligible Aufträge in zehn aktiven Monaten. Januar 2026 hebt sich mit 92 eligible Aufträgen und 3028567.13 EUR erfasstem Nettobestellwert deutlich ab; 98 Aufträge sind dort insgesamt erfasst, davon sechs nach der eingefrorenen Vorbereitung ausgeschlossen. Alle anderen Monate haben 0 bis 2 eligible Aufträge; Februar/März 2026 haben 2/1, April bis Juli wieder null. Der Januar-Durchschnitt von rund 32919.21 EUR liegt innerhalb der großen Streuung der übrigen aktiven Monate. Es ist eine vorübergehende gemeinsame Anzahl-/Summenspitze, kein belegter dauerhafter Niveauwechsel und kein Beleg erhöhter Werte je Auftrag. Die auffällige Spitze wird nicht zur positiven strukturellen Änderungsreferenz erklärt; keine Aussage über ihre Ursache und keine vollständige Ereignisfreiheitsgarantie. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU921947533523",
+      "STATUS": "uncertain",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. Sechs eligible Aufträge, jeweils einer im November 2024, Februar/Mai/Oktober 2025 sowie März/April 2026. Dazwischen und nach April 2026 wiederholt mehrmonatige Nullphasen bei bekannter Abdeckung. Die erfassten Werte der Einzelaufträge schwanken von 8308.73 bis 65404.81 EUR; bei genau einem Auftrag sind Gesamt- und Durchschnittswert identisch. Das kurze Paar März/April 2026 belegt keinen dauerhaften Wechsel der Bestellhäufigkeit. Keine eindeutige Grenze oder stabile neue Phase; kein Referenzereignis und keine vollständige negative Referenz. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU325528539473",
+      "STATUS": "reviewed",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. 18 aktive Monate, 27 eligible Aufträge. Von Oktober 2024 bis Oktober 2025 wird in zwölf von dreizehn Monaten bestellt; nur Februar 2025 ist ohne Auftrag. Ab November 2025 folgen erstmals drei aufeinanderfolgende Nullmonate bis einschließlich Januar 2026. Februar/März 2026 enthalten wieder 2/1 Aufträge; April/Mai sind erneut null, Juni bis September wieder aktiv. Die vorübergehende Unterbrechung wird als Referenzbeobachtung zum 2025-11-01 erfasst. Es wird weder ein dauerhafter Abbruch noch ein bestimmter Typ oder eine erfüllte Signifikanzbedingung vorweggenommen. Gesamtwerte sind während der Pause null, Durchschnitte undefiniert. Wertschwankungen einzelner aktiver Monate und die spätere kurze Pause sind dokumentiert, aber nicht zusätzlich als gesicherte eigenständige Ereignisse festgelegt. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU634068132180",
+      "STATUS": "uncertain",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. Fünf eligible Aufträge in vier aktiven Monaten: Mai/Juni/August 2025 mit 1/2/1 Aufträgen und Mai 2026 mit einem Auftrag. Oktober 2024 bis April 2025 sowie September 2025 bis April 2026 sind ohne Auftrag. Nach der kurzen Kaufphase lässt sich eine Pause beobachten, aber auch die Vorgeschichte ist fast durchgehend inaktiv; ein etablierter fortlaufender Bestellrhythmus fehlt. Der einzelne spätere Auftrag trägt einen niedrigeren erfassten Wert (24344.55 EUR), reicht aber nicht für eine Wertänderungsreferenz. Kein eindeutig abgrenzbares Referenzereignis, Unsicherheit über Veränderung und Fortdauer bleibt bestehen. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU715320027168",
+      "STATUS": "uncertain",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. Sechs eligible Aufträge in fünf aktiven Monaten. Einzelaufträge im Oktober 2024 und August 2025; danach sieben Nullmonate September 2025 bis März 2026. April bis Juni 2026 bilden einen kurzen Block mit 2/1/1 Aufträgen und erfassten Monatswerten 116208.89/19715.12/45270.72 EUR, gefolgt von drei Nullmonaten. Der Block ist eine vorübergehende Konzentration bei insgesamt sehr dünner Historie. Aus zwei verstreuten früheren Käufen und drei späteren Kaufmonaten wird kein gesicherter dauerhafter Anstieg oder nachfolgender Abbruch abgeleitet. Kein bestimmbares Referenzereignis; Nullmonate und undefinierte Durchschnitte bleiben getrennt. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU810522985034",
+      "STATUS": "uncertain",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. Alle 24 Monate aktiv, 112 eligible Aufträge; Anzahl schwankt zwischen 1 und 8. Im Juni bis September 2026 liegen die monatlichen Durchschnitte bei rund 25628.25/38777.18/35678.23/29686.79 EUR. Diese kurze Endphase wirkt niedriger als viele frühere Monate; zuvor bestehen aber bereits starke Schwankungen, und die Anzahl 5/7/8/2 erklärt die Entwicklung der Monatssummen mit. Ein abgesicherter Wechsel der primären Summen- oder Anzahlgröße und sein Beginn sind damit nicht eindeutig bestimmbar. Der Durchschnitt bleibt beschreibend; keine eigenständige automatische Werttyp-Referenz daraus erzeugt. Am Datenende fehlen weitere Monate zur Fortdauerbeurteilung. Oktober 2024 enthält einen B-Auftrag mit 75749.50 EUR; dessen Betragssemantik ist unbekannt. Kein gesichertes Referenzereignis und keine vollständige negative Referenz. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU360225649946",
+      "STATUS": "reviewed",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. 22 aktive Monate, 62 eligible Aufträge. Monatliche Anzahl überwiegend 1 bis 4, mit 5 im Januar 2026, 6 im April 2026 und Nullmonaten Dezember 2024/März 2026. Auf den April-Höchstwert folgen 2/1/2/4/2 Aufträge; ein fortdauernd höheres Niveau ist nicht erkennbar. Erfasste Summen und Durchschnitte zeigen starke wechselnde Ausschläge, keine eindeutig datierte dauerhafte Richtung. Februar 2026 enthält einen B-Auftrag mit 9522.04 EUR bei 12421.23 EUR erfasstem Monatstotal; die unbekannte B-Betragssemantik begrenzt insbesondere dessen Interpretation. Kein hinreichend eindeutiges Referenzereignis festgelegt; diese Sichtung stellt keine vollständige negative Ground Truth dar. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    },
+    {
+      "CUSTOMER_ID": "CU248408576325",
+      "STATUS": "uncertain",
+      "NOTES": "KI-Sichtung durch Codex; EUR, Oktober 2024 bis September 2026. Fünf eligible Einzelaufträge in März/Mai 2025 und März/April/August 2026, jeweils von Nullmonaten umgeben. Die erfassten Werte sind 70071.14/10004.58/77733.50/67364.02/13146.40 EUR. März 2025 besteht aus einem B-Auftrag; der erfasste Betrag darf wegen unbekannter Semantik nicht als gesicherter wirtschaftlicher Wert interpretiert werden. Gesamt- und Durchschnittswerte sind bei den Einzelaufträgen identisch. Die zwei benachbarten Kaufmonate März/April 2026 belegen bei der dünnen Vorgeschichte keinen dauerhaften Aktivitätswechsel. Keine belastbare Referenzgrenze; fehlende Referenz ist kein bestätigtes negatives Ereignisurteil. Grundlage: veröffentlichte blinde Monatsprofile, Qualitätsdaten und zugehöriges Diagramm; keine automatischen Ergebnisse. Keine unabhängige menschliche Referenzbewertung."
+    }
+  ],
+  "events": [
+    {
+      "REFERENCE_ID": "ai-blind-CU325528539473-202511-pause",
+      "CUSTOMER_ID": "CU325528539473",
+      "TRANSACTIONCURRENCY": "EUR",
+      "START": "2025-11-01",
+      "END": "2025-11-01",
+      "BOUNDARY": "2025-11-01",
+      "NOTES": "KI-Sichtung durch Codex, vor Offenlegung automatischer Ergebnisse. Beobachtung: vorübergehende Unterbrechung der zuvor überwiegend monatlichen Bestellungen. Von Oktober 2024 bis Oktober 2025 zwölf aktive Monate von dreizehn; nur Februar 2025 ohne Auftrag. November und Dezember 2025 sowie Januar 2026 haben bei bekannter Abdeckung jeweils ORDERCOUNT=0 und TOTALORDERNETVALUE=0 EUR; AVGORDERNETVALUE ist undefiniert. Februar/März 2026 enthalten wieder 2/1 Aufträge, später wechseln aktive und inaktive Monate. START=END markiert den beobachteten Beginn, nicht die Dauer der Pause. BOUNDARY wurde anhand dieses Verlaufs gewählt, nicht aus einer automatischen Erkennung. Anzahl und Summe sind abhängige Beobachtungen, keine unabhängigen Bestätigungen. Referenz ist die zeitlich lokalisierbare vorübergehende Unterbrechung, keine Behauptung eines dauerhaften Zustands, eines Typs, statistischer Signifikanz oder einer Ursache. Spätere Typ-/Kriterienbewertung bleibt offen; diese Referenz wurde nicht unabhängig durch einen Menschen beurteilt. Quellen: blind_profiles und blind_quality, CUSTOMER_ID=CU325528539473, TRANSACTIONCURRENCY=EUR; Diagramm blind_a623e73efd7babc2.png."
+    }
+  ],
+  "review_provenance": {
+    "AUTHOR": "Codex",
+    "REVIEW_KIND": "ai_assisted_blind_observational_review",
+    "DATE": "2026-12-14",
+    "USER_AUTHORIZATION": "Der Nutzer beauftragte Codex im Chat ausdrücklich mit der Sichtung und dem Ausfüllen dieser History-Review-Datei.",
+    "SOURCE_RUN_ID": "20261214T115709244845Z-0e5fb09f",
+    "SOURCE_STAGE": "blind",
+    "SOURCE_BINDING": "5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b",
+    "SOURCE_IMPLEMENTATION_HASH": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+    "INPUT_SCOPE": [
+      "selection",
+      "blind_profiles",
+      "blind_quality",
+      "12 blind monthly diagrams"
+    ],
+    "AUTOMATIC_RESULTS_VIEWED_FOR_THIS_REVIEW": false,
+    "INDEPENDENT_HUMAN_REFERENCE_REVIEW": false,
+    "RESEARCHER_EVENT_LEVEL_CONFIRMATION_RECORDED": false,
+    "REVIEWER_INVOLVEMENT": "Der Agent wirkte auch an der Phase-6-Implementierung mit und kennt die Methodik. Blindheit besteht zu konkreten automatischen Ergebnissen; keine unabhängige externe Beurteilung.",
+    "REFERENCE_SCOPE": "Eine zeitlich lokalisierbare vorübergehende Unterbrechung; keine vollständige Ereignisreferenz. Einzelspitzen, einzelne Einbrüche und nicht ausreichend abgesicherte Veränderungen bleiben Beobachtungen in den Notizen.",
+    "NO_EVENT_INTERPRETATION": "Kein eingetragenes Ereignis bedeutet keine hinreichend eindeutige positive Referenz in dieser Sichtung, nicht nachgewiesene Stabilität oder vollständige Ereignisfreiheit.",
+    "INFERENCE_LIMITS": "Referenzübereinstimmung ist als KI-gestützte Bewertung auszuweisen. Sie ersetzt keine unabhängige menschliche Ground Truth und belegt weder Sensitivität/Präzision für sämtliche realen Ereignisse noch Nutzerverständlichkeit. Geldwerte der Beispieldaten sind randomisiert und als erfasste Nettobestellwerte zu beschreiben.",
+    "SEAL_STATE": "Unversiegelte Review-Datei; die technische Versiegelung wird ausschließlich durch einen folgenden Nutzerlauf vorgenommen. Dieser Hinweis beschreibt den Zustand beim Verfassen, nicht einen späteren Receipt-Status."
+  },
+  "implementation_rebinding": {
+    "repair_id": "phase6-exact-decimal-restoration-2026-12-18",
+    "date": "2026-12-18",
+    "reason": "Restore Decimal threshold types after verified JSON loading; no threshold value, calculation, taxonomy or description policy changes.",
+    "authorization": "User explicitly requested the diagnosed loading fix and preparation for another user-managed notebook run in this conversation on 2026-12-18.",
+    "old_implementation_hash": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+    "new_implementation_hash": "4d9955b4adfc957616bf880e9caabdf35790172b9d14704495f53f5d5ec4ffc4",
+    "protocol_hash": "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013",
+    "method_hash": "2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef",
+    "source_blind_run": "20261214T115709244845Z-0e5fb09f",
+    "source_sealed_run": "20261214T125915744946Z-3c978877",
+    "old_binding": "5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b",
+    "new_binding": "6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da",
+    "old_forms": "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/forms.json",
+    "old_forms_sha256": "28cd45a381d6aac5fb9143482271dbe3dca03f42f8cacd2396991afe04c96366",
+    "old_receipt_hash": "e6479fb6a373760791cbfe10bfd9a792814cb90570d535c4d5fb64a3e938c9d0",
+    "new_forms": "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/forms.json",
+    "transfer_scope": "Histories, statuses, notes, reference events and original AI provenance copied unchanged; technical rebinding metadata appended. No new empirical judgments.",
+    "binding_reconstruction": "Only published blind selection/profiles/quality were used. Restoring integral ORDERCOUNT values to their former in-memory float representation reproduces the original binding exactly; no customer selection or detection was rerun.",
+    "review_limit": "AI-authored initial references remain AI-authored; no independent human confirmation is inferred.",
+    "reseal_required": true,
+    "next_mode": "seal_history",
+    "later_step": "After user-managed sealing, enter the newly exported receipt hash as HISTORY_RECEIPT_APPROVAL and select reference. The old receipt cannot release the new binding."
+  }
+}

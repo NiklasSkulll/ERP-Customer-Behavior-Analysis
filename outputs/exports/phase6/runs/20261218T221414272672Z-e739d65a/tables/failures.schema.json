@@ -1,0 +1,32 @@
+[
+  {
+    "field": "SCENARIO_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REALIZATION",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_EVENTS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ERROR_TYPE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ERROR",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  }
+]

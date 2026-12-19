@@ -1,0 +1,44 @@
+[
+  {
+    "field": "PRIMARY_EVENT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ALTERNATIVE_EVENT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "DISTANCE",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "PRIMARY_LABELS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ALTERNATIVE_LABELS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "DESCRIPTION_CHANGED",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  }
+]

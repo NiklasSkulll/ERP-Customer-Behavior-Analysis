@@ -1,0 +1,49 @@
+{
+  "source_run": "20261218T225909381091Z-df807bc2",
+  "table_triplets_verified": 32,
+  "executed_scope": "Read-only examination of saved outputs and manually authored claim/item/workflow review. No notebook, detector, classifier, text generator, controlled simulation or description-scoring function executed.",
+  "actual_implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
+  "retained_evidence_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+  "classification_exact": {
+    "correct": 1,
+    "denominator": 1,
+    "scope": "Single fully determinate negative reference; no positive-type accuracy evidence"
+  },
+  "description_count": 5,
+  "claims": {
+    "count": 89,
+    "statuses": {
+      "correct": 89
+    },
+    "numeric_claims": 28
+  },
+  "required_items": {
+    "text": {
+      "correct": 19,
+      "partial": 15,
+      "missing": 1
+    },
+    "evidence": {
+      "correct": 14,
+      "partial": 6
+    }
+  },
+  "history_reference_and_items_receipts_valid": true,
+  "previous_detection_assignment_and_feature_tables_unchanged": true,
+  "review_form_structurally_valid": true,
+  "review_form": "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/415a47c1de3066692c263d5a731324dfc2aa156f9a64b1f92de226ae7a10b749/forms.json",
+  "review_form_sha256": "d7ab30312dade5c47ea3a0c91cbc1626b8687c69a277797192c7b8182cb81dec",
+  "human_description_seal_pending": true,
+  "analysis_date_local": "2026-12-19",
+  "next_mode": "seal_description",
+  "description_review_report": "outputs/exports/phase6/analysis/20261218T225909381091Z-df807bc2/description_review.md",
+  "final_verification": {
+    "description_review_validation": true,
+    "numeric_claim_source_rounding_checks": 28,
+    "all_claim_spans_and_references_valid": true,
+    "notebook_schema_and_syntax": true,
+    "only_runtime_mode_changed": true,
+    "source_hash_unchanged": true,
+    "documentation_links_resolve": true
+  }
+}

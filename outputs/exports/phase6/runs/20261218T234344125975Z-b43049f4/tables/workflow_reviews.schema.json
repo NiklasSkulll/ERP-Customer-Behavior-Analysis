@@ -1,0 +1,26 @@
+[
+  {
+    "field": "UNIT_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ERROR_ORIGIN",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "NOTES",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  }
+]

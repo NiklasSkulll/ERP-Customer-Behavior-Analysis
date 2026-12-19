@@ -1,0 +1,128 @@
+[
+  {
+    "field": "id",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "kind",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "group",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "lam",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "k",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "mean",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "cv",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "change_month",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "dispersion",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "activity",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "factor",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "value_factor",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "outlier_amount",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "start_month",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "return_month",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "end_month",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "first_month",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "second_month",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "boundary_month",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "missing_months",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "amplitude",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  }
+]

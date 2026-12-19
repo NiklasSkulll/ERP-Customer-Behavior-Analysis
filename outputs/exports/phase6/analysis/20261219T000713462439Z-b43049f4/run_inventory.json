@@ -1,0 +1,343 @@
+{
+  "date_local": "2026-12-19",
+  "latest_run": "20261219T000713462439Z-b43049f4",
+  "all_run_manifests_valid_before_cleanup": true,
+  "run_count": 16,
+  "latest_completion_and_handoff_confirmed": true,
+  "latest_all_60_table_triplets_valid": true,
+  "latest_59_scientific_tables_and_assessments_unchanged": true,
+  "latest_binding_recomputed": true,
+  "four_receipts_valid": true,
+  "top_level_directories": [
+    "analysis",
+    "current",
+    "editorial_corrections",
+    "runs"
+  ],
+  "runs": [
+    {
+      "run_id": "20261214T115412269435Z-311143fe",
+      "stage": "readiness",
+      "implementation_hash": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+      "phase_complete": false,
+      "files": 17,
+      "bytes": 34917,
+      "referenced_by": [],
+      "reference_count": 0,
+      "retention_recommendation": "retain",
+      "retention_reason": "Vorprüfung; zusätzlich Ablage des gemeinsamen redaktionellen Nachweises.",
+      "evidence_role_limit": "Historischer technischer Nachweis; kein empirischer Leistungsbeleg."
+    },
+    {
+      "run_id": "20261214T115709244845Z-0e5fb09f",
+      "stage": "blind",
+      "implementation_hash": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+      "phase_complete": false,
+      "files": 32,
+      "bytes": 1522847,
+      "referenced_by": [
+        "docs/superpowers/plans/2026-12-18-phase6-decimal-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/sealed/e6479fb6a373760791cbfe10bfd9a792814cb90570d535c4d5fb64a3e938c9d0/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/52f3650df88224fcee43999390660660ba685b1fd86b527ac48db57fb55b1004/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f/sealed/c1f24ab444bbc2a824fa59cca1bc61c0943fb78160842739cfa2271d34b4dcca/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/sealed/5b4940e57bbbcf64d42f3ba2f351cb3b7245b860cc250dcb03da5d4e76ef2e5a/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/reference/1e257d0637f88fc637b5d911cc6bba7085630f2bc78b945aa36ebb8f43657821/forms.json"
+      ],
+      "reference_count": 11,
+      "retention_recommendation": "retain",
+      "retention_reason": "Blinde Auswahl, vollständige Profile/Qualität und Diagramme als ursprüngliche Reviewgrundlage.",
+      "evidence_role_limit": "Primäre initiale Referenzgrundlage."
+    },
+    {
+      "run_id": "20261214T125915744946Z-3c978877",
+      "stage": "seal_history",
+      "implementation_hash": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+      "phase_complete": false,
+      "files": 12,
+      "bytes": 25429,
+      "referenced_by": [
+        "docs/superpowers/plans/2026-12-18-phase6-decimal-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/52f3650df88224fcee43999390660660ba685b1fd86b527ac48db57fb55b1004/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f/sealed/c1f24ab444bbc2a824fa59cca1bc61c0943fb78160842739cfa2271d34b4dcca/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/sealed/5b4940e57bbbcf64d42f3ba2f351cb3b7245b860cc250dcb03da5d4e76ef2e5a/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/reference/1e257d0637f88fc637b5d911cc6bba7085630f2bc78b945aa36ebb8f43657821/forms.json"
+      ],
+      "reference_count": 9,
+      "retention_recommendation": "retain",
+      "retention_reason": "Ursprüngliches History-Siegel vor technischen Korrekturen.",
+      "evidence_role_limit": "Bestandteil der überprüfbaren Bindungs-/Korrekturkette."
+    },
+    {
+      "run_id": "20261218T123901888354Z-3c978877",
+      "stage": "seal_history",
+      "implementation_hash": "4d9955b4adfc957616bf880e9caabdf35790172b9d14704495f53f5d5ec4ffc4",
+      "phase_complete": false,
+      "files": 12,
+      "bytes": 25432,
+      "referenced_by": [
+        "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/reviewer_attribution.json",
+        "outputs/exports/phase6/runs/20261214T115709244845Z-0e5fb09f/reviewer_attribution.json",
+        "outputs/exports/phase6/runs/20261214T125915744946Z-3c978877/reviewer_attribution.json",
+        "docs/superpowers/plans/2026-12-18-phase6-benchmark-count-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/52f3650df88224fcee43999390660660ba685b1fd86b527ac48db57fb55b1004/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f/sealed/c1f24ab444bbc2a824fa59cca1bc61c0943fb78160842739cfa2271d34b4dcca/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/human_review_acknowledgement.json"
+      ],
+      "reference_count": 10,
+      "retention_recommendation": "retain",
+      "retention_reason": "History-Siegel nach Decimal-Korrektur.",
+      "evidence_role_limit": "Zwischenstand der technischen Quellenbindung."
+    },
+    {
+      "run_id": "20261218T131520445101Z-3c978877",
+      "stage": "seal_history",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 10,
+      "bytes": 20149,
+      "referenced_by": [],
+      "reference_count": 0,
+      "retention_recommendation": "retain",
+      "retention_reason": "Tatsächlich weiterverwendete History-Versiegelung nach Eingangstypkorrektur.",
+      "evidence_role_limit": "Aktiver Reviewbeleg; Zugehörigkeit beruht auch auf Hashbezügen, nicht nur Run-ID-Text."
+    },
+    {
+      "run_id": "20261218T221414272672Z-e739d65a",
+      "stage": "benchmark",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 39,
+      "bytes": 129120216,
+      "referenced_by": [
+        "outputs/exports/phase6/current/phase6_report.md",
+        "outputs/exports/phase6/analysis/20261218T221414272672Z-e739d65a/benchmark_interpretation.md",
+        "outputs/exports/phase6/analysis/20261218T221414272672Z-e739d65a/verification.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_assessment_draft.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+        "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
+        "docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json",
+        "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
+        "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json"
+      ],
+      "reference_count": 11,
+      "retention_recommendation": "retain",
+      "retention_reason": "27 × 200 kontrollierte Realisationen einschließlich Referenzen, Ereignissen und Scores.",
+      "evidence_role_limit": "Zentrale kontrollierte Erkennungsevidenz; nachfolgende finale Läufe übernehmen daraus die Summary."
+    },
+    {
+      "run_id": "20261218T222409646128Z-f8f9d689",
+      "stage": "reference",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 35,
+      "bytes": 1537578,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T222409646128Z-f8f9d689/reference_review.md",
+        "outputs/exports/phase6/analysis/20261218T222409646128Z-f8f9d689/verification.json",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+      ],
+      "reference_count": 3,
+      "retention_recommendation": "retain",
+      "retention_reason": "Primitive Referenzmessungen vor automatischer Label-/Textoffenlegung.",
+      "evidence_role_limit": "Belegt Reihenfolge und Messgrundlage der isolierten Referenzbewertung."
+    },
+    {
+      "run_id": "20261218T223047333482Z-79a708bf",
+      "stage": "seal_reference",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 10,
+      "bytes": 20169,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T223047333482Z-79a708bf/verification.json"
+      ],
+      "reference_count": 1,
+      "retention_recommendation": "retain",
+      "retention_reason": "Versiegelte Typ-/Taxonomie-/Inhaltsreferenz.",
+      "evidence_role_limit": "Unveränderter initialer Reviewbeleg."
+    },
+    {
+      "run_id": "20261218T223721109069Z-a3849f29",
+      "stage": "disclose",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 78,
+      "bytes": 550548,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/disclosure_review.md",
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/exact_match_defect.json",
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/verification.json",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
+        "docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json",
+        "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
+        "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/operational_items/b677f1079aa05775ffa7da188d37292b4ba9f05ee6eec9b0a0633fb10abbf984/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/operational_items/b677f1079aa05775ffa7da188d37292b4ba9f05ee6eec9b0a0633fb10abbf984/sealed/5e7d81cf848493eee219b60648e6cffbfb3c9041d6ed7b7782b9412bfb45961e/forms.json"
+      ],
+      "reference_count": 9,
+      "retention_recommendation": "retain",
+      "retention_reason": "Erste Offenlegung von vier automatischen Ereignissen; Texte noch verborgen.",
+      "evidence_role_limit": "Originalzustand vor Exact-Match-Korrektur bleibt als solcher dokumentiert."
+    },
+    {
+      "run_id": "20261218T224518118529Z-6ce1d78f",
+      "stage": "seal_items",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 10,
+      "bytes": 20115,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/disclosure_review.md",
+        "outputs/exports/phase6/analysis/20261218T224518118529Z-6ce1d78f/scoring_correction.md",
+        "outputs/exports/phase6/analysis/20261218T224518118529Z-6ce1d78f/verification.json",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+      ],
+      "reference_count": 4,
+      "retention_recommendation": "retain",
+      "retention_reason": "Versiegelung aller 55 erforderlichen Inhalte vor Textprüfung.",
+      "evidence_role_limit": "Belegt von der Textoffenlegung getrennte Inhaltsanforderungen."
+    },
+    {
+      "run_id": "20261218T225909381091Z-df807bc2",
+      "stage": "review",
+      "implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
+      "phase_complete": false,
+      "files": 104,
+      "bytes": 690417,
+      "referenced_by": [
+        "outputs/exports/phase6/current/phase6_report.md",
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/exact_match_defect.json",
+        "outputs/exports/phase6/analysis/20261218T225909381091Z-df807bc2/description_review.md",
+        "outputs/exports/phase6/analysis/20261218T225909381091Z-df807bc2/verification.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_assessment_draft.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+        "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
+        "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/415a47c1de3066692c263d5a731324dfc2aa156f9a64b1f92de226ae7a10b749/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/415a47c1de3066692c263d5a731324dfc2aa156f9a64b1f92de226ae7a10b749/sealed/13f78f113aa6396631fad0616f4e7134943df90898858c30b9f98142ca1695c2/forms.json"
+      ],
+      "reference_count": 12,
+      "retention_recommendation": "retain",
+      "retention_reason": "Beschreibungsoffenlegung und korrigierter isolierter Exact-Match-Vergleich.",
+      "evidence_role_limit": "Ausgangspunkt der Claim-/Item-/Workflowprüfung."
+    },
+    {
+      "run_id": "20261218T231248306055Z-ef0c700b",
+      "stage": "seal_description",
+      "implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
+      "phase_complete": false,
+      "files": 10,
+      "bytes": 20164,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T231248306055Z-ef0c700b/seal_review_and_final_preparation.md",
+        "outputs/exports/phase6/analysis/20261218T231248306055Z-ef0c700b/verification.json",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
+        "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
+        "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json"
+      ],
+      "reference_count": 5,
+      "retention_recommendation": "retain",
+      "retention_reason": "Versiegeltes tatsächliches Beschreibungsreview.",
+      "evidence_role_limit": "Aktiver Reviewbeleg für 89 Claims, 55 Item- und fünf Workflowbewertungen."
+    },
+    {
+      "run_id": "20261218T233120525453Z-b43049f4",
+      "stage": "final",
+      "implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
+      "phase_complete": false,
+      "files": 193,
+      "bytes": 1492031,
+      "referenced_by": [
+        "outputs/exports/phase6/current/phase6_report.md",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_assessment_draft.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/verification.json",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/completion_analysis.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+        "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+      ],
+      "reference_count": 8,
+      "retention_recommendation": "retain",
+      "retention_reason": "Erster finaler Entwurf mit tatsächlicher B-Sensitivität und konsolidierten Tabellen.",
+      "evidence_role_limit": "Erste publizierte Sensitivitätsgrundlage vor Formulierung der finalen Antworten."
+    },
+    {
+      "run_id": "20261218T234344125975Z-b43049f4",
+      "stage": "final",
+      "implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
+      "phase_complete": false,
+      "files": 193,
+      "bytes": 1538925,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T234344125975Z-b43049f4/final_assessment_review.md",
+        "outputs/exports/phase6/analysis/20261218T234344125975Z-b43049f4/verification.json",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+      ],
+      "reference_count": 3,
+      "retention_recommendation": "retain",
+      "retention_reason": "Ausgefüllte Forschungsfragen- und Abschlussbewertungen vor technischer Schlussfreigabe.",
+      "evidence_role_limit": "Belegt den zur Durchsicht veröffentlichten Bewertungsstand."
+    },
+    {
+      "run_id": "20261218T234956626382Z-b43049f4",
+      "stage": "final",
+      "implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
+      "phase_complete": false,
+      "files": 193,
+      "bytes": 1538916,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/completion_analysis.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/verification.json",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/implementation_review.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/verification.json",
+        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
+        "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json"
+      ],
+      "reference_count": 7,
+      "retention_recommendation": "retain",
+      "retention_reason": "Exakt bestätigte Bewertung vor Korrektur der Statusveröffentlichung.",
+      "evidence_role_limit": "Historischer fachlicher Abschluss mit dokumentiertem Metadaten-/Darstellungsfehler."
+    },
+    {
+      "run_id": "20261219T000713462439Z-b43049f4",
+      "stage": "final",
+      "implementation_hash": "4543bdb58d35b349021390ebffb352bbad3b51c7c1d6b0e55e9d4a2844a757f9",
+      "phase_complete": true,
+      "files": 194,
+      "bytes": 1562056,
+      "referenced_by": [
+        "outputs/exports/phase6/current/phase6_handoff.json",
+        "outputs/exports/phase6/current/run_record.json"
+      ],
+      "reference_count": 2,
+      "retention_recommendation": "retain",
+      "retention_reason": "Aktueller bestätigter Abschluss mit korrigiertem Status, vollständigem Bericht und Handoff.",
+      "evidence_role_limit": "Maßgeblicher abschließender Ergebnisstand."
+    }
+  ],
+  "top_level_directories_after_cleanup": [
+    "analysis",
+    "current",
+    "runs"
+  ],
+  "all_run_and_current_manifests_valid_after_cleanup": true,
+  "recommendation": "Retain all 16 actual runs as the documented staged evidence/correction chain; they are not independent replications."
+}

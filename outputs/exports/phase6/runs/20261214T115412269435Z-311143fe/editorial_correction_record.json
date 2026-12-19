@@ -1,0 +1,60 @@
+{
+  "correction_id": "2026-12-18-reviewer-attribution",
+  "recorded_on": "2026-12-18",
+  "recorded_by": "Codex",
+  "type": "documented_editorial_attribution_and_report_link_correction",
+  "authorization": "User explicitly requested correct wording throughout Phase-6 outputs in this conversation.",
+  "review_statement": "KI-gestützter Entwurf mit anschließender menschlicher Durchsicht durch den Forschenden.",
+  "human_review_acknowledgement": "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/human_review_acknowledgement.json",
+  "human_review_acknowledgement_sha256": "bb798e7393b1d09f3f9499e79cb81fef28cf30f9d86d0bc708db1112765d4687",
+  "scientific_scope": "Editorial attribution and persistent report links only. Measurements, selection, judgments, uncertainty statuses, events, protocols, execution records, signed receipts and analytical tables remain unchanged.",
+  "current_is_copy_of_run": "20261218T123901888354Z-3c978877",
+  "runs": [
+    {
+      "run_id": "20261214T115412269435Z-311143fe",
+      "stage": "readiness",
+      "original_report_sha256": "9a68409b7194ed7a1f9846bc3bad460461e7c565c857f446a9ddecd1f17632ca",
+      "corrected_report_sha256": "92e2eb38ff19c46c3c48923fc7713746ab837c8065191766b5e1a0e929099770",
+      "original_manifest_sha256": "6b733383f2901c4be743a006e9f8881595596a80134fd2c82dd41d63036d2add",
+      "corrected_manifest_sha256": "2c93278db2934fdc1ebdbd9c95ac5cb730dc296ce761b28414d81809baabc242",
+      "added_files": [
+        "reviewer_attribution.json"
+      ]
+    },
+    {
+      "run_id": "20261214T115709244845Z-0e5fb09f",
+      "stage": "blind",
+      "original_report_sha256": "d0429b3bdf330baa435357bca3f442d16ebbcdef432672ac81a27327d96c52f5",
+      "corrected_report_sha256": "76df9a82ebf2712d4e0e983e3efe0c995fc8b29f251977a95708e020b16a01dd",
+      "original_manifest_sha256": "6a08b7f647e86cc2fc1a3c9dfb301fea9e222789d6109aec8ec9addf8dbec41d",
+      "corrected_manifest_sha256": "5ccb5ed3a92b1b1862625d11d920f00c17e8806c018fe7fb40f767dadb9407c6",
+      "added_files": [
+        "reviewer_attribution.json"
+      ]
+    },
+    {
+      "run_id": "20261214T125915744946Z-3c978877",
+      "stage": "seal_history",
+      "original_report_sha256": "918662b02f270cae39da45297cc7f3936912a5315533a3c508392dff1a270a7b",
+      "corrected_report_sha256": "b967ba78ef11e19433e96e8f624338e670a10b19a353b94fb52aedb8b0c9643e",
+      "original_manifest_sha256": "76d551ce1ff5eb98ca014497431dd69cd7f852d72547897bad8987a5112fd155",
+      "corrected_manifest_sha256": "f118bf69a4c705a507d1c5f9f3758cd3d1dc606254d1ecc53eab3f46230eb189",
+      "added_files": [
+        "reviewer_attribution.json",
+        "history_receipt.README.md"
+      ]
+    },
+    {
+      "run_id": "20261218T123901888354Z-3c978877",
+      "stage": "seal_history",
+      "original_report_sha256": "918662b02f270cae39da45297cc7f3936912a5315533a3c508392dff1a270a7b",
+      "corrected_report_sha256": "70bb2086bd57650404d72c30b2ef02ebb99b44299e3068fdec1f798211dc13aa",
+      "original_manifest_sha256": "d2df17f24e320041076d224636a7ed20eb67dc81b1e6a1de558a3b382f64544a",
+      "corrected_manifest_sha256": "a885844dea917cff33e01b0d57d7ad5064cfc346769ff1243d20214201e778f1",
+      "added_files": [
+        "reviewer_attribution.json",
+        "history_receipt.README.md"
+      ]
+    }
+  ]
+}

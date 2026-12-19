@@ -1,0 +1,50 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "STRATUM",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ACTIVE_MONTHS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CURRENCIES",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "STATUS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "RANK",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SELECTED",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "EVIDENCE_ROLE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  }
+]

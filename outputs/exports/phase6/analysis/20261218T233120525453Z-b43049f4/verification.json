@@ -1,0 +1,142 @@
+{
+  "source_run": "20261218T233120525453Z-b43049f4",
+  "analysis_date_local": "2026-12-19",
+  "scope": "Read-only verification and arithmetic reconciliation of saved user-executed final draft; no analysis rerun.",
+  "checks": {
+    "current_and_archive_manifests": true,
+    "table_triplets": 60,
+    "saved_notebook_source_matches_run": true,
+    "code_cells_executed_without_saved_error": true,
+    "four_receipts_valid": true,
+    "primary_b_profiles_same_monthly_universe": true,
+    "b_deltas_equal_excluded_orders": true,
+    "b_final_comparison_status_and_evidence_gate_unchanged": true,
+    "identical_event_level_outputs": [
+      "events",
+      "event_links",
+      "assignments",
+      "type_outcomes",
+      "feature_evidence",
+      "rule_conditions",
+      "descriptions",
+      "description_records",
+      "description_components",
+      "description_evidence"
+    ],
+    "controlled_summary_identical_to_verified_benchmark": true
+  },
+  "receipts": [
+    "52f3650df88224fcee43999390660660ba685b1fd86b527ac48db57fb55b1004",
+    "c1f24ab444bbc2a824fa59cca1bc61c0943fb78160842739cfa2271d34b4dcca",
+    "5e7d81cf848493eee219b60648e6cffbfb3c9041d6ed7b7782b9412bfb45961e",
+    "13f78f113aa6396631fad0616f4e7134943df90898858c30b9f98142ca1695c2"
+  ],
+  "b_changed_months": [
+    {
+      "customer": "CU248408576325",
+      "month": "2025-03-01",
+      "currency": "EUR",
+      "excluded_orders": 1,
+      "count_before": 1,
+      "count_after": 0,
+      "total_before": "70071.14",
+      "total_after": "0"
+    },
+    {
+      "customer": "CU360225649946",
+      "month": "2026-02-01",
+      "currency": "EUR",
+      "excluded_orders": 1,
+      "count_before": 2,
+      "count_after": 1,
+      "total_before": "12421.23",
+      "total_after": "2899.19"
+    },
+    {
+      "customer": "CU810522985034",
+      "month": "2024-10-01",
+      "currency": "EUR",
+      "excluded_orders": 1,
+      "count_before": 8,
+      "count_after": 7,
+      "total_before": "359527.58",
+      "total_after": "283778.08"
+    }
+  ],
+  "b_excluded_total": "155342.68",
+  "b_changed_comparison_rows": 30,
+  "b_internal_gate_changes": {
+    "RELATIVE_STATUS": {
+      "count": 4,
+      "transitions": {
+        "small_reference -> nonpositive_reference": 2,
+        "defined -> nonpositive_reference": 2
+      }
+    },
+    "VARIABILITY_MET": {
+      "count": 4,
+      "transitions": {
+        "False -> True": 4
+      }
+    }
+  },
+  "b_changed_comparison_columns": [
+    "REFERENCE_ORDERS",
+    "COMPARISON_ORDERS",
+    "REFERENCE_ACTIVE_MONTHS",
+    "REFERENCE_TOTAL",
+    "COMPARISON_TOTAL",
+    "REFERENCE_AVERAGE",
+    "COMPARISON_AVERAGE",
+    "REFERENCE_MEAN",
+    "COMPARISON_MEAN",
+    "REFERENCE_AAD",
+    "REFERENCE_ABSOLUTE_DEVIATION_NUMERATOR",
+    "ABSOLUTE_CHANGE",
+    "RELATIVE_CHANGE",
+    "RELATIVE_STATUS",
+    "DIRECTION",
+    "VARIABILITY_MET",
+    "B_ORDERS",
+    "B_RECORDED_TOTAL",
+    "QUALITY_RESTRICTION"
+  ],
+  "matching_aggregates": [
+    {
+      "tolerance": 1,
+      "TP": 1409,
+      "FP": 2334,
+      "FN": 3191
+    },
+    {
+      "tolerance": 2,
+      "TP": 1806,
+      "FP": 1937,
+      "FN": 2794
+    },
+    {
+      "tolerance": 3,
+      "TP": 2180,
+      "FP": 1563,
+      "FN": 2420
+    }
+  ],
+  "phase_complete": false,
+  "remaining": "Evidence-based final assessment and explicit researcher confirmation; no additional benchmark or resealing required.",
+  "prepared_assessment_checks": {
+    "seven_criteria_and_five_authoritative_questions_complete": true,
+    "evidence_paths_exist": true,
+    "notebook_schema_and_all_cell_syntax_valid": true,
+    "only_final_assessment_runtime_input_changed": true,
+    "saved_user_outputs_and_counters_preserved": true,
+    "actual_and_compatible_source_hashes_unchanged": true,
+    "reviewer_and_receipt_approvals_preserved": true,
+    "final_confirmation_false": true,
+    "benchmark_flag_false": true,
+    "documentation_links_resolve": true,
+    "internal_gate_change_union_rows": 4,
+    "behavioural_source_changes": false,
+    "tests_rerun": false,
+    "test_rerun_reason": "No behavioral code changes; read-only publication/arithmetic verification and assessment/configuration checks performed."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_run": "20261218T223721109069Z-a3849f29",
+  "table_triplets_verified": 23,
+  "publication_verified": true,
+  "history_and_reference_receipts_verified": true,
+  "automatic_events": 4,
+  "automatic_customers": 2,
+  "automatic_type_outcomes": 20,
+  "reference_events": 1,
+  "reference_type_outcomes": 5,
+  "required_items_total": 55,
+  "new_operational_items": 44,
+  "initial_items_preserved": 11,
+  "required_item_sources_resolve": true,
+  "generated_texts_withheld": true,
+  "published_exact_match_score_valid": false,
+  "known_defect": "exact_match_defect.json",
+  "next_mode": "seal_items",
+  "implementation_hash_unchanged": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+  "item_forms": "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/operational_items/b677f1079aa05775ffa7da188d37292b4ba9f05ee6eec9b0a0633fb10abbf984/forms.json",
+  "item_forms_sha256": "f736fc28d3334c50ff57dd05ddbd1c11a00c1448c88c2143c92d3d3ebf5f8da0"
+}

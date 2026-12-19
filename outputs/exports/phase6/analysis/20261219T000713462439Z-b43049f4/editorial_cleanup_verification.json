@@ -1,0 +1,53 @@
+{
+  "date_local": "2026-12-19",
+  "latest_run": "20261219T000713462439Z-b43049f4",
+  "all_16_runs_retained": true,
+  "retired_directory_removed": true,
+  "correction_record_relocated_byte_identically": "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json",
+  "relocation_record": "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_path_relocations.json",
+  "updated_run_files": {
+    "20261214T115412269435Z-311143fe": [
+      "phase6_report.md",
+      "reviewer_attribution.json",
+      "editorial_correction_record.json",
+      "editorial_path_relocations.json"
+    ],
+    "20261214T115709244845Z-0e5fb09f": [
+      "phase6_report.md",
+      "reviewer_attribution.json"
+    ],
+    "20261214T125915744946Z-3c978877": [
+      "phase6_report.md",
+      "reviewer_attribution.json"
+    ],
+    "20261218T123901888354Z-3c978877": [
+      "phase6_report.md",
+      "reviewer_attribution.json"
+    ],
+    "20261219T000713462439Z-b43049f4": [
+      "phase6_report.md"
+    ]
+  },
+  "updated_analysis_or_guide_links": [
+    "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+    "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+  ],
+  "checks": {
+    "all_run_and_current_manifests_valid": true,
+    "all_scientific_and_bound_payload_bytes_unchanged": true,
+    "latest_current_matches_run": true,
+    "old_reference_resolved_by_identical_content_record": true
+  },
+  "source_notebook_modified": false,
+  "new_notebook_run_required": false,
+  "final_checks": {
+    "exactly_16_runs_retained": true,
+    "no_editorial_corrections_directory": true,
+    "relocated_record_content_hash_preserved": true,
+    "source_and_compatible_identity_unchanged": true,
+    "updated_documentation_links_resolve": true,
+    "latest_rendered_report_uses_direct_record": true,
+    "historical_bound_reference_resolves_via_record": true,
+    "latest_completion_and_binding_remain_confirmed": true
+  }
+}

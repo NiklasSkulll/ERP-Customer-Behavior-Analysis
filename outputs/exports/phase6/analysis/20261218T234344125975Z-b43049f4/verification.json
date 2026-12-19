@@ -1,0 +1,24 @@
+{
+  "source_run": "20261218T234344125975Z-b43049f4",
+  "analysis_date_local": "2026-12-19",
+  "scope": "Read-only verification of researcher-executed and comprehensively reviewed filled final assessment; no analytic stage executed by agent.",
+  "checks": {
+    "current_and_archive_manifests": true,
+    "table_triplets": 60,
+    "executed_source_matches_record": true,
+    "code_cells_executed_without_saved_error": true,
+    "four_receipts_valid": true,
+    "published_assessments_exactly_match_prepared_draft": true,
+    "research_questions_exactly_match_assessments": true,
+    "all_59_scientific_tables_unchanged_from_previous_draft": true,
+    "all_seven_criteria_supported": true,
+    "final_binding_independently_recomputed": true,
+    "source_and_compatible_evidence_identities_unchanged": true
+  },
+  "human_review": "User states that all provided contents of the executed notebook were reviewed. This includes the published filled final assessment; no repeated approval of the same contents is requested.",
+  "final_binding": "dc9c549303d82adb5209a423ce9322cdfeadc8224206e91280b286054d268b80",
+  "prepared_final_researcher_confirmed": true,
+  "publication_still_unconfirmed_until_user_execution": true,
+  "benchmark_rerun_required": false,
+  "resealing_required": false
+}

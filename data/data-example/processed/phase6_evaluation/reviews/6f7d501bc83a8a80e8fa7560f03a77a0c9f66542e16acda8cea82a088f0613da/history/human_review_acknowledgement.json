@@ -1,0 +1,18 @@
+{
+  "record_type": "human_review_acknowledgement",
+  "recorded_on": "2026-12-18",
+  "recorded_by": "Codex",
+  "human_reviewer": "Forschender / Nutzer dieses Chats",
+  "draft_author": "Codex",
+  "review_basis": "Der Nutzer erklärte im Chat wiederholt, die Unterlagen durchgesehen zu haben, zuletzt ausdrücklich bei der Rückfrage zur Reviewer-Angabe nach dem Versiegelungslauf.",
+  "user_statement": "Ich habe dir gesagt ich habe drübergeschaut.",
+  "human_review_reported": true,
+  "review_description": "KI-gestützter Entwurf mit anschließender menschlicher Durchsicht durch den Forschenden.",
+  "correction": "Die bisherige alleinige Codex-Reviewer-Angabe erfasste die gemeldete menschliche Durchsicht nicht. Der actor-Wert des vorhandenen Receipts stammt aus dieser bisherigen Notebook-Konfiguration.",
+  "history_binding": "6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da",
+  "sealed_forms_sha256": "84deeacb91565f570b6c1ab978c73f1f28d2d9e03ea5d982bc4601e64da4c044",
+  "receipt_hash": "5b4940e57bbbcf64d42f3ba2f351cb3b7245b860cc250dcb03da5d4e76ef2e5a",
+  "sealed_run_id": "20261218T123901888354Z-3c978877",
+  "scope": "Ergänzung der Reviewer-Provenienz. Keine Änderung der versiegelten fachlichen Einträge, Unsicherheitsangaben oder Referenzereignisse; keine zusätzlichen Typentscheidungen oder Phasenfreigaben.",
+  "independence_description": "Menschliche Durchsicht ist dokumentiert; eine davon getrennte externe oder entwicklerunabhängige Referenzprüfung wird damit nicht behauptet."
+}

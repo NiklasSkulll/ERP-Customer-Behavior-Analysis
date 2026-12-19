@@ -1,0 +1,24 @@
+{
+  "source_run": "20261218T222409646128Z-f8f9d689",
+  "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+  "scope": "Read-only examination of researcher-executed reference output and manual draft; no detector/classifier/text generator or notebook executed.",
+  "checks": {
+    "current_and_run_manifest": true,
+    "table_triplet_roundtrips": 5,
+    "executed_code_cells": 10,
+    "saved_exceptions": 0,
+    "reference_comparisons": 2,
+    "excluded_reference_windows": 0,
+    "manual_profile_arithmetic_matches": true,
+    "history_receipt_valid": true,
+    "sealed_history_inventory_unchanged": true,
+    "reference_form_structurally_valid": true,
+    "required_items": 11,
+    "required_item_sources_resolve": true,
+    "heldout_automatic_labels_and_texts_not_exposed": true
+  },
+  "next_mode": "seal_reference",
+  "reference_forms": "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f/forms.json",
+  "reference_binding": "bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f",
+  "human_review_context": "Der Nutzer meldete nach diesem Referenzlauf: „hab das Notebook jetzt neu gerunnt und drübergeschaut“. Die formale C2-Versiegelung durch den Forschenden folgt im nächsten Notebook-Lauf."
+}
