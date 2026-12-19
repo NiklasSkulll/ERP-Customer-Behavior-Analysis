@@ -19,6 +19,50 @@
 
 ---
 
+## 2026-12-19 - Codex (GPT-6): Complete and confirm Phase 6 evaluation
+
+### Session Summary
+- Implemented and completed the evaluation of the frozen method on example data: controlled detection benchmark, held-out taxonomy/assignment review, description review, complete-workflow/sensitivity assessment and MAIN/SQ1–SQ4 synthesis. The researcher executed every analytical stage and confirmed all provided content; agents used invented fixtures and read-only result checks.
+- Final publication `20261219T000713462439Z-b43049f4` is researcher-confirmed: actual source-bound release, all seven criteria and `phase_complete=True` agree; the full report and manifest-bound final handoff are present. Completion retains explicitly limited/inconclusive positive taxonomy/assignment evidence and description omissions.
+- Reviewed all sixteen run publications and their evidence roles; retain them with original reviews and pinned source/protocol/repair records. At explicit user request, removed redundant editorial backup copies and kept the identical correction record directly in runs, preserving all scientific/bound payload bytes.
+
+### Changes & Findings
+- Commit `e7a1040`: source notebook, staged protocol/reviews, controlled and held-out outputs, source-compatibility repair chain, contract tests, confirmed final report/handoff and per-run interpretation/retention evidence. No primary threshold, taxonomy or description-template tuning was performed after exposure.
+- Confirmed final artifacts: [report](outputs/exports/phase6/current/phase6_report.md), [handoff](outputs/exports/phase6/current/phase6_handoff.json), [completion](outputs/exports/phase6/current/tables/completion.csv), [research-question assessment](outputs/exports/phase6/current/research_question_assessment). Detailed metrics and limits belong in BACKLOG and linked analyses rather than this handover.
+- Corrected Phase-6-only Decimal/count representation and empty-label exact scoring, then corrected completion publication and central narrative. Pinned exact code/Markdown reconstruction preserves unchanged evidence identities; new publications bind their actual source. Original erroneous/draft publications remain distinguishable from subsequent corrected results.
+
+### End-Session Status
+- Branch: `feat/phase-6-evaluation`
+- Previous Handover HEAD: `902963c6735b9e1bff44f72193bac7bf17edcf9e`
+- Handover HEAD: `e7a1040a512c27803529af7f3759130a7060a2d9`
+- Baseline qualification: previous HEAD exists but is not an ancestor after the Phase 5 squash/merge. Used verified session-start ancestor `81b9509202cc5354b5ae27388bd26bc48245681c`; only one subsequent commit contains the Phase 6 scope. Targeted comparison of predecessor notebooks/configuration/methodological sources and Phase 5 contracts found no differences between the prior handover commit and fallback. No full-history reconstruction.
+- Push Status: HEAD matches the locally recorded upstream, 0 ahead / 0 behind. No network refresh, agent staging, commit or push.
+- Working Tree Status: clean before closure. HANDOVER, BACKLOG, README and AGENTS are uncommitted closure/status documentation; Serena memories are local/Git-ignored. No analytical output/source change is needed for these status updates.
+- Verification Status: 168 relevant Phase 3–6 invented-fixture contracts passed after the final code change. Notebook schema/syntax, exact source reconstruction, configured release and documentation/whitespace checks passed; no prohibited generator/export or real analytical execution by the agent. Fresh closure inspection reconfirmed current/run manifest agreement, actual/evidence source identities, all seven confirmed criteria and final handoff. The preceding run inventory verified all sixteen manifests, all sixty current table triplets, four receipts, unchanged fifty-nine scientific tables/assessments and the exact final binding; post-cleanup all run/current manifests and unchanged scientific/bound bytes were verified.
+
+### Next Step
+- Commit the closure documentation when ready. All six mandatory FUUCCE phases are completed for the documented example-data scope; use the confirmed assessment and its explicit negative/inconclusive findings for thesis reporting. Optional extensions require a separate request and evidence plan. This session is closed; do not begin another automatically.
+
+### Important Decisions with Justification
+- Keep independent reference formation distinct from automatic rule outputs and method-developer review. The only isolated reference is determinate-negative; exact agreement of empty sets cannot establish positive-type accuracy or broad taxonomy validity. The researcher explicitly states that a report of having reviewed material covers all provided contents; acknowledge that review without inventing an external second reviewer.
+- Use the separately approved Phase-6-only access adapter for reserved histories: replace only the obsolete development-role gate after protocol/review authorization; preserve original customer roles and the frozen numerical comparator AST.
+- Preserve the frozen primary method, initial labels and reviews. Completion follows Framework 6.5 with explained infeasibility/consequences and evidence-based answers, not favourable scores, forced positive labels or a user-usefulness claim.
+- Retain current as a replaceable latest copy and runs as the actual staged evidence/correction chain. Editorial changes explicitly authorized by the user may correct rendered attribution/links with updated verified manifests; scientific tables, release/assessment payloads and signed review bytes remain unchanged.
+
+### Gotchas and Pitfalls
+- `implementation_hash` is the actual authored source identity; `evidence_implementation_hash` is a separate strictly reconstructed original evidence identity. Active record: `docs/superpowers/plans/2026-12-19-phase6-publication-repair.json`. Its own digest, function ASTs, added publication helper, guard and exact Markdown replacements are pinned. Casual source/Markdown edits reject reuse; do not alter this chain or frozen predecessor sources as routine status maintenance.
+- Some historical bound assessment evidence strings name the removed editorial backup path. Resolve through [the direct run relocation record](outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_path_relocations.json), which points to byte-identical correction-record contents. Do not silently rewrite signed/bound assessments to update paths. No separate editorial backup directory remains; no run was deleted.
+- Completion must agree across the actual exact release, seven distinct reviewed criteria, run record, final report and handoff. Neither a final-mode flag nor a technical test run alone proves phase completion. No Phase 6 snapshot target was added; retained runs/reviews already hold the required evidence. Notebook mirrors and docsite generation remain user-managed and were not regenerated.
+
+### Modified and new Memories
+- New `phase6_evaluation_contracts`: staged disclosure, typed scalar adapters, matching/denominator rules, bounded source reuse, publication completion and evidence retention. Updated core discovery and completion guidance to reference it; no run history is duplicated into memories.
+
+### Open or Unresolved
+- No mandatory analytical Phase 6 work remains within the confirmed scope. Independent positive-reference breadth, external human review and a user study are absent; randomized monetary values, EUR-only empirical scope, unknown B semantics, dependent measures/windows/events and limited observation remain accepted limitations, not silently closed validity claims. P6.O1/P6.O2 remain optional.
+- Closure documentation needs the user's commit. No additional notebook execution is required for these documentation-only updates; protected production roots were not inspected.
+
+---
+
 ## 2026-12-14 - Codex (GPT-6): Complete and freeze Phase 5 classification and descriptions
 
 ### Session Summary
