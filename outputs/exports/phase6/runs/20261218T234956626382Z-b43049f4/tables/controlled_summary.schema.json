@@ -1,0 +1,116 @@
+[
+  {
+    "field": "SCENARIO_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "GROUP",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TOLERANCE",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ATTEMPTED",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "PROCESSED",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FAILED",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TP",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FP",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FN",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "PRECISION",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "RECALL",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "F1",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FAILED_REFERENCES",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ATTEMPTED_REFERENCE_COVERAGE",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "RECALL_MEAN",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "RECALL_MCSE",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FALSE_ALARMS",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FALSE_ALARMS_PER_OBSERVED_YEAR",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FALSE_ALARMS_PER_ASSESSABLE_BOUNDARY_YEAR",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  }
+]

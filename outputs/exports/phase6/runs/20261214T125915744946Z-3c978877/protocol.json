@@ -1,0 +1,467 @@
+{
+  "version": "phase6-evaluation-v1.0.0",
+  "approval": {
+    "status": "confirmed",
+    "date": "2026-12-14",
+    "source": "Researcher accepted C2-C6 and the remaining protocol proposal in this conversation, then explicitly authorized implementation.",
+    "exposure": "Only repository-documented activities reported; no additional off-record behavioral exposure reported.",
+    "preregistration": false
+  },
+  "method": {
+    "run_id": "20261213T232713Z-34aa53f6",
+    "method_hash": "2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef",
+    "assessment_binding": "56d68c65a145a91f7d5611eb7fa198cd33ac23738a6fc1072a12cccb1dc77a6b",
+    "codebook_hash": "2aa01a352014663131c20331870d8aa0512198979c5a82f16c48e3deb14be152",
+    "method_version": "phase5-assignment-description-v0.1.0",
+    "policy_version": "phase5-description-v0.1.0",
+    "codebook_version": "phase4-taxonomy-v0.1.0"
+  },
+  "start": "2024-10-01",
+  "end": "2026-10-01",
+  "months": 24,
+  "repetitions": 200,
+  "currency": "EUR",
+  "seeds": {
+    "fixture": 61001,
+    "pilot": 61002,
+    "final": 61003,
+    "sampling": 61004
+  },
+  "matching": {
+    "primary": 2,
+    "sensitivities": [
+      1,
+      3
+    ],
+    "inclusive": true,
+    "objectives": [
+      "maximum_cardinality",
+      "minimum_total_distance",
+      "stable_ids"
+    ],
+    "interval": "closed transition interval; separate group"
+  },
+  "sampling": {
+    "customers": 12,
+    "per_stratum": 3,
+    "diagnostic_max": 4,
+    "all_currencies": true,
+    "activity": "count-positive months across currencies",
+    "strata": [
+      "quality",
+      "active_lt6",
+      "active_6_11",
+      "active_ge12"
+    ]
+  },
+  "labels": [
+    "ACT_UP",
+    "ACT_DOWN",
+    "VAL_UP",
+    "VAL_DOWN",
+    "ACT_ZERO"
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "kind": "stationary",
+      "group": "no_change",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13
+    },
+    {
+      "id": "S02",
+      "kind": "stationary",
+      "group": "no_change",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "dispersion": 2
+    },
+    {
+      "id": "S03",
+      "kind": "stationary",
+      "group": "no_change",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "activity": 0.5
+    },
+    {
+      "id": "S04",
+      "kind": "stationary",
+      "group": "no_change",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "activity": 12
+    },
+    {
+      "id": "S05",
+      "kind": "activity",
+      "group": "weak",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 1.25
+    },
+    {
+      "id": "S06",
+      "kind": "activity",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 2
+    },
+    {
+      "id": "S07",
+      "kind": "activity",
+      "group": "weak",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 0.8
+    },
+    {
+      "id": "S08",
+      "kind": "activity",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 0.5
+    },
+    {
+      "id": "S09",
+      "kind": "zero",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13
+    },
+    {
+      "id": "S10",
+      "kind": "money",
+      "group": "weak",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 1.25
+    },
+    {
+      "id": "S11",
+      "kind": "money",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 2
+    },
+    {
+      "id": "S12",
+      "kind": "money",
+      "group": "weak",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 0.8
+    },
+    {
+      "id": "S13",
+      "kind": "money",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 0.5
+    },
+    {
+      "id": "S14",
+      "kind": "combined",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 2
+    },
+    {
+      "id": "S15",
+      "kind": "combined",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 0.5
+    },
+    {
+      "id": "S16",
+      "kind": "opposite",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 2,
+      "value_factor": 0.25
+    },
+    {
+      "id": "S17",
+      "kind": "opposite",
+      "group": "abrupt",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "factor": 0.5,
+      "value_factor": 4
+    },
+    {
+      "id": "S18",
+      "kind": "sparse",
+      "group": "sparse",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "activity": 0.5,
+      "factor": 2
+    },
+    {
+      "id": "S19",
+      "kind": "outlier",
+      "group": "outlier_stress",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "outlier_amount": 2000.0
+    },
+    {
+      "id": "S20",
+      "kind": "temporary",
+      "group": "temporary",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "start_month": 10,
+      "return_month": 13,
+      "factor": 2
+    },
+    {
+      "id": "S21",
+      "kind": "gradual",
+      "group": "gradual",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "start_month": 10,
+      "end_month": 15,
+      "factor": 2
+    },
+    {
+      "id": "S22",
+      "kind": "nearby",
+      "group": "nearby",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "first_month": 10,
+      "second_month": 14,
+      "factor": 2
+    },
+    {
+      "id": "S23",
+      "kind": "edge",
+      "group": "edge",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "boundary_month": 4,
+      "factor": 2
+    },
+    {
+      "id": "S24",
+      "kind": "edge",
+      "group": "edge",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "boundary_month": 22,
+      "factor": 2
+    },
+    {
+      "id": "S25",
+      "kind": "missing_money",
+      "group": "missingness",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "missing_months": [
+        11,
+        12
+      ],
+      "factor": 2
+    },
+    {
+      "id": "S26",
+      "kind": "coverage",
+      "group": "missingness",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "missing_months": [
+        11,
+        12
+      ],
+      "factor": 2
+    },
+    {
+      "id": "S27",
+      "kind": "seasonal",
+      "group": "seasonal_stress",
+      "lam": 4.0,
+      "k": 8.0,
+      "mean": 200.0,
+      "cv": 0.5,
+      "change_month": 13,
+      "amplitude": 0.5
+    }
+  ],
+  "metrics": {
+    "undefined": "NA with zero denominator reason",
+    "detection": [
+      "TP",
+      "FP",
+      "FN",
+      "precision",
+      "recall",
+      "F1",
+      "anchor_distance"
+    ],
+    "false_alarm_denominators": [
+      "24 observed months / 12",
+      "assessable boundary months / 12"
+    ],
+    "classification": "full-reference exact match; determinate per-type references; positive-reference abstention FN",
+    "descriptions": "correct/(correct+false+unsupported+misleading); binary correct required items; unassessable coverage separate",
+    "failures": "separate processing failures and attempted-reference coverage; never successful empty outputs"
+  },
+  "description": {
+    "rounding": "ROUND_HALF_UP",
+    "rate_places": 2,
+    "money_places": 2,
+    "percent_places": 1,
+    "claim_statuses": [
+      "correct",
+      "false",
+      "unsupported",
+      "misleading",
+      "unassessable"
+    ],
+    "item_statuses": [
+      "correct",
+      "partial",
+      "missing",
+      "false",
+      "misleading",
+      "unassessable",
+      "not_applicable"
+    ],
+    "layers": [
+      "text",
+      "evidence"
+    ],
+    "required_groups": [
+      "context_currency",
+      "actual_windows",
+      "before_after_change",
+      "logical_types",
+      "rationale",
+      "other_dimension_status",
+      "consequential_limits",
+      "three_measure_evidence"
+    ]
+  },
+  "review": {
+    "modes": [
+      "readiness",
+      "blind",
+      "seal_history",
+      "reference",
+      "seal_reference",
+      "benchmark",
+      "disclose",
+      "review",
+      "seal_description",
+      "final"
+    ],
+    "blinding": "Full histories before automatic anchors; labels/traces/text after initial references and explicit release",
+    "initial_references": "immutable sealed bundles; adjudication separate",
+    "reviewer_limit": "researcher knows and developed method"
+  },
+  "sensitivities": [
+    "exclude_B_common_population",
+    "matching_1",
+    "matching_3"
+  ],
+  "amendments": [],
+  "limitations": [
+    "24 months",
+    "single-company example structures",
+    "randomized money",
+    "dependent measures/windows/events",
+    "sole developer-reviewer possible",
+    "no demonstrated user usefulness"
+  ],
+  "completion": "actual evaluations or justified infeasibility and consequences; evidence-linked main/SQ1-SQ4 answers; explicit final researcher confirmation"
+}

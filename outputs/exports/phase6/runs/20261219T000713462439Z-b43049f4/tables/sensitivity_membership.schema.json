@@ -1,0 +1,32 @@
+[
+  {
+    "field": "PRIMARY_EVENT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ALTERNATIVE_EVENT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SHARED_MEMBERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "PRIMARY_MEMBERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ALTERNATIVE_MEMBERS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  }
+]

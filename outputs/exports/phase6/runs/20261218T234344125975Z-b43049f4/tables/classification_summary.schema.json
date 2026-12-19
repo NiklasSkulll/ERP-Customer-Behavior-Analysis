@@ -1,0 +1,62 @@
+[
+  {
+    "field": "EVENTS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "PROCESSED",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FAILURES",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "EXACT_CORRECT",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "EXACT_DENOMINATOR",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "EXACT_MATCH",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "UNASSIGNED",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "UNASSIGNED_DENOMINATOR",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "AMBIGUOUS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "AMBIGUOUS_DENOMINATOR",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "run_id": "20261218T123901888354Z-3c978877",
+  "stage": "seal_history",
+  "implementation_hash": "4d9955b4adfc957616bf880e9caabdf35790172b9d14704495f53f5d5ec4ffc4",
+  "protocol_hash": "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013",
+  "method_hash": "2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef",
+  "assessment_binding": "56d68c65a145a91f7d5611eb7fa198cd33ac23738a6fc1072a12cccb1dc77a6b",
+  "executed_at_utc": "2026-12-18T12:39:02.025064+00:00",
+  "source_authored_hash": "264336acf58abf2316c6ff5a367f19f9b0895102aba2a1f1cdfbaa5856fe1b28",
+  "phase_complete": false,
+  "execution_scope": "user-managed analytical stage; technical tests use invented temporary roots"
+}

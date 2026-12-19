@@ -1,0 +1,343 @@
+{
+  "date_local": "2026-12-19",
+  "latest_run": "20261219T000713462439Z-b43049f4",
+  "all_run_manifests_valid_before_cleanup": true,
+  "run_count": 16,
+  "latest_completion_and_handoff_confirmed": true,
+  "latest_all_60_table_triplets_valid": true,
+  "latest_59_scientific_tables_and_assessments_unchanged": true,
+  "latest_binding_recomputed": true,
+  "four_receipts_valid": true,
+  "top_level_directories": [
+    "analysis",
+    "current",
+    "editorial_corrections",
+    "runs"
+  ],
+  "runs": [
+    {
+      "run_id": "20261214T115412269435Z-311143fe",
+      "stage": "readiness",
+      "implementation_hash": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+      "phase_complete": false,
+      "files": 17,
+      "bytes": 34917,
+      "referenced_by": [],
+      "reference_count": 0,
+      "retention_recommendation": "retain",
+      "retention_reason": "Preflight; also holds the shared editorial record.",
+      "evidence_role_limit": "Historical technical provenance, not empirical performance evidence."
+    },
+    {
+      "run_id": "20261214T115709244845Z-0e5fb09f",
+      "stage": "blind",
+      "implementation_hash": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+      "phase_complete": false,
+      "files": 32,
+      "bytes": 1522847,
+      "referenced_by": [
+        "docs/project/2026-12-18-phase6-decimal-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/sealed/eb1424bf58f32ebb4898c334d2426aa95d0cb3e351535368ede0a9fc29126d47/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/sealed/0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/sealed/96cbab74481a739f13af4520eae7c6773fcf7f7173d81fc3dc5f4b45bce9fe1f/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/reference/d74a2a3221d30e3e232071d02a3671a0bad80359f7922da1af60a7618e417ef3/forms.json"
+      ],
+      "reference_count": 11,
+      "retention_recommendation": "retain",
+      "retention_reason": "Blind selection, complete profiles/quality and plots forming the original review basis.",
+      "evidence_role_limit": "Primary initial reference basis."
+    },
+    {
+      "run_id": "20261214T125915744946Z-3c978877",
+      "stage": "seal_history",
+      "implementation_hash": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+      "phase_complete": false,
+      "files": 12,
+      "bytes": 25429,
+      "referenced_by": [
+        "docs/project/2026-12-18-phase6-decimal-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/sealed/0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/sealed/96cbab74481a739f13af4520eae7c6773fcf7f7173d81fc3dc5f4b45bce9fe1f/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/reference/d74a2a3221d30e3e232071d02a3671a0bad80359f7922da1af60a7618e417ef3/forms.json"
+      ],
+      "reference_count": 9,
+      "retention_recommendation": "retain",
+      "retention_reason": "Original history seal before technical corrections.",
+      "evidence_role_limit": "Part of the verifiable binding/correction chain."
+    },
+    {
+      "run_id": "20261218T123901888354Z-3c978877",
+      "stage": "seal_history",
+      "implementation_hash": "4d9955b4adfc957616bf880e9caabdf35790172b9d14704495f53f5d5ec4ffc4",
+      "phase_complete": false,
+      "files": 12,
+      "bytes": 25432,
+      "referenced_by": [
+        "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/reviewer_attribution.json",
+        "outputs/exports/phase6/runs/20261214T115709244845Z-0e5fb09f/reviewer_attribution.json",
+        "outputs/exports/phase6/runs/20261214T125915744946Z-3c978877/reviewer_attribution.json",
+        "docs/project/2026-12-18-phase6-benchmark-count-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/sealed/0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/human_review_acknowledgement.json"
+      ],
+      "reference_count": 10,
+      "retention_recommendation": "retain",
+      "retention_reason": "History seal after the Decimal correction.",
+      "evidence_role_limit": "Intermediate technical source-binding state."
+    },
+    {
+      "run_id": "20261218T131520445101Z-3c978877",
+      "stage": "seal_history",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 10,
+      "bytes": 20149,
+      "referenced_by": [],
+      "reference_count": 0,
+      "retention_recommendation": "retain",
+      "retention_reason": "History seal actually reused after the input-type correction.",
+      "evidence_role_limit": "Active review evidence; membership also relies on hash references rather than only run-ID text."
+    },
+    {
+      "run_id": "20261218T221414272672Z-e739d65a",
+      "stage": "benchmark",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 39,
+      "bytes": 129120216,
+      "referenced_by": [
+        "outputs/exports/phase6/current/phase6_report.md",
+        "outputs/exports/phase6/analysis/20261218T221414272672Z-e739d65a/benchmark_interpretation.md",
+        "outputs/exports/phase6/analysis/20261218T221414272672Z-e739d65a/verification.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_assessment_draft.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+        "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-18-phase6-exact-match-repair.json",
+        "docs/project/2026-12-19-phase6-native-count-repair.json",
+        "docs/project/2026-12-19-phase6-publication-repair.json"
+      ],
+      "reference_count": 11,
+      "retention_recommendation": "retain",
+      "retention_reason": "27 × 200 controlled realisations including references, events and scores.",
+      "evidence_role_limit": "Core controlled detection evidence; subsequent final runs reuse its summary."
+    },
+    {
+      "run_id": "20261218T222409646128Z-f8f9d689",
+      "stage": "reference",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 35,
+      "bytes": 1537578,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T222409646128Z-f8f9d689/reference_review.md",
+        "outputs/exports/phase6/analysis/20261218T222409646128Z-f8f9d689/verification.json",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review"
+      ],
+      "reference_count": 3,
+      "retention_recommendation": "retain",
+      "retention_reason": "Primitive reference measurements before automatic label/text disclosure.",
+      "evidence_role_limit": "Documents the sequence and measurement basis of the isolated reference assessment."
+    },
+    {
+      "run_id": "20261218T223047333482Z-79a708bf",
+      "stage": "seal_reference",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 10,
+      "bytes": 20169,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T223047333482Z-79a708bf/verification.json"
+      ],
+      "reference_count": 1,
+      "retention_recommendation": "retain",
+      "retention_reason": "Sealed type/taxonomy/required-content reference.",
+      "evidence_role_limit": "Unchanged initial review evidence."
+    },
+    {
+      "run_id": "20261218T223721109069Z-a3849f29",
+      "stage": "disclose",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 78,
+      "bytes": 550548,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/disclosure_review.md",
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/exact_match_defect.json",
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/verification.json",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-18-phase6-exact-match-repair.json",
+        "docs/project/2026-12-19-phase6-native-count-repair.json",
+        "docs/project/2026-12-19-phase6-publication-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/operational_items/d1d855093bf982d674d8c37bfa52c437f6cb8e3ce95190fd5a92c13cc95282f8/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/operational_items/d1d855093bf982d674d8c37bfa52c437f6cb8e3ce95190fd5a92c13cc95282f8/sealed/cc583240ef0162de7469d99c1f8fe6446de76bafdf3296eef303cb3ec22153e3/forms.json"
+      ],
+      "reference_count": 9,
+      "retention_recommendation": "retain",
+      "retention_reason": "First disclosure of four automatic events; texts still hidden.",
+      "evidence_role_limit": "The original state before the exact-match correction remains documented as such."
+    },
+    {
+      "run_id": "20261218T224518118529Z-6ce1d78f",
+      "stage": "seal_items",
+      "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "phase_complete": false,
+      "files": 10,
+      "bytes": 20115,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/disclosure_review.md",
+        "outputs/exports/phase6/analysis/20261218T224518118529Z-6ce1d78f/scoring_correction.md",
+        "outputs/exports/phase6/analysis/20261218T224518118529Z-6ce1d78f/verification.json",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review"
+      ],
+      "reference_count": 4,
+      "retention_recommendation": "retain",
+      "retention_reason": "Sealing of all 55 required items before text review.",
+      "evidence_role_limit": "Documents required content separately from text disclosure."
+    },
+    {
+      "run_id": "20261218T225909381091Z-df807bc2",
+      "stage": "review",
+      "implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
+      "phase_complete": false,
+      "files": 104,
+      "bytes": 690417,
+      "referenced_by": [
+        "outputs/exports/phase6/current/phase6_report.md",
+        "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/exact_match_defect.json",
+        "outputs/exports/phase6/analysis/20261218T225909381091Z-df807bc2/description_review.md",
+        "outputs/exports/phase6/analysis/20261218T225909381091Z-df807bc2/verification.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_assessment_draft.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+        "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-19-phase6-native-count-repair.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/d116ced6a3b0a360ab7b13cbb0cf6a8fa0e4d5f0923d612e3a353db031dcae57/forms.json",
+        "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/d116ced6a3b0a360ab7b13cbb0cf6a8fa0e4d5f0923d612e3a353db031dcae57/sealed/563ecea0f9c0958c5a932844411c3ab0c06c38a9ae3c16432965b8525c94e1f2/forms.json"
+      ],
+      "reference_count": 12,
+      "retention_recommendation": "retain",
+      "retention_reason": "Description disclosure and corrected isolated exact-match comparison.",
+      "evidence_role_limit": "Starting point for claim/item/workflow assessment."
+    },
+    {
+      "run_id": "20261218T231248306055Z-ef0c700b",
+      "stage": "seal_description",
+      "implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
+      "phase_complete": false,
+      "files": 10,
+      "bytes": 20164,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T231248306055Z-ef0c700b/seal_review_and_final_preparation.md",
+        "outputs/exports/phase6/analysis/20261218T231248306055Z-ef0c700b/verification.json",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-19-phase6-native-count-repair.json",
+        "docs/project/2026-12-19-phase6-publication-repair.json"
+      ],
+      "reference_count": 5,
+      "retention_recommendation": "retain",
+      "retention_reason": "Sealed actual description review.",
+      "evidence_role_limit": "Active review evidence for 89 claims, 55 item assessments and five workflow assessments."
+    },
+    {
+      "run_id": "20261218T233120525453Z-b43049f4",
+      "stage": "final",
+      "implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
+      "phase_complete": false,
+      "files": 193,
+      "bytes": 1492031,
+      "referenced_by": [
+        "outputs/exports/phase6/current/phase6_report.md",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_assessment_draft.json",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md",
+        "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/verification.json",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/completion_analysis.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+        "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review"
+      ],
+      "reference_count": 8,
+      "retention_recommendation": "retain",
+      "retention_reason": "First final draft with actual B sensitivity and consolidated tables.",
+      "evidence_role_limit": "First published sensitivity basis before final answers were formulated."
+    },
+    {
+      "run_id": "20261218T234344125975Z-b43049f4",
+      "stage": "final",
+      "implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
+      "phase_complete": false,
+      "files": 193,
+      "bytes": 1538925,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T234344125975Z-b43049f4/final_assessment_review.md",
+        "outputs/exports/phase6/analysis/20261218T234344125975Z-b43049f4/verification.json",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review"
+      ],
+      "reference_count": 3,
+      "retention_recommendation": "retain",
+      "retention_reason": "Completed research-question and completion assessments before technical final release.",
+      "evidence_role_limit": "Documents the assessment published for review."
+    },
+    {
+      "run_id": "20261218T234956626382Z-b43049f4",
+      "stage": "final",
+      "implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
+      "phase_complete": false,
+      "files": 193,
+      "bytes": 1538916,
+      "referenced_by": [
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/completion_analysis.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/verification.json",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/implementation_review.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
+        "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/verification.json",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-19-phase6-publication-repair.json"
+      ],
+      "reference_count": 7,
+      "retention_recommendation": "retain",
+      "retention_reason": "Exactly confirmed assessment before the publication-status correction.",
+      "evidence_role_limit": "Historical substantive completion with a documented metadata/presentation error."
+    },
+    {
+      "run_id": "20261219T000713462439Z-b43049f4",
+      "stage": "final",
+      "implementation_hash": "4543bdb58d35b349021390ebffb352bbad3b51c7c1d6b0e55e9d4a2844a757f9",
+      "phase_complete": true,
+      "files": 194,
+      "bytes": 1562056,
+      "referenced_by": [
+        "outputs/exports/phase6/current/phase6_handoff.json",
+        "outputs/exports/phase6/current/run_record.json"
+      ],
+      "reference_count": 2,
+      "retention_recommendation": "retain",
+      "retention_reason": "Current confirmed completion with corrected status, complete report and handoff.",
+      "evidence_role_limit": "Authoritative final result state."
+    }
+  ],
+  "top_level_directories_after_cleanup": [
+    "analysis",
+    "current",
+    "runs"
+  ],
+  "all_run_and_current_manifests_valid_after_cleanup": true,
+  "recommendation": "Retain all 16 actual runs as the documented staged evidence/correction chain; they are not independent replications."
+}

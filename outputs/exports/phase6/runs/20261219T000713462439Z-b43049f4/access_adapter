@@ -1,0 +1,8 @@
+{
+  "approval": "Researcher explicitly approved separate Phase 6 access adapter in chat, 2026-12-14",
+  "role": "evaluation",
+  "authorization": "b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672",
+  "source_guard": "If(test=UnaryOp(op=Not(), operand=Call(func=Attribute(value=Call(func=Attribute(value=Attribute(value=Name(id='group', ctx=Load()), attr='ROLE', ctx=Load()), attr='eq', ctx=Load()), args=[Constant(value='development')], keywords=[]), attr='all', ctx=Load()), args=[], keywords=[])), body=[Raise(exc=Call(func=Name(id='ValueError', ctx=Load()), args=[Constant(value='Detection accepts development histories only')], keywords=[]))], orelse=[])",
+  "replacement_guard": "If(test=BoolOp(op=Or(), values=[Compare(left=Constant(value='EVIDENCE_ROLE'), ops=[NotIn()], comparators=[Name(id='group', ctx=Load())]), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Call(func=Attribute(value=Attribute(value=Name(id='group', ctx=Load()), attr='EVIDENCE_ROLE', ctx=Load()), attr='eq', ctx=Load()), args=[Name(id='PHASE6_ALLOWED_ROLE', ctx=Load())], keywords=[]), attr='all', ctx=Load()), args=[], keywords=[]))]), body=[Raise(exc=Call(func=Name(id='ValueError', ctx=Load()), args=[Constant(value='Unauthorized Phase 6 evidence role')], keywords=[]))], orelse=[])",
+  "scientific_body_hash": "a0176693aa54554578c24749aef77de1a589e3508d00bca48f4ded658b633581"
+}

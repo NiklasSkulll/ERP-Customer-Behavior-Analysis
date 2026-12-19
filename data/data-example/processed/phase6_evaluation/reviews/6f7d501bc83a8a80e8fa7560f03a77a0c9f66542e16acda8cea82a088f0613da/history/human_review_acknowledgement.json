@@ -1,0 +1,18 @@
+{
+  "record_type": "human_review_acknowledgement",
+  "recorded_on": "2026-12-18",
+  "recorded_by": "Codex",
+  "human_reviewer": "Forschender / Nutzer dieses Chats",
+  "draft_author": "Codex",
+  "review_basis": "The user repeatedly stated in the chat that they had reviewed the documents, most recently explicitly in response to the question about reviewer attribution after the sealing run.",
+  "user_statement": "I told you I had looked it over.",
+  "human_review_reported": true,
+  "review_description": "AI-assisted draft followed by human review by the researcher.",
+  "correction": "The previous attribution of Codex as the sole reviewer did not reflect the reported human review. The actor value in the existing receipt comes from that previous notebook configuration.",
+  "history_binding": "6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da",
+  "sealed_forms_sha256": "cd789dc174d36960d8746f01f7fa84c24a45c8cd352574e006e9aa982ff3e142",
+  "receipt_hash": "96cbab74481a739f13af4520eae7c6773fcf7f7173d81fc3dc5f4b45bce9fe1f",
+  "sealed_run_id": "20261218T123901888354Z-3c978877",
+  "scope": "Addition to the reviewer provenance. No change to the sealed substantive entries, uncertainty statements or reference events; no additional type decisions or phase approvals.",
+  "independence_description": "Human review is documented; this does not assert a separate external reference review or one independent of the developer."
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "field": "DESCRIPTION_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "LAYER",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CORRECT_CLAIMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ASSESSED_CLAIMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "UNASSESSABLE_CLAIMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FACTUAL_CORRECTNESS",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CLAIM_ASSESSMENT_COVERAGE",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REQUIRED_ITEMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CORRECT_ITEMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "COMPLETENESS",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "OUTPUT_FAILURE",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  }
+]

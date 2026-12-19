@@ -1,0 +1,41 @@
+{
+  "source_run": "20261218T224518118529Z-6ce1d78f",
+  "reviewer": "Researcher (human review; AI-assisted design)",
+  "human_review_scope": "The user explicitly confirms that reviewing covers all provided contents, including the 44 additional and eleven initial items.",
+  "checks": {
+    "publication_manifest": true,
+    "selection_table_triplet": true,
+    "history_receipt": true,
+    "reference_receipt": true,
+    "items_receipt": true,
+    "all_55_items_sealed": true,
+    "initial_11_items_unchanged": true,
+    "benchmark_publication_retained": true,
+    "exact_source_reconstruction": true
+  },
+  "receipts": {
+    "history": "b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672",
+    "reference": "0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f",
+    "items": "cc583240ef0162de7469d99c1f8fe6446de76bafdf3296eef303cb3ec22153e3"
+  },
+  "source_correction": {
+    "actual_new_implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
+    "retained_evidence_implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+    "record": "docs/project/2026-12-18-phase6-exact-match-repair.json",
+    "scope": "Normalize missing logical-label scalars for exact-set scoring; strict whole-source reconstruction guard preserves unaffected evidence identities. Actual publication/final source hashes are not replaced.",
+    "agent_execution": "Definition-only invented-fixture tests and read-only provenance checks; no notebook, reserved generation or held-out analytical pipeline executed.",
+    "user_reevaluation_pending": true
+  },
+  "next_mode": "review",
+  "next_stage": "Generate descriptions and recompute classification scores in the researcher-managed notebook; then inspect atomic factual claims, required items and workflow evidence. No description or final receipt supplied.",
+  "verification_results": {
+    "phase3_to_phase6_contract_tests": 166,
+    "test_failures": 0,
+    "independent_technical_review": "No findings within scoring correction and evidence-reuse scope.",
+    "notebook_schema_and_all_code_syntax": true,
+    "edited_document_links_resolve": true,
+    "actual_implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
+    "retained_evidence_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+    "executed_reference_reevaluation": "Pending user-managed review run; not performed by agent."
+  }
+}

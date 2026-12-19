@@ -1,0 +1,56 @@
+[
+  {
+    "field": "LAYER",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "DESCRIPTIONS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CORRECT_CLAIMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ASSESSED_CLAIMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FACTUAL_CORRECTNESS",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REQUIRED_ITEMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CORRECT_ITEMS",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "COMPLETENESS",
+    "arrow_type": "double",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "OUTPUT_FAILURES",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  }
+]

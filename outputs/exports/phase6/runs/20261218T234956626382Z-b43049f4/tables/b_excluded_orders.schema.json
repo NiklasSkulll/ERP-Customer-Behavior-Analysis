@@ -1,0 +1,101 @@
+[
+  {
+    "field": "SALESORDER",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SALESORDERTYPE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SALESORDERTYPE_TEXT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "OVERALLSDPROCESSSTATUS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "OVERALLSDPROCESSSTATUS_TEXT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SDDOCUMENTREASON",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SDDOCUMENTREASON_TEXT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "OVERALLSDDOCUMENTREJECTIONSTS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "OVERALLSDDOCUMENTREJECTIONSTS_TEXT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SALESORDERDATE",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TOTALNETAMOUNT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "SOLDTOPARTY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "INDUSTRY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "INDUSTRY_TEXT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "record_type": "corrected_reviewer_attribution",
+  "correction_id": "2026-12-18-reviewer-attribution",
+  "attribution_recorded_on": "2026-12-18",
+  "run_id": "20261214T115709244845Z-0e5fb09f",
+  "execution_stage": "blind",
+  "original_execution_time": "2026-12-14T11:57:19.083331+00:00",
+  "draft_author": "Codex",
+  "human_reviewer": "Forschender / Nutzer dieses Chats",
+  "human_review_reported": true,
+  "review_statement": "AI-assisted draft followed by human review by the researcher.",
+  "temporal_scope": "This supplement records subsequent human review of the history material. It does not backdate that review to the original execution time or assert that later type/description reviews had already occurred.",
+  "human_review_acknowledgement": {
+    "record_type": "human_review_acknowledgement",
+    "recorded_on": "2026-12-18",
+    "recorded_by": "Codex",
+    "human_reviewer": "Forschender / Nutzer dieses Chats",
+    "draft_author": "Codex",
+    "review_basis": "The user repeatedly stated in the chat that they had reviewed the documents, most recently explicitly in response to the question about reviewer attribution after the sealing run.",
+    "user_statement": "I told you I had looked it over.",
+    "human_review_reported": true,
+    "review_description": "AI-assisted draft followed by human review by the researcher.",
+    "correction": "The previous attribution of Codex as the sole reviewer did not reflect the reported human review. The actor value in the existing receipt comes from that previous notebook configuration.",
+    "history_binding": "6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da",
+    "sealed_forms_sha256": "cd789dc174d36960d8746f01f7fa84c24a45c8cd352574e006e9aa982ff3e142",
+    "receipt_hash": "96cbab74481a739f13af4520eae7c6773fcf7f7173d81fc3dc5f4b45bce9fe1f",
+    "sealed_run_id": "20261218T123901888354Z-3c978877",
+    "scope": "Addition to the reviewer provenance. No change to the sealed substantive entries, uncertainty statements or reference events; no additional type decisions or phase approvals.",
+    "independence_description": "Human review is documented; this does not assert a separate external reference review or one independent of the developer."
+  },
+  "methodological_scope": "Researcher review of an AI-assisted draft is documented. External or developer-independent second review is not established by this record.",
+  "original_manifest_sha256": "6a08b7f647e86cc2fc1a3c9dfb301fea9e222789d6109aec8ec9addf8dbec41d",
+  "correction_record": "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json",
+  "retired_report_backups": {
+    "removed_on": "2026-12-19",
+    "authorization": "User explicitly requested deletion of outputs/exports/phase6/editorial_corrections and direct corrections inside runs.",
+    "former_location": "outputs/exports/phase6/editorial_corrections/2026-12-18-reviewer-attribution/originals/20261214T115709244845Z-0e5fb09f",
+    "original_manifest_sha256": "6a08b7f647e86cc2fc1a3c9dfb301fea9e222789d6109aec8ec9addf8dbec41d",
+    "retained": "Corrected run report, original checksum record, human review acknowledgement and untouched scientific artifacts/receipts."
+  }
+}

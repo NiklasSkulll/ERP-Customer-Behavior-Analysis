@@ -1,0 +1,24 @@
+{
+  "source_run": "20261218T223047333482Z-79a708bf",
+  "scope": "Read-only verification of researcher-executed reference seal; only runtime configuration prepared for researcher-managed disclosure.",
+  "checks": {
+    "current_and_run_manifest": true,
+    "history_receipt": true,
+    "reference_receipt": true,
+    "exact_sealed_form_bytes": true,
+    "reviewer": "Researcher (human review; AI-assisted design)",
+    "selected_customers": 12,
+    "reference_events": 1,
+    "type_judgments": 5,
+    "taxonomy_assessments": 1,
+    "required_items": 11,
+    "history_inventory_unchanged": true,
+    "review_content_matches_predisclosure_draft": true,
+    "all_10_code_cells_executed_without_saved_exception": true,
+    "implementation_hash_unchanged": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1"
+  },
+  "reference_receipt_hash": "0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f",
+  "next_mode": "disclose",
+  "next_stage_scope": "Automatic events, assignments and traces; generated texts remain withheld. Additional required items must be reviewed and sealed before text disclosure.",
+  "human_review_context": "The user reports reloading, restarting the kernel, executing the notebook and subsequently reviewing it. The user-managed receipt documents formal C2 reference sealing."
+}

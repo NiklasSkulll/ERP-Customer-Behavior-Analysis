@@ -1,0 +1,32 @@
+{
+  "source_run": "20261218T231248306055Z-ef0c700b",
+  "analysis_date_local": "2026-12-19",
+  "scope": "Read-only verification of researcher-executed description seal; final-mode technical preflight uses only invented temporary fixtures.",
+  "checks": {
+    "current_and_run_manifests": true,
+    "all_four_receipts_valid": true,
+    "sealed_review_identical_to_previous_assessment": true,
+    "descriptions": 5,
+    "claims": 89,
+    "required_items": 55,
+    "workflow_units": 5,
+    "benchmark_retained_and_compatible": true,
+    "source_reconstruction_guard": true
+  },
+  "human_review_statement": "The review reported by the researcher explicitly covers all provided contents; the actual description receipt seals the structured assessment.",
+  "description_receipt_hash": "563ecea0f9c0958c5a932844411c3ab0c06c38a9ae3c16432965b8525c94e1f2",
+  "actual_new_implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
+  "retained_evidence_implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+  "native_count_repair": "docs/project/2026-12-19-phase6-native-count-repair.json",
+  "next_mode": "final",
+  "final_researcher_confirmed": false,
+  "final_assessments": "Empty until actual B sensitivity and final draft outputs are reviewed.",
+  "actual_b_sensitivity_executed_by_agent": false,
+  "technical_verification": {
+    "relevant_contract_tests": 166,
+    "result": "passed",
+    "elapsed_seconds": 32.305,
+    "fixtures": "Invented temporary fixtures; no actual analysis stage executed by agent.",
+    "additional_code_review": "No findings within requested scalar-conversion/source-compatibility scope."
+  }
+}

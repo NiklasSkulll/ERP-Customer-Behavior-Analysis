@@ -1,0 +1,24 @@
+{
+  "source_run": "20261218T222409646128Z-f8f9d689",
+  "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+  "scope": "Read-only examination of researcher-executed reference output and manual draft; no detector/classifier/text generator or notebook executed.",
+  "checks": {
+    "current_and_run_manifest": true,
+    "table_triplet_roundtrips": 5,
+    "executed_code_cells": 10,
+    "saved_exceptions": 0,
+    "reference_comparisons": 2,
+    "excluded_reference_windows": 0,
+    "manual_profile_arithmetic_matches": true,
+    "history_receipt_valid": true,
+    "sealed_history_inventory_unchanged": true,
+    "reference_form_structurally_valid": true,
+    "required_items": 11,
+    "required_item_sources_resolve": true,
+    "heldout_automatic_labels_and_texts_not_exposed": true
+  },
+  "next_mode": "seal_reference",
+  "reference_forms": "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/forms.json",
+  "reference_binding": "f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3",
+  "human_review_context": "After this reference run, the user reported rerunning and reviewing the notebook. Formal C2 sealing by the researcher follows in the next notebook run."
+}

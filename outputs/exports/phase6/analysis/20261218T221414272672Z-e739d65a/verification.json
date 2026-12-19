@@ -1,0 +1,21 @@
+{
+  "source_run": "20261218T221414272672Z-e739d65a",
+  "method_hash": "2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef",
+  "protocol_hash": "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013",
+  "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+  "scope": "Read-only validation of researcher-executed saved outputs; no generation, detection, classification or notebook execution.",
+  "checks": {
+    "current_and_run_manifests": true,
+    "protocol_and_implementation": true,
+    "table_triplet_roundtrips": 10,
+    "complete_executed_notebook": true,
+    "histories": 5400,
+    "realizations_per_scenario": 200,
+    "failures": 0,
+    "profile_measure_consistency": true,
+    "score_counts_and_denominators": true,
+    "summary_and_recall_mcse": true,
+    "one_to_one_matching": true,
+    "independent_maximum_cardinality_minimum_distance_checks": 16200
+  }
+}

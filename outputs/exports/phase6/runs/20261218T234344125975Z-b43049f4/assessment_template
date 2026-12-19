@@ -1,0 +1,74 @@
+{
+  "core_assessments": {
+    "status": "pending",
+    "notes": "",
+    "evidence": ""
+  },
+  "counts_denominators_references": {
+    "status": "pending",
+    "notes": "",
+    "evidence": ""
+  },
+  "taxonomy_distinct_from_conformity": {
+    "status": "pending",
+    "notes": "",
+    "evidence": ""
+  },
+  "description_distinct_from_usefulness": {
+    "status": "pending",
+    "notes": "",
+    "evidence": ""
+  },
+  "workflow_and_sensitivities": {
+    "status": "pending",
+    "notes": "",
+    "evidence": ""
+  },
+  "revisions_distinguishable": {
+    "status": "pending",
+    "notes": "",
+    "evidence": ""
+  },
+  "research_questions_answered": {
+    "status": "pending",
+    "notes": "",
+    "evidence": ""
+  },
+  "research_questions": {
+    "MAIN": {
+      "question": "What types of significant changes in purchasing behavior among B2B wholesale customers can be automatically identified, classified, and described in an explainable manner based on ERP order data?",
+      "answer": "",
+      "evidence": "",
+      "limitations": "",
+      "unsupported_claims": ""
+    },
+    "SQ1": {
+      "question": "To what extent can purchasing behaviour changes be detected through time-window-based comparisons of customer profiles derived from ERP data, according to the defined significance criteria?",
+      "answer": "",
+      "evidence": "",
+      "limitations": "",
+      "unsupported_claims": ""
+    },
+    "SQ2": {
+      "question": "Which interpretable change types can be developed from the examined behavioural patterns and conceptual and domain-informed reasoning, and which characteristics distinguish these types and support their combination?",
+      "answer": "",
+      "evidence": "",
+      "limitations": "",
+      "unsupported_claims": ""
+    },
+    "SQ3": {
+      "question": "How reliably can detected change events be assigned to the developed types using documented rules, and which cases remain ambiguous or unassigned?",
+      "answer": "",
+      "evidence": "",
+      "limitations": "",
+      "unsupported_claims": ""
+    },
+    "SQ4": {
+      "question": "To what extent do the generated descriptions represent the detected changes and the rationale for their type assignments accurately, completely and in a manner traceable to the underlying data?",
+      "answer": "",
+      "evidence": "",
+      "limitations": "",
+      "unsupported_claims": ""
+    }
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TYPE_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TRACE_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "DETECTION_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "OUTCOME",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "DIRECT_MATCH",
+    "arrow_type": "bool",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "METRIC",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "UNIT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_START",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "BOUNDARY",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "COMPARISON_END",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REFERENCE_VALUE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "COMPARISON_VALUE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "QUALITY_RESTRICTION",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "FOLLOWUP_STATUS",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "EMPIRICAL_SCOPE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  }
+]

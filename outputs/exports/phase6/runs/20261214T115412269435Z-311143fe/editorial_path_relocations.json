@@ -1,0 +1,59 @@
+{
+  "record_type": "editorial_evidence_path_relocation",
+  "date_local": "2026-12-19",
+  "authorization": "User explicitly requested removal of the separate editorial_corrections directory and direct storage of corrections in runs.",
+  "old_path": "outputs/exports/phase6/editorial_corrections/2026-12-18-reviewer-attribution/correction_record.json",
+  "new_path": "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json",
+  "unchanged_record_sha256": "dd7cb6e6e827e649cee90fb404240ecd8a215d3d1aa2607aa5d3cc44ff1a365d",
+  "correction_id": "2026-12-18-reviewer-attribution",
+  "bound_reference_handling": "Previously confirmed assessment payloads and signed review bytes are unchanged. Any historical reference to old_path resolves to new_path through this relocation record; the correction_id and record contents/checksum are identical. Rendered report/documentation references use the new path.",
+  "retired_backup_files": [
+    "2026-12-18-reviewer-attribution/originals/20261214T115412269435Z-311143fe/artifacts/artifact_manifest.csv",
+    "2026-12-18-reviewer-attribution/originals/20261214T115412269435Z-311143fe/artifacts/artifact_manifest.parquet",
+    "2026-12-18-reviewer-attribution/originals/20261214T115412269435Z-311143fe/artifacts/artifact_manifest.schema.json",
+    "2026-12-18-reviewer-attribution/originals/20261214T115412269435Z-311143fe/phase6_report.md",
+    "2026-12-18-reviewer-attribution/originals/20261214T115709244845Z-0e5fb09f/artifacts/artifact_manifest.csv",
+    "2026-12-18-reviewer-attribution/originals/20261214T115709244845Z-0e5fb09f/artifacts/artifact_manifest.parquet",
+    "2026-12-18-reviewer-attribution/originals/20261214T115709244845Z-0e5fb09f/artifacts/artifact_manifest.schema.json",
+    "2026-12-18-reviewer-attribution/originals/20261214T115709244845Z-0e5fb09f/phase6_report.md",
+    "2026-12-18-reviewer-attribution/originals/20261214T125915744946Z-3c978877/artifacts/artifact_manifest.csv",
+    "2026-12-18-reviewer-attribution/originals/20261214T125915744946Z-3c978877/artifacts/artifact_manifest.parquet",
+    "2026-12-18-reviewer-attribution/originals/20261214T125915744946Z-3c978877/artifacts/artifact_manifest.schema.json",
+    "2026-12-18-reviewer-attribution/originals/20261214T125915744946Z-3c978877/phase6_report.md",
+    "2026-12-18-reviewer-attribution/originals/20261218T123901888354Z-3c978877/artifacts/artifact_manifest.csv",
+    "2026-12-18-reviewer-attribution/originals/20261218T123901888354Z-3c978877/artifacts/artifact_manifest.parquet",
+    "2026-12-18-reviewer-attribution/originals/20261218T123901888354Z-3c978877/artifacts/artifact_manifest.schema.json",
+    "2026-12-18-reviewer-attribution/originals/20261218T123901888354Z-3c978877/phase6_report.md"
+  ],
+  "affected_run_files": {
+    "20261214T115412269435Z-311143fe": [
+      "phase6_report.md",
+      "reviewer_attribution.json",
+      "editorial_correction_record.json",
+      "editorial_path_relocations.json"
+    ],
+    "20261214T115709244845Z-0e5fb09f": [
+      "phase6_report.md",
+      "reviewer_attribution.json"
+    ],
+    "20261214T125915744946Z-3c978877": [
+      "phase6_report.md",
+      "reviewer_attribution.json"
+    ],
+    "20261218T123901888354Z-3c978877": [
+      "phase6_report.md",
+      "reviewer_attribution.json"
+    ],
+    "20261219T000713462439Z-b43049f4": [
+      "phase6_report.md"
+    ]
+  },
+  "manifest_sha256_before": {
+    "20261214T115412269435Z-311143fe": "2ce18aa20016180a2a8df718ab9df49dd93fe52d4fb0afe983b7d63692d3bd35",
+    "20261214T115709244845Z-0e5fb09f": "db55be0927d9ab5e50cf8254b12123fd587f0b73d654ddb961c493ae98c2f099",
+    "20261214T125915744946Z-3c978877": "7b2c1aff9a1e4fe61e672b50feb3cbb83ce0929ecf7df1103e4bbf060c0bc795",
+    "20261218T123901888354Z-3c978877": "8bfaea245d7574b7d28a64932393fd594c6b0c92517bf1b15ef1709c5558cef3",
+    "20261219T000713462439Z-b43049f4": "b67eb2b65ad45da23956468a31979f656fa480396a098ae985746d35537a2433"
+  },
+  "scientific_data_policy": "Only rendered reports, nonsealed attribution supplements and integrity inventories change. All scientific tables, protocols, run records, assessment payloads, release bindings and receipt payloads remain byte-identical."
+}

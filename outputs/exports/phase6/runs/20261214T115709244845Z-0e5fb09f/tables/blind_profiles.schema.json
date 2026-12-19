@@ -1,0 +1,56 @@
+[
+  {
+    "field": "CUSTOMER_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "INDUSTRY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "INDUSTRY_TEXT",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "PERIODSTART",
+    "arrow_type": "timestamp[ns]",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "ORDERCOUNT",
+    "arrow_type": "int64",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "TOTALORDERNETVALUE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "AVGORDERNETVALUE",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {
+      "logical_type": "decimal-text",
+      "encoding": "python-decimal-string"
+    }
+  },
+  {
+    "field": "TRANSACTIONCURRENCY",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  }
+]

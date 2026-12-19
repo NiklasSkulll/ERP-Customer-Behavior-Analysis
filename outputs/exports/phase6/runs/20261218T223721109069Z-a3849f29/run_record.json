@@ -1,0 +1,12 @@
+{
+  "run_id": "20261218T223721109069Z-a3849f29",
+  "stage": "disclose",
+  "implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+  "protocol_hash": "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013",
+  "method_hash": "2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef",
+  "assessment_binding": "56d68c65a145a91f7d5611eb7fa198cd33ac23738a6fc1072a12cccb1dc77a6b",
+  "executed_at_utc": "2026-12-18T22:37:23.462952+00:00",
+  "source_authored_hash": "2b634b4917319a2abeca153b07d0ca66ea7528bd5c09d858c0923ef7108dde60",
+  "phase_complete": false,
+  "execution_scope": "user-managed analytical stage; technical tests use invented temporary roots"
+}

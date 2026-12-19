@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>disclosure_review</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="page-nav" aria-label="Site navigation">
+        <a class="back-link" href="../index.html" target="_self"><span aria-hidden="true">&larr;</span> Documentation overview</a>
+    </nav>
+    <main>
+        <h1 id="phase-6-disclosure-and-required-content-before-viewing-texts">Phase 6: Disclosure and required content before viewing texts</h1>
+<p>Reviewed user run: <code>20261218T223721109069Z-a3849f29</code>, stage <code>disclose</code>. The user reports execution and subsequent review. The supplementary AI check validates publication manifests, all 23 CSV/Parquet/schema triplets and both preceding review receipts. All ten code cells were executed without a saved exception. No generated descriptions are available.</p>
+<h2 id="disclosed-results">Disclosed results</h2>
+<p>Twelve selected customer histories yield four automatic events for two customers, with 20 type-specific decisions. The assignments are:</p>
+<table>
+<thead>
+<tr>
+<th>Customer</th>
+<th>Automatic boundary</th>
+<th>Logical types</th>
+<th>Relevant limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CU570555929181</td>
+<td>2025-06-01</td>
+<td>ACT_UP; VAL_UP</td>
+<td>Increases not supported in disjoint three-month follow-up</td>
+</tr>
+<tr>
+<td>CU570555929181</td>
+<td>2025-12-01</td>
+<td>VAL_DOWN</td>
+<td>Activity decrease fails relative minimum magnitude; monetary decrease supported in limited follow-up period</td>
+</tr>
+<tr>
+<td>CU987253511383</td>
+<td>2025-07-01</td>
+<td>ACT_DOWN</td>
+<td>Monetary decrease fails variability condition; no complete zero activity</td>
+</tr>
+<tr>
+<td>CU987253511383</td>
+<td>2025-09-01</td>
+<td>ACT_UP</td>
+<td>Monetary types indeterminate because of only three rather than six reference orders; nearby opposing activity directions and unsupported continuation</td>
+</tr>
+</tbody>
+</table>
+<p>The boundaries are operational comparison anchors. Overlapping windows and multiple events for the same customer do not provide independent confirmations. A large numerical monetary difference with available values is insufficient for monetary typing when reference support is too weak. No assignment here is a causal explanation or churn statement.</p>
+<p>The initial manual pause concerns a different customer. There is no automatic candidate there; at the manually selected 6+6 boundary, all five types are assessable and not met, and the automatic assignment remains empty. Observing a three-month pause must be distinguished from an entire order-free comparison window. The other histories do not constitute complete negative references; the four additional automatic events must therefore not all be counted as false positives. The labels now disclosed are not retrospectively independent reference labels.</p>
+<h2 id="open-scoring-defect">Open scoring defect</h2>
+<p>The published exact-match row is factually incorrect: <code>classification_cases</code> contains PREDICTED_LABELS=<code>None</code> as text and EXACT=False, although the actual automatic and manual positive type sets are both empty and no type decision is indeterminate. The cause is <code>str(None)</code> in <code>classification_scores</code>. This can be reproduced with invented data using five negative reference/system decisions: a missing label value <code>None</code> yields False, an empty string yields True.</p>
+<p>For this single case, the set comparison yields 1/1 agreement. This is a follow-up check of the published row, not evidence of positive type accuracy. All five type-specific precision/recall values still have empty positive denominators and are NA. The original score of 0/1 must not be adopted as a valid finding. The original publication and seals were not overwritten; <code>exact_match_defect.json</code> records the defect, expected result and pending source-code correction. Item sealing neither fixes nor confirms this metric. Before final assessment, the defect and affected implementation/review bindings must be resolved traceably.</p>
+<h2 id="preparation-of-the-next-step">Preparation of the next step</h2>
+<p>44 additional required content items were drafted with AI assistance from the disclosed measurements, conditions and codebook rules before generated texts were visible. They require correct context/currency, actual windows, before/after values and changes, type presentation, decisive reasons, status of the other dimension and relevant limitations; the evidence section additionally requires all three dependent core measures. All 55 items are required and receive credit only when fully and correctly conveyed. The eleven initial reference items are preserved unchanged. Sources are resolvable.</p>
+<p>This content reference for text fidelity is not an independent positive type reference. The new items must be reviewed by the researcher before they seal them in <code>MODE = "seal_items"</code>. The exact form path is recorded in the unchanged publication under <code>review_location</code>. The notebook is prepared for this stage; no item receipt or subsequent text/completion evidence was generated. The user-led item seal is followed by separate approval to view texts and review atomic claims/items. The existing controlled benchmark is retained.</p>
+<h2 id="subsequent-source-correction">Subsequent source correction</h2>
+<p>After the following user-led item seal, the evaluation defect identified here was corrected in the source code and tested with invented fixtures. The historical account above is retained; its statement “source-code correction pending” describes the status at that time. <a href="scoring_correction.outputs.exports.phase6.analysis.20261218T224518118529Z-6ce1d78f.html" target="_self">Correction and preservation of evidence</a> documents the new status. Recalculation with the repaired evaluator takes place exclusively in the next user run.</p>
+    </main>
+</body>
+</html>

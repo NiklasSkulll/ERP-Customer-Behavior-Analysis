@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>benchmark_interpretation</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="page-nav" aria-label="Site navigation">
+        <a class="back-link" href="../index.html" target="_self"><span aria-hidden="true">&larr;</span> Documentation overview</a>
+    </nav>
+    <main>
+        <h1 id="phase-6-interpretation-of-the-saved-controlled-benchmark">Phase 6: Interpretation of the saved controlled benchmark</h1>
+<p>Source: <code>outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/</code>. Interpretation of the run executed and reviewed by the researcher; no analytical rerun.</p>
+<h2 id="scope-and-verification">Scope and verification</h2>
+<p>27 predefined configurations × 200 realisations = 5,400 histories of 24 months each. 4,600 reference events, 3,743 detected events; 140,400 core-measure window comparisons. No logged processing errors. All ten saved CSV/Parquet/schema triplets and both publication manifests are valid. All ten code cells of the saved notebook were executed without a saved exception.</p>
+<p>The follow-up verification confirms measure consistency, matching balances, denominators and recall Monte Carlo standard errors. For all 16,200 history/tolerance combinations, maximum matching cardinality with minimum total interval distance was independently recalculated from the saved reference and event rows. This checks the evaluation; it does not generate new empirical evidence. Details: <code>verification.json</code>.</p>
+<h2 id="results-at-the-primary-tolerance-of-2-months">Results at the primary tolerance of ±2 months</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Group</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>no_change</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>no_change</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>no_change</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>no_change</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>weak</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">0.465</td>
+<td style="text-align: right;">0.265</td>
+<td style="text-align: right;">0.338</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>abrupt</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0.721</td>
+<td style="text-align: right;">0.660</td>
+<td style="text-align: right;">0.689</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>weak</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.215</td>
+<td style="text-align: right;">0.277</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>abrupt</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">0.534</td>
+<td style="text-align: right;">0.350</td>
+<td style="text-align: right;">0.423</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>abrupt</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">0.883</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">0.814</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>weak</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">0.465</td>
+<td style="text-align: right;">0.295</td>
+<td style="text-align: right;">0.361</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>abrupt</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.610</td>
+<td style="text-align: right;">0.637</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>weak</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">0.394</td>
+<td style="text-align: right;">0.195</td>
+<td style="text-align: right;">0.261</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>abrupt</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0.405</td>
+<td style="text-align: right;">0.235</td>
+<td style="text-align: right;">0.297</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>abrupt</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">0.730</td>
+<td style="text-align: right;">0.730</td>
+<td style="text-align: right;">0.730</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>abrupt</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">0.398</td>
+<td style="text-align: right;">0.225</td>
+<td style="text-align: right;">0.288</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>abrupt</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">0.711</td>
+<td style="text-align: right;">0.725</td>
+<td style="text-align: right;">0.718</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>abrupt</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">0.615</td>
+<td style="text-align: right;">0.670</td>
+<td style="text-align: right;">0.641</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>sparse</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">194</td>
+<td style="text-align: right;">0.333</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: right;">0.055</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>outlier_stress</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>temporary</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">304</td>
+<td style="text-align: right;">0.623</td>
+<td style="text-align: right;">0.240</td>
+<td style="text-align: right;">0.347</td>
+</tr>
+<tr>
+<td>S21</td>
+<td>gradual</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0.827</td>
+<td style="text-align: right;">0.835</td>
+<td style="text-align: right;">0.831</td>
+</tr>
+<tr>
+<td>S22</td>
+<td>nearby</td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">0.859</td>
+<td style="text-align: right;">0.565</td>
+<td style="text-align: right;">0.682</td>
+</tr>
+<tr>
+<td>S23</td>
+<td>edge</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>S24</td>
+<td>edge</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>S25</td>
+<td>missingness</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.625</td>
+<td style="text-align: right;">0.649</td>
+</tr>
+<tr>
+<td>S26</td>
+<td>missingness</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>S27</td>
+<td>seasonal_stress</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">231</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+<p>Each table row is based on 200 realisations. Scenario-specific recall Monte Carlo standard errors and additional denominators remain in the original <code>summary</code>. They describe simulation uncertainty under the respective generator, not uncertainty about customers in a population.</p>
+<p>The results depend strongly on the scenario. For the abrupt configurations, recall ranges from 0.225 to 0.755; weak changes achieve 0.195 to 0.295. Sparse activity achieves only 0.030. This run therefore does not establish generally reliable detection.</p>
+<p>S21 (gradual) achieves recall of 0.835 and precision of 0.827. Its reference is a transition interval spanning six months; the tolerance applies in addition to the interval. This is a different temporal reference problem from a single abruptly specified change month and does not establish general superiority for gradual changes. S20, with two boundaries of a short temporary change, achieves recall of 0.240; S22, with two nearby changes, achieves 0.565. Overlapping windows, short states and consolidation limit separate detection.</p>
+<p>S23/S24 achieve no match at ±2 months. The specified changes lie outside the range of fully observable adjacent 6+6-month windows. They are explicitly designated edge cases; the zero values must not be interpreted as general failure for fully observable changes. S25, with missing monetary values, achieves recall of 0.625; S26, with unknown coverage, achieves 0.000. Missing evidence and absence of detection remain distinct.</p>
+<h2 id="controls-stress-cases-and-assessability">Controls, stress cases and assessability</h2>
+<p>The ordinary stationary controls S01–S04 together generate 328 alarms in 1,600 observed history-years, or 0.205 alarms per history-year. Per configuration: S01 0.2700; S02 0.3225; S03 0.0150; S04 0.2125. Multiple alarms per history are possible; these are not proportions of affected customers.</p>
+<p>The low alarm level of the sparse null control S03 alone does not establish good specificity: its assessability is limited. The additionally saved normalisation by assessable boundary months is an exposure normalisation; these overlapping windows are not independent trials.</p>
+<p>Single-order stress S19 generates 138 alarms in 400 history-years (0.345/year), seasonal stress S27 generates 231 (0.5775/year). These separately planned stress cases must not be pooled with ordinary null controls. Their reference describes no lasting structural change; an alarm may nevertheless concern a real temporary profile deviation. False-alarm statements are relative to the respective predefined scenario objective.</p>
+<h2 id="tolerance-sensitivity">Tolerance sensitivity</h2>
+<table>
+<thead>
+<tr>
+<th>Tolerance</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>±1 month</td>
+<td style="text-align: right;">1409</td>
+<td style="text-align: right;">2334</td>
+<td style="text-align: right;">3191</td>
+</tr>
+<tr>
+<td>±2 months</td>
+<td style="text-align: right;">1806</td>
+<td style="text-align: right;">1937</td>
+<td style="text-align: right;">2794</td>
+</tr>
+<tr>
+<td>±3 months</td>
+<td style="text-align: right;">2180</td>
+<td style="text-align: right;">1563</td>
+<td style="text-align: right;">2420</td>
+</tr>
+</tbody>
+</table>
+<p>These totals serve only to account for the specified scenario mix, not as a universal performance measure. The 3,743 detected and 4,600 reference events remain unchanged across all tolerances. The sensitivity analysis changes only the matching for evaluation. For the 1,806 primary matches, the mean absolute distance to the reference interval is 0.772 months and the mean signed distance is −0.012 months. Both values are conditional on matched events; missed references do not enter as zero deviation.</p>
+<h2 id="scope-and-remaining-phase-6-work">Scope and remaining Phase 6 work</h2>
+<p>The benchmark evaluates frozen detection and consolidation on controlled profiles. On its own, it tests neither the substantive validity of all five taxonomy types nor automatic type assignment or the quality of generated descriptions. The three measures remain mathematically dependent. The controlled EUR scenarios do not replace empirical evaluation of GBP or production data. No threshold is optimised retrospectively and no arbitrary passing threshold is introduced.</p>
+<table>
+<thead>
+<tr>
+<th>Backlog / Framework</th>
+<th>Verified status</th>
+<th>Remaining</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P6.01–P6.04 / 6.3.1</td>
+<td>Protocol, frozen chain, sampling, matching and review rules available</td>
+<td>Retain decisions and evidence roles</td>
+</tr>
+<tr>
+<td>P6.05–P6.09 / 6.3.2</td>
+<td>Final controlled run and scenario-specific evaluation available</td>
+<td>Incorporate findings into the final assessment of the research questions</td>
+</tr>
+<tr>
+<td>P6.10–P6.14 / 6.3.3–6.3.4</td>
+<td>Twelve blind histories reviewed by a human and sealed; one reference event, C2 draft available</td>
+<td>Output primitive measurements in reference mode, have C2 reviewed by a human and sealed</td>
+</tr>
+<tr>
+<td>P6.15–P6.16 / 6.3.4</td>
+<td>Scoring logic implemented</td>
+<td>Disclose and compare automatic assignments only after C2 approval</td>
+</tr>
+<tr>
+<td>P6.17–P6.19 / 6.3.5</td>
+<td>Claim/item rules implemented</td>
+<td>Define additional required content before viewing texts; review actual texts</td>
+</tr>
+<tr>
+<td>P6.20–P6.23 / 6.3.6</td>
+<td>Tolerance sensitivity evaluated</td>
+<td>Check complete workflow, uncertainty chains and B-exclusion sensitivity</td>
+</tr>
+<tr>
+<td>P6.24–P6.27 / 6.3.7–6.5</td>
+<td>Controlled findings available</td>
+<td>Answer MAIN/SQ1–SQ4, review final report and completion criteria, obtain final human confirmation</td>
+</tr>
+</tbody>
+</table>
+<p>The existing BACKLOG status “not yet implemented” does not reflect the current state of work. This mapping documents the verified substantive status without ticking completion checkboxes before the remaining reviews. Phase 6 remains incomplete. A single determinate reference case with an empty positive type set cannot establish performance for positive type assignments; this reference limitation must also be retained at completion.</p>
+    </main>
+</body>
+</html>

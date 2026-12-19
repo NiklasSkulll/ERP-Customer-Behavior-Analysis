@@ -1,0 +1,14 @@
+[
+  {
+    "field": "EVENT_ID",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  },
+  {
+    "field": "REASON",
+    "arrow_type": "string",
+    "nullable": true,
+    "metadata": {}
+  }
+]

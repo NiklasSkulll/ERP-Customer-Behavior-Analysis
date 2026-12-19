@@ -1,0 +1,34 @@
+{
+  "version": "phase6-final-handoff-v1",
+  "run_id": "20261219T000713462439Z-b43049f4",
+  "phase_complete": true,
+  "implementation_hash": "4543bdb58d35b349021390ebffb352bbad3b51c7c1d6b0e55e9d4a2844a757f9",
+  "evidence_implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+  "method_hash": "2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef",
+  "protocol_hash": "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013",
+  "final_assessment_binding": {
+    "binding": "77055f57ac79063b34585457e2f8a0a491485707bccb7b1c6aedb76f3b4a9030",
+    "confirmed": true
+  },
+  "artifacts": {
+    "protocol": "protocol.json",
+    "controlled_results": "tables/controlled_summary.parquet",
+    "real_case_assessment": [
+      "tables/taxonomy_review.parquet",
+      "tables/classification_types.parquet",
+      "tables/description_summary.parquet"
+    ],
+    "workflow_and_sensitivity": [
+      "tables/workflow_reviews.parquet",
+      "tables/sensitivity_correspondence.parquet",
+      "tables/sensitivity_membership.parquet"
+    ],
+    "research_questions": "research_question_assessment",
+    "assessments": "final_assessments",
+    "completion": "tables/completion.parquet",
+    "report": "phase6_report.md",
+    "integrity": "artifacts/artifact_manifest.parquet"
+  },
+  "retention": "Keep this publication, the referenced benchmark and preceding evidence runs, original sealed review bundles and documented correction/source-compatibility records. See outputs/exports/phase6/README.md. No archive/snapshot is generated.",
+  "scope": "Example-data evaluation; confirmed limited/inconclusive findings do not establish positive taxonomy validity or user usefulness."
+}

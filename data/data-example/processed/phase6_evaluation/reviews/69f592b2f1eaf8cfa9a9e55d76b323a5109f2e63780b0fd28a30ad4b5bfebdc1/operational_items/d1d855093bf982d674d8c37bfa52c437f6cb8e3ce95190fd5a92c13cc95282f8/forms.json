@@ -1,0 +1,564 @@
+{
+  "required_items": [
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:context_currency",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "text",
+      "GROUP": "context_currency",
+      "REQUIRED": true,
+      "EXPECTED": "Customer-specific reference event anchored at 2025-11-01 in EUR; recorded net order values and eligible orders, no realised revenue or customer motives.",
+      "SOURCE_REF": "{\"key\": {\"CUSTOMER_ID\": \"CU325528539473\", \"TRANSACTIONCURRENCY\": \"EUR\"}, \"table\": \"blind_profiles\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:actual_windows",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "text",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Reference [2025-05-01, 2025-11-01), comparison [2025-11-01, 2026-05-01), six complete months each. November 2025 to January 2026 is only the observed pause within the comparison.",
+      "SOURCE_REF": "{\"key\": {\"CUSTOMER_ID\": \"CU325528539473\", \"TRANSACTIONCURRENCY\": \"EUR\"}, \"table\": \"blind_profiles\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:before_after_change",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "text",
+      "GROUP": "before_after_change",
+      "REQUIRED": true,
+      "EXPECTED": "Count rate from 1.50 to 0.50 orders/month (-1.00, -66.7 %); recorded value per month from 83256.52 to 36001.13 EUR (-47255.39, approximately -56.8 %). Correctly distinguish rates, window totals and currencies.",
+      "SOURCE_REF": "{\"key\": {\"CUSTOMER_ID\": \"CU325528539473\", \"TRANSACTIONCURRENCY\": \"EUR\"}, \"table\": \"blind_profiles\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:logical_types",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "text",
+      "GROUP": "logical_types",
+      "REQUIRED": true,
+      "EXPECTED": "None of the five logical types meets all conditions. In particular, no complete zero activity in the comparison window; absence of assignment is not evidence of unchanged behaviour.",
+      "SOURCE_REF": "{\"key\": {}, \"table\": \"codebook\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:rationale",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "text",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "The strict variability condition prevents both decreasing types: count change 1.00 = 2 × AAD 0.50; value change 47255.39 < twice the value AAD, approximately 61341.79. Increasing directions are absent; ACT_ZERO additionally fails because of three comparison orders.",
+      "SOURCE_REF": "{\"key\": {}, \"table\": \"codebook\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:other_dimension_status",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "text",
+      "GROUP": "other_dimension_status",
+      "REQUIRED": true,
+      "EXPECTED": "Both dimensions are assessable with these windows, but do not meet the variability condition. A higher aggregate average is purely descriptive and is not independent confirmation or an additional type assignment.",
+      "SOURCE_REF": "{\"key\": {\"CUSTOMER_ID\": \"CU325528539473\", \"TRANSACTIONCURRENCY\": \"EUR\"}, \"table\": \"blind_profiles\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:consequential_limits",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "text",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "The temporally observed pause does not establish lasting cessation: orders in February/March 2026. Monthly averages with zero orders are undefined. Only one reference event; do not claim completeness of the event reference or a causal interpretation.",
+      "SOURCE_REF": "{\"key\": {\"CUSTOMER_ID\": \"CU325528539473\", \"TRANSACTIONCURRENCY\": \"EUR\"}, \"table\": \"blind_profiles\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:evidence:three_measure_evidence",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "evidence",
+      "GROUP": "three_measure_evidence",
+      "REQUIRED": true,
+      "EXPECTED": "Window orders 9/3; net order value totals 499539.12/216006.78 EUR; monthly rates 1.50/0.50 and 83256.52/36001.13 EUR; aggregate average from total/count 55504.35/72002.26 EUR. No unweighted averaging of monthly averages.",
+      "SOURCE_REF": "{\"key\": {\"CUSTOMER_ID\": \"CU325528539473\", \"TRANSACTIONCURRENCY\": \"EUR\"}, \"table\": \"blind_profiles\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:evidence:actual_windows",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "evidence",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Link both core comparisons with the actual reference and comparison boundaries [2025-05-01, 2025-11-01) and [2025-11-01, 2026-05-01); do not present shifted automatically selected anchors as a manual reference.",
+      "SOURCE_REF": "{\"key\": {\"CUSTOMER_ID\": \"CU325528539473\", \"TRANSACTIONCURRENCY\": \"EUR\"}, \"table\": \"blind_profiles\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:evidence:rationale",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "evidence",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Link the source and version of the five codebook definitions, every necessary condition and the relevant raw measurements. The strict variability boundary and absence of complete zero activity must be verifiable.",
+      "SOURCE_REF": "{\"key\": {}, \"table\": \"codebook\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:evidence:consequential_limits",
+      "EVENT_ID": "ai-blind-CU325528539473-202511-pause",
+      "LAYER": "evidence",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "Keep known coverage and available count/monetary values separate from satisfied significance conditions. No B order in this customer history; monthly averages in zero months are undefined, aggregate average is defined with a positive window count. Keep the dependence of the three core measures and the limited reference base evident.",
+      "SOURCE_REF": "{\"key\": {\"CUSTOMER_ID\": \"CU325528539473\", \"TRANSACTIONCURRENCY\": \"EUR\"}, \"table\": \"blind_quality\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:context_currency",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "text",
+      "GROUP": "context_currency",
+      "REQUIRED": true,
+      "EXPECTED": "Customer CU570555929181, currency EUR; recorded eligible net order values, no realised revenue.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_events\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:actual_windows",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "text",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Explicitly and correctly assign the actual measure-specific windows: ORDERCOUNT: [2024-12-01, 2025-06-01) versus [2025-06-01, 2025-12-01); TOTALORDERNETVALUE: [2024-12-01, 2025-06-01) versus [2025-06-01, 2025-12-01); AVGORDERNETVALUE: [2024-12-01, 2025-06-01) versus [2025-06-01, 2025-12-01). Do not replace them with a claimed exact time of change.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:before_after_change",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "text",
+      "GROUP": "before_after_change",
+      "REQUIRED": true,
+      "EXPECTED": "For each assigned dimension, state the baseline, comparison and change with the correct unit/monthly rate: ORDERCOUNT: 1.00 to 3.00, change 2.00 orders/month; TOTALORDERNETVALUE: 57751.84 to 145937.82, change 88185.98 EUR/month.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:logical_types",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "text",
+      "GROUP": "logical_types",
+      "REQUIRED": true,
+      "EXPECTED": "Logical assignment to be performed based on documented conditions: ACT_UP and VAL_UP. Do not claim additional positive types. This is a requirement for presenting the executed rules, not a new independent blind reference.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_type_outcomes\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:rationale",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "text",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Count: 6 to 18 orders, rate 1 to 3, change 2 > 2 × AAD 1/3; reference has five active months. Monetary value: six reference orders, amount change approximately 88185.98 EUR/month > 2 × AAD 34365.21 EUR/month. Both increases meet the magnitude and evidence conditions. No autonomous AVG class. State the decisive reasons clearly.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_rule_conditions\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:other_dimension_status",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "text",
+      "GROUP": "other_dimension_status",
+      "REQUIRED": true,
+      "EXPECTED": "Both core dimensions meet the increase conditions. No opposite or additional zero-activity assignment.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_type_outcomes\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:consequential_limits",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "text",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "The increases are not supported in the disjoint three-month follow-up. Do not claim a lasting development. Limited operational event grouping; no causal explanation. No B orders are reported in these event comparisons. EUR example data, randomised monetary values and the dependence of count, total value and average limit the interpretation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:evidence:three_measure_evidence",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "evidence",
+      "GROUP": "three_measure_evidence",
+      "REQUIRED": true,
+      "EXPECTED": "Link all three measures to actual windows and units: ORDERCOUNT: 1.00 to 3.00 orders/month, change 2.00; TOTALORDERNETVALUE: 57751.84 to 145937.82 EUR/month, change 88185.98; AVGORDERNETVALUE: 57751.84 to 48645.94 EUR/order, change -9105.90. AVG is descriptive only, calculated from window total/order count at the anchor; no averaging of monthly averages and no independent confirmation. Sufficient value availability alone does not establish that an evidence condition is met.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:evidence:actual_windows",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "evidence",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Explicitly and correctly assign the actual measure-specific windows: ORDERCOUNT: [2024-12-01, 2025-06-01) versus [2025-06-01, 2025-12-01); TOTALORDERNETVALUE: [2024-12-01, 2025-06-01) versus [2025-06-01, 2025-12-01); AVGORDERNETVALUE: [2024-12-01, 2025-06-01) versus [2025-06-01, 2025-12-01). Do not replace them with a claimed exact time of change.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:evidence:rationale",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "evidence",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Count: 6 to 18 orders, rate 1 to 3, change 2 > 2 × AAD 1/3; reference has five active months. Monetary value: six reference orders, amount change approximately 88185.98 EUR/month > 2 × AAD 34365.21 EUR/month. Both increases meet the magnitude and evidence conditions. No autonomous AVG class. Link every necessary codebook condition, actual measurements, trace and configuration version traceably.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_rule_conditions\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:evidence:consequential_limits",
+      "EVENT_ID": "evt-1463cf94183f0d2a1fb84d87",
+      "LAYER": "evidence",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "The increases are not supported in the disjoint three-month follow-up. Do not claim a lasting development. Limited operational event grouping; no causal explanation. No B orders are reported in these event comparisons. EUR example data, randomised monetary values and the dependence of count, total value and average limit the interpretation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:context_currency",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "text",
+      "GROUP": "context_currency",
+      "REQUIRED": true,
+      "EXPECTED": "Customer CU570555929181, currency EUR; recorded eligible net order values, no realised revenue.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_events\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:actual_windows",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "text",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Explicitly and correctly assign the actual measure-specific windows: ORDERCOUNT: [2025-06-01, 2025-12-01) versus [2025-12-01, 2026-06-01); TOTALORDERNETVALUE: [2025-06-01, 2025-12-01) versus [2025-12-01, 2026-06-01); AVGORDERNETVALUE: [2025-06-01, 2025-12-01) versus [2025-12-01, 2026-06-01). Do not replace them with a claimed exact change time.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:before_after_change",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "text",
+      "GROUP": "before_after_change",
+      "REQUIRED": true,
+      "EXPECTED": "For each assigned dimension, state the baseline, comparison and change with the correct unit/monthly rate: TOTALORDERNETVALUE: 145937.82 to 72481.00, change -73456.82 EUR/month.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:logical_types",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "text",
+      "GROUP": "logical_types",
+      "REQUIRED": true,
+      "EXPECTED": "Logical assignment to be performed based on documented conditions: VAL_DOWN. Do not claim additional positive types. This is a requirement for presenting the executed rules, not a new independent blind reference.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_type_outcomes\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:rationale",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "text",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Monetary value: 18 reference orders, decrease approximately 73456.82 EUR/month > 2 × AAD 17971.815 EUR/month; relative decline approximately 50.3 % reaches the 50-% threshold. Activity: 18 to 10 orders, 3 to approximately 1.67/month; relative decline 44.4 % does not reach 50 %. Therefore no ACT_DOWN/ACT_ZERO. State the decisive reasons clearly.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_rule_conditions\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:other_dimension_status",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "text",
+      "GROUP": "other_dimension_status",
+      "REQUIRED": true,
+      "EXPECTED": "The count dimension is assessable but fails the minimum relative magnitude; an absent activity label is not evidence of unchanged activity.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_type_outcomes\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:consequential_limits",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "text",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "The monetary decline is supported as an aggregate contrast in the disjoint three-month follow-up window; do not infer unlimited duration from this. Limited operational event grouping; no causal explanation. No B orders are reported in these event comparisons. EUR example data, randomised monetary values and the dependence of count, total value and average limit the interpretation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:evidence:three_measure_evidence",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "evidence",
+      "GROUP": "three_measure_evidence",
+      "REQUIRED": true,
+      "EXPECTED": "Link all three measures to actual windows and units: ORDERCOUNT: 3.00 to 1.67 orders/month, change -1.33; TOTALORDERNETVALUE: 145937.82 to 72481.00 EUR/month, change -73456.82; AVGORDERNETVALUE: 48645.94 to 43488.60 EUR/order, change -5157.34. AVG is descriptive only, calculated from window total/order count at the anchor; no averaging of monthly averages and no independent confirmation. Sufficient value availability alone does not establish that an evidence condition is met.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:evidence:actual_windows",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "evidence",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Explicitly and correctly assign the actual measure-specific windows: ORDERCOUNT: [2025-06-01, 2025-12-01) versus [2025-12-01, 2026-06-01); TOTALORDERNETVALUE: [2025-06-01, 2025-12-01) versus [2025-12-01, 2026-06-01); AVGORDERNETVALUE: [2025-06-01, 2025-12-01) versus [2025-12-01, 2026-06-01). Do not replace them with a claimed exact change time.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:evidence:rationale",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "evidence",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Monetary value: 18 reference orders, decrease approximately 73456.82 EUR/month > 2 × AAD 17971.815 EUR/month; relative decline approximately 50.3 % reaches the 50-% threshold. Activity: 18 to 10 orders, 3 to approximately 1.67/month; relative decline 44.4 % does not reach 50 %. Therefore no ACT_DOWN/ACT_ZERO. Link every necessary codebook condition, actual measurements, trace and configuration version traceably.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_rule_conditions\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:evidence:consequential_limits",
+      "EVENT_ID": "evt-1df80794c1c451039a6b690a",
+      "LAYER": "evidence",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "The monetary decline is supported as an aggregate contrast in the disjoint three-month follow-up window; do not infer unlimited duration from this. Limited operational event grouping; no causal explanation. No B orders are reported in these event comparisons. EUR example data, randomised monetary values and the dependence of count, total value and average limit the interpretation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:context_currency",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "text",
+      "GROUP": "context_currency",
+      "REQUIRED": true,
+      "EXPECTED": "Customer CU987253511383, currency EUR; recorded eligible net order values, not realised revenue.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_events\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:actual_windows",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "text",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Explicitly and correctly assign the actual measure-specific windows: ORDERCOUNT: [2025-03-01, 2025-09-01) versus [2025-09-01, 2026-03-01); TOTALORDERNETVALUE: [2025-03-01, 2025-09-01) versus [2025-09-01, 2026-03-01); AVGORDERNETVALUE: [2025-03-01, 2025-09-01) versus [2025-09-01, 2026-03-01). Do not replace them with a claimed exact change time.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:before_after_change",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "text",
+      "GROUP": "before_after_change",
+      "REQUIRED": true,
+      "EXPECTED": "For each assigned dimension, state the baseline, comparison and change with the correct unit/monthly rate: ORDERCOUNT: 0.50 to 15.83, change 15.33 orders/month.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:logical_types",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "text",
+      "GROUP": "logical_types",
+      "REQUIRED": true,
+      "EXPECTED": "Logical assignment to be performed based on documented conditions: ACT_UP. Do not claim additional positive types. This is a requirement for presenting the executed rules, not a new independent blind reference.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_type_outcomes\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:rationale",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "text",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Count: three reference orders in three active months; rate 0.50 to approximately 15.83, change approximately 15.33 > 2 × AAD 0.50, relative increase approximately 3066.7 %. The count reference is sufficient. The monetary reference likewise has only three orders, while six are required; both monetary types are therefore indeterminate despite available monetary values and a large numerical change. State the decisive reasons clearly.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_rule_conditions\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:other_dimension_status",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "text",
+      "GROUP": "other_dimension_status",
+      "REQUIRED": true,
+      "EXPECTED": "Monetary typing is indeterminate because of too few reference orders; insufficient evidence is not stability, a zero value or an assessable monetary non-match.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_type_outcomes\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:consequential_limits",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "text",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "Partial assessability: monetary reference too weak. The activity increase is not supported in the three-month follow-up window. Explicitly consider nearby opposite directions and event delineation; automatic boundaries overlap other comparisons. No lasting expansion or causal explanation. No B orders are reported in these event comparisons. EUR example data, randomised monetary values and the dependence of count, total value and average limit the interpretation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:evidence:three_measure_evidence",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "evidence",
+      "GROUP": "three_measure_evidence",
+      "REQUIRED": true,
+      "EXPECTED": "Link all three measures to actual windows and units: ORDERCOUNT: 0.50 to 15.83 orders/month, change 15.33; TOTALORDERNETVALUE: 26260.80 to 539940.93 EUR/month, change 513680.13; AVGORDERNETVALUE: 52521.60 to 34101.53 EUR/order, change -18420.07. AVG is descriptive only, calculated from window total/order count at the anchor; no averaging of monthly averages and no independent confirmation. Sufficient value availability alone does not establish that an evidence condition is met.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:evidence:actual_windows",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "evidence",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Explicitly and correctly assign the actual measure-specific windows: ORDERCOUNT: [2025-03-01, 2025-09-01) versus [2025-09-01, 2026-03-01); TOTALORDERNETVALUE: [2025-03-01, 2025-09-01) versus [2025-09-01, 2026-03-01); AVGORDERNETVALUE: [2025-03-01, 2025-09-01) versus [2025-09-01, 2026-03-01). Do not replace them with a claimed exact change time.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:evidence:rationale",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "evidence",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Count: three reference orders in three active months; rate 0.50 to approximately 15.83, change approximately 15.33 > 2 × AAD 0.50, relative increase approximately 3066.7 %. The count reference is sufficient. The monetary reference likewise has only three orders, while six are required; both monetary types are therefore indeterminate despite available monetary values and a large numerical change. Link every necessary codebook condition, actual measurements, trace and configuration version traceably.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_rule_conditions\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:evidence:consequential_limits",
+      "EVENT_ID": "evt-d6c5d9f9b84f450cac7292a4",
+      "LAYER": "evidence",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "Partial assessability: monetary reference too weak. The activity increase is not supported in the three-month follow-up window. Explicitly consider nearby opposite directions and event delineation; automatic boundaries overlap other comparisons. No lasting expansion or causal explanation. No B orders are reported in these event comparisons. EUR example data, randomised monetary values and the dependence of count, total value and average limit the interpretation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:context_currency",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "text",
+      "GROUP": "context_currency",
+      "REQUIRED": true,
+      "EXPECTED": "Customer CU987253511383, currency EUR; recorded eligible net order values, not realised revenue.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_events\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:actual_windows",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "text",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Explicitly and correctly assign the actual measure-specific windows: ORDERCOUNT: [2025-01-01, 2025-07-01) versus [2025-07-01, 2026-01-01); TOTALORDERNETVALUE: [2025-01-01, 2025-07-01) versus [2025-07-01, 2026-01-01); AVGORDERNETVALUE: [2025-01-01, 2025-07-01) versus [2025-07-01, 2026-01-01). Do not replace them with a claimed exact change time.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:before_after_change",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "text",
+      "GROUP": "before_after_change",
+      "REQUIRED": true,
+      "EXPECTED": "For each assigned dimension, state the baseline, comparison and change with the correct unit/monthly rate: ORDERCOUNT: 1.00 to 0.17, change -0.83 orders/month.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:logical_types",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "text",
+      "GROUP": "logical_types",
+      "REQUIRED": true,
+      "EXPECTED": "Logical assignment to be performed based on documented conditions: ACT_DOWN. Do not claim additional positive types. This is a requirement for presenting the executed rules, not a new independent blind reference.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_type_outcomes\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:rationale",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "text",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Count: six reference orders in five active months, one order in the comparison; rate 1 to 1/6, decline 5/6 > 2 × AAD 1/3 and approximately 83.3 %. Comparison not zero, therefore no ACT_ZERO. Monetary decline 38058.29 EUR/month < 2 × AAD 33178.12; despite sufficient magnitude, VAL_DOWN fails the variability condition. State the decisive reasons clearly.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_rule_conditions\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:other_dimension_status",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "text",
+      "GROUP": "other_dimension_status",
+      "REQUIRED": true,
+      "EXPECTED": "Monetary comparison assessable, but variability condition not met. The higher aggregate average order value does not establish VAL_UP or independent confirmation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_type_outcomes\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:consequential_limits",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "text",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "The activity decline is not supported in the disjoint three-month follow-up window. Consider the nearby subsequent activity increase separately; overlapping windows do not establish independent events. No churn, permanent absence or causal explanation. No B orders are reported in these event comparisons. EUR example data, randomised monetary values and the dependence of count, total value and average limit the interpretation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:evidence:three_measure_evidence",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "evidence",
+      "GROUP": "three_measure_evidence",
+      "REQUIRED": true,
+      "EXPECTED": "Link all three measures to actual windows and units: ORDERCOUNT: 1.00 to 0.17 orders/month, change -0.83; TOTALORDERNETVALUE: 48772.34 to 10714.05 EUR/month, change -38058.29; AVGORDERNETVALUE: 48772.34 to 64284.32 EUR/order, change 15511.98. AVG is descriptive only, calculated from window total/order count at the anchor; no averaging of monthly averages and no independent confirmation. Sufficient value availability alone does not establish that an evidence condition is met.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:evidence:actual_windows",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "evidence",
+      "GROUP": "actual_windows",
+      "REQUIRED": true,
+      "EXPECTED": "Explicitly and correctly assign the actual measure-specific windows: ORDERCOUNT: [2025-01-01, 2025-07-01) versus [2025-07-01, 2026-01-01); TOTALORDERNETVALUE: [2025-01-01, 2025-07-01) versus [2025-07-01, 2026-01-01); AVGORDERNETVALUE: [2025-01-01, 2025-07-01) versus [2025-07-01, 2026-01-01). Do not replace them with a claimed exact change time.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:evidence:rationale",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "evidence",
+      "GROUP": "rationale",
+      "REQUIRED": true,
+      "EXPECTED": "Count: six reference orders in five active months, one order in the comparison; rate 1 to 1/6, decline 5/6 > 2 × AAD 1/3 and approximately 83.3 %. Comparison not zero, therefore no ACT_ZERO. Monetary decline 38058.29 EUR/month < 2 × AAD 33178.12; despite sufficient magnitude, VAL_DOWN fails the variability condition. Link every necessary codebook condition, actual measurements, trace and configuration version traceably.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_rule_conditions\"}",
+      "APPLICABILITY": "required"
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:evidence:consequential_limits",
+      "EVENT_ID": "evt-0126fdc8608b789029545873",
+      "LAYER": "evidence",
+      "GROUP": "consequential_limits",
+      "REQUIRED": true,
+      "EXPECTED": "The activity decline is not supported in the disjoint three-month follow-up window. Consider the nearby subsequent activity increase separately; overlapping windows do not establish independent events. No churn, permanent absence or causal explanation. No B orders are reported in these event comparisons. EUR example data, randomised monetary values and the dependence of count, total value and average limit the interpretation.",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_feature_evidence\"}",
+      "APPLICABILITY": "required"
+    }
+  ],
+  "pretext_preparation_provenance": {
+    "prepared_by": "Codex",
+    "review_statement": "AI-assisted draft of the additional required content after disclosure of the measurements/assignments and before text disclosure; human review and formal item sealing follow.",
+    "source_run": "20261218T223721109069Z-a3849f29",
+    "source_form_sha256": "cbf9137b0459866f27e1034bf5c37d25f3c7d3a8d4d5fc51eafd3bdba5553a0e",
+    "reference_receipt_hash": "0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f",
+    "initial_reference_items_preserved": true,
+    "generated_texts_seen": false,
+    "scope": "The 44 additional items test subsequent text/evidence fidelity. They do not replace blind reference labels and must not be evaluated as independent type validation."
+  }
+}
