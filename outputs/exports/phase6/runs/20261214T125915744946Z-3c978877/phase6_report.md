@@ -8,12 +8,12 @@ Method and protocol are frozen; this publication does not by itself establish ph
 
 Controlled and held-out findings remain separate. Initial references and later adjudication must not be overwritten. See the researcher guide for the next stage.
 
-## Reviewer-Angabe: Richtigstellung vom 2026-12-18
+## Reviewer attribution: correction dated 2026-12-18
 
-KI-gestützter Entwurf mit anschließender menschlicher Durchsicht durch den Forschenden.
+AI-assisted draft followed by human review by the researcher.
 
-Die menschliche Durchsicht wurde im Chat ausdrücklich mitgeteilt. Die frühere alleinige Codex-Angabe erfasste diese Beteiligung nicht vollständig. Diese Ergänzung dokumentiert die Rollen; sie bestätigt keine zusätzlichen Typentscheidungen, Beschreibungsprüfungen oder einen Abschluss von Phase 6. Eine externe, entwicklerunabhängige Zweitbegutachtung ist damit nicht belegt.
+The human review was explicitly reported in the chat. The earlier attribution to Codex alone did not fully reflect this involvement. This addendum documents the roles; it does not confirm any additional type decisions, description reviews or completion of Phase 6. It does not establish an external second review independent of the developer.
 
-Das unveränderte `actor`-Feld im technischen Receipt gibt den damaligen Konfigurationswert wieder. Die vollständige aktuelle Rollenbeschreibung steht in der [Reviewer-Ergänzung](outputs/exports/phase6/runs/20261214T125915744946Z-3c978877/reviewer_attribution.json).
+The unchanged `actor` field in the technical receipt reflects the configuration value at the time. The complete current role description is provided in the [reviewer attribution addendum](outputs/exports/phase6/runs/20261214T125915744946Z-3c978877/reviewer_attribution.json).
 
-Die Reviewer-Angabe ist direkt in diesem Lauf berichtigt. Die [Korrekturaufzeichnung](outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json) dokumentiert die ursprünglichen Prüfsummen und die Richtigstellung. Die separaten Sicherungskopien wurden auf ausdrücklichen Nutzerwunsch am 2026-12-19 entfernt; analytische Werte und Siegel bleiben unverändert.
+The reviewer attribution has been corrected directly in this run. The [correction record](outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json) documents the original checksums and the correction. The separate backup copies were removed at the user's explicit request on 2026-12-19; analytical values and seals remain unchanged.

@@ -16,7 +16,7 @@
     "source_and_compatible_evidence_identities_unchanged": true
   },
   "human_review": "User states that all provided contents of the executed notebook were reviewed. This includes the published filled final assessment; no repeated approval of the same contents is requested.",
-  "final_binding": "dc9c549303d82adb5209a423ce9322cdfeadc8224206e91280b286054d268b80",
+  "final_binding": "fd13de3f07c6c5b221d50fd173ae84f29188e8a529265ba87ab8f59f34237310",
   "prepared_final_researcher_confirmed": true,
   "publication_still_unconfirmed_until_user_execution": true,
   "benchmark_rerun_required": false,

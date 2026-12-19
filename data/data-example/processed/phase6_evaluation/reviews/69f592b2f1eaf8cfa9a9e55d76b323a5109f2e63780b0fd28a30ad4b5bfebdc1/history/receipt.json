@@ -1,7 +1,7 @@
 {
   "binding": "69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1",
-  "forms_sha256": "999e60a5466d69f2a43d18a76d2ae41a06cd97aeae5370134f49d85c2d773420",
+  "forms_sha256": "81648d8e08c61a28f755f8e19b15f2999c470171a742dc82b09eacea0016ed4d",
   "actor": "Researcher (human review; AI-assisted design)",
   "confirmed_at_utc": "2026-12-18T13:15:20.407289+00:00",
-  "receipt_hash": "52f3650df88224fcee43999390660660ba685b1fd86b527ac48db57fb55b1004"
+  "receipt_hash": "b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672"
 }

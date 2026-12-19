@@ -1,31 +1,31 @@
-# Phase 6: Beschreibungsversiegelung und Vorbereitung der Abschlussauswertung
+# Phase 6: Description sealing and preparation of the final evaluation
 
-Prüfdatum: 2026-12-19 (Europe/Berlin). Nutzerlauf `20261218T231248306055Z-ef0c700b`, Stufe `seal_description`.
+Review date: 2026-12-19 (Europe/Berlin). User run `20261218T231248306055Z-ef0c700b`, stage `seal_description`.
 
-## Verifizierter Stand
+## Verified status
 
-Die Veröffentlichung und das Description-Receipt sind gültig. Die exakten Formulardateien stimmen mit dem zuvor geprüften strukturierten Review überein. Alle vier Review-Stufen sind damit vom Forschenden versiegelt; seine Erklärung, dass „drübergeschaut“ sämtliche bereitgestellten Inhalte umfasst, ist berücksichtigt. Historische Entwurfsprovenienz wurde nicht überschrieben.
+The publication and description receipt are valid. The exact form files agree with the previously checked structured review. All four review stages are thus sealed by the researcher; their explanation that “looked over” covers all content provided is taken into account. Historical draft provenance was not overwritten.
 
-Versiegelt sind fünf Beschreibungsinventare, 89 als korrekt bewertete faktische Claims (28 numerische), 55 Inhaltsbewertungen und fünf Workflowbewertungen. Die dokumentierte Vollständigkeit bleibt 19/35 vollständig erfüllte Textitems und 14/20 Evidenzitems; 21 Items sind teilweise erfüllt, eines fehlt. Diese Befunde werden durch Versiegelung nicht günstiger umgedeutet. Vier Workflowfälle bleiben hinsichtlich unabhängiger Verhaltenswahrheit unsicher. Der isolierte Referenzvergleich stimmt in einer vollständig bestimmbaren leeren Typenmenge überein; positive Typgenauigkeit ist weiterhin nicht belegt.
+Sealed are five description inventories, 89 factual claims rated correct (28 numerical), 55 content assessments and five workflow assessments. Documented completeness remains 19/35 fully satisfied text items and 14/20 evidence items; 21 items are partially satisfied, one is missing. Sealing does not reinterpret these findings more favourably. Four workflow cases remain uncertain regarding independent behavioural ground truth. The isolated reference comparison agrees on a fully determinate empty type set; positive type accuracy remains unestablished.
 
-## Vorprüfung des nächsten Modus
+## Preliminary check of the next mode
 
-Eine ausschließlich erfundene vollständige Review-/Final-Fixture deckte eine Datentypinkompatibilität beim B-Vergleich auf: Der Phase-2-Profilaufbau liefert nullable NumPy-Integer. Die nachgelagerte Durchschnittskonsistenzprüfung und der eingefrorene Decimal-Vergleich benötigen native Python-Integer. Der Fehler ist vor der Korrektur reproduziert.
+A complete review/final fixture consisting exclusively of invented data revealed a data-type incompatibility in the B comparison: Phase 2 profile construction supplies nullable NumPy integers. The subsequent average-consistency check and frozen Decimal comparison require native Python integers. The defect was reproduced before correction.
 
-Die Korrektur normalisiert nur ORDERCOUNT-Skalare einer separaten Eingabekopie der B-Profile zu Python int/None, bevor joined_history und der eingefrorene Detektor aufgerufen werden. Exportierte B-Profile, ursprüngliche Profile/Qualität, Werte, fehlende Evidenz und alle fachlichen Regeln bleiben unverändert. Die vollständige erfundene Fixture läuft danach bis zur temporären Abschlussveröffentlichung mit unveränderten Monatsanzahlen/-beträgen und ohne Abschlussbestätigung durch.
+The correction normalises only ORDERCOUNT scalars in a separate input copy of the B profiles to Python int/None before joined_history and the frozen detector are called. Exported B profiles, original profiles/quality, values, missing evidence and all substantive rules remain unchanged. The complete invented fixture then runs through to temporary final publication with unchanged monthly counts/amounts and without final confirmation.
 
-Der neue gebundene Reparaturnachweis erweitert den bisherigen engen Quellkompatibilitätsnachweis. Das ursprüngliche Reparaturprotokoll bleibt unverändert erhalten. Die vollständige Quellrekonstruktion sichert die drei erlaubten Funktionsänderungen und den Prüfer selbst ab; neue Publikationen erhalten den tatsächlichen neuen Implementierungshash. Die vier vorhandenen Siegel und der kontrollierte Benchmark bleiben bei dieser exakt geprüften Kompatibilität verwendbar. Dies ist eine technische Skalaranpassung, keine Kalibrierung, neue Referenzbewertung oder Wiederholung der Analyse. Der Agent hat weder die tatsächliche B-Sensitivität noch den finalen Analysemodus ausgeführt.
+The new bound repair proof extends the previous narrow source-compatibility proof. The original repair protocol is preserved unchanged. Complete source reconstruction safeguards the three permitted function changes and the checker itself; new publications receive the actual new implementation hash. The four existing seals and controlled benchmark remain usable under this exactly verified compatibility. This is a technical scalar adaptation, not calibration, a new reference assessment or a repetition of the analysis. The agent executed neither the actual B sensitivity nor final analysis mode.
 
-Reparaturrecord: `docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json`.
+Repair record: `docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json`.
 
-## Nächster Nutzerlauf
+## Next user run
 
-Das Notebook ist auf MODE=final vorbereitet. Das gültige Description-Receipt ist eingetragen. RUN_FINAL_BENCHMARK=False, FINAL_RESEARCHER_CONFIRMED=False und eine leere abschließende Bewertungsstruktur bleiben erhalten. Die vorhandenen gespeicherten Ausgaben stammen noch von seal_description; der aktualisierte Quellcode wird erst nach Neuladen, Kernel-Neustart und Run All ausgeführt.
+The notebook is prepared for MODE=final. The valid description receipt is entered. RUN_FINAL_BENCHMARK=False, FINAL_RESEARCHER_CONFIRMED=False and an empty final assessment structure are retained. The existing saved outputs still originate from seal_description; the updated source code will execute only after reloading, restarting the kernel and Run All.
 
-Der erste finale Lauf berechnet die vorab festgelegte B-Ausschluss-Alternative und ihre Ereignis-/Typ-/Evidenz-/Beschreibungskorrespondenz, aggregiert die versiegelten Bewertungen und übernimmt den verifizierten kontrollierten Benchmark. Er stellt die Vorlage für sieben Abschlusskriterien und MAIN/SQ1–SQ4 sowie eine exakte Abschlussbindung bereit. Er ist zunächst ein Abschlussentwurf ohne Bestätigung, keine fertige Phase. Die tatsächlichen Sensitivitätsbefunde müssen vor Forschungsfragenantworten und endgültiger Bestätigung geprüft werden.
+The first final run computes the predefined B-exclusion alternative and its event/type/evidence/description correspondence, aggregates the sealed assessments and incorporates the verified controlled benchmark. It provides the template for seven completion criteria and MAIN/SQ1–SQ4 as well as an exact final binding. It is initially an unconfirmed final draft, not a completed phase. The actual sensitivity findings must be reviewed before answering the research questions and giving final confirmation.
 
-Die Bewertung erfordert keine günstigen Kennzahlen oder nachträglich gesetzten Leistungsgrenzen. Die kleine negative Referenzbasis, unvollständige Texte, abhängige Maße, EUR-Beispieldaten, randomisierte monetäre Werte, unbekannte B-Semantik und fehlende Nutzendenstudie bleiben in den abschließenden Schlussfolgerungen ausdrücklich zu berücksichtigen.
+The assessment requires no favourable metrics or retrospectively set performance thresholds. The small negative reference base, incomplete texts, dependent measures, EUR example data, randomised monetary values, unknown B semantics and absence of a user study must continue to be explicitly considered in the final conclusions.
 
-## Technische Verifikation
+## Technical verification
 
-Alle 166 relevanten Phase-3–6-Vertragstests bestehen (32,305 s). Die erweiterte erfundene Fixture prüft den vollständigen Übergang bis zur temporären unbestätigten Abschlussveröffentlichung einschließlich unveränderter Monatsanzahlen und -beträge. Eine zusätzliche technische Codeprüfung fand innerhalb des geprüften Umfangs keine Beanstandungen. Diese Softwareprüfung ist keine unabhängige empirische Referenzprüfung.
+All 166 relevant Phase 3–6 contract tests pass (32.305 s). The extended invented fixture checks the complete transition through to temporary unconfirmed final publication, including unchanged monthly counts and amounts. An additional technical code review found no issues within the reviewed scope. This software verification is not an independent empirical reference assessment.

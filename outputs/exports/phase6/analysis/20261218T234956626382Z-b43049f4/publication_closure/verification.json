@@ -17,8 +17,8 @@
   "previous_implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
   "new_actual_implementation_hash": "4543bdb58d35b349021390ebffb352bbad3b51c7c1d6b0e55e9d4a2844a757f9",
   "evidence_implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
-  "previous_final_binding": "dc9c549303d82adb5209a423ce9322cdfeadc8224206e91280b286054d268b80",
-  "prepared_final_binding": "0941153e1c6adfd8e43ee9928e2bb52d2695fdbad01c034825c31ae823cbd9b1",
+  "previous_final_binding": "fd13de3f07c6c5b221d50fd173ae84f29188e8a529265ba87ab8f59f34237310",
+  "prepared_final_binding": "77055f57ac79063b34585457e2f8a0a491485707bccb7b1c6aedb76f3b4a9030",
   "actual_updated_notebook_execution": "Pending researcher Run All; existing published run remains unchanged.",
   "repair_record": "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json",
   "verification_results": {

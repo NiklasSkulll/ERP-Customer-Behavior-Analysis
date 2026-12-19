@@ -36,10 +36,10 @@ The researcher completed and inspected item-sealing run `20261218T224518118529Z-
 
 Verified receipts retained unchanged:
 
-- History: `52f3650df88224fcee43999390660660ba685b1fd86b527ac48db57fb55b1004`.
-- Initial labels/taxonomy/items: `c1f24ab444bbc2a824fa59cca1bc61c0943fb78160842739cfa2271d34b4dcca`.
-- All pre-text items: `5e7d81cf848493eee219b60648e6cffbfb3c9041d6ed7b7782b9412bfb45961e`.
-- Description review: `13f78f113aa6396631fad0616f4e7134943df90898858c30b9f98142ca1695c2`.
+- History: `b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672`.
+- Initial labels/taxonomy/items: `0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f`.
+- All pre-text items: `cc583240ef0162de7469d99c1f8fe6446de76bafdf3296eef303cb3ec22153e3`.
+- Description review: `563ecea0f9c0958c5a932844411c3ab0c06c38a9ae3c16432965b8525c94e1f2`.
 
 The controlled benchmark `20261218T221414272672Z-e739d65a` remains verified: 27 configurations × 200 realizations, no processing failures. The [controlled interpretation](outputs/exports/phase6/analysis/20261218T221414272672Z-e739d65a/benchmark_interpretation.md), [reference measurement review](outputs/exports/phase6/analysis/20261218T222409646128Z-f8f9d689/reference_review.md) and [original disclosure assessment](outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/disclosure_review.md) retain their original evidence roles.
 
@@ -59,7 +59,7 @@ The [earlier scalar repair record](docs/superpowers/plans/2026-12-19-phase6-nati
 
 The C2 reference remains under:
 
-`data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/bc14bd6549099f8cf798b9f55cfca16ecd741c87c8d50baf292a655831e4ee2f/forms.json`
+`data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/forms.json`
 
 Its original AI-assisted draft provenance describes creation before the later human reviews/seals; it does not negate the researcher's subsequent comprehensive review. Do not edit the sealed initial form.
 

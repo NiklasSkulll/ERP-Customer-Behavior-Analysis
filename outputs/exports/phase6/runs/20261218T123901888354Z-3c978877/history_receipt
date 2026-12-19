@@ -1,7 +1,7 @@
 {
   "binding": "6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da",
-  "forms_sha256": "84deeacb91565f570b6c1ab978c73f1f28d2d9e03ea5d982bc4601e64da4c044",
-  "actor": "Codex (KI; blinde Sichtung, keine unabhaengige menschliche Referenz)",
+  "forms_sha256": "cd789dc174d36960d8746f01f7fa84c24a45c8cd352574e006e9aa982ff3e142",
+  "actor": "Codex (AI; blind review, no independent human reference)",
   "confirmed_at_utc": "2026-12-18T12:39:01.845345+00:00",
-  "receipt_hash": "5b4940e57bbbcf64d42f3ba2f351cb3b7245b860cc250dcb03da5d4e76ef2e5a"
+  "receipt_hash": "96cbab74481a739f13af4520eae7c6773fcf7f7173d81fc3dc5f4b45bce9fe1f"
 }

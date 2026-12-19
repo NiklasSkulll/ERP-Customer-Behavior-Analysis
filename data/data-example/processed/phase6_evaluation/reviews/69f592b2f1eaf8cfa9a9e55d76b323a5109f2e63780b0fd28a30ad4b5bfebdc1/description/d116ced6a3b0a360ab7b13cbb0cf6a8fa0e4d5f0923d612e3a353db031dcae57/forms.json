@@ -1,0 +1,1391 @@
+{
+  "description_inventory": [
+    {
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "STATUS": "reviewed",
+      "CLAIMS_COMPLETE": true,
+      "NOTES": "AI-assisted manual review of the complete actual text. Customer/currency context, actual windows, assignments, individual numbers/directions, individual criteria and statements about subsequent windows are atomized. Repeated window specifications within the same consistent comparison and repeated labels are not counted as additional independent claims. Purely epistemic caveats (no inference of stability/persistence) were reviewed for content and assessed as limitations under the required items; they do not increase the correctness denominator as additional facts about the world. No claim of user comprehensibility."
+    },
+    {
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "STATUS": "reviewed",
+      "CLAIMS_COMPLETE": true,
+      "NOTES": "AI-assisted manual review of the complete actual text. Customer/currency context, actual windows, assignments, individual numbers/directions, individual criteria and statements about subsequent windows are atomized. Repeated window specifications within the same consistent comparison and repeated labels are not counted as additional independent claims. Purely epistemic caveats (no inference of stability/persistence) were reviewed for content and assessed as limitations under the required items; they do not increase the correctness denominator as additional facts about the world. No claim of user comprehensibility."
+    },
+    {
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "STATUS": "reviewed",
+      "CLAIMS_COMPLETE": true,
+      "NOTES": "AI-assisted manual review of the complete actual text. Customer/currency context, actual windows, assignments, individual numbers/directions, individual criteria and statements about subsequent windows are atomized. Repeated window specifications within the same consistent comparison and repeated labels are not counted as additional independent claims. Purely epistemic caveats (no inference of stability/persistence) were reviewed for content and assessed as limitations under the required items; they do not increase the correctness denominator as additional facts about the world. No claim of user comprehensibility."
+    },
+    {
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "STATUS": "reviewed",
+      "CLAIMS_COMPLETE": true,
+      "NOTES": "AI-assisted manual review of the complete actual text. Customer/currency context, actual windows, assignments, individual numbers/directions, individual criteria and statements about subsequent windows are atomized. Repeated window specifications within the same consistent comparison and repeated labels are not counted as additional independent claims. Purely epistemic caveats (no inference of stability/persistence) were reviewed for content and assessed as limitations under the required items; they do not increase the correctness denominator as additional facts about the world. No claim of user comprehensibility."
+    },
+    {
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "STATUS": "reviewed",
+      "CLAIMS_COMPLETE": true,
+      "NOTES": "AI-assisted manual review of the complete actual text. Customer/currency context, actual windows, assignments, individual numbers/directions, individual criteria and statements about subsequent windows are atomized. Repeated window specifications within the same consistent comparison and repeated labels are not counted as additional independent claims. Purely epistemic caveats (no inference of stability/persistence) were reviewed for content and assessed as limitations under the required items; they do not increase the correctness denominator as additional facts about the world. No claim of user comprehensibility."
+    }
+  ],
+  "claims": [
+    {
+      "CLAIM_ID": "claim-001",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 53,
+      "END_CHAR": 67,
+      "CLAIM": "CU987253511383",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"CUSTOMER_ID\", \"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Customer agrees with the event, comparison and evidence.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-002",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 70,
+      "END_CHAR": 73,
+      "CLAIM": "EUR",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"TRANSACTIONCURRENCY\", \"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_events\"}",
+      "NOTES": "EUR is the actual transaction currency, treated separately.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-003",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 107,
+      "END_CHAR": 132,
+      "CLAIM": "January 2025 to June 2025",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_START\", \"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-004",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 140,
+      "END_CHAR": 166,
+      "CLAIM": "July 2025 to December 2025",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"BOUNDARY\", \"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-005",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 184,
+      "END_CHAR": 192,
+      "CLAIM": "ACT_DOWN",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"OUTCOME\", \"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\", \"TYPE_ID\": \"ACT_DOWN\"}, \"table\": \"primary_type_outcomes\"}",
+      "NOTES": "The logical label is supported by the executed codebook result and the complete condition trace. No independent positive reference claim.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-006",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 212,
+      "END_CHAR": 221,
+      "CLAIM": "decreased",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"DIRECTION\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The count rate has the stated direction of change; count and time window are consistent.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-007",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 227,
+      "END_CHAR": 228,
+      "CLAIM": "6",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_ORDERS\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "count",
+      "DISPLAY_VALUE": "6"
+    },
+    {
+      "CLAIM_ID": "claim-008",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 268,
+      "END_CHAR": 269,
+      "CLAIM": "1",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"COMPARISON_ORDERS\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "count",
+      "DISPLAY_VALUE": "1"
+    },
+    {
+      "CLAIM_ID": "claim-009",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 321,
+      "END_CHAR": 325,
+      "CLAIM": "1.00",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_MEAN\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "1.00"
+    },
+    {
+      "CLAIM_ID": "claim-010",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 330,
+      "END_CHAR": 334,
+      "CLAIM": "0.17",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"COMPARISON_MEAN\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "0.17"
+    },
+    {
+      "CLAIM_ID": "claim-011",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 361,
+      "END_CHAR": 366,
+      "CLAIM": "-0.83",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"ABSOLUTE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "-0.83"
+    },
+    {
+      "CLAIM_ID": "claim-012",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 386,
+      "END_CHAR": 391,
+      "CLAIM": "-83.3",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"RELATIVE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "percent",
+      "DISPLAY_VALUE": "-83.3"
+    },
+    {
+      "CLAIM_ID": "claim-013",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 408,
+      "END_CHAR": 439,
+      "CLAIM": "meets the evidence requirements",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"EVIDENCE_MET\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-014",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 441,
+      "END_CHAR": 493,
+      "CLAIM": "strictly exceeds the reference variability threshold",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"VARIABILITY_MET\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-015",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 499,
+      "END_CHAR": 542,
+      "CLAIM": "satisfies the applicable magnitude criteria",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"MAGNITUDE_MET\", \"key\": {\"DETECTION_ID\": \"det-3eec36edeb0bb57fae443d56\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-016",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 544,
+      "END_CHAR": 607,
+      "CLAIM": "The separate follow-up comparison does not support the contrast",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"FOLLOWUP_STATUS\", \"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\", \"METRIC\": \"ORDERCOUNT\"}, \"table\": \"primary_feature_evidence\"}",
+      "NOTES": "The separate disjoint three-month follow-up period and its aggregate contrast were checked. The subsequent caveat about unproven uninterrupted duration is appropriate.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-017",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 641,
+      "END_CHAR": 689,
+      "CLAIM": "No value-change type is assigned for this event.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-0126fdc8608b789029545873\"}, \"table\": \"primary_type_outcomes\"}",
+      "NOTES": "The two value-direction types are not positive for the correct event. This is not a claim of stability.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-018",
+      "DESCRIPTION_ID": "desc-2c28654744c25626a04239a2",
+      "START_CHAR": 690,
+      "END_CHAR": 727,
+      "CLAIM": "The variability condition is not met.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"VARIABILITY_MET\", \"key\": {\"DETECTION_ID\": \"det-89a3e33a69a14f3e80270694\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The named unmet criterion agrees for precisely this other dimension; absence of assignment does not mean absence of change.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-019",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 53,
+      "END_CHAR": 67,
+      "CLAIM": "CU570555929181",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"CUSTOMER_ID\", \"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Customer agrees with the event, comparison and evidence.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-020",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 70,
+      "END_CHAR": 73,
+      "CLAIM": "EUR",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"TRANSACTIONCURRENCY\", \"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_events\"}",
+      "NOTES": "EUR is the actual transaction currency, treated separately.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-021",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 107,
+      "END_CHAR": 132,
+      "CLAIM": "December 2024 to May 2025",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_START\", \"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-022",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 140,
+      "END_CHAR": 166,
+      "CLAIM": "June 2025 to November 2025",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"BOUNDARY\", \"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-023",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 184,
+      "END_CHAR": 190,
+      "CLAIM": "ACT_UP",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"OUTCOME\", \"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\", \"TYPE_ID\": \"ACT_UP\"}, \"table\": \"primary_type_outcomes\"}",
+      "NOTES": "The logical label is supported by the executed codebook result and the complete condition trace. No independent positive reference claim.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-024",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 192,
+      "END_CHAR": 198,
+      "CLAIM": "VAL_UP",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"OUTCOME\", \"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\", \"TYPE_ID\": \"VAL_UP\"}, \"table\": \"primary_type_outcomes\"}",
+      "NOTES": "The logical label is supported by the executed codebook result and the complete condition trace. No independent positive reference claim.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-025",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 218,
+      "END_CHAR": 227,
+      "CLAIM": "increased",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"DIRECTION\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The count rate has the stated direction of change; count and time window are consistent.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-026",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 233,
+      "END_CHAR": 234,
+      "CLAIM": "6",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_ORDERS\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "count",
+      "DISPLAY_VALUE": "6"
+    },
+    {
+      "CLAIM_ID": "claim-027",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 274,
+      "END_CHAR": 276,
+      "CLAIM": "18",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"COMPARISON_ORDERS\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "count",
+      "DISPLAY_VALUE": "18"
+    },
+    {
+      "CLAIM_ID": "claim-028",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 329,
+      "END_CHAR": 333,
+      "CLAIM": "1.00",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_MEAN\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "1.00"
+    },
+    {
+      "CLAIM_ID": "claim-029",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 338,
+      "END_CHAR": 342,
+      "CLAIM": "3.00",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"COMPARISON_MEAN\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "3.00"
+    },
+    {
+      "CLAIM_ID": "claim-030",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 369,
+      "END_CHAR": 373,
+      "CLAIM": "2.00",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"ABSOLUTE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "2.00"
+    },
+    {
+      "CLAIM_ID": "claim-031",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 393,
+      "END_CHAR": 398,
+      "CLAIM": "200.0",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"RELATIVE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "percent",
+      "DISPLAY_VALUE": "200.0"
+    },
+    {
+      "CLAIM_ID": "claim-032",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 683,
+      "END_CHAR": 692,
+      "CLAIM": "increased",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"DIRECTION\", \"key\": {\"DETECTION_ID\": \"det-7619489c925edc5dd8bd8575\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The direction of recorded net order value per month agrees; no realised revenue is claimed.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-033",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 702,
+      "END_CHAR": 710,
+      "CLAIM": "57751.84",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_MEAN\", \"key\": {\"DETECTION_ID\": \"det-7619489c925edc5dd8bd8575\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Amount/change is EUR per month in the actual value window; exact source decimals are rounded only for display.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "money",
+      "DISPLAY_VALUE": "57751.84"
+    },
+    {
+      "CLAIM_ID": "claim-034",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 747,
+      "END_CHAR": 756,
+      "CLAIM": "145937.82",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"COMPARISON_MEAN\", \"key\": {\"DETECTION_ID\": \"det-7619489c925edc5dd8bd8575\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Amount/change is EUR per month in the actual value window; exact source decimals are rounded only for display.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "money",
+      "DISPLAY_VALUE": "145937.82"
+    },
+    {
+      "CLAIM_ID": "claim-035",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 800,
+      "END_CHAR": 808,
+      "CLAIM": "88185.98",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"ABSOLUTE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-7619489c925edc5dd8bd8575\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Amount/change is EUR per month in the actual value window; exact source decimals are rounded only for display.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "money",
+      "DISPLAY_VALUE": "88185.98"
+    },
+    {
+      "CLAIM_ID": "claim-036",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 821,
+      "END_CHAR": 826,
+      "CLAIM": "152.7",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"RELATIVE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-7619489c925edc5dd8bd8575\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Amount/change is EUR per month in the actual value window; exact source decimals are rounded only for display.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "percent",
+      "DISPLAY_VALUE": "152.7"
+    },
+    {
+      "CLAIM_ID": "claim-037",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 415,
+      "END_CHAR": 446,
+      "CLAIM": "meets the evidence requirements",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"EVIDENCE_MET\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-038",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 448,
+      "END_CHAR": 500,
+      "CLAIM": "strictly exceeds the reference variability threshold",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"VARIABILITY_MET\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-039",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 506,
+      "END_CHAR": 549,
+      "CLAIM": "satisfies the applicable magnitude criteria",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"MAGNITUDE_MET\", \"key\": {\"DETECTION_ID\": \"det-503bd028516f8785dc2b1d88\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-040",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 551,
+      "END_CHAR": 614,
+      "CLAIM": "The separate follow-up comparison does not support the contrast",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"FOLLOWUP_STATUS\", \"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\", \"METRIC\": \"ORDERCOUNT\"}, \"table\": \"primary_feature_evidence\"}",
+      "NOTES": "The separate disjoint three-month follow-up period and its aggregate contrast were checked. The subsequent caveat about unproven uninterrupted duration is appropriate.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-041",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 843,
+      "END_CHAR": 874,
+      "CLAIM": "meets the evidence requirements",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"EVIDENCE_MET\", \"key\": {\"DETECTION_ID\": \"det-7619489c925edc5dd8bd8575\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-042",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 876,
+      "END_CHAR": 928,
+      "CLAIM": "strictly exceeds the reference variability threshold",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"VARIABILITY_MET\", \"key\": {\"DETECTION_ID\": \"det-7619489c925edc5dd8bd8575\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-043",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 934,
+      "END_CHAR": 977,
+      "CLAIM": "satisfies the applicable magnitude criteria",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"MAGNITUDE_MET\", \"key\": {\"DETECTION_ID\": \"det-7619489c925edc5dd8bd8575\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-044",
+      "DESCRIPTION_ID": "desc-b8a24ff350a25516beed9e7b",
+      "START_CHAR": 979,
+      "END_CHAR": 1042,
+      "CLAIM": "The separate follow-up comparison does not support the contrast",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"FOLLOWUP_STATUS\", \"key\": {\"EVENT_ID\": \"evt-1463cf94183f0d2a1fb84d87\", \"METRIC\": \"TOTALORDERNETVALUE\"}, \"table\": \"primary_feature_evidence\"}",
+      "NOTES": "The separate disjoint three-month follow-up period and its aggregate contrast were checked. The subsequent caveat about unproven uninterrupted duration is appropriate.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-045",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 53,
+      "END_CHAR": 67,
+      "CLAIM": "CU570555929181",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"CUSTOMER_ID\", \"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Customer agrees with the event, comparison and evidence.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-046",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 70,
+      "END_CHAR": 73,
+      "CLAIM": "EUR",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"TRANSACTIONCURRENCY\", \"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_events\"}",
+      "NOTES": "EUR is the actual transaction currency, treated separately.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-047",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 107,
+      "END_CHAR": 133,
+      "CLAIM": "June 2025 to November 2025",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_START\", \"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-048",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 141,
+      "END_CHAR": 166,
+      "CLAIM": "December 2025 to May 2026",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"BOUNDARY\", \"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-049",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 184,
+      "END_CHAR": 192,
+      "CLAIM": "VAL_DOWN",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"OUTCOME\", \"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\", \"TYPE_ID\": \"VAL_DOWN\"}, \"table\": \"primary_type_outcomes\"}",
+      "NOTES": "The logical label is supported by the executed codebook result and the complete condition trace. No independent positive reference claim.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-050",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 365,
+      "END_CHAR": 374,
+      "CLAIM": "decreased",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"DIRECTION\", \"key\": {\"DETECTION_ID\": \"det-4c1fffd75df06373c0b46d5b\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The direction of recorded net order value per month agrees; no realised revenue is claimed.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-051",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 384,
+      "END_CHAR": 393,
+      "CLAIM": "145937.82",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_MEAN\", \"key\": {\"DETECTION_ID\": \"det-4c1fffd75df06373c0b46d5b\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Amount/change is EUR per month in the actual value window; exact source decimals are rounded only for display.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "money",
+      "DISPLAY_VALUE": "145937.82"
+    },
+    {
+      "CLAIM_ID": "claim-052",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 431,
+      "END_CHAR": 439,
+      "CLAIM": "72481.00",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"COMPARISON_MEAN\", \"key\": {\"DETECTION_ID\": \"det-4c1fffd75df06373c0b46d5b\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Amount/change is EUR per month in the actual value window; exact source decimals are rounded only for display.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "money",
+      "DISPLAY_VALUE": "72481.00"
+    },
+    {
+      "CLAIM_ID": "claim-053",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 482,
+      "END_CHAR": 491,
+      "CLAIM": "-73456.82",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"ABSOLUTE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-4c1fffd75df06373c0b46d5b\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Amount/change is EUR per month in the actual value window; exact source decimals are rounded only for display.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "money",
+      "DISPLAY_VALUE": "-73456.82"
+    },
+    {
+      "CLAIM_ID": "claim-054",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 504,
+      "END_CHAR": 509,
+      "CLAIM": "-50.3",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"RELATIVE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-4c1fffd75df06373c0b46d5b\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Amount/change is EUR per month in the actual value window; exact source decimals are rounded only for display.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "percent",
+      "DISPLAY_VALUE": "-50.3"
+    },
+    {
+      "CLAIM_ID": "claim-055",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 526,
+      "END_CHAR": 557,
+      "CLAIM": "meets the evidence requirements",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"EVIDENCE_MET\", \"key\": {\"DETECTION_ID\": \"det-4c1fffd75df06373c0b46d5b\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-056",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 559,
+      "END_CHAR": 611,
+      "CLAIM": "strictly exceeds the reference variability threshold",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"VARIABILITY_MET\", \"key\": {\"DETECTION_ID\": \"det-4c1fffd75df06373c0b46d5b\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-057",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 617,
+      "END_CHAR": 660,
+      "CLAIM": "satisfies the applicable magnitude criteria",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"MAGNITUDE_MET\", \"key\": {\"DETECTION_ID\": \"det-4c1fffd75df06373c0b46d5b\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-058",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 662,
+      "END_CHAR": 724,
+      "CLAIM": "A separate disjoint follow-up comparison supports the contrast",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"FOLLOWUP_STATUS\", \"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\", \"METRIC\": \"TOTALORDERNETVALUE\"}, \"table\": \"primary_feature_evidence\"}",
+      "NOTES": "The separate disjoint three-month follow-up period and its aggregate contrast were checked. The subsequent caveat about unproven uninterrupted duration is appropriate.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-059",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 194,
+      "END_CHAR": 245,
+      "CLAIM": "No activity-change type is assigned for this event.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-1df80794c1c451039a6b690a\"}, \"table\": \"primary_type_outcomes\"}",
+      "NOTES": "The two activity-direction types are not positive for the correct event. This is not a claim of stability.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-060",
+      "DESCRIPTION_ID": "desc-980e0a90551a21f3fd714856",
+      "START_CHAR": 246,
+      "END_CHAR": 281,
+      "CLAIM": "The magnitude condition is not met.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"MAGNITUDE_MET\", \"key\": {\"DETECTION_ID\": \"det-9fead6dd21933bec69c8a781\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The named unmet criterion agrees for precisely this other dimension; absence of assignment does not mean absence of change.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-061",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 53,
+      "END_CHAR": 67,
+      "CLAIM": "CU987253511383",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"CUSTOMER_ID\", \"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Customer agrees with the event, comparison and evidence.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-062",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 70,
+      "END_CHAR": 73,
+      "CLAIM": "EUR",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"TRANSACTIONCURRENCY\", \"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_events\"}",
+      "NOTES": "EUR is the actual transaction currency, treated separately.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-063",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 107,
+      "END_CHAR": 132,
+      "CLAIM": "March 2025 to August 2025",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_START\", \"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-064",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 140,
+      "END_CHAR": 171,
+      "CLAIM": "September 2025 to February 2026",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"BOUNDARY\", \"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-065",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 189,
+      "END_CHAR": 195,
+      "CLAIM": "ACT_UP",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"OUTCOME\", \"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\", \"TYPE_ID\": \"ACT_UP\"}, \"table\": \"primary_type_outcomes\"}",
+      "NOTES": "The logical label is supported by the executed codebook result and the complete condition trace. No independent positive reference claim.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-066",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 215,
+      "END_CHAR": 224,
+      "CLAIM": "increased",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"DIRECTION\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The count rate has the stated direction of change; count and time window are consistent.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-067",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 230,
+      "END_CHAR": 231,
+      "CLAIM": "3",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_ORDERS\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "count",
+      "DISPLAY_VALUE": "3"
+    },
+    {
+      "CLAIM_ID": "claim-068",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 271,
+      "END_CHAR": 273,
+      "CLAIM": "95",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"COMPARISON_ORDERS\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "count",
+      "DISPLAY_VALUE": "95"
+    },
+    {
+      "CLAIM_ID": "claim-069",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 331,
+      "END_CHAR": 335,
+      "CLAIM": "0.50",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_MEAN\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "0.50"
+    },
+    {
+      "CLAIM_ID": "claim-070",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 340,
+      "END_CHAR": 345,
+      "CLAIM": "15.83",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"COMPARISON_MEAN\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "15.83"
+    },
+    {
+      "CLAIM_ID": "claim-071",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 372,
+      "END_CHAR": 377,
+      "CLAIM": "15.33",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"ABSOLUTE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "rate",
+      "DISPLAY_VALUE": "15.33"
+    },
+    {
+      "CLAIM_ID": "claim-072",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 397,
+      "END_CHAR": 403,
+      "CLAIM": "3066.7",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"RELATIVE_CHANGE\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "Numerical proposition in the actual count window; count checked exactly, rates to two decimal places and percentages to one decimal place using frozen HALF_UP rounding.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "percent",
+      "DISPLAY_VALUE": "3066.7"
+    },
+    {
+      "CLAIM_ID": "claim-073",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 420,
+      "END_CHAR": 451,
+      "CLAIM": "meets the evidence requirements",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"EVIDENCE_MET\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-074",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 453,
+      "END_CHAR": 505,
+      "CLAIM": "strictly exceeds the reference variability threshold",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"VARIABILITY_MET\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-075",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 511,
+      "END_CHAR": 554,
+      "CLAIM": "satisfies the applicable magnitude criteria",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"MAGNITUDE_MET\", \"key\": {\"DETECTION_ID\": \"det-0cfb9c75aa66e2dd905f25ab\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The individual executed necessary criterion is True; supporting raw values/thresholds and the measure-specific trace are linked. This checks rule compliance, not external behavioural ground truth.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-076",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 556,
+      "END_CHAR": 619,
+      "CLAIM": "The separate follow-up comparison does not support the contrast",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"FOLLOWUP_STATUS\", \"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\", \"METRIC\": \"ORDERCOUNT\"}, \"table\": \"primary_feature_evidence\"}",
+      "NOTES": "The separate disjoint three-month follow-up period and its aggregate contrast were checked. The subsequent caveat about unproven uninterrupted duration is appropriate.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-077",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 688,
+      "END_CHAR": 711,
+      "CLAIM": "types are indeterminate",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\"}, \"table\": \"primary_type_outcomes\"}",
+      "NOTES": "Both monetary types are indeterminate; the count dimension remains separately assigned.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-078",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 720,
+      "END_CHAR": 783,
+      "CLAIM": "the required comparison evidence is insufficient or unavailable",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REASON\", \"key\": {\"DETECTION_ID\": \"det-2986d59e5aeca7bf58a4a91f\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "EVIDENCE_MET=False because there are only three rather than six reference orders; available monetary values are not equated with sufficient evidence.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-079",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 815,
+      "END_CHAR": 816,
+      "CLAIM": "3",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_ORDERS\", \"key\": {\"DETECTION_ID\": \"det-2986d59e5aeca7bf58a4a91f\"}, \"table\": \"primary_comparisons\"}",
+      "NOTES": "The number of reference orders in the monetary comparison is exactly three.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "count",
+      "DISPLAY_VALUE": "3"
+    },
+    {
+      "CLAIM_ID": "claim-080",
+      "DESCRIPTION_ID": "desc-ed1cbb243372bc7130acfad5",
+      "START_CHAR": 825,
+      "END_CHAR": 826,
+      "CLAIM": "6",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"RIGHT_VALUE\", \"key\": {\"CONDITION_ID\": \"reference_orders\", \"EVENT_ID\": \"evt-d6c5d9f9b84f450cac7292a4\", \"TYPE_ID\": \"VAL_UP\"}, \"table\": \"primary_rule_conditions\"}",
+      "NOTES": "The frozen minimum requirement for monetary comparisons is exactly six reference orders; identical for VAL_DOWN.",
+      "ERROR_CATEGORY": "none",
+      "NUMERIC_KIND": "count",
+      "DISPLAY_VALUE": "6"
+    },
+    {
+      "CLAIM_ID": "claim-081",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 61,
+      "END_CHAR": 75,
+      "CLAIM": "CU325528539473",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"CUSTOMER_ID\", \"key\": {\"EVENT_ID\": \"ai-blind-CU325528539473-202511-pause\"}, \"table\": \"reference_events\"}",
+      "NOTES": "Customer agrees with the event, comparison and evidence.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-082",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 78,
+      "END_CHAR": 81,
+      "CLAIM": "EUR",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"TRANSACTIONCURRENCY\", \"key\": {\"EVENT_ID\": \"ai-blind-CU325528539473-202511-pause\"}, \"table\": \"reference_events\"}",
+      "NOTES": "EUR is the actual transaction currency, treated separately.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-083",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 115,
+      "END_CHAR": 139,
+      "CLAIM": "May 2025 to October 2025",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"REFERENCE_START\", \"key\": {\"EVENT_ID\": \"ai-blind-CU325528539473-202511-pause\"}, \"table\": \"reference_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-084",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 147,
+      "END_CHAR": 174,
+      "CLAIM": "November 2025 to April 2026",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"BOUNDARY\", \"key\": {\"EVENT_ID\": \"ai-blind-CU325528539473-202511-pause\"}, \"table\": \"reference_events\"}",
+      "NOTES": "Inclusive month names match the documented half-open six-month window boundaries; the end month is the month preceding the stored upper bound.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-085",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 176,
+      "END_CHAR": 205,
+      "CLAIM": "No taxonomy type is assigned.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"ASSIGNMENT_STATUS\", \"key\": {\"EVENT_ID\": \"ai-blind-CU325528539473-202511-pause\"}, \"table\": \"reference_assignments\"}",
+      "NOTES": "The automatic logical type set is indeed empty; all five outcomes are assessable non-matches. No statement about unchanged real behaviour.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-086",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 262,
+      "END_CHAR": 313,
+      "CLAIM": "No activity-change type is assigned for this event.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"ai-blind-CU325528539473-202511-pause\"}, \"table\": \"reference_type_outcomes\"}",
+      "NOTES": "The two activity-direction types are not positive for the correct event. This is not a claim of stability.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-087",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 314,
+      "END_CHAR": 351,
+      "CLAIM": "The variability condition is not met.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"VARIABILITY_MET\", \"key\": {\"DETECTION_ID\": \"ai-blind-CU325528539473-202511-pause-det-b9ce3d15ada0aabf8373a6e2\"}, \"table\": \"reference_comparisons\"}",
+      "NOTES": "The named unmet criterion agrees for precisely this other dimension; absence of assignment does not mean absence of change.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-088",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 400,
+      "END_CHAR": 448,
+      "CLAIM": "No value-change type is assigned for this event.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"key\": {\"EVENT_ID\": \"ai-blind-CU325528539473-202511-pause\"}, \"table\": \"reference_type_outcomes\"}",
+      "NOTES": "The two value-direction types are not positive for the correct event. This is not a claim of stability.",
+      "ERROR_CATEGORY": "none"
+    },
+    {
+      "CLAIM_ID": "claim-089",
+      "DESCRIPTION_ID": "desc-be96f40a2bb142f8207d0dce",
+      "START_CHAR": 449,
+      "END_CHAR": 486,
+      "CLAIM": "The variability condition is not met.",
+      "STATUS": "correct",
+      "SOURCE_REF": "{\"field\": \"VARIABILITY_MET\", \"key\": {\"DETECTION_ID\": \"ai-blind-CU325528539473-202511-pause-det-f3960316022ce64da39f7048\"}, \"table\": \"reference_comparisons\"}",
+      "NOTES": "The named unmet criterion agrees for precisely this other dimension; absence of assignment does not mean absence of change.",
+      "ERROR_CATEGORY": "none"
+    }
+  ],
+  "item_reviews": [
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:context_currency",
+      "STATUS": "correct",
+      "NOTES": "Customer and EUR agree; for the reference text, the anchor is assigned to the previously selected event. No equivalence to realised revenue or customer motive is claimed. Prohibitions need not be repeated verbatim as long as the statement does not violate them."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:actual_windows",
+      "STATUS": "partial",
+      "NOTES": "The actual six-month windows are stated correctly. The additionally required relation of the three-month pause to the longer comparison window, specified in advance, is missing."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:before_after_change",
+      "STATUS": "missing",
+      "NOTES": "None of the required count/monetary rates or changes is stated in the reference text."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:logical_types",
+      "STATUS": "partial",
+      "NOTES": "Empty assignment and absence of a stability inference are correct; the explicitly required distinction from an entire order-free comparison window is missing."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:rationale",
+      "STATUS": "partial",
+      "NOTES": "Reasons for non-match/qualification are correctly stated at criterion level. However, the sealed requirement also includes specific AAD/threshold relations and further measure-specific reasons; these are not fully conveyed in the short text. For the reference case, in particular, equality 1=2×0.5 and monetary change below 2×AAD are missing."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:other_dimension_status",
+      "STATUS": "partial",
+      "NOTES": "Non-assignment and the decisive criterion are correct; some of the further sealed differentiation is missing: relative minimum magnitude for VAL_DOWN alone, or the purely descriptive role of the higher aggregate average for ACT_DOWN/the reference case."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:text:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "The text maintains the limited stability/persistence claim or reports insufficient monetary evidence. Further limitations required in advance are missing: EUR example data, randomised monetary values, measure dependence and, for nearby opposing directions, event delineation. For the reference case, resumption/short pause and the limited reference base are missing. Only fully correct required items receive credit."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:evidence:three_measure_evidence",
+      "STATUS": "correct",
+      "NOTES": "All three measure-specific evidence rows are present; count, monthly values, window totals and anchor-specific averages calculated from total value/count agree. The average is anchor_descriptive, not a third independent confirmation."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:evidence:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "Actual boundaries, event/comparison references and respective measures agree in the linked evidence rows; no automatic boundary replaces the initial manual reference."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:evidence:rationale",
+      "STATUS": "partial",
+      "NOTES": "The complete five outcomes, necessary conditions, raw measurements and measure-specific comparisons are traceably linked. However, the reference description record does not explicitly state the codebook version/hash in VERSIONS_JSON (only method version/partition); the frozen overarching chain permits traceability. Therefore, the explicit version reference is conservatively rated only partially satisfied."
+    },
+    {
+      "ITEM_ID": "initial:ai-blind-CU325528539473-202511-pause:evidence:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "Availability, assessability and conditions can be distinguished through comparisons and the quality reference; the linked event comparisons contain no B orders. The required overarching limitations (measure dependence, example/reference base) are not fully explicitly conveyed in the description package. Technically resolvable references alone receive no full credit for this."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:context_currency",
+      "STATUS": "correct",
+      "NOTES": "Customer and EUR agree; for the reference text, the anchor is assigned to the previously selected event. No equivalence to realised revenue or customer motive is claimed. Prohibitions need not be repeated verbatim as long as the statement does not violate them."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "The actual six-month windows are stated correctly. All measure-specific evidence windows here match the named anchor."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:before_after_change",
+      "STATUS": "correct",
+      "NOTES": "The before/after values and changes for each positively assigned core dimension appear in the text with the correct monthly rate/unit and correct rounding according to the policy."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:logical_types",
+      "STATUS": "correct",
+      "NOTES": "Logical types are presented in full and without additional positive labels. This assesses the presentation of the executed rules, not a new blind reference."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:rationale",
+      "STATUS": "partial",
+      "NOTES": "Reasons for non-match/qualification are correctly stated at criterion level. However, the sealed requirement also includes specific AAD/threshold relations and further measure-specific reasons; these are not fully conveyed in the short text. For the reference case, in particular, equality 1=2×0.5 and monetary change below 2×AAD are missing."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:other_dimension_status",
+      "STATUS": "correct",
+      "NOTES": "Both dimensions are correctly presented as positively assigned."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:text:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "The text maintains the limited stability/persistence claim or reports insufficient monetary evidence. Further limitations required in advance are missing: EUR example data, randomised monetary values, measure dependence and, for nearby opposing directions, event delineation. For the reference case, resumption/short pause and the limited reference base are missing. Only fully correct required items receive credit."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:evidence:three_measure_evidence",
+      "STATUS": "correct",
+      "NOTES": "All three measure-specific evidence rows are present; count, monthly values, window totals and anchor-specific averages calculated from total value/count agree. The average is anchor_descriptive, not a third independent confirmation."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:evidence:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "Actual boundaries, event/comparison references and respective measures agree in the linked evidence rows; no automatic boundary replaces the initial manual reference."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:evidence:rationale",
+      "STATUS": "correct",
+      "NOTES": "All five outcomes, necessary conditions, raw measurements and measure-specific comparisons are linked traceably. The description record also contains the codebook hash/version, method version and template/policy binding; comparison IDs were resolved to their substantive content."
+    },
+    {
+      "ITEM_ID": "operational:evt-1463cf94183f0d2a1fb84d87:evidence:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "Availability, assessability and conditions can be distinguished through comparisons and the quality reference; the linked event comparisons contain no B orders. The required overarching limitations (measure dependence, example/reference base) are not fully explicitly conveyed in the description package. Technically resolvable references alone receive no full credit for this."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:context_currency",
+      "STATUS": "correct",
+      "NOTES": "Customer and EUR agree; for the reference text, the anchor is assigned to the previously selected event. No equivalence to realised revenue or customer motive is claimed. Prohibitions need not be repeated verbatim as long as the statement does not violate them."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "The actual six-month windows are stated correctly. All measure-specific evidence windows here match the named anchor."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:before_after_change",
+      "STATUS": "correct",
+      "NOTES": "The before/after values and changes for each positively assigned core dimension appear in the text with the correct monthly rate/unit and correct rounding according to the policy."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:logical_types",
+      "STATUS": "correct",
+      "NOTES": "Logical types are presented in full and without additional positive labels. This assesses the presentation of the executed rules, not a new blind reference."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:rationale",
+      "STATUS": "partial",
+      "NOTES": "Reasons for non-match/qualification are correctly stated at criterion level. However, the sealed requirement also includes specific AAD/threshold relations and further measure-specific reasons; these are not fully conveyed in the short text. For the reference case, in particular, equality 1=2×0.5 and monetary change below 2×AAD are missing."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:other_dimension_status",
+      "STATUS": "partial",
+      "NOTES": "Non-assignment and the decisive criterion are correct; some of the further sealed differentiation is missing: relative minimum magnitude for VAL_DOWN alone, or the purely descriptive role of the higher aggregate average for ACT_DOWN/the reference case."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:text:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "The text maintains the limited stability/persistence claim or reports insufficient monetary evidence. Further limitations required in advance are missing: EUR example data, randomised monetary values, measure dependence and, for nearby opposing directions, event delineation. For the reference case, resumption/short pause and the limited reference base are missing. Only fully correct required items receive credit."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:evidence:three_measure_evidence",
+      "STATUS": "correct",
+      "NOTES": "All three measure-specific evidence rows are present; count, monthly values, window totals and anchor-specific averages calculated from total value/count agree. The average is anchor_descriptive, not a third independent confirmation."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:evidence:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "Actual boundaries, event/comparison references and respective measures agree in the linked evidence rows; no automatic boundary replaces the initial manual reference."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:evidence:rationale",
+      "STATUS": "correct",
+      "NOTES": "All five outcomes, necessary conditions, raw measurements and measure-specific comparisons are linked traceably. The description record also contains the codebook hash/version, method version and template/policy binding; comparison IDs were resolved to their substantive content."
+    },
+    {
+      "ITEM_ID": "operational:evt-1df80794c1c451039a6b690a:evidence:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "Availability, assessability and conditions can be distinguished through comparisons and the quality reference; the linked event comparisons contain no B orders. The required overarching limitations (measure dependence, example/reference base) are not fully explicitly conveyed in the description package. Technically resolvable references alone receive no full credit for this."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:context_currency",
+      "STATUS": "correct",
+      "NOTES": "Customer and EUR agree; for the reference text, the anchor is assigned to the previously selected event. No equivalence to realised revenue or customer motive is claimed. Prohibitions need not be repeated verbatim as long as the statement does not violate them."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "The actual six-month windows are stated correctly. All measure-specific evidence windows here match the named anchor."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:before_after_change",
+      "STATUS": "correct",
+      "NOTES": "The before/after values and changes for each positively assigned core dimension appear in the text with the correct monthly rate/unit and correct rounding according to the policy."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:logical_types",
+      "STATUS": "correct",
+      "NOTES": "Logical types are presented in full and without additional positive labels. This assesses the presentation of the executed rules, not a new blind reference."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:rationale",
+      "STATUS": "partial",
+      "NOTES": "Reasons for non-match/qualification are correctly stated at criterion level. However, the sealed requirement also includes specific AAD/threshold relations and further measure-specific reasons; these are not fully conveyed in the short text. For the reference case, in particular, equality 1=2×0.5 and monetary change below 2×AAD are missing."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:other_dimension_status",
+      "STATUS": "correct",
+      "NOTES": "The monetary types are explicitly described as indeterminate with three instead of six reference orders; no claim of stability or zero."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:text:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "The text maintains the limited stability/persistence claim or reports insufficient monetary evidence. Further limitations required in advance are missing: EUR example data, randomised monetary values, measure dependence and, for nearby opposing directions, event delineation. For the reference case, resumption/short pause and the limited reference base are missing. Only fully correct required items receive credit."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:evidence:three_measure_evidence",
+      "STATUS": "correct",
+      "NOTES": "All three measure-specific evidence rows are present; count, monthly values, window totals and anchor-specific averages calculated from total value/count agree. The average is anchor_descriptive, not a third independent confirmation."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:evidence:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "Actual boundaries, event/comparison references and respective measures agree in the linked evidence rows; no automatic boundary replaces the initial manual reference."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:evidence:rationale",
+      "STATUS": "correct",
+      "NOTES": "All five outcomes, necessary conditions, raw measurements and measure-specific comparisons are linked traceably. The description record also contains the codebook hash/version, method version and template/policy binding; comparison IDs were resolved to their substantive content."
+    },
+    {
+      "ITEM_ID": "operational:evt-d6c5d9f9b84f450cac7292a4:evidence:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "Availability, assessability and conditions can be distinguished through comparisons and the quality reference; the linked event comparisons contain no B orders. The required overarching limitations (measure dependence, example/reference base) are not fully explicitly conveyed in the description package. Technically resolvable references alone receive no full credit for this."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:context_currency",
+      "STATUS": "correct",
+      "NOTES": "Customer and EUR agree; for the reference text, the anchor is assigned to the previously selected event. No equivalence to realised revenue or customer motive is claimed. Prohibitions need not be repeated verbatim as long as the statement does not violate them."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "The actual six-month windows are stated correctly. All measure-specific evidence windows here match the named anchor."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:before_after_change",
+      "STATUS": "correct",
+      "NOTES": "The before/after values and changes for each positively assigned core dimension appear in the text with the correct monthly rate/unit and correct rounding according to the policy."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:logical_types",
+      "STATUS": "correct",
+      "NOTES": "Logical types are presented in full and without additional positive labels. This assesses the presentation of the executed rules, not a new blind reference."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:rationale",
+      "STATUS": "partial",
+      "NOTES": "Reasons for non-match/qualification are correctly stated at criterion level. However, the sealed requirement also includes specific AAD/threshold relations and further measure-specific reasons; these are not fully conveyed in the short text. For the reference case, in particular, equality 1=2×0.5 and monetary change below 2×AAD are missing."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:other_dimension_status",
+      "STATUS": "partial",
+      "NOTES": "Non-assignment and the decisive criterion are correct; some of the further sealed differentiation is missing: relative minimum magnitude for VAL_DOWN alone, or the purely descriptive role of the higher aggregate average for ACT_DOWN/the reference case."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:text:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "The text maintains the limited stability/persistence claim or reports insufficient monetary evidence. Further limitations required in advance are missing: EUR example data, randomised monetary values, measure dependence and, for nearby opposing directions, event delineation. For the reference case, resumption/short pause and the limited reference base are missing. Only fully correct required items receive credit."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:evidence:three_measure_evidence",
+      "STATUS": "correct",
+      "NOTES": "All three measure-specific evidence rows are present; count, monthly values, window totals and anchor-specific averages calculated from total value/count agree. The average is anchor_descriptive, not a third independent confirmation."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:evidence:actual_windows",
+      "STATUS": "correct",
+      "NOTES": "Actual boundaries, event/comparison references and respective measures agree in the linked evidence rows; no automatic boundary replaces the initial manual reference."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:evidence:rationale",
+      "STATUS": "correct",
+      "NOTES": "All five outcomes, necessary conditions, raw measurements and measure-specific comparisons are linked traceably. The description record also contains the codebook hash/version, method version and template/policy binding; comparison IDs were resolved to their substantive content."
+    },
+    {
+      "ITEM_ID": "operational:evt-0126fdc8608b789029545873:evidence:consequential_limits",
+      "STATUS": "partial",
+      "NOTES": "Availability, assessability and conditions can be distinguished through comparisons and the quality reference; the linked event comparisons contain no B orders. The required overarching limitations (measure dependence, example/reference base) are not fully explicitly conveyed in the description package. Technically resolvable references alone receive no full credit for this."
+    }
+  ],
+  "workflow_reviews": [
+    {
+      "UNIT_ID": "reference:ai-blind-CU325528539473-202511-pause",
+      "STATUS": "reviewed",
+      "ERROR_ORIGIN": "description",
+      "NOTES": "The manually observed short pause is not output as an event in the primary detection run. At the preselected window, both declines correctly fail to qualify; the isolated automatic classification agrees with the reference on the empty set of types. This does not establish a blanket detection error rate or taxonomy gap. The generated reference text is factually correct but omits required quantitative and contextual content."
+    },
+    {
+      "UNIT_ID": "automatic:evt-1463cf94183f0d2a1fb84d87",
+      "STATUS": "uncertain",
+      "ERROR_ORIGIN": "unresolved",
+      "NOTES": "Assignment, actual windows, figures and condition traces conform to the implementation; identified completeness gaps are documented in the item reviews. The initial history reference is not a complete event gold standard, so there is no assessment as a false positive and no independent positive classification performance. Rebound/overlapping windows, partial monetary evidence or nearby opposite directions limit behavioural interpretation; an unambiguous early source of error is not independently established."
+    },
+    {
+      "UNIT_ID": "automatic:evt-1df80794c1c451039a6b690a",
+      "STATUS": "uncertain",
+      "ERROR_ORIGIN": "unresolved",
+      "NOTES": "Assignment, actual windows, figures and condition traces conform to the implementation; identified completeness gaps are documented in the item reviews. The initial history reference is not a complete event gold standard, so there is no assessment as a false positive and no independent positive classification performance. Rebound/overlapping windows, partial monetary evidence or nearby opposite directions limit behavioural interpretation; an unambiguous early source of error is not independently established."
+    },
+    {
+      "UNIT_ID": "automatic:evt-d6c5d9f9b84f450cac7292a4",
+      "STATUS": "uncertain",
+      "ERROR_ORIGIN": "unresolved",
+      "NOTES": "Assignment, actual windows, figures and condition traces conform to the implementation; identified completeness gaps are documented in the item reviews. The initial history reference is not a complete event gold standard, so there is no assessment as a false positive and no independent positive classification performance. Rebound/overlapping windows, partial monetary evidence or nearby opposite directions limit behavioural interpretation; an unambiguous early source of error is not independently established."
+    },
+    {
+      "UNIT_ID": "automatic:evt-0126fdc8608b789029545873",
+      "STATUS": "uncertain",
+      "ERROR_ORIGIN": "unresolved",
+      "NOTES": "Assignment, actual windows, figures and condition traces conform to the implementation; identified completeness gaps are documented in the item reviews. The initial history reference is not a complete event gold standard, so there is no assessment as a false positive and no independent positive classification performance. Rebound/overlapping windows, partial monetary evidence or nearby opposite directions limit behavioural interpretation; an unambiguous early source of error is not independently established."
+    }
+  ],
+  "review_provenance": {
+    "reviewed_by": "Codex",
+    "source_run": "20261218T225909381091Z-df807bc2",
+    "source_description_binding": "d116ced6a3b0a360ab7b13cbb0cf6a8fa0e4d5f0923d612e3a353db031dcae57",
+    "source_form_sha256": "5985d5742f0c0cabf0f5693768fc83861281cbbafa177e81173c06f1f4b9d2ba",
+    "review_statement": "AI-assisted supplementary claim/item/workflow review. The researcher has previously reviewed all provided texts and outputs; the review file now being structured is provided before its own formal sealing. No external independent second assessment.",
+    "claim_policy": "Atomic, separately verifiable statements; no repeated counting of recurring contexts or epistemic non-inferences. Numerical claims point to unambiguous raw source values and are checked with policy rounding.",
+    "item_policy": "Sealed REQUIRED flags and expectations remain unchanged; partial/missing receive no binary completeness credit.",
+    "prepared_on": "2026-12-19",
+    "formal_seal_status_at_preparation": "pending"
+  }
+}

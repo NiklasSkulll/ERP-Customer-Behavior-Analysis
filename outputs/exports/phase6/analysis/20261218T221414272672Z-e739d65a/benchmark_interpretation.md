@@ -1,16 +1,16 @@
-# Phase 6: Auswertung des gespeicherten kontrollierten Benchmarks
+# Phase 6: Interpretation of the saved controlled benchmark
 
-Quelle: `outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/`. Auswertung des vom Forschenden ausgeführten und gesichteten Laufs; keine erneute analytische Ausführung.
+Source: `outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/`. Interpretation of the run executed and reviewed by the researcher; no analytical rerun.
 
-## Umfang und Prüfung
+## Scope and verification
 
-27 vorab festgelegte Konfigurationen × 200 Realisationen = 5.400 Historien mit je 24 Monaten. 4.600 Referenzereignisse, 3.743 erkannte Ereignisse; 140.400 Kernmaß-Fenstervergleiche. Keine protokollierten Verarbeitungsfehler. Alle zehn gespeicherten CSV/Parquet/Schema-Tripel und beide Publikationsmanifeste sind gültig. Alle zehn Codezellen des gespeicherten Notebooks wurden ohne gespeicherte Ausnahme ausgeführt.
+27 predefined configurations × 200 realisations = 5,400 histories of 24 months each. 4,600 reference events, 3,743 detected events; 140,400 core-measure window comparisons. No logged processing errors. All ten saved CSV/Parquet/schema triplets and both publication manifests are valid. All ten code cells of the saved notebook were executed without a saved exception.
 
-Die Nachprüfung bestätigt Maßkonsistenz, Matching-Bilanzen, Nenner und Recall-Monte-Carlo-Standardfehler. Für alle 16.200 Historien/Toleranz-Kombinationen wurde maximale Matching-Kardinalität mit minimaler gesamter Intervallentfernung unabhängig aus den gespeicherten Referenz- und Ereigniszeilen nachgerechnet. Das prüft die Auswertung; es erzeugt keine neue empirische Evidenz. Details: `verification.json`.
+The follow-up verification confirms measure consistency, matching balances, denominators and recall Monte Carlo standard errors. For all 16,200 history/tolerance combinations, maximum matching cardinality with minimum total interval distance was independently recalculated from the saved reference and event rows. This checks the evaluation; it does not generate new empirical evidence. Details: `verification.json`.
 
-## Ergebnisse bei primär ±2 Monaten
+## Results at the primary tolerance of ±2 months
 
-| Szenario | Gruppe | TP | FP | FN | Präzision | Recall | F1 |
+| Scenario | Group | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | S01 | no_change | 0 | 108 | 0 | 0.000 | NA | 0.000 |
 | S02 | no_change | 0 | 129 | 0 | 0.000 | NA | 0.000 |
@@ -40,44 +40,44 @@ Die Nachprüfung bestätigt Maßkonsistenz, Matching-Bilanzen, Nenner und Recall
 | S26 | missingness | 0 | 5 | 200 | 0.000 | 0.000 | 0.000 |
 | S27 | seasonal_stress | 0 | 231 | 0 | 0.000 | NA | 0.000 |
 
-Jede Tabellenzeile beruht auf 200 Realisationen. Szenarienspezifische Recall-Monte-Carlo-Standardfehler und weitere Nenner bleiben in der originalen `summary` erhalten. Sie beschreiben Simulationsunsicherheit unter dem jeweiligen Generator, keine Unsicherheit über Kunden einer Grundgesamtheit.
+Each table row is based on 200 realisations. Scenario-specific recall Monte Carlo standard errors and additional denominators remain in the original `summary`. They describe simulation uncertainty under the respective generator, not uncertainty about customers in a population.
 
-Die Ergebnisse sind deutlich szenarioabhängig. Bei den abrupten Konfigurationen reicht Recall von 0,225 bis 0,755; schwache Änderungen erreichen 0,195 bis 0,295. Spärliche Aktivität erreicht nur 0,030. Damit ist eine allgemeine zuverlässige Erkennung durch diesen Lauf nicht belegt.
+The results depend strongly on the scenario. For the abrupt configurations, recall ranges from 0.225 to 0.755; weak changes achieve 0.195 to 0.295. Sparse activity achieves only 0.030. This run therefore does not establish generally reliable detection.
 
-S21 (gradual) erreicht Recall 0,835 und Präzision 0,827. Seine Referenz ist ein Übergangsintervall über sechs Monate; die Toleranz gilt zusätzlich zum Intervall. Das ist ein anderes zeitliches Referenzproblem als ein einzelner abrupt gesetzter Änderungsmonat und belegt keine generelle Überlegenheit bei allmählichen Änderungen. S20 mit zwei Grenzen einer kurzen temporären Änderung erreicht Recall 0,240; S22 mit zwei nahe gelegenen Änderungen 0,565. Überlappende Fenster, kurze Zustände und Konsolidierung begrenzen die getrennte Erfassung.
+S21 (gradual) achieves recall of 0.835 and precision of 0.827. Its reference is a transition interval spanning six months; the tolerance applies in addition to the interval. This is a different temporal reference problem from a single abruptly specified change month and does not establish general superiority for gradual changes. S20, with two boundaries of a short temporary change, achieves recall of 0.240; S22, with two nearby changes, achieves 0.565. Overlapping windows, short states and consolidation limit separate detection.
 
-S23/S24 erreichen bei ±2 Monaten keinen Treffer. Die gesetzten Änderungen liegen außerhalb des Bereichs vollständig beobachtbarer angrenzender 6+6-Monatsfenster. Sie sind bewusst ausgewiesene Randfälle; die Nullwerte dürfen nicht als allgemeines Versagen bei vollständig beobachtbaren Änderungen interpretiert werden. S25 mit fehlenden Geldwerten erreicht Recall 0,625; S26 mit unbekannter Abdeckung 0,000. Fehlende Evidenz und ausbleibende Erkennung bleiben verschieden.
+S23/S24 achieve no match at ±2 months. The specified changes lie outside the range of fully observable adjacent 6+6-month windows. They are explicitly designated edge cases; the zero values must not be interpreted as general failure for fully observable changes. S25, with missing monetary values, achieves recall of 0.625; S26, with unknown coverage, achieves 0.000. Missing evidence and absence of detection remain distinct.
 
-## Kontrollen, Stressfälle und Beurteilbarkeit
+## Controls, stress cases and assessability
 
-Die gewöhnlichen stationären Kontrollen S01–S04 erzeugen zusammen 328 Alarme in 1.600 beobachteten Historienjahren, also 0,205 Alarme pro Historienjahr. Pro Konfiguration: S01 0,2700; S02 0,3225; S03 0,0150; S04 0,2125. Mehrere Alarme pro Historie sind möglich; das sind keine Anteile betroffener Kunden.
+The ordinary stationary controls S01–S04 together generate 328 alarms in 1,600 observed history-years, or 0.205 alarms per history-year. Per configuration: S01 0.2700; S02 0.3225; S03 0.0150; S04 0.2125. Multiple alarms per history are possible; these are not proportions of affected customers.
 
-Das niedrige Alarmniveau der spärlichen Nullkontrolle S03 belegt nicht allein gute Spezifität: Ihre Beurteilbarkeit ist eingeschränkt. Die zusätzlich gespeicherte Normierung an beurteilbaren Grenzmonaten ist eine Expositionsnormierung; diese überlappenden Fenster sind keine unabhängigen Versuche.
+The low alarm level of the sparse null control S03 alone does not establish good specificity: its assessability is limited. The additionally saved normalisation by assessable boundary months is an exposure normalisation; these overlapping windows are not independent trials.
 
-Einzelauftrags-Stress S19 erzeugt 138 Alarme in 400 Historienjahren (0,345/Jahr), saisonaler Stress S27 231 (0,5775/Jahr). Diese getrennt geplanten Stressfälle dürfen nicht mit gewöhnlichen Nullkontrollen vermischt werden. Ihre Referenz beschreibt keine dauerhafte Strukturänderung; ein Alarm kann dennoch eine reale vorübergehende Profilabweichung betreffen. Fehlalarmaussagen gelten relativ zum jeweiligen vorab definierten Szenarioziel.
+Single-order stress S19 generates 138 alarms in 400 history-years (0.345/year), seasonal stress S27 generates 231 (0.5775/year). These separately planned stress cases must not be pooled with ordinary null controls. Their reference describes no lasting structural change; an alarm may nevertheless concern a real temporary profile deviation. False-alarm statements are relative to the respective predefined scenario objective.
 
-## Toleranzsensitivität
+## Tolerance sensitivity
 
-| Toleranz | TP | FP | FN |
+| Tolerance | TP | FP | FN |
 | --- | ---: | ---: | ---: |
-| ±1 Monate | 1409 | 2334 | 3191 |
-| ±2 Monate | 1806 | 1937 | 2794 |
-| ±3 Monate | 2180 | 1563 | 2420 |
+| ±1 month | 1409 | 2334 | 3191 |
+| ±2 months | 1806 | 1937 | 2794 |
+| ±3 months | 2180 | 1563 | 2420 |
 
-Diese Summen dienen nur der Bilanz über den festgelegten Szenariomix, nicht als universeller Leistungswert. Die 3.743 erkannten und 4.600 Referenzereignisse bleiben bei allen Toleranzen gleich. Die Sensitivität verändert ausschließlich die Zuordnung für die Bewertung. Für die 1.806 primären Treffer beträgt die mittlere absolute Entfernung zum Referenzintervall 0,772 Monate, die mittlere vorzeichenbehaftete Entfernung −0,012 Monate. Beide Werte sind auf gematchte Ereignisse bedingt; verfehlte Referenzen gehen nicht als Nullabweichung ein.
+These totals serve only to account for the specified scenario mix, not as a universal performance measure. The 3,743 detected and 4,600 reference events remain unchanged across all tolerances. The sensitivity analysis changes only the matching for evaluation. For the 1,806 primary matches, the mean absolute distance to the reference interval is 0.772 months and the mean signed distance is −0.012 months. Both values are conditional on matched events; missed references do not enter as zero deviation.
 
-## Reichweite und noch offene Phase-6-Arbeit
+## Scope and remaining Phase 6 work
 
-Der Benchmark bewertet die eingefrorene Erkennung und Konsolidierung auf kontrollierten Profilen. Er prüft für sich weder die inhaltliche Gültigkeit aller fünf Taxonomietypen noch die automatische Typzuordnung oder die Qualität erzeugter Beschreibungen. Die drei Maße bleiben mathematisch abhängig. Die kontrollierten EUR-Szenarien ersetzen keine empirische Prüfung von GBP oder Produktionsdaten. Es wird keine Schwelle nachträglich optimiert und kein beliebiger Bestehensgrenzwert eingeführt.
+The benchmark evaluates frozen detection and consolidation on controlled profiles. On its own, it tests neither the substantive validity of all five taxonomy types nor automatic type assignment or the quality of generated descriptions. The three measures remain mathematically dependent. The controlled EUR scenarios do not replace empirical evaluation of GBP or production data. No threshold is optimised retrospectively and no arbitrary passing threshold is introduced.
 
-| Backlog / Framework | Verifizierter Stand | Verbleibend |
+| Backlog / Framework | Verified status | Remaining |
 | --- | --- | --- |
-| P6.01–P6.04 / 6.3.1 | Protokoll, eingefrorene Kette, Sampling, Matching und Reviewregeln vorhanden | Entscheidungen und Evidenzrollen beibehalten |
-| P6.05–P6.09 / 6.3.2 | Finaler kontrollierter Lauf und szenariospezifische Auswertung vorhanden | Befunde in abschließende Forschungsfragenbewertung übernehmen |
-| P6.10–P6.14 / 6.3.3–6.3.4 | Zwölf blinde Historien menschlich durchgesehen und versiegelt; ein Referenzereignis, C2-Entwurf vorhanden | Primitive Messwerte im Modus reference ausgeben, C2 menschlich prüfen und versiegeln |
-| P6.15–P6.16 / 6.3.4 | Bewertungslogik implementiert | Automatische Zuordnungen erst nach C2-Freigabe offenlegen und vergleichen |
-| P6.17–P6.19 / 6.3.5 | Claim-/Item-Regeln implementiert | Zusätzliche erforderliche Inhalte vor Textsichtung festlegen; tatsächliche Texte prüfen |
-| P6.20–P6.23 / 6.3.6 | Toleranzsensitivität ausgewertet | Vollständigen Ablauf, Unsicherheitsketten und B-Ausschluss-Sensitivität prüfen |
-| P6.24–P6.27 / 6.3.7–6.5 | Kontrollierte Befunde verfügbar | MAIN/SQ1–SQ4 beantworten, finalen Bericht und Abschlusskriterien prüfen, menschliche Schlussbestätigung |
+| P6.01–P6.04 / 6.3.1 | Protocol, frozen chain, sampling, matching and review rules available | Retain decisions and evidence roles |
+| P6.05–P6.09 / 6.3.2 | Final controlled run and scenario-specific evaluation available | Incorporate findings into the final assessment of the research questions |
+| P6.10–P6.14 / 6.3.3–6.3.4 | Twelve blind histories reviewed by a human and sealed; one reference event, C2 draft available | Output primitive measurements in reference mode, have C2 reviewed by a human and sealed |
+| P6.15–P6.16 / 6.3.4 | Scoring logic implemented | Disclose and compare automatic assignments only after C2 approval |
+| P6.17–P6.19 / 6.3.5 | Claim/item rules implemented | Define additional required content before viewing texts; review actual texts |
+| P6.20–P6.23 / 6.3.6 | Tolerance sensitivity evaluated | Check complete workflow, uncertainty chains and B-exclusion sensitivity |
+| P6.24–P6.27 / 6.3.7–6.5 | Controlled findings available | Answer MAIN/SQ1–SQ4, review final report and completion criteria, obtain final human confirmation |
 
-Der bestehende BACKLOG-Status „not yet implemented“ bildet den aktuellen Arbeitsstand nicht ab. Diese Zuordnung dokumentiert die geprüfte fachliche Lage, ohne die Abschluss-Checkboxen vor den verbleibenden Reviews zu setzen. Phase 6 bleibt unvollständig. Ein einzelner bestimmbarer Referenzfall mit leerer positiver Typenmenge kann keine Leistung für positive Typzuordnungen belegen; diese Referenzbegrenzung muss auch im Abschluss erhalten bleiben.
+The existing BACKLOG status “not yet implemented” does not reflect the current state of work. This mapping documents the verified substantive status without ticking completion checkboxes before the remaining reviews. Phase 6 remains incomplete. A single determinate reference case with an empty positive type set cannot establish performance for positive type assignments; this reference limitation must also be retained at completion.

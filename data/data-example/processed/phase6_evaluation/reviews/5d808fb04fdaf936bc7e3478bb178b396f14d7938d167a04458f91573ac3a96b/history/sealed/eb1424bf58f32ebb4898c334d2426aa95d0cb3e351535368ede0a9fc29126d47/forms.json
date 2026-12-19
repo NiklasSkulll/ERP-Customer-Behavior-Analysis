@@ -1,0 +1,99 @@
+{
+  "histories": [
+    {
+      "CUSTOMER_ID": "CU548703820187",
+      "STATUS": "uncertain",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. Only two eligible orders in 24 months: one each in May 2025 (55143.50 EUR) and October 2025 (59365.76 EUR). All other months record zero orders with known coverage. Longer zero-order periods also precede the individual purchases; the eleven zero-order months from November 2025 to September 2026 therefore do not establish a clearly datable cessation of an established ordering pattern. The average is defined only in the two purchase months. No reference event because a reliable baseline and a clear change boundary are missing; not a complete negative reference. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU570555929181",
+      "STATUS": "uncertain",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. 21 active months and 51 eligible orders. October/November 2024 have 7/4 orders, followed by the sequence 1/2/1/1/1/0 from December 2024 to May 2025. From June 2025, 2 to 4 orders per month recur several times. Individual zero-order months in December 2025 and June 2026 are followed by purchases. Count, recorded net order value and average order value fluctuate; a lasting new state cannot be clearly delineated. The early decline has only two observed months as its baseline and may be an edge effect or an isolated effect. No reliable reference boundary specified; uncertainty is not a finding of stability. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU748025113659",
+      "STATUS": "reviewed",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. Active in all 24 months, with 163 eligible orders in total. Usually 4 to 12 orders per month; in October 2025, count and recorded net order value drop to 1 order and 94258.96 EUR, after 7 orders in September and before 6 in November. The October average equals the value of that single order and provides no independent confirmation of a value effect. Subsequently, the count returns to the previously observed range. The isolated drop is documented as an observation, but is not designated as a reference event without evidence of a change extending beyond an individual fluctuation. No evidence of complete stability or complete absence of events. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU999224041728",
+      "STATUS": "uncertain",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. Six eligible single orders in six active months: November 2024, February/October 2025 and February/May/September 2026; all other months have zero orders. The recorded values per active month are 96404.65, 41495.88, 22465.79, 54006.33, 14878.92 and 17389.85 EUR. Later values appear lower in part, but rise again in February 2026. Because each active month contains only one order, total and average value are identical in those months and do not provide independent evidence. This sporadic history is insufficient for a datable change in value or activity; no reference event, not a complete negative reference. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU987253511383",
+      "STATUS": "reviewed",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. 103 eligible orders in ten active months. January 2026 stands out clearly with 92 eligible orders and 3028567.13 EUR in recorded net order value; 98 orders are recorded there in total, six of which are excluded under the frozen preparation rules. All other months have 0 to 2 eligible orders; February/March 2026 have 2/1, and April to July have zero again. The January average of around 32919.21 EUR lies within the wide spread of the other active months. This is a temporary joint peak in count and total, not an established lasting level shift or evidence of increased values per order. The conspicuous peak is not designated as a positive structural change reference; no statement about its cause and no guarantee of complete absence of events. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU921947533523",
+      "STATUS": "uncertain",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. Six eligible orders, one each in November 2024, February/May/October 2025 and March/April 2026. Between them and after April 2026, there are repeated periods of several zero-order months with known coverage. The recorded values of the individual orders range from 8308.73 to 65404.81 EUR; with exactly one order, total and average value are identical. The short pair of months March/April 2026 does not establish a lasting change in ordering frequency. No clear boundary or stable new phase; no reference event and not a complete negative reference. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU325528539473",
+      "STATUS": "reviewed",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. 18 active months, 27 eligible orders. From October 2024 to October 2025, orders are placed in twelve of thirteen months; only February 2025 has no order. From November 2025, three consecutive zero-order months occur for the first time, through January 2026 inclusive. February/March 2026 contain 2/1 orders again; April/May are zero again, and June to September are active again. The temporary interruption is recorded as a reference observation dated 2025-11-01. Neither a permanent cessation nor a specific type or a fulfilled significance condition is presumed. Totals are zero during the pause, averages undefined. Value fluctuations in individual active months and the later short pause are documented, but are not additionally designated as confirmed separate events. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU634068132180",
+      "STATUS": "uncertain",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. Five eligible orders in four active months: May/June/August 2025 with 1/2/1 orders and May 2026 with one order. October 2024 to April 2025 and September 2025 to April 2026 have no orders. A pause can be observed after the short purchasing phase, but the preceding history is also almost entirely inactive; there is no established ongoing ordering pattern. The single later order has a lower recorded value (24344.55 EUR), but is insufficient for a value change reference. No clearly delineable reference event; uncertainty about change and persistence remains. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU715320027168",
+      "STATUS": "uncertain",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. Six eligible orders in five active months. Single orders in October 2024 and August 2025; then seven zero-order months from September 2025 to March 2026. April to June 2026 form a short block with 2/1/1 orders and recorded monthly values of 116208.89/19715.12/45270.72 EUR, followed by three zero-order months. The block is a temporary concentration within a very sparse history overall. No confirmed lasting increase or subsequent cessation is inferred from two scattered earlier purchases and three later purchase months. No determinable reference event; zero-order months and undefined averages remain distinct. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU810522985034",
+      "STATUS": "uncertain",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. Active in all 24 months, 112 eligible orders; count ranges between 1 and 8. From June to September 2026, monthly averages are around 25628.25/38777.18/35678.23/29686.79 EUR. This short final phase appears lower than many earlier months; however, strong fluctuations already occur beforehand, and the counts of 5/7/8/2 also help explain the development of the monthly totals. A substantiated change in the primary total or count measure and its onset therefore cannot be clearly determined. The average remains descriptive; no separate automatic value-type reference is generated from it. At the end of the data, further months are missing for assessing persistence. October 2024 contains a B order of 75749.50 EUR; its amount semantics are unknown. No confirmed reference event and not a complete negative reference. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU360225649946",
+      "STATUS": "reviewed",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. 22 active months, 62 eligible orders. Monthly count is mostly 1 to 4, with 5 in January 2026, 6 in April 2026 and zero-order months in December 2024/March 2026. The April peak is followed by 2/1/2/4/2 orders; a persistently higher level is not apparent. Recorded totals and averages show strong alternating swings, with no clearly dated lasting direction. February 2026 contains a B order of 9522.04 EUR within a recorded monthly total of 12421.23 EUR; the unknown B amount semantics particularly limit its interpretation. No sufficiently clear reference event specified; this review does not constitute complete negative ground truth. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    },
+    {
+      "CUSTOMER_ID": "CU248408576325",
+      "STATUS": "uncertain",
+      "NOTES": "AI review by Codex; EUR, October 2024 to September 2026. Five eligible single orders in March/May 2025 and March/April/August 2026, each surrounded by zero-order months. The recorded values are 70071.14/10004.58/77733.50/67364.02/13146.40 EUR. March 2025 consists of one B order; because its semantics are unknown, the recorded amount must not be interpreted as a confirmed economic value. Total and average values are identical for the single orders. Given the sparse preceding history, the two adjacent purchase months March/April 2026 do not establish a lasting activity change. No reliable reference boundary; a missing reference is not a confirmed negative event judgment. Basis: published blind monthly profiles, quality data and the associated chart; no automatic results. No independent human reference assessment."
+    }
+  ],
+  "events": [
+    {
+      "REFERENCE_ID": "ai-blind-CU325528539473-202511-pause",
+      "CUSTOMER_ID": "CU325528539473",
+      "TRANSACTIONCURRENCY": "EUR",
+      "START": "2025-11-01",
+      "END": "2025-11-01",
+      "BOUNDARY": "2025-11-01",
+      "NOTES": "AI review by Codex, before disclosure of automatic results. Observation: temporary interruption of previously predominantly monthly orders. From October 2024 to October 2025, twelve active months out of thirteen; only February 2025 had no order. November and December 2025 and January 2026 each have ORDERCOUNT=0 and TOTALORDERNETVALUE=0 EUR with known coverage; AVGORDERNETVALUE is undefined. February/March 2026 again contain 2/1 orders, followed by alternating active and inactive months. START=END marks the observed onset, not the duration of the pause. BOUNDARY was selected from this trajectory, not from automatic detection. Count and total are dependent observations, not independent confirmations. The reference is the temporally localisable temporary interruption, not a claim of a lasting state, a type, statistical significance or a cause. Subsequent type/criteria assessment remains open; this reference was not independently assessed by a human. Sources: blind_profiles and blind_quality, CUSTOMER_ID=CU325528539473, TRANSACTIONCURRENCY=EUR; chart blind_a623e73efd7babc2.png."
+    }
+  ],
+  "review_provenance": {
+    "AUTHOR": "Codex",
+    "REVIEW_KIND": "ai_assisted_blind_observational_review",
+    "DATE": "2026-12-14",
+    "USER_AUTHORIZATION": "The user explicitly instructed Codex in the chat to review and complete this history review file.",
+    "SOURCE_RUN_ID": "20261214T115709244845Z-0e5fb09f",
+    "SOURCE_STAGE": "blind",
+    "SOURCE_BINDING": "5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b",
+    "SOURCE_IMPLEMENTATION_HASH": "e49fa0169786327d2c46b5039081641b035dee3a36c9f6c304ada4eb718e365e",
+    "INPUT_SCOPE": [
+      "selection",
+      "blind_profiles",
+      "blind_quality",
+      "12 blind monthly diagrams"
+    ],
+    "AUTOMATIC_RESULTS_VIEWED_FOR_THIS_REVIEW": false,
+    "INDEPENDENT_HUMAN_REFERENCE_REVIEW": false,
+    "RESEARCHER_EVENT_LEVEL_CONFIRMATION_RECORDED": false,
+    "REVIEWER_INVOLVEMENT": "The agent also contributed to the Phase 6 implementation and knows the methodology. Blindness applies to specific automatic results; no independent external assessment.",
+    "REFERENCE_SCOPE": "One temporally localizable temporary interruption; not a complete event reference. Individual peaks, individual drops and insufficiently substantiated changes remain observations in the notes.",
+    "NO_EVENT_INTERPRETATION": "No recorded event means there is no sufficiently clear positive reference in this review, not demonstrated stability or complete absence of events.",
+    "INFERENCE_LIMITS": "Reference agreement must be reported as an AI-assisted assessment. It does not replace independent human ground truth and establishes neither sensitivity/precision for all real events nor user comprehensibility. Monetary values in the example data are randomized and must be described as recorded net order values.",
+    "SEAL_STATE": "Unsealed review file; technical sealing will be performed exclusively by a subsequent user run. This note describes the state at the time of writing, not a later receipt status."
+  }
+}

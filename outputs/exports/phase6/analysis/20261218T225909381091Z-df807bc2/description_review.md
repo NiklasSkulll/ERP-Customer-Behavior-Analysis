@@ -1,50 +1,50 @@
-# Phase 6: Analyse der tatsächlichen Beschreibungen
+# Phase 6: Analysis of the actual descriptions
 
-Prüfdatum: 2026-12-19 (Europe/Berlin). Quelle: nutzergeführter und vom Forschenden vollständig durchgesehener Lauf `20261218T225909381091Z-df807bc2`, Stufe `review`. Die ergänzende KI-gestützte Prüfung bezieht sich auf gespeicherte Ergebnisse; Notebook und analytische Pipeline wurden nicht durch den Agenten ausgeführt.
+Review date: 2026-12-19 (Europe/Berlin). Source: user-led run `20261218T225909381091Z-df807bc2`, stage `review`, fully reviewed by the researcher. The supplementary AI-assisted check concerns saved results; the agent did not execute the notebook or analytical pipeline.
 
-## Technischer und fachlicher Laufstand
+## Technical and substantive run status
 
-Die Veröffentlichung und alle 32 CSV/Parquet/Schema-Tripel sind gültig. Fünf Beschreibungen liegen vor: vier für automatische Ereignisse bei zwei Kunden und eine für das isoliert zugeführte manuelle Referenzereignis. Die vollständigen Ereignis-, Vergleichs-, Zuordnungs-, Bedingungs- und Featuretabellen stimmen mit der ursprünglichen Offenlegung überein. Alle drei vorausgehenden Review-Receipts bleiben gültig. Der tatsächliche neue Quellhash und die eng geprüfte unveränderte Evidenzidentität werden weiterhin getrennt gehalten.
+The publication and all 32 CSV/Parquet/schema triplets are valid. Five descriptions are available: four for automatic events involving two customers and one for the separately supplied manual reference event. The complete event, comparison, assignment, condition and feature tables agree with the original disclosure. All three preceding review receipts remain valid. The actual new source hash and the narrowly verified unchanged evidence identity continue to be kept separate.
 
-Die Exact-Match-Korrektur ist jetzt auch im gespeicherten Nutzerlauf bestätigt: `EXACT_CORRECT=1`, `EXACT_DENOMINATOR=1`, `EXACT_MATCH=1.0`, beide gespeicherten Typenmengen sind leer. Es handelt sich um einen vollständig bestimmbaren negativen Referenzfall. Für alle fünf Typen fehlen positive Referenzen; typenspezifische Präzision/Recall bleiben daher NA. Vier positive automatische Zuordnungen sind ohne unabhängige positive Referenz kein zusätzlicher Genauigkeitsnachweis.
+The exact-match correction is now also confirmed in the saved user run: `EXACT_CORRECT=1`, `EXACT_DENOMINATOR=1`, `EXACT_MATCH=1.0`, both saved type sets are empty. This is a fully determinate negative reference case. All five types lack positive references; type-specific precision/recall therefore remain NA. Four positive automatic assignments without an independent positive reference provide no additional evidence of accuracy.
 
-## Claim- und Vollständigkeitsprüfung
+## Claim and completeness review
 
-Das ausgefüllte, noch unversiegelte Reviewprotokoll inventarisiert 89 atomare faktische Claims, darunter 28 numerische Claims. Für diese Prüfung wurden alle 89 als korrekt und quellengestützt bewertet; falsche, irreführende, unbelegte oder nicht beurteilbare faktische Claims wurden nicht identifiziert. Zahlen wurden gegen exakte Rohwerte mit der vorab festgelegten HALF_UP-Rundung geprüft. Währung, Richtung, Maßeinheit, tatsächliche Fenster und die Bedingungen wurden dabei inhaltlich abgeglichen. Dieser Befund ist eine projektspezifische Prüfung dieses kleinen Bestands, kein allgemeiner Korrektheitsnachweis.
+The completed, as yet unsealed review protocol inventories 89 atomic factual claims, including 28 numerical claims. For this review, all 89 were rated correct and supported by sources; no false, misleading, unsupported or unassessable factual claims were identified. Numbers were checked against exact raw values using the predefined HALF_UP rounding. Currency, direction, unit of measurement, actual windows and conditions were checked substantively. This finding is a project-specific review of this small collection, not a general proof of correctness.
 
-Wiederholte identische Fenster-/Labelkontexte werden nicht mehrfach als unabhängige Claims gezählt. Rein epistemische Nichtfolgerungen (keine nachgewiesene Stabilität oder ununterbrochene Persistenz) wurden geprüft und bei den Inhaltsgrenzen berücksichtigt, erhöhen aber nicht als zusätzliche Welttatsachen den Korrektheitsnenner. Die einzelnen Textspannen und Quellen stehen im Reviewformular.
+Repeated identical window/label contexts are not counted multiple times as independent claims. Purely epistemic non-inferences (no demonstrated stability or uninterrupted persistence) were checked and considered among the content limitations, but do not increase the correctness denominator as additional facts about the world. The individual text spans and sources are in the review form.
 
-| Teil | Vollständig korrekt | Teilweise | Fehlend | Erforderlich | Vorläufiger binärer Anteil |
+| Part | Fully correct | Partial | Missing | Required | Provisional binary proportion |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Kurztext | 19 | 15 | 1 | 35 | 19/35 = 54,3 % |
-| Verknüpfte Evidenz | 14 | 6 | 0 | 20 | 14/20 = 70,0 % |
+| Short text | 19 | 15 | 1 | 35 | 19/35 = 54.3% |
+| Linked evidence | 14 | 6 | 0 | 20 | 14/20 = 70.0% |
 
-Diese Anteile sind einfache Nachzählungen des vorbereiteten manuellen Reviewprotokolls. Teilweise erfüllte erforderliche Items erhalten entsprechend der vorab versiegelten Regel keinen Vollständigkeitskredit. Erwartungen und REQUIRED-Flags wurden nach Textoffenlegung nicht geändert. Die offizielle Aggregation im Notebook folgt erst nach der nutzergeführten Versiegelung und im finalen Modus; diese Analyse führt die Scoringfunktion nicht selbst aus.
+These proportions are simple recounts of the prepared manual review protocol. Partially satisfied required items receive no completeness credit under the previously sealed rule. Expectations and REQUIRED flags were not changed after text disclosure. Official aggregation in the notebook follows only after user-led sealing and in final mode; this analysis does not execute the scoring function itself.
 
-| Beschreibung / Typen | Korrekte Textitems | Korrekte Evidenzitems |
+| Description / Types | Correct text items | Correct evidence items |
 | --- | ---: | ---: |
 | CU987253511383, ACT_DOWN | 4/7 | 3/4 |
 | CU570555929181, ACT_UP + VAL_UP | 5/7 | 3/4 |
 | CU570555929181, VAL_DOWN | 4/7 | 3/4 |
-| CU987253511383, ACT_UP mit unbestimmter Gelddimension | 5/7 | 3/4 |
-| Referenz, leere Typenmenge | 1/7 | 2/4 |
+| CU987253511383, ACT_UP with indeterminate monetary dimension | 5/7 | 3/4 |
+| Reference, empty type set | 1/7 | 2/4 |
 
-## Konkrete Befunde
+## Specific findings
 
-- Der Referenztext nennt die richtigen Fenster, die leere Zuordnung und die nicht erfüllten Variabilitätsbedingungen. Er lässt aber sämtliche vorab geforderten Anzahl-/Geldraten und Änderungen weg. Außerdem fehlen die konkrete Gleichheit an der Anzahl-AAD-Grenze, die Geld-AAD-Relation und die Erklärung, warum die dreimonatige Pause kein auftragsfreies Sechsmonatsfenster ist.
-- Die vier operationalen Texte nennen ihre zugeordneten Typen und die betreffenden Werte korrekt. Die Kriterien werden teilweise nur als erfüllt/nicht erfüllt bezeichnet, obwohl die versiegelten Inhaltsanforderungen konkrete Schwellenrelationen oder differenziertere Gründe verlangen.
-- Die partielle Geldauswertbarkeit wird beim ACT_UP-Fall korrekt erklärt: drei Referenzaufträge, sechs erforderlich. Das ist fehlende Unterstützung für eine Geldtypisierung trotz vorhandener Geldwerte, kein Nullwert und keine unveränderte Gelddimension.
-- Nachbeobachtungsvorbehalte sind angemessen: nicht gestützte Fortdauer wird nicht als dauerhaftes Wachstum/Abbruch dargestellt; ein gestützter aggregierter Geldkontrast belegt keine ununterbrochene Persistenz. Weitere erforderliche Grenzen fehlen jedoch teilweise: randomisierte Beispielgeldwerte, Maßabhängigkeit, kleine Referenzbasis und nahe gegensätzliche Aktivitätsrichtungen.
-- Die verknüpfte Evidenz enthält alle drei Kernmaße mit richtigen Fenstern und ankerbeschreibenden Gesamtwert/Anzahl-Durchschnitten. Für den Referenz-Description-Record fehlen Codebook-Version/-Hash explizit in VERSIONS_JSON; die eingefrorene übergeordnete Kette erlaubt die Rückverfolgung. Der geforderte explizite Versionsbezug wurde deshalb konservativ nur als teilweise erfüllt bewertet.
+- The reference text states the correct windows, empty assignment and unmet variability conditions. However, it omits all previously required count/monetary rates and changes. It also omits the specific equality at the count AAD boundary, the monetary AAD relation and the explanation of why the three-month pause is not an order-free six-month window.
+- The four operational texts correctly state their assigned types and the relevant values. Some criteria are described only as met/not met, although the sealed content requirements demand specific threshold relations or more differentiated reasons.
+- Partial monetary assessability is correctly explained for the ACT_UP case: three reference orders, six required. This is missing support for monetary typing despite available monetary values, not a zero value or an unchanged monetary dimension.
+- Follow-up caveats are appropriate: unsupported continuation is not presented as lasting growth/cessation; a supported aggregate monetary contrast does not establish uninterrupted persistence. However, some other required limitations are missing: randomised example monetary values, measure dependence, a small reference base and nearby opposing activity directions.
+- The linked evidence contains all three core measures with correct windows and total-value/count averages descriptive of the anchor. For the reference description record, codebook version/hash are not explicitly included in VERSIONS_JSON; the frozen overarching chain permits traceability. The required explicit version reference was therefore conservatively rated only partially satisfied.
 
-## Einordnung des Gesamtworkflows
+## Assessment of the overall workflow
 
-Der eine manuell beobachtete Pausenfall erhält im primären Workflow keinen automatischen Kandidaten. Bei seiner unabhängig gewählten Grenze sind die Typbedingungen tatsächlich nicht erfüllt. Daraus allein folgt weder eine erwiesene konzeptionelle Lücke noch eine allgemeine Fehlerrate. Die übrigen Historien sind keine vollständigen negativen Referenzen; zusätzliche automatische Ereignisse werden deshalb nicht pauschal als falsche Positive gewertet. Überlappende Fenster, Rebound und nahe Gegenrichtungen bleiben in den fünf Workflowbewertungen dokumentiert.
+The single manually observed pause case receives no automatic candidate in the primary workflow. At its independently selected boundary, the type conditions are indeed not met. This alone implies neither an established conceptual gap nor a general error rate. The other histories are not complete negative references; additional automatic events are therefore not all rated as false positives. Overlapping windows, rebound and nearby opposing directions remain documented in the five workflow assessments.
 
-Faktisch korrekte Kurztexte können nach den projektspezifischen Anforderungen unvollständig sein. Die Evidenz ist ausführlicher als der Kurztext, ersetzt aber fehlende erforderliche Textinhalte nicht. Die 89/89 Claim-Bewertung belegt weder Taxonomievalidität noch Verständlichkeit/Nützlichkeit für Vertriebsmitarbeitende. Dies ist kein Einsatz des originalen FineSurE-Evaluators und keine externe unabhängige Reviewer-Studie. Die menschliche Durchsicht durch den Forschenden ist anerkannt; die hier ergänzte strukturierte Claim-/Itemprüfung ist KI-gestützt und formal noch zu versiegeln.
+Factually correct short texts may be incomplete under the project-specific requirements. The evidence is more detailed than the short text, but does not replace missing required text content. The 89/89 claim assessment establishes neither taxonomy validity nor comprehensibility/usefulness for sales staff. This is not an application of the original FineSurE evaluator or an externally independent reviewer study. The researcher's human review is acknowledged; the structured claim/item check added here is AI-assisted and formally still requires sealing.
 
-Die eingefrorenen Texte und Regeln werden für diese Evaluation nicht nachträglich auf bessere Scores angepasst. Eventuelle spätere Verbesserungen wären als Weiterentwicklung mit offengelegter Evidenzwiederverwendung auszuweisen.
+The frozen texts and rules will not be adjusted retrospectively for better scores in this evaluation. Any later improvements would have to be reported as further development with disclosed evidence reuse.
 
-## Noch erforderlich
+## Still required
 
-Die strukturierte Reviewdatei enthält alle fünf Claim-Inventare, 89 Claims, 55 Itembewertungen und fünf Workflowbewertungen. Nächster formaler Schritt ist `seal_description`, danach `final` mit dem gültigen Beschreibungs-Receipt. Erst dort folgen B-Ausschluss-Sensitivität, aggregierte Abschlussauswertung, MAIN/SQ1–SQ4 und die endgültige Forschendenbestätigung. Der vorhandene kontrollierte Benchmark bleibt erhalten. Phase 6 ist noch nicht abgeschlossen.
+The structured review file contains all five claim inventories, 89 claims, 55 item assessments and five workflow assessments. The next formal step is `seal_description`, followed by `final` with the valid description receipt. Only then follow B-exclusion sensitivity, aggregated final evaluation, MAIN/SQ1–SQ4 and the researcher's final confirmation. The existing controlled benchmark is retained. Phase 6 is not yet complete.

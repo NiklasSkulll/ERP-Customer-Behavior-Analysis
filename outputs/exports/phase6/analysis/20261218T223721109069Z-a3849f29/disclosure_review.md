@@ -1,34 +1,34 @@
-# Phase 6: Offenlegung und erforderliche Inhalte vor Textsichtung
+# Phase 6: Disclosure and required content before viewing texts
 
-Geprüfter Nutzerlauf: `20261218T223721109069Z-a3849f29`, Stufe `disclose`. Der Nutzer meldet Ausführung und anschließende Durchsicht. Die ergänzende KI-Prüfung validiert Publikationsmanifeste, alle 23 CSV/Parquet/Schema-Tripel und beide vorausgehenden Review-Receipts. Alle zehn Codezellen sind ohne gespeicherte Ausnahme ausgeführt. Es liegen keine erzeugten Beschreibungen vor.
+Reviewed user run: `20261218T223721109069Z-a3849f29`, stage `disclose`. The user reports execution and subsequent review. The supplementary AI check validates publication manifests, all 23 CSV/Parquet/schema triplets and both preceding review receipts. All ten code cells were executed without a saved exception. No generated descriptions are available.
 
-## Offengelegte Ergebnisse
+## Disclosed results
 
-Zwölf ausgewählte Kundenhistorien ergeben vier automatische Ereignisse bei zwei Kunden, mit 20 typenspezifischen Entscheidungen. Die Zuordnungen sind:
+Twelve selected customer histories yield four automatic events for two customers, with 20 type-specific decisions. The assignments are:
 
-| Kunde | Automatische Grenze | Logische Typen | Relevante Einschränkung |
+| Customer | Automatic boundary | Logical types | Relevant limitation |
 | --- | --- | --- | --- |
-| CU570555929181 | 2025-06-01 | ACT_UP; VAL_UP | Zunahmen nicht in disjunkter dreimonatiger Nachbeobachtung gestützt |
-| CU570555929181 | 2025-12-01 | VAL_DOWN | Aktivitätsrückgang verfehlt relative Mindestgröße; Geldrückgang in begrenzter Folgeperiode gestützt |
-| CU987253511383 | 2025-07-01 | ACT_DOWN | Geldrückgang verfehlt Variabilitätsbedingung; keine volle Nullaktivität |
-| CU987253511383 | 2025-09-01 | ACT_UP | Geldtypen wegen nur drei statt sechs Referenzaufträgen unbestimmt; nahe gegensätzliche Aktivitätsrichtungen und nicht gestützte Fortdauer |
+| CU570555929181 | 2025-06-01 | ACT_UP; VAL_UP | Increases not supported in disjoint three-month follow-up |
+| CU570555929181 | 2025-12-01 | VAL_DOWN | Activity decrease fails relative minimum magnitude; monetary decrease supported in limited follow-up period |
+| CU987253511383 | 2025-07-01 | ACT_DOWN | Monetary decrease fails variability condition; no complete zero activity |
+| CU987253511383 | 2025-09-01 | ACT_UP | Monetary types indeterminate because of only three rather than six reference orders; nearby opposing activity directions and unsupported continuation |
 
-Die Grenzen sind operative Vergleichsanker. Überlappende Fenster und mehrere Ereignisse desselben Kunden liefern keine unabhängigen Bestätigungen. Ein großer numerischer Geldunterschied bei vorhandenen Werten reicht bei zu schwacher Referenzunterstützung nicht für eine Geldtypisierung. Keine Zuordnung ist hier eine kausale Erklärung oder Churn-Aussage.
+The boundaries are operational comparison anchors. Overlapping windows and multiple events for the same customer do not provide independent confirmations. A large numerical monetary difference with available values is insufficient for monetary typing when reference support is too weak. No assignment here is a causal explanation or churn statement.
 
-Die initiale manuelle Pause betrifft einen anderen Kunden. Dort gibt es keinen automatischen Kandidaten; bei der manuell gewählten 6+6-Grenze sind alle fünf Typen beurteilbar nicht erfüllt und die automatische Zuordnung bleibt leer. Die Beobachtung einer dreimonatigen Pause ist von einem ganzen auftragsfreien Vergleichsfenster zu unterscheiden. Die übrigen Historien bilden keine vollständigen negativen Referenzen; die vier zusätzlichen automatischen Ereignisse dürfen daher nicht pauschal als falsche Positive gezählt werden. Die jetzt offengelegten Labels sind keine nachträglich unabhängigen Referenzlabels.
+The initial manual pause concerns a different customer. There is no automatic candidate there; at the manually selected 6+6 boundary, all five types are assessable and not met, and the automatic assignment remains empty. Observing a three-month pause must be distinguished from an entire order-free comparison window. The other histories do not constitute complete negative references; the four additional automatic events must therefore not all be counted as false positives. The labels now disclosed are not retrospectively independent reference labels.
 
-## Offener Fehler der Kennzahlenberechnung
+## Open scoring defect
 
-Die publizierte Exact-Match-Zeile ist sachlich falsch: `classification_cases` enthält PREDICTED_LABELS=`None` als Text und EXACT=False, obwohl tatsächliche automatische und manuelle positive Typenmengen beide leer sind und keine Typentscheidung unbestimmt ist. Ursache ist `str(None)` in `classification_scores`. Mit fünf negativen Referenz-/Systementscheidungen lässt sich das an erfundenen Daten reproduzieren: fehlender Labelwert `None` liefert False, leerer String liefert True.
+The published exact-match row is factually incorrect: `classification_cases` contains PREDICTED_LABELS=`None` as text and EXACT=False, although the actual automatic and manual positive type sets are both empty and no type decision is indeterminate. The cause is `str(None)` in `classification_scores`. This can be reproduced with invented data using five negative reference/system decisions: a missing label value `None` yields False, an empty string yields True.
 
-Für diesen einen Fall ergibt der Mengenvergleich 1/1 Übereinstimmung. Das ist eine Nachprüfung der publizierten Zeile, kein Beleg für positive Typgenauigkeit. Alle fünf typenspezifischen Präzisions-/Recallwerte haben weiterhin leere positive Nenner und sind NA. Der Originalscore 0/1 darf nicht als gültiger Befund übernommen werden. Originalpublikation und Siegel wurden nicht überschrieben; `exact_match_defect.json` hält Fehler, erwartete Bilanz und ausstehende Quellcodekorrektur fest. Item-Versiegelung behebt oder bestätigt diese Kennzahl nicht. Vor endgültiger Bewertung müssen Fehler und betroffene Implementierungs-/Reviewbindungen nachvollziehbar bereinigt sein.
+For this single case, the set comparison yields 1/1 agreement. This is a follow-up check of the published row, not evidence of positive type accuracy. All five type-specific precision/recall values still have empty positive denominators and are NA. The original score of 0/1 must not be adopted as a valid finding. The original publication and seals were not overwritten; `exact_match_defect.json` records the defect, expected result and pending source-code correction. Item sealing neither fixes nor confirms this metric. Before final assessment, the defect and affected implementation/review bindings must be resolved traceably.
 
-## Vorbereitung des nächsten Schrittes
+## Preparation of the next step
 
-44 zusätzliche erforderliche Inhaltsitems wurden KI-gestützt anhand der offengelegten Messwerte, Bedingungen und Codebook-Regeln entworfen, bevor generierte Texte sichtbar waren. Sie verlangen richtigen Kontext/Währung, tatsächliche Fenster, Vorher-/Nachherwerte und Änderungen, Typdarstellung, entscheidende Gründe, Status der anderen Dimension und relevante Grenzen; der Evidenzteil zusätzlich alle drei abhängigen Kernmaße. Alle 55 Items sind erforderlich und nur bei vollständiger korrekter Vermittlung gutzuschreiben. Die elf initialen Referenzitems sind unverändert erhalten. Quellen sind auflösbar.
+44 additional required content items were drafted with AI assistance from the disclosed measurements, conditions and codebook rules before generated texts were visible. They require correct context/currency, actual windows, before/after values and changes, type presentation, decisive reasons, status of the other dimension and relevant limitations; the evidence section additionally requires all three dependent core measures. All 55 items are required and receive credit only when fully and correctly conveyed. The eleven initial reference items are preserved unchanged. Sources are resolvable.
 
-Diese Inhaltsreferenz für Texttreue ist keine unabhängige positive Typreferenz. Die neuen Items müssen vom Forschenden durchgesehen werden, bevor er sie in `MODE = "seal_items"` versiegelt. Der genaue Formularpfad steht in der unveränderten Veröffentlichung unter `review_location`. Das Notebook ist auf diese Stufe vorbereitet; kein Item-Receipt oder späterer Text-/Abschlussnachweis wurde erzeugt. Nach dem nutzergeführten Item-Seal folgt die gesonderte Freigabe zur Textsichtung und atomaren Claim-/Item-Prüfung. Der vorhandene kontrollierte Benchmark bleibt erhalten.
+This content reference for text fidelity is not an independent positive type reference. The new items must be reviewed by the researcher before they seal them in `MODE = "seal_items"`. The exact form path is recorded in the unchanged publication under `review_location`. The notebook is prepared for this stage; no item receipt or subsequent text/completion evidence was generated. The user-led item seal is followed by separate approval to view texts and review atomic claims/items. The existing controlled benchmark is retained.
 
-## Spätere Quellkorrektur
+## Subsequent source correction
 
-Nach dem folgenden nutzergeführten Item-Seal wurde der hier festgestellte Auswertungsfehler im Quellcode behoben und mit erfundenen Fixtures getestet. Die historische Darstellung oben bleibt erhalten; ihre Aussage „Quellcodekorrektur ausstehend“ beschreibt den damaligen Stand. [Korrektur und Evidenzerhalt](outputs/exports/phase6/analysis/20261218T224518118529Z-6ce1d78f/scoring_correction.md) dokumentieren den neuen Stand. Die erneute Berechnung anhand des reparierten Evaluators erfolgt ausschließlich im nächsten Nutzerlauf.
+After the following user-led item seal, the evaluation defect identified here was corrected in the source code and tested with invented fixtures. The historical account above is retained; its statement “source-code correction pending” describes the status at that time. [Correction and preservation of evidence](outputs/exports/phase6/analysis/20261218T224518118529Z-6ce1d78f/scoring_correction.md) documents the new status. Recalculation with the repaired evaluator takes place exclusively in the next user run.

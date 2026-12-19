@@ -1,7 +1,7 @@
 {
   "source_run": "20261218T224518118529Z-6ce1d78f",
   "reviewer": "Researcher (human review; AI-assisted design)",
-  "human_review_scope": "Der Nutzer bestätigt ausdrücklich, dass „drübergeschaut“ sämtliche bereitgestellten Inhalte umfasst; dies gilt auch für die 44 zusätzlichen und elf initialen Items.",
+  "human_review_scope": "The user explicitly confirms that reviewing covers all provided contents, including the 44 additional and eleven initial items.",
   "checks": {
     "publication_manifest": true,
     "selection_table_triplet": true,
@@ -14,9 +14,9 @@
     "exact_source_reconstruction": true
   },
   "receipts": {
-    "history": "52f3650df88224fcee43999390660660ba685b1fd86b527ac48db57fb55b1004",
-    "reference": "c1f24ab444bbc2a824fa59cca1bc61c0943fb78160842739cfa2271d34b4dcca",
-    "items": "5e7d81cf848493eee219b60648e6cffbfb3c9041d6ed7b7782b9412bfb45961e"
+    "history": "b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672",
+    "reference": "0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f",
+    "items": "cc583240ef0162de7469d99c1f8fe6446de76bafdf3296eef303cb3ec22153e3"
   },
   "source_correction": {
     "actual_new_implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",

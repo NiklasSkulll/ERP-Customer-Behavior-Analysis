@@ -4,9 +4,9 @@
   "recorded_by": "Codex",
   "type": "documented_editorial_attribution_and_report_link_correction",
   "authorization": "User explicitly requested correct wording throughout Phase-6 outputs in this conversation.",
-  "review_statement": "KI-gestützter Entwurf mit anschließender menschlicher Durchsicht durch den Forschenden.",
+  "review_statement": "AI-assisted draft followed by human review by the researcher.",
   "human_review_acknowledgement": "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/human_review_acknowledgement.json",
-  "human_review_acknowledgement_sha256": "bb798e7393b1d09f3f9499e79cb81fef28cf30f9d86d0bc708db1112765d4687",
+  "human_review_acknowledgement_sha256": "f78a4a03542cd47915c060b2b3165a3b9ab17b80e642b9772c69d88dc63c500c",
   "scientific_scope": "Editorial attribution and persistent report links only. Measurements, selection, judgments, uncertainty statuses, events, protocols, execution records, signed receipts and analytical tables remain unchanged.",
   "current_is_copy_of_run": "20261218T123901888354Z-3c978877",
   "runs": [
