@@ -1,13 +1,13 @@
 {
   "version": "phase6-final-handoff-v1",
-  "run_id": "20261219T000713462439Z-b43049f4",
+  "run_id": "20261219T150311260403Z-b43049f4",
   "phase_complete": true,
-  "implementation_hash": "4543bdb58d35b349021390ebffb352bbad3b51c7c1d6b0e55e9d4a2844a757f9",
+  "implementation_hash": "965a9a6f033a673a2d99281ffb18b67d777904186f1602b250b87bf726240897",
   "evidence_implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
   "method_hash": "2e39debd546d5759b192d5c99e4bc9ef5b9fdab840963564a7debbb622bfa5ef",
   "protocol_hash": "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013",
   "final_assessment_binding": {
-    "binding": "77055f57ac79063b34585457e2f8a0a491485707bccb7b1c6aedb76f3b4a9030",
+    "binding": "1b6e5a7036e24963b96f66944e8ade7513e1fb5f05189c5d150f8b3b8353704b",
     "confirmed": true
   },
   "artifacts": {

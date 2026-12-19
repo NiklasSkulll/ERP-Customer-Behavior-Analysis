@@ -58,7 +58,7 @@ Evidence: outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/wor
 
 Original publications, reference forms and seals are retained; subsequent technical corrections and the reviewer-attribution correction are documented separately. The exact-match correction replaces missing scalar label values with empty sets without favouring positive references or failed cases; the original incorrect metric is retained historically, and the researcher reran the corrected 1/1 metric. The B input correction only normalises integer scalars on a copy. A narrowly pinned whole-source reconstruction preserves existing evidence identities; current publications bind the actual new source hash. This is not an independent replication or an improvement obtained by changing the taxonomy or thresholds. The evaluation was prepared with AI assistance and comprehensively reviewed by the researcher; the researcher knows and developed the method, and an independent second human review is absent.
 
-Evidence: docs/superpowers/plans/2026-12-18-phase6-decimal-repair.json; docs/superpowers/plans/2026-12-18-phase6-benchmark-count-repair.json; docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json; docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json; outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json; outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/run_record.json
+Evidence: docs/project/2026-12-18-phase6-decimal-repair.json; docs/project/2026-12-18-phase6-benchmark-count-repair.json; docs/project/2026-12-18-phase6-exact-match-repair.json; docs/project/2026-12-19-phase6-native-count-repair.json; outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json; outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/run_record.json
 
 ## Research-question assessment
 
@@ -197,3 +197,5 @@ Controlled and held-out findings remain separate. Initial references and later a
 
 ![classification_counts.png](outputs/exports/phase6/current/figures/classification_counts.png)
 ![description_item_counts.png](outputs/exports/phase6/current/figures/description_item_counts.png)
+
+Historical documentation paths in bound payloads resolve through [the retained source-compatibility mapping](docs/project/phase6-source-compatibility.json); the original protocol/review/repair JSON contents are preserved in docs/project.

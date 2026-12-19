@@ -20,7 +20,7 @@
   "previous_final_binding": "fd13de3f07c6c5b221d50fd173ae84f29188e8a529265ba87ab8f59f34237310",
   "prepared_final_binding": "77055f57ac79063b34585457e2f8a0a491485707bccb7b1c6aedb76f3b4a9030",
   "actual_updated_notebook_execution": "Pending researcher Run All; existing published run remains unchanged.",
-  "repair_record": "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json",
+  "repair_record": "docs/project/2026-12-19-phase6-publication-repair.json",
   "verification_results": {
     "relevant_contract_tests": 168,
     "result": "passed",

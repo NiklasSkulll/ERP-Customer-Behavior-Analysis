@@ -21,7 +21,7 @@
   "source_correction": {
     "actual_new_implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
     "retained_evidence_implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
-    "record": "docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json",
+    "record": "docs/project/2026-12-18-phase6-exact-match-repair.json",
     "scope": "Normalize missing logical-label scalars for exact-set scoring; strict whole-source reconstruction guard preserves unaffected evidence identities. Actual publication/final source hashes are not replaced.",
     "agent_execution": "Definition-only invented-fixture tests and read-only provenance checks; no notebook, reserved generation or held-out analytical pipeline executed.",
     "user_reevaluation_pending": true

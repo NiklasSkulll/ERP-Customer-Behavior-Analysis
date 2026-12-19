@@ -11,121 +11,121 @@
         <a class="back-link" href="../index.html" target="_self"><span aria-hidden="true">&larr;</span> Documentation overview</a>
     </nav>
     <main>
-        <h1 id="phase-6-run-prufung-aufbewahrung-und-redaktionelle-bereinigung">Phase 6: Run-Prüfung, Aufbewahrung und redaktionelle Bereinigung</h1>
-<p>Prüfdatum: 2026-12-19 (Europe/Berlin). Neuester Nutzerlauf: <code>20261219T000713462439Z-b43049f4</code>.</p>
-<h2 id="ergebnis-der-abschlussprufung">Ergebnis der Abschlussprüfung</h2>
-<p>Der neue Abschlusslauf ist gültig: <code>run_record.phase_complete=True</code>, bestätigte finale Bindung und alle sieben tatsächlichen Review-Abschlusswerte True. Der vollständige Phasenbericht und <code>phase6_handoff.json</code> sind vorhanden und manifestgebunden. Alle Handoff-Artefaktverweise existieren. Das gespeicherte Notebook passt zur tatsächlichen ausgeführten Quelle; alle zehn Codezellen sind ohne gespeicherte Ausnahme ausgeführt. Die 59 wissenschaftlichen Tabellen und die akzeptierten Bewertungen sind gegenüber dem vorher bestätigten Stand unverändert. Die finale Bindung wurde unabhängig nachgerechnet; alle vier Review-Receipts sind gültig. Kein analytischer Lauf wurde durch den Agenten ausgeführt.</p>
-<p>Alle 16 Run-Verzeichnisse und current wurden vor der Bereinigung über ihre Publikationsmanifeste geprüft. Nach den angeforderten direkten redaktionellen Anpassungen wurden sämtliche Run-/Current-Manifeste erneut geprüft. Ausgenommen von den ausdrücklich benannten Berichts-/Attributions-/Manifestdateien und dem hinzugefügten redaktionellen Nachweis bleiben alle vorhandenen Dateien bytegleich. Das schließt Tabellen, Protokolle, Ausführungsrecords, bestätigte Bewertungs-Payloads, Freigaben und Receipt-Payloads ein.</p>
-<h2 id="mussen-alle-runs-bleiben">Müssen alle Runs bleiben?</h2>
-<p><strong>Empfehlung: Die vorhandenen 16 Run-Verzeichnisse zusammen aufbewahren.</strong> Sie dokumentieren verschiedene Stufen, Referenzgrundlagen, Freigaben und Korrekturen. Die vier finalen Stände sind keine vier unabhängigen empirischen Replikationen; sie zeigen tatsächliche Sensitivitätsberechnung, ausgefüllte Bewertung, Bestätigung und abschließende Veröffentlichungskorrektur. Die vorhandenen Runs beanspruchen vor dieser kleinen Metadatenbereinigung zusammen etwa 133,25 MiB, davon etwa 123,14 MiB der kontrollierte Benchmark.</p>
-<p>Nicht jeder technische Zwischenstand ist zwingend ein eigenständiger wissenschaftlicher Leistungsnachweis. Die Vorprüfung ist beispielsweise technische Provenienz. Entscheidend für die Aufbewahrung ist hier die vollständige nachvollziehbare tatsächliche Arbeits-/Korrekturkette; bloßes Gleichsein wissenschaftlicher Tabellen bedeutet nicht, dass die zugehörigen Freigaben und Quellenstände austauschbar sind. Es wurde deshalb kein Run gelöscht.</p>
-<p>Die Referenzzählung in run_inventory.json ist eine Textfundstellenhilfe. Ein fehlender Run-ID-Textbezug belegt keine fehlende Abhängigkeit: Reviews und weitere Bindungen können über Hashes statt über Run-IDs referenzieren.</p>
+        <h1 id="phase-6-run-verification-retention-and-editorial-cleanup">Phase 6: Run verification, retention and editorial cleanup</h1>
+<p>Review date: 2026-12-19 (Europe/Berlin). Latest user run: <code>20261219T000713462439Z-b43049f4</code>.</p>
+<h2 id="result-of-the-completion-check">Result of the completion check</h2>
+<p>The new completion run is valid: <code>run_record.phase_complete=True</code>, confirmed final binding and all seven actual review completion values True. The complete phase report and <code>phase6_handoff.json</code> are present and manifest-bound. All handoff artifact references exist. The saved notebook matches the actual executed source; all ten code cells were executed without a saved exception. The 59 scientific tables and accepted assessments are unchanged from the previously confirmed state. The final binding was independently recalculated; all four review receipts are valid. No analytical run was executed by the agent.</p>
+<p>All 16 run directories and current were checked through their publication manifests before cleanup. After the requested direct editorial adjustments, all run/current manifests were checked again. Apart from the explicitly named report/attribution/manifest files and added editorial record, all existing files remain byte-identical. This includes tables, protocols, execution records, confirmed assessment payloads, approvals and receipt payloads.</p>
+<h2 id="must-all-runs-be-retained">Must all runs be retained?</h2>
+<p><strong>Recommendation: retain the existing 16 run directories together.</strong> They document different stages, reference bases, approvals and corrections. The four final states are not four independent empirical replications; they show actual sensitivity calculation, completed assessment, confirmation and final publication correction. Before this small metadata cleanup, the existing runs occupied approximately 133.25 MiB in total, of which approximately 123.14 MiB was the controlled benchmark.</p>
+<p>Not every technical intermediate state is necessarily a separate piece of scientific performance evidence. The readiness check, for example, is technical provenance. What matters for retention here is the complete traceable actual work/correction chain; identical scientific tables alone do not mean the associated approvals and source versions are interchangeable. No run was therefore deleted.</p>
+<p>The reference count in run_inventory.json is an aid for locating textual occurrences. Absence of a textual run-ID reference does not establish absence of a dependency: reviews and other bindings can reference hashes rather than run IDs.</p>
 <table>
 <thead>
 <tr>
 <th>Run</th>
-<th>Stufe</th>
-<th>Aufbewahrungsgrund</th>
+<th>Stage</th>
+<th>Reason for retention</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>20261214T115412269435Z-311143fe</code></td>
 <td><code>readiness</code></td>
-<td>Vorprüfung; zusätzlich Ablage des gemeinsamen redaktionellen Nachweises. Historischer technischer Nachweis; kein empirischer Leistungsbeleg.</td>
+<td>Readiness check; also stores the shared editorial record. Historical technical evidence; not empirical performance evidence.</td>
 </tr>
 <tr>
 <td><code>20261214T115709244845Z-0e5fb09f</code></td>
 <td><code>blind</code></td>
-<td>Blinde Auswahl, vollständige Profile/Qualität und Diagramme als ursprüngliche Reviewgrundlage. Primäre initiale Referenzgrundlage.</td>
+<td>Blind selection, complete profiles/quality and charts as the original review basis. Primary initial reference basis.</td>
 </tr>
 <tr>
 <td><code>20261214T125915744946Z-3c978877</code></td>
 <td><code>seal_history</code></td>
-<td>Ursprüngliches History-Siegel vor technischen Korrekturen. Bestandteil der überprüfbaren Bindungs-/Korrekturkette.</td>
+<td>Original history seal before technical corrections. Part of the verifiable binding/correction chain.</td>
 </tr>
 <tr>
 <td><code>20261218T123901888354Z-3c978877</code></td>
 <td><code>seal_history</code></td>
-<td>History-Siegel nach Decimal-Korrektur. Zwischenstand der technischen Quellenbindung.</td>
+<td>History seal after Decimal correction. Intermediate state of technical source binding.</td>
 </tr>
 <tr>
 <td><code>20261218T131520445101Z-3c978877</code></td>
 <td><code>seal_history</code></td>
-<td>Tatsächlich weiterverwendete History-Versiegelung nach Eingangstypkorrektur. Aktiver Reviewbeleg; Zugehörigkeit beruht auch auf Hashbezügen, nicht nur Run-ID-Text.</td>
+<td>History sealing actually used subsequently, after input-type correction. Active review evidence; association also relies on hash references, not only run-ID text.</td>
 </tr>
 <tr>
 <td><code>20261218T221414272672Z-e739d65a</code></td>
 <td><code>benchmark</code></td>
-<td>27 × 200 kontrollierte Realisationen einschließlich Referenzen, Ereignissen und Scores. Zentrale kontrollierte Erkennungsevidenz; nachfolgende finale Läufe übernehmen daraus die Summary.</td>
+<td>27 × 200 controlled realisations including references, events and scores. Central controlled detection evidence; subsequent final runs take their summary from it.</td>
 </tr>
 <tr>
 <td><code>20261218T222409646128Z-f8f9d689</code></td>
 <td><code>reference</code></td>
-<td>Primitive Referenzmessungen vor automatischer Label-/Textoffenlegung. Belegt Reihenfolge und Messgrundlage der isolierten Referenzbewertung.</td>
+<td>Primitive reference measurements before automatic label/text disclosure. Demonstrates the sequence and measurement basis of the isolated reference assessment.</td>
 </tr>
 <tr>
 <td><code>20261218T223047333482Z-79a708bf</code></td>
 <td><code>seal_reference</code></td>
-<td>Versiegelte Typ-/Taxonomie-/Inhaltsreferenz. Unveränderter initialer Reviewbeleg.</td>
+<td>Sealed type/taxonomy/content reference. Unchanged initial review evidence.</td>
 </tr>
 <tr>
 <td><code>20261218T223721109069Z-a3849f29</code></td>
 <td><code>disclose</code></td>
-<td>Erste Offenlegung von vier automatischen Ereignissen; Texte noch verborgen. Originalzustand vor Exact-Match-Korrektur bleibt als solcher dokumentiert.</td>
+<td>First disclosure of four automatic events; texts still hidden. Original state before exact-match correction remains documented as such.</td>
 </tr>
 <tr>
 <td><code>20261218T224518118529Z-6ce1d78f</code></td>
 <td><code>seal_items</code></td>
-<td>Versiegelung aller 55 erforderlichen Inhalte vor Textprüfung. Belegt von der Textoffenlegung getrennte Inhaltsanforderungen.</td>
+<td>Sealing of all 55 required content items before text review. Demonstrates content requirements separate from text disclosure.</td>
 </tr>
 <tr>
 <td><code>20261218T225909381091Z-df807bc2</code></td>
 <td><code>review</code></td>
-<td>Beschreibungsoffenlegung und korrigierter isolierter Exact-Match-Vergleich. Ausgangspunkt der Claim-/Item-/Workflowprüfung.</td>
+<td>Description disclosure and corrected isolated exact-match comparison. Starting point for claim/item/workflow review.</td>
 </tr>
 <tr>
 <td><code>20261218T231248306055Z-ef0c700b</code></td>
 <td><code>seal_description</code></td>
-<td>Versiegeltes tatsächliches Beschreibungsreview. Aktiver Reviewbeleg für 89 Claims, 55 Item- und fünf Workflowbewertungen.</td>
+<td>Sealed actual description review. Active review evidence for 89 claims, 55 item assessments and five workflow assessments.</td>
 </tr>
 <tr>
 <td><code>20261218T233120525453Z-b43049f4</code></td>
 <td><code>final</code></td>
-<td>Erster finaler Entwurf mit tatsächlicher B-Sensitivität und konsolidierten Tabellen. Erste publizierte Sensitivitätsgrundlage vor Formulierung der finalen Antworten.</td>
+<td>First final draft with actual B sensitivity and consolidated tables. First published sensitivity basis before formulation of the final answers.</td>
 </tr>
 <tr>
 <td><code>20261218T234344125975Z-b43049f4</code></td>
 <td><code>final</code></td>
-<td>Ausgefüllte Forschungsfragen- und Abschlussbewertungen vor technischer Schlussfreigabe. Belegt den zur Durchsicht veröffentlichten Bewertungsstand.</td>
+<td>Completed research question and final assessments before technical final approval. Documents the assessment state published for review.</td>
 </tr>
 <tr>
 <td><code>20261218T234956626382Z-b43049f4</code></td>
 <td><code>final</code></td>
-<td>Exakt bestätigte Bewertung vor Korrektur der Statusveröffentlichung. Historischer fachlicher Abschluss mit dokumentiertem Metadaten-/Darstellungsfehler.</td>
+<td>Exact confirmed assessment before correction of status publication. Historical substantive completion with a documented metadata/presentation error.</td>
 </tr>
 <tr>
 <td><code>20261219T000713462439Z-b43049f4</code></td>
 <td><code>final</code></td>
-<td>Aktueller bestätigter Abschluss mit korrigiertem Status, vollständigem Bericht und Handoff. Maßgeblicher abschließender Ergebnisstand.</td>
+<td>Current confirmed completion with corrected status, complete report and handoff. Authoritative final result state.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="welche-ordner-welche-rolle-haben">Welche Ordner welche Rolle haben</h2>
+<h2 id="roles-of-the-folders">Roles of the folders</h2>
 <ul>
-<li><strong>runs/</strong> enthält die aufbewahrten tatsächlichen Ausführungsstände einschließlich direkt korrigierter Berichte. Alle 16 bleiben erhalten.</li>
-<li><strong>current/</strong> ist die ersetzbare Arbeitskopie des neuesten bestätigten Runs. Für die wissenschaftliche Langzeitaufbewahrung ist es kein zusätzlicher unabhängiger Nachweis. Es ist aber der von Notebook und Dokumentation verwendete aktuelle Einstieg und bleibt bestehen.</li>
-<li><strong>analysis/</strong> enthält ergänzende Prüfungen, Interpretation und Berichte. Das sind keine zusätzlichen analytischen Ausführungen. Die Nachweise für Matching, Fehlerkorrekturen, Reviews, Sensitivitäten und finale Schlussfolgerungen sollten mitaufbewahrt werden. Nicht jede überholte Vorschau ist einzeln zwingend; hier wurde kein solcher Bestand gelöscht.</li>
-<li><strong>Reviewformulare und Siegel außerhalb des Exportordners</strong> unter <code>data/data-example/processed/phase6_evaluation/reviews/</code> sind ebenfalls zu behalten. Die Run-Berichte ersetzen diese Originaleingaben und Freigaben nicht.</li>
-<li><strong>Quellen-/Protokoll-/Reparaturrecords</strong> unter <code>docs/superpowers/plans/</code> gehören zur Quellenbindung. Insbesondere die gepinnten Reparaturrecords dürfen nicht als bloße Hilfsnotizen gelöscht werden.</li>
+<li><strong>runs/</strong> contains the retained actual execution states, including directly corrected reports. All 16 are retained.</li>
+<li><strong>current/</strong> is the replaceable working copy of the latest confirmed run. It is not additional independent evidence for scientific long-term retention. It is, however, the current entry point used by the notebook and documentation and is retained.</li>
+<li><strong>analysis/</strong> contains supplementary checks, interpretation and reports. These are not additional analytical executions. Evidence for matching, error corrections, reviews, sensitivities and final conclusions should be retained as well. Not every superseded preview is individually essential; no such material was deleted here.</li>
+<li><strong>Review forms and seals outside the export folder</strong> under <code>data/data-example/processed/phase6_evaluation/reviews/</code> must also be retained. Run reports do not replace these original inputs and approvals.</li>
+<li><strong>Source/protocol/repair records</strong> under <code>docs/project/</code> are part of source binding. In particular, pinned repair records must not be deleted as mere supporting notes.</li>
 </ul>
-<h2 id="direkte-redaktionelle-korrektur-und-entfernter-ordner">Direkte redaktionelle Korrektur und entfernter Ordner</h2>
-<p>Die Reviewer-Korrekturen standen bereits seit 2026-12-18 direkt in den vier betroffenen Run-Berichten. Der gesonderte editorial_corrections-Ordner enthielt alte Berichts-/Manifest-Sicherungskopien und die gemeinsame Aufzeichnung; er war nicht der einzige Ort der Korrektur.</p>
-<p>Auf ausdrücklichen Nutzerwunsch wurde dieser Ordner nun vollständig entfernt. Die identische gemeinsame <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json" target="_blank" rel="noopener noreferrer">Korrekturaufzeichnung</a> liegt direkt im ersten betroffenen Run. Die vier lokalen reviewer_attribution.json-Dateien und die Berichte zeigen jetzt auf diesen direkten Ablageort. Die originalen Sicherungskopien der fehlerhaften Textfassungen/Manifeste wurden entfernt; ursprüngliche Prüfsummen und die dokumentierte menschliche Durchsicht bleiben in den direkten Run-Nachweisen erhalten. Es gibt keinen neuen separaten Sicherungsordner.</p>
-<p>Ein <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_path_relocations.json" target="_blank" rel="noopener noreferrer">Pfadumzugsnachweis</a> dokumentiert den alten und neuen Record-Pfad mit identischer Inhaltsprüfsumme. Einige bereits bestätigte Bewertungsdateien enthalten den ursprünglichen Pfad als historischen Evidenzverweis. Sie bleiben bytegleich, damit keine Review-/Abschlussbindung verändert wird; dieser historische Verweis ist über den Umzugsnachweis eindeutig auflösbar. Sichtbare Berichts- und aktuelle Dokumentationsverweise verwenden den neuen Ablageort. Das ist eine dokumentierte Dateiumordnung, keine Änderung fachlicher Urteile oder neue Evaluation.</p>
-<p>Die Integritätsmanifeste aller redaktionell geänderten Runs und der aktuellen Kopie wurden an die korrigierten Berichte/Ergänzungen angepasst und danach verifiziert. Werte, Unsicherheitsurteile, Receipt-Akteure und Siegel werden durch redaktionelle Richtigstellung nicht rückdatiert oder stillschweigend neu geschrieben.</p>
-<h2 id="konsequenz">Konsequenz</h2>
-<p>Für diese Bereinigung ist <strong>kein erneuter Notebooklauf</strong> nötig. Die letzte tatsächliche Veröffentlichung ist abgeschlossen und bleibt wissenschaftlich unverändert. Die vorhandenen Runs und ihre referenzierten Originalreviews/Quellenbindungen werden gemeinsam aufbewahrt. Neue Korrektur- oder Umzugsnachweise liegen direkt bei den betroffenen Runs.</p>
+<h2 id="direct-editorial-correction-and-removed-folder">Direct editorial correction and removed folder</h2>
+<p>The reviewer corrections had already been present directly in the four affected run reports since 2026-12-18. The separate editorial_corrections folder contained old report/manifest backup copies and the shared record; it was not the only location of the correction.</p>
+<p>At the user's explicit request, that folder has now been removed entirely. The identical shared <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_correction_record.json" target="_blank" rel="noopener noreferrer">correction record</a> is stored directly in the first affected run. The four local reviewer_attribution.json files and reports now point to this direct location. The original backup copies of the incorrect text versions/manifests were removed; original checksums and the documented human review remain in the direct run records. There is no new separate backup folder.</p>
+<p>A <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_path_relocations.json" target="_blank" rel="noopener noreferrer">path relocation record</a> documents the old and new record paths with an identical content checksum. Some already confirmed assessment files contain the original path as a historical evidence reference. They remain byte-identical so that no review/final binding changes; this historical reference can be resolved unambiguously through the relocation record. Visible report and current documentation references use the new location. This is a documented file reorganisation, not a change to substantive judgements or a new evaluation.</p>
+<p>The integrity manifests of all editorially changed runs and the current copy were adjusted to the corrected reports/additions and then verified. Editorial correction does not backdate or silently rewrite values, uncertainty judgements, receipt actors or seals.</p>
+<h2 id="consequence">Consequence</h2>
+<p>This cleanup requires <strong>no renewed notebook run</strong>. The last actual publication is complete and remains scientifically unchanged. The existing runs and their referenced original reviews/source bindings are retained together. New correction or relocation records are stored directly with the affected runs.</p>
     </main>
 </body>
 </html>

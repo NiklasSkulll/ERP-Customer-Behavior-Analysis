@@ -41,7 +41,7 @@ The reference count in run_inventory.json is an aid for locating textual occurre
 - **current/** is the replaceable working copy of the latest confirmed run. It is not additional independent evidence for scientific long-term retention. It is, however, the current entry point used by the notebook and documentation and is retained.
 - **analysis/** contains supplementary checks, interpretation and reports. These are not additional analytical executions. Evidence for matching, error corrections, reviews, sensitivities and final conclusions should be retained as well. Not every superseded preview is individually essential; no such material was deleted here.
 - **Review forms and seals outside the export folder** under `data/data-example/processed/phase6_evaluation/reviews/` must also be retained. Run reports do not replace these original inputs and approvals.
-- **Source/protocol/repair records** under `docs/superpowers/plans/` are part of source binding. In particular, pinned repair records must not be deleted as mere supporting notes.
+- **Source/protocol/repair records** under `docs/project/` are part of source binding. In particular, pinned repair records must not be deleted as mere supporting notes.
 
 ## Direct editorial correction and removed folder
 

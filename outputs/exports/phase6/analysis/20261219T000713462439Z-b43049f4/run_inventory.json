@@ -36,7 +36,7 @@
       "files": 32,
       "bytes": 1522847,
       "referenced_by": [
-        "docs/superpowers/plans/2026-12-18-phase6-decimal-repair.json",
+        "docs/project/2026-12-18-phase6-decimal-repair.json",
         "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/forms.json",
         "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/sealed/eb1424bf58f32ebb4898c334d2426aa95d0cb3e351535368ede0a9fc29126d47/forms.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
@@ -61,7 +61,7 @@
       "files": 12,
       "bytes": 25429,
       "referenced_by": [
-        "docs/superpowers/plans/2026-12-18-phase6-decimal-repair.json",
+        "docs/project/2026-12-18-phase6-decimal-repair.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672/forms.json",
@@ -87,7 +87,7 @@
         "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/reviewer_attribution.json",
         "outputs/exports/phase6/runs/20261214T115709244845Z-0e5fb09f/reviewer_attribution.json",
         "outputs/exports/phase6/runs/20261214T125915744946Z-3c978877/reviewer_attribution.json",
-        "docs/superpowers/plans/2026-12-18-phase6-benchmark-count-repair.json",
+        "docs/project/2026-12-18-phase6-benchmark-count-repair.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672/forms.json",
@@ -128,10 +128,10 @@
         "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md",
         "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
         "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
-        "docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json",
-        "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
-        "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json"
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-18-phase6-exact-match-repair.json",
+        "docs/project/2026-12-19-phase6-native-count-repair.json",
+        "docs/project/2026-12-19-phase6-publication-repair.json"
       ],
       "reference_count": 11,
       "retention_recommendation": "retain",
@@ -148,7 +148,7 @@
       "referenced_by": [
         "outputs/exports/phase6/analysis/20261218T222409646128Z-f8f9d689/reference_review.md",
         "outputs/exports/phase6/analysis/20261218T222409646128Z-f8f9d689/verification.json",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review"
       ],
       "reference_count": 3,
       "retention_recommendation": "retain",
@@ -181,10 +181,10 @@
         "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/disclosure_review.md",
         "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/exact_match_defect.json",
         "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/verification.json",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
-        "docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json",
-        "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
-        "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-18-phase6-exact-match-repair.json",
+        "docs/project/2026-12-19-phase6-native-count-repair.json",
+        "docs/project/2026-12-19-phase6-publication-repair.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/operational_items/d1d855093bf982d674d8c37bfa52c437f6cb8e3ce95190fd5a92c13cc95282f8/forms.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/operational_items/d1d855093bf982d674d8c37bfa52c437f6cb8e3ce95190fd5a92c13cc95282f8/sealed/cc583240ef0162de7469d99c1f8fe6446de76bafdf3296eef303cb3ec22153e3/forms.json"
       ],
@@ -204,7 +204,7 @@
         "outputs/exports/phase6/analysis/20261218T223721109069Z-a3849f29/disclosure_review.md",
         "outputs/exports/phase6/analysis/20261218T224518118529Z-6ce1d78f/scoring_correction.md",
         "outputs/exports/phase6/analysis/20261218T224518118529Z-6ce1d78f/verification.json",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review"
       ],
       "reference_count": 4,
       "retention_recommendation": "retain",
@@ -227,8 +227,8 @@
         "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md",
         "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
         "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
-        "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-19-phase6-native-count-repair.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/d116ced6a3b0a360ab7b13cbb0cf6a8fa0e4d5f0923d612e3a353db031dcae57/forms.json",
         "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/d116ced6a3b0a360ab7b13cbb0cf6a8fa0e4d5f0923d612e3a353db031dcae57/sealed/563ecea0f9c0958c5a932844411c3ab0c06c38a9ae3c16432965b8525c94e1f2/forms.json"
       ],
@@ -247,9 +247,9 @@
       "referenced_by": [
         "outputs/exports/phase6/analysis/20261218T231248306055Z-ef0c700b/seal_review_and_final_preparation.md",
         "outputs/exports/phase6/analysis/20261218T231248306055Z-ef0c700b/verification.json",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
-        "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
-        "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json"
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-19-phase6-native-count-repair.json",
+        "docs/project/2026-12-19-phase6-publication-repair.json"
       ],
       "reference_count": 5,
       "retention_recommendation": "retain",
@@ -271,7 +271,7 @@
         "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/completion_analysis.md",
         "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
         "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review"
       ],
       "reference_count": 8,
       "retention_recommendation": "retain",
@@ -288,7 +288,7 @@
       "referenced_by": [
         "outputs/exports/phase6/analysis/20261218T234344125975Z-b43049f4/final_assessment_review.md",
         "outputs/exports/phase6/analysis/20261218T234344125975Z-b43049f4/verification.json",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md"
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review"
       ],
       "reference_count": 3,
       "retention_recommendation": "retain",
@@ -308,8 +308,8 @@
         "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/implementation_review.md",
         "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md",
         "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/verification.json",
-        "docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md",
-        "docs/superpowers/plans/2026-12-19-phase6-publication-repair.json"
+        "src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review",
+        "docs/project/2026-12-19-phase6-publication-repair.json"
       ],
       "reference_count": 7,
       "retention_recommendation": "retain",

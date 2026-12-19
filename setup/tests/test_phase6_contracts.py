@@ -60,6 +60,18 @@ class CoreContracts(unittest.TestCase):
         p['matching']['primary'] = 5
         with self.assertRaises(ValueError): self.ns['verify_protocol'](p, h)
 
+    def test_protocol_loads_without_the_removed_plans_directory(self):
+        # A stale runtime path would make a valid relocated protocol unreadable.
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);protocol=root/'docs/project/2026-12-14-phase6-protocol.json'
+            protocol.parent.mkdir(parents=True)
+            protocol.write_text('{"version":"invented-relocation","scenarios":[]}')
+            try:
+                loaded=self.ns['evaluation_protocol'](root)
+            except FileNotFoundError:
+                self.fail('Protocol loading still depends on the removed plans directory')
+            self.assertEqual(loaded,{'version':'invented-relocation','scenarios':[]})
+
     def test_protected_reference_rejected(self):
         for path in ['data/data-prd/anything','src/.notebooks/a','outputs/.exports/x','../x','/tmp/x']:
             with self.assertRaises(ValueError): self.ns['safe_path'](ROOT, path)
@@ -238,7 +250,7 @@ class CoreContracts(unittest.TestCase):
     def test_scoring_repair_reuses_only_exact_compatible_evidence(self):
         # All files copied here are software/provenance, never behavioral inputs.
         self.assertIn('evidence_implementation_hash',self.ns)
-        repair=ROOT/'docs/superpowers/plans/2026-12-19-phase6-publication-repair.json'
+        repair=ROOT/'docs/project/phase6-source-compatibility.json'
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);notebook=root/'src/notebooks/006_E_phase_notebook.ipynb'
             notebook.parent.mkdir(parents=True);notebook.write_text(NOTEBOOK.read_text())
@@ -248,7 +260,7 @@ class CoreContracts(unittest.TestCase):
             self.assertEqual(self.ns['evidence_implementation_hash'](root),legacy)
             self.assertNotEqual(self.ns['implementation_hash'](root),legacy)
             clean=notebook.read_text()
-            for name in ['run_benchmark','evaluation_helpers','reference_classification','generate_history','classification_scores','stage_state','execute_stage','publish_stage','publish_result','report_text','publication_complete','evidence_implementation_hash']:
+            for name in ['run_benchmark','evaluation_helpers','reference_classification','generate_history','classification_scores','stage_state','execute_stage','publish_stage','publish_result','report_text','publication_complete','evaluation_protocol','evidence_implementation_hash']:
                 data=json.loads(clean)
                 for cell in data['cells']:
                     if cell['cell_type']!='code':continue
@@ -263,7 +275,7 @@ class CoreContracts(unittest.TestCase):
                 notebook.write_text(json.dumps(data))
                 with self.assertRaises(ValueError):self.ns['evidence_implementation_hash'](root)
             notebook.write_text(clean)
-            for index in [0,12,14,16]:
+            for index in [0,1,12,14,16]:
                 data=json.loads(clean);data['cells'][index]['source']=['Invented altered research policy']
                 notebook.write_text(json.dumps(data))
                 with self.assertRaises(ValueError):self.ns['evidence_implementation_hash'](root)

@@ -20,7 +20,7 @@ The [report preview](outputs/exports/phase6/analysis/20261218T234956626382Z-b430
 
 The previous confirmed results, four review receipts, reviewer attribution, assessment structure and all historical run payloads remain unchanged. No frozen predecessor, threshold, taxonomy, description template or analytical rule is being adjusted. The lack of breadth in positive references and incomplete descriptions remain explicitly negative or indeterminate findings.
 
-The [new narrowly bound repair record](docs/superpowers/plans/2026-12-19-phase6-publication-repair.json) checks exactly the permitted function changes, the new helper function, four specific Markdown replacements and the checker itself. Full reconstruction continues to yield the original evidence identity. Unauthorised changes to source code or Markdown are rejected. The previous repair records remain byte-identical. New actual publications bind the updated actual source hash.
+The [new narrowly bound repair record](docs/project/2026-12-19-phase6-publication-repair.json) checks exactly the permitted function changes, the new helper function, four specific Markdown replacements and the checker itself. Full reconstruction continues to yield the original evidence identity. Unauthorised changes to source code or Markdown are rejected. The previous repair records remain byte-identical. New actual publications bind the updated actual source hash.
 
 The new final binding was recalculated read-only from all already confirmed tables/assessments; only the actual implementation identity changes relative to the previous binding. FINAL_RESEARCHER_CONFIRMED=True is retained on the basis of the complete review already reported. No new scientific assessment is implicitly confirmed.
 

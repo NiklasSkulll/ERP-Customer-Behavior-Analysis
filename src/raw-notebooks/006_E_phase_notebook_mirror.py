@@ -12,7 +12,47 @@
 
 # ## 2 Inputs and prerequisites
 # 
-# Use the frozen Phase 5 handoff and original customer reservation. Verify sources, runs, hashes, codebook and assessment before behavioral loading. No reference labels exist until researcher review. EUR/GBP stay separate; randomized example money is not original economic evidence. Do not execute protected production paths. Read [the staged guide](docs/superpowers/plans/2026-12-14-phase6-researcher-guide.md) before changing modes.
+# Use the frozen Phase 5 handoff and original customer reservation. Verify sources, runs, hashes, codebook and assessment before behavioral loading. No reference labels exist until researcher review. EUR/GBP stay separate; randomized example money is not original economic evidence. Do not execute protected production paths. The retained protocol, review decisions and staged researcher instructions follow below.
+# 
+# ### Retained design and review decisions
+# 
+# The internally confirmed protocol was fixed before implementation/evaluation; it is not a public preregistration. The researcher reported only the repository-documented activities. Knowledge of the method and involvement in development limit reviewer independence; blinding concerns concrete automatic outputs. The [canonical protocol](docs/project/2026-12-14-phase6-protocol.json) retains the 27 scenario configurations, 200 realisations each, separate fixture/pilot/final/sampling seeds, compound count/value generator and exact scoring policy. Scenario families group related mechanisms, not extra samples or pooled accuracy targets. DGP changes are references independent of detector gates, not automatically positive taxonomy labels. Null, stress, weak, gradual and edge scenarios remain separate. Matching maximises one-to-one cardinality before minimising temporal distance; displacement is retrospective localisation, not online detection delay. Undefined denominators stay undefined; technical failures are not successful empty outputs.
+# 
+# The frozen method, all-currency customer reservation, A/B recorded-value policy, six-month comparisons and five logical types remain unchanged. The Phase-6-only role adapter replaces only the comparator's development-access guard, as explicitly approved; it does not relabel customers or change calculations. Exact Decimal restoration, native-integer comparator copies and empty-label-set scoring repairs are recorded in the retained JSON evidence. No primary tuning, favourable-seed selection, forced labels or composite performance score is introduced. B exclusion rebuilds all measures and quality on the same universe; matching sensitivities change scoring only. No user study or independent external second review is claimed.
+# 
+# #### Retained Phase 5 review
+# 
+# The full-register development review found no material rule, arithmetic, trace or text discrepancy requiring a method change. Thirty events were reviewed, including four with insufficient monetary reference support, five with different count/value windows, two ACT_ZERO cases, an ambiguous case and an event affected by unknown B semantics. All-event assignment coverage is expected from detected candidates and is not accuracy. Exact endpoints and differences are rounded separately for display. The researcher accepted all event reviews and six scientific assessments, then executed the verified frozen release; the source notebook's initial pending prose remains historical and its computed final status authoritative. The [initial proposals](docs/project/2026-12-14-phase5-review-proposals.json) and [confirmation](docs/project/2026-12-14-phase5-confirmation.json) retain their original intermediate statuses. Final accepted notes, bindings and results remain in the unchanged [Phase 5 notebook](src/notebooks/005_C_phase_notebook.ipynb) and its frozen handoff; development consistency is not independent evaluation.
+# 
+# ### Researcher execution and review
+# 
+# Use one mode per saved, restarted **Run All**. Keep prior approvals until the corresponding evidence changes; use truthful `REVIEWER` attribution. Actual analytical stages are researcher-managed, not agent verification.
+# 
+# | Stage | Mode / input | Gate and permitted next view |
+# | --- | --- | --- |
+# | Provenance | `readiness` | Verify frozen sources, releases, reservation and protocol before behavioural loading. |
+# | Blind histories | `blind` | Inspect only selected profiles/quality; complete history references before seeing automatic anchors, labels, traces or text. |
+# | History seal | `seal_history` | Seal reviewed/uncertain histories and justified events; copy the receipt hash to `HISTORY_RECEIPT_APPROVAL`. |
+# | Isolated reference | `reference`, then `seal_reference` | Review primitive measurements, five type outcomes, taxonomy and required items independently; copy `REFERENCE_RECEIPT_APPROVAL`. |
+# | Automatic disclosure | `disclose`, then `seal_items` | Complete extra required items for automatic events before text disclosure; retain initial reference items; copy `ITEMS_RECEIPT_APPROVAL`. |
+# | Text/workflow review | `review`, then `seal_description` | Inventory all claims and assess items/workflow; copy `DESCRIPTION_RECEIPT_APPROVAL`. |
+# | Controlled evaluation | `benchmark` with `RUN_FINAL_BENCHMARK=True` | Separate 27 × 200 controlled execution; never bypasses held-out review gates. Existing verified results can be reused. |
+# | Final assessment | `final` | Complete `FINAL_ASSESSMENTS`, inspect the draft with confirmation False, then enter its exact `FINAL_ASSESSMENT_BINDING` and explicit confirmation. |
+# | Optional supplements | `pilot`, `diagnose`, `adjudicate` | Separate pilot seeds; at most four additional diagnostic customers; append post-disclosure adjudication, excluded from initial primary reference scores. |
+# 
+# Selection retains twelve available customers with all currencies in disjoint quality/activity strata, with deterministic refill and explicit shortages. Missing references are not complete negatives. Editable forms live under `CONFIG.data_dir / "processed/phase6_evaluation/reviews/<binding>/"`: `history/forms.json`, `reference/<binding>/forms.json`, `operational_items/<binding>/forms.json`, and `description/<binding>/forms.json`. Each stage's `review_location` supplies the exact path. Sealing stores exact form bytes and a receipt under `sealed/<receipt_hash>/`; changing a sealed form is rejected. Routine reruns do not reseal or advance disclosure automatically.
+# 
+# - **History:** each customer needs `STATUS` (`reviewed`/`uncertain`) and substantive `NOTES`. Optional `events` need `REFERENCE_ID`, customer/currency, month-start `START`, `END`, `BOUNDARY`, and supporting/uncertainty notes. `START`/`END` locate an observed point/transition interval; independently chosen `BOUNDARY` defines the isolated 6+6 comparison. Keep intervals disjoint; combine simultaneous dimensions. Unobservable comparison windows are excluded, never moved to an automatic anchor.
+# - **Reference/taxonomy:** retain the sealed history inventory. Give all five logical types `criteria_met`, `criteria_not_met`, `indeterminate`, or `not_applicable`, with decisive evidence. ACT_ZERO retains directly qualifying ACT_DOWN; opposing directions cannot both qualify. Taxonomy `REPRESENTATION` is `full`/`partial`/`none`/`uncertain`; `CLARITY`, `DISTINGUISHABILITY`, `COMBINATIONS`, `HIERARCHY`, `SCOPE` use `adequate`/`problematic`/`not_applicable`/`uncertain`. Explain `LIMIT_REASON` and `NOTES`; distinguish missing evidence, nonqualification, scope, detection omission and conceptual gaps.
+# - **Required items:** stable `ITEM_ID`, `EXPECTED`, JSON-encoded `SOURCE_REF` (`table`, `key`, optional `field`), `REQUIRED` and `APPLICABILITY`. Preserve mandatory groups; optional/nonapplicable exclusions need a reason. Stable aliases include `reference_measurements`, `profiles`/`blind_profiles`, `quality`/`blind_quality`, `codebook`, then disclosed `primary_`/`reference_` evidence tables. Numeric evidence needs exactly one row and a field. Do not use generated text as its own completeness reference. Require context/currency, actual windows, before/after/change, labels/rationale, other-dimension status, consequential limits and linked three-measure evidence.
+# - **Descriptions:** inventory every text with `STATUS="reviewed"`, `CLAIMS_COMPLETE=True` only after complete checking, and notes. Claims need `CLAIM_ID`, `DESCRIPTION_ID`, exact Python `START_CHAR`/`END_CHAR`, matching `CLAIM`, evidence, status, reason and `ERROR_CATEGORY`. Separate independently testable propositions without inflating the denominator through repeated context. Claim statuses are `correct`, `false`, `unsupported`, `misleading`, `unassessable`; item statuses are `correct`, `partial`, `missing`, `false`, `misleading`, `unassessable`, `not_applicable`. A sealed required item cannot be waived as not applicable after text disclosure. Only fully correct required items earn binary credit. Check counts/dates/units/currency exactly and display money/rates to two decimals, percentages to one with HALF_UP; gates use unrounded evidence. Resolvable links alone do not prove support or usefulness. Numeric claims additionally need `NUMERIC_KIND` (`count`, `rate`, `money`, `average`, `percent`) and `DISPLAY_VALUE` as a number without units. Percentages reference `RELATIVE_CHANGE` or explicitly declare `SOURCE_UNIT="fraction"`; the exact source fraction is multiplied by 100. Omitting `NUMERIC_KIND` skips the dedicated numeric check.
+# - **Workflow:** cover every `reference:<id>` and `automatic:<id>` unit; `STATUS` is `reviewed`/`uncertain`. Explain `ERROR_ORIGIN` (`none`, `detection`, `consolidation`, `evidence`, `taxonomy`, `classification`, `description`, `quality`, `unassessable`, `unresolved`) and grouping/split effects. An additional detection is not a proven false positive without adequate references. Optional adjudication needs `ORIGINAL_ID`, `REVISED_JUDGMENT`, `RATIONALE` and reviewer; it leaves initial scores separate.
+# 
+# Final criterion entries need `status`, `notes`, `evidence`; MAIN/SQ1–SQ4 need `answer`, `evidence`, `limitations`, `unsupported_claims`. Negative/inconclusive results and justified infeasibility with consequences are valid conclusions; missing technical execution is not cured by prose or confirmation. Changed source/evidence invalidates affected bindings. The seven reviewed criteria, release, report, run record and handoff must agree. Preserve all staged runs and review bundles; `current` is a replaceable latest copy. No Phase 6 snapshot CLI target is assumed.
+# 
+# ### Retained machine-readable evidence
+# 
+# Protocol, initial review/confirmation records and the five historical repair records live in `docs/project/`, outside disposable implementation plans. The active [source-compatibility record](docs/project/phase6-source-compatibility.json) pins the exact path/Markdown-only revision and reconstructs the original evidence identity; it also maps historical plan paths to their retained JSON or this notebook. Historic signed payloads and executed-run provenance retain their recorded identities. This documentation move does not recalibrate the method or constitute a new execution/review. The next researcher-managed `final` run publishes the relocated source identity; keep benchmark rerunning disabled unless separately intended.
 # 
 
 # ## 3 Configuration
@@ -37,113 +77,109 @@ from config.example import CONFIG
 MODE = 'final'
 EXPECTED_PROTOCOL_HASH = "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013"
 REVIEWER = "Researcher (human review; AI-assisted design)"
-HISTORY_RECEIPT_APPROVAL = '52f3650df88224fcee43999390660660ba685b1fd86b527ac48db57fb55b1004'
-REFERENCE_RECEIPT_APPROVAL = 'c1f24ab444bbc2a824fa59cca1bc61c0943fb78160842739cfa2271d34b4dcca'
-DESCRIPTION_RECEIPT_APPROVAL = '13f78f113aa6396631fad0616f4e7134943df90898858c30b9f98142ca1695c2'
-ITEMS_RECEIPT_APPROVAL = '5e7d81cf848493eee219b60648e6cffbfb3c9041d6ed7b7782b9412bfb45961e'
-FINAL_ASSESSMENT_BINDING = '0941153e1c6adfd8e43ee9928e2bb52d2695fdbad01c034825c31ae823cbd9b1'
+HISTORY_RECEIPT_APPROVAL = 'b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672'
+REFERENCE_RECEIPT_APPROVAL = '0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f'
+DESCRIPTION_RECEIPT_APPROVAL = '563ecea0f9c0958c5a932844411c3ab0c06c38a9ae3c16432965b8525c94e1f2'
+ITEMS_RECEIPT_APPROVAL = 'cc583240ef0162de7469d99c1f8fe6446de76bafdf3296eef303cb3ec22153e3'
+FINAL_ASSESSMENT_BINDING = '1b6e5a7036e24963b96f66944e8ade7513e1fb5f05189c5d150f8b3b8353704b'
 RUN_FINAL_BENCHMARK = False
 DIAGNOSTIC_CUSTOMERS = []
 ADJUDICATION_CHANGES = []
 FINAL_RESEARCHER_CONFIRMED = True
 FINAL_ASSESSMENTS = {'core_assessments': {'status': 'infeasible_with_consequences',
-                      'notes': 'Die geplanten Komponenten wurden mit der verfügbaren Evidenz untersucht: '
-                               '5400 kontrollierte Historien, zwölf zurückgehaltene Kunden, ein isolierter '
-                               'Referenzfall, fünf Beschreibungen und die vorab festgelegten Sensitivitäten. '
-                               'Die Breite einer unabhängigen positiven Taxonomie- und Zuordnungsvalidierung '
-                               'ist mit der initial versiegelten Referenz nicht erreichbar: Alle fünf '
-                               'Typurteile des einzigen Referenzereignisses sind bestimmbar negativ. '
-                               'Konsequenz: keine Schätzung positiver Typgenauigkeit oder repräsentativer '
-                               'Taxonomieabdeckung; Befunde hierzu bleiben eingeschränkt bzw. nicht '
-                               'entscheidbar. Vier offengelegte automatische Ereignisse und '
-                               'Development-Fälle werden nicht nachträglich zu unabhängigen positiven '
-                               'Referenzen erklärt. Zusätzliche unabhängige positive Referenzen wären '
-                               'zukünftige Arbeit; es werden keine Labels erzwungen und keine primären '
-                               'Einstellungen nachkalibriert.',
+                      'notes': 'The planned components were assessed using the available evidence: 5400 '
+                               'controlled histories, twelve held-out customers, one isolated reference '
+                               'case, five descriptions and the predefined sensitivities. The breadth of '
+                               'independent positive taxonomy and assignment validation cannot be achieved '
+                               'with the initially sealed reference: all five type judgments for the sole '
+                               'reference event are determinately negative. Consequently, positive-type '
+                               'accuracy and representative taxonomy coverage cannot be estimated; the '
+                               'corresponding findings remain limited or inconclusive. The four disclosed '
+                               'automatic events and development cases are not retrospectively treated as '
+                               'independent positive references. Additional independent positive references '
+                               'would require future work; no labels are forced and no primary settings are '
+                               'recalibrated.',
                       'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/controlled_summary.csv; '
                                   'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/classification_types.csv; '
                                   'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/taxonomy_review.csv; '
                                   'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/description_summary.csv; '
                                   'docs/framework/fuucce_framework.md sections 6.3 and 6.5'},
  'counts_denominators_references': {'status': 'supported',
-                                    'notes': 'Kontrolliert: 27 Konfigurationen mal 200 Realisationen, keine '
-                                             'Verarbeitungsfehler; primär ±2 Monate, ergänzend ±1/±3. '
-                                             'Szenarienspezifische Nenner, undefinierte Quotienten und '
-                                             'Monte-Carlo-Streuung bleiben getrennt. Beobachtete Historien: '
-                                             'zwölf Kunden, 288 Kundenmonate, ein manuell festgelegtes '
-                                             'Referenzereignis, vier automatische Ereignisse bei zwei '
-                                             'Kunden. Isolierte Zuordnung: Exact Match 1/1 für die leere '
-                                             'positive Typenmenge; pro Typ ein bestimmbares negatives '
-                                             'Urteil, null Referenzpositive, Precision/Recall jeweils '
-                                             'undefiniert. Ein nicht zugewiesener Referenzfall von einem ist '
-                                             'ein erklärter Kriterien-Nichttreffer. Beschreibung: fünf '
-                                             'Texte, 89 bewertete faktische Claims; 19/35 Textitems und '
-                                             '14/20 Evidenzitems vollständig erfüllt. Überlappende Fenster, '
-                                             'Maße und Ereignisse sind abhängig; diese Zählungen sind keine '
-                                             'unabhängigen Stichproben oder Prävalenzen.',
+                                    'notes': 'Controlled assessment: 27 configurations with 200 realisations '
+                                             'each, no processing failures; primary tolerance ±2 months, '
+                                             'supplementary ±1/±3. Scenario-specific denominators, undefined '
+                                             'ratios and Monte Carlo variation remain separate. Observed '
+                                             'histories: twelve customers, 288 customer-months, one manually '
+                                             'specified reference event and four automatic events at two '
+                                             'customers. Isolated assignment: exact match 1/1 for the empty '
+                                             'positive type set; one determinate negative judgment per type, '
+                                             'zero reference positives, and undefined precision/recall. The '
+                                             'single unassigned reference case is an explained criteria '
+                                             'non-match. Descriptions: five texts, 89 assessed factual '
+                                             'claims; 19/35 text items and 14/20 evidence items fully '
+                                             'satisfied. Overlapping windows, measures and events are '
+                                             'dependent; these counts do not represent independent samples '
+                                             'or prevalence estimates.',
                                     'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/classification_summary.csv; '
                                                 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/classification_types.csv; '
                                                 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/description_summary.csv; '
                                                 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/controlled_summary.csv; '
                                                 'outputs/exports/phase6/analysis/20261218T221414272672Z-e739d65a/benchmark_interpretation.md'},
  'taxonomy_distinct_from_conformity': {'status': 'supported',
-                                       'notes': 'Die fünf festen Typen unterscheiden gerichtete Aktivitäts- '
-                                                'und Nettoauftragswertänderungen; ACT_ZERO ist der '
-                                                'auftragsfreie ACT_DOWN-Untertyp. Development-Belege stützen '
-                                                'die Konstruktion, bestätigen aber keine unabhängige '
-                                                'Validität. Im zurückgehaltenen isolierten Referenzfall ist '
-                                                'eine dreimonatige Unterbrechung im festen '
-                                                'Sechsmonatsvergleich für keinen Typ qualifizierend. Das ist '
-                                                'eine dokumentierte Reichweitengrenze der Aggregation und '
-                                                'Signifikanzkriterien, kein alleiniger Nachweis einer '
-                                                'konzeptionellen Lücke. Die vier automatischen Ereignisse '
-                                                'zeigen ausführbare Einzel-/Kombinationszuordnungen, aber '
-                                                'keine unabhängige positive Referenzbestätigung. '
-                                                'Trennschärfe, Kombinationen und Hierarchie sind anhand des '
-                                                'einen negativen Referenzfalls nicht abschließend empirisch '
-                                                'beurteilbar.',
+                                       'notes': 'The five fixed types distinguish directed changes in '
+                                                'ordering activity and recorded net order value; ACT_ZERO is '
+                                                'the zero-order subtype of ACT_DOWN. Development evidence '
+                                                'supports their construction but does not establish '
+                                                'independent validity. In the isolated held-out reference '
+                                                'case, a three-month interruption does not qualify for any '
+                                                'type in the fixed six-month comparison. This documents a '
+                                                'reach limit of the aggregation and significance criteria, '
+                                                'rather than independently proving a conceptual gap. The '
+                                                'four automatic events demonstrate executable '
+                                                'individual/combined assignments, but do not independently '
+                                                'confirm positive references. Distinctiveness, combinations '
+                                                'and hierarchy cannot be conclusively assessed empirically '
+                                                'from this single negative reference case.',
                                        'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/taxonomy_review.csv; '
                                                    'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/reference_measurements.csv; '
                                                    'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/primary_assignments.csv; '
                                                    'data/data-example/processed/phase5_classification/current/phase6_handoff.json'},
  'description_distinct_from_usefulness': {'status': 'supported',
-                                          'notes': 'Alle 89 geprüften faktischen Claims in fünf '
-                                                   'Beschreibungen sind quellengestützt korrekt; dies ergibt '
-                                                   '89/89 für faktische Korrektheit des Textes. '
-                                                   'Vollständigkeit bleibt begrenzt: 19/35 erforderliche '
-                                                   'Textitems (54,3 %) und 14/20 Evidenzitems (70,0 %); '
-                                                   'insgesamt 33 vollständig, 21 teilweise und eines '
-                                                   'fehlend. Teilweise erfüllte Items erhalten keine binäre '
-                                                   'Gutschrift. Es fehlen insbesondere konkretere '
-                                                   'quantitative Begründungen und relevante Grenzen; der '
-                                                   'Referenzkurztext vermittelt die Vorher-/Nachher-Werte '
-                                                   'nicht vollständig. Verknüpfte Evidenz ist von '
-                                                   'kommuniziertem Textinhalt zu unterscheiden. '
-                                                   'Projektbezogene Prüfung, keine originale '
-                                                   'FineSurE-Implementierung, keine Nutzendenstudie und kein '
-                                                   'Nachweis von Verständlichkeit oder praktischem Nutzen.',
+                                          'notes': 'All 89 assessed factual claims in five descriptions are '
+                                                   'correct and source-supported, yielding text factual '
+                                                   'correctness of 89/89. Completeness remains limited: '
+                                                   '19/35 required text items (54.3%) and 14/20 evidence '
+                                                   'items (70.0%); overall, 33 are fully satisfied, 21 '
+                                                   'partially satisfied and one missing. Partially satisfied '
+                                                   'items receive no binary credit. More concrete '
+                                                   'quantitative rationale and relevant limitations are '
+                                                   'particularly lacking; the short reference text does not '
+                                                   'fully communicate before/after values. Linked evidence '
+                                                   'must be distinguished from information communicated in '
+                                                   'the text. This is a project-specific assessment, not an '
+                                                   'original FineSurE implementation, a user study or '
+                                                   'evidence of comprehensibility or practical usefulness.',
                                           'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/description_summary.csv; '
                                                       'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/claims.csv; '
                                                       'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/required_items.csv; '
                                                       'outputs/exports/phase6/analysis/20261218T225909381091Z-df807bc2/description_review.md'},
  'workflow_and_sensitivities': {'status': 'supported',
-                                'notes': 'Der vollständige Workflow wurde für zwölf Kunden ausgeführt. Die '
-                                         'manuell beobachtete Unterbrechung wird nicht erkannt; sie erfüllt '
-                                         'im gewählten 6+6-Vergleich die festgelegten Typkriterien nicht. '
-                                         'Die vier zusätzlichen automatischen Ereignisse sind mangels '
-                                         'vollständiger unabhängiger Referenz keine belegten Fehlalarme. '
-                                         'Vier Workflowbewertungen bleiben deshalb unsicher; eine '
-                                         'dokumentiert eine Beschreibungslücke am Referenzfall. B-Ausschluss '
-                                         'entfernt drei Aufträge in drei Kundenmonaten; monatliche Profile '
-                                         'und einzelne Fensterwerte ändern sich, während die abschließenden '
-                                         'Fensterstatus und Evidenz-Gates, vier konsolidierte Ereignisse, '
-                                         'ihre Mitgliedschaften, Typen, Ereignisbelege und Texte gleich '
-                                         'bleiben. Betroffene B-Kunden haben in keiner Variante ein '
-                                         'erkanntes Ereignis. Dies ist ein lokaler Befund mit drei '
-                                         'ausgeschlossenen Aufträgen, keine allgemeine Robustheitsgarantie '
-                                         'und keine Klärung der B-Betragssemantik. Matching ±1/±3 verändert '
-                                         'nur die kontrollierte Bewertung, nicht die Erkennung; primäre '
-                                         'Einstellungen bleiben unverändert.',
+                                'notes': 'The complete workflow was executed for twelve customers. The '
+                                         'manually observed interruption is not detected; it does not meet '
+                                         'the fixed type criteria in the selected 6+6 comparison. Without a '
+                                         'complete independent reference, the four additional automatic '
+                                         'events are not established false alarms. Four workflow assessments '
+                                         'therefore remain uncertain; one documents a description omission '
+                                         'for the reference case. B exclusion removes three orders in three '
+                                         'customer-months; monthly profiles and individual window values '
+                                         'change, while final window statuses and evidence gates, the four '
+                                         'consolidated events, their memberships, types, event evidence and '
+                                         'texts remain unchanged. The B-affected customers have no detected '
+                                         'event under either variant. This is a local finding involving '
+                                         'three excluded orders, not a general robustness guarantee or a '
+                                         'clarification of B amount semantics. Matching ±1/±3 changes only '
+                                         'the controlled scoring, not detection; primary settings remain '
+                                         'unchanged.',
                                 'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/workflow_reviews.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/workflow_reference_correspondence.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/b_excluded_orders.csv; '
@@ -153,39 +189,36 @@ FINAL_ASSESSMENTS = {'core_assessments': {'status': 'infeasible_with_consequence
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/sensitivity_membership.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/controlled_summary.csv'},
  'revisions_distinguishable': {'status': 'supported',
-                               'notes': 'Ursprüngliche Publikationen, Referenzformulare und Siegel bleiben '
-                                        'erhalten; nachträgliche technische Korrekturen und die '
-                                        'Reviewer-Richtigstellung sind separat dokumentiert. Die '
-                                        'Exact-Match-Korrektur ersetzt fehlende skalare Labelwerte durch '
-                                        'leere Mengen, ohne positive Referenzen oder fehlgeschlagene Fälle '
-                                        'zu begünstigen; die ursprüngliche falsche Kennzahl bleibt '
-                                        'historisch erhalten, die korrigierte 1/1-Kennzahl wurde vom '
-                                        'Forschenden neu ausgeführt. Die B-Eingangskorrektur normalisiert '
-                                        'nur Integer-Skalare einer Kopie. Ein eng gebundener vollständiger '
-                                        'Quellrekonstruktionsnachweis erhält bestehende Evidenzidentitäten; '
-                                        'aktuelle Publikationen binden den tatsächlichen neuen Quellhash. Es '
-                                        'handelt sich nicht um unabhängige Neureplikation oder '
-                                        'Ergebnisverbesserung durch Taxonomie-/Schwellenanpassung. Die '
-                                        'Evaluation wurde KI-gestützt vorbereitet und vom Forschenden '
-                                        'umfassend durchgesehen; der Forschende kennt und entwickelte die '
-                                        'Methodik, ein davon unabhängiger menschlicher Zweitreview fehlt.',
-                               'evidence': 'docs/superpowers/plans/2026-12-18-phase6-decimal-repair.json; '
-                                           'docs/superpowers/plans/2026-12-18-phase6-benchmark-count-repair.json; '
-                                           'docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json; '
-                                           'docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json; '
+                               'notes': 'Original publications, reference forms and seals are retained; '
+                                        'subsequent technical corrections and the reviewer-attribution '
+                                        'correction are documented separately. The exact-match correction '
+                                        'replaces missing scalar label values with empty sets without '
+                                        'favouring positive references or failed cases; the original '
+                                        'incorrect metric is retained historically, and the researcher reran '
+                                        'the corrected 1/1 metric. The B input correction only normalises '
+                                        'integer scalars on a copy. A narrowly pinned whole-source '
+                                        'reconstruction preserves existing evidence identities; current '
+                                        'publications bind the actual new source hash. This is not an '
+                                        'independent replication or an improvement obtained by changing the '
+                                        'taxonomy or thresholds. The evaluation was prepared with AI '
+                                        'assistance and comprehensively reviewed by the researcher; the '
+                                        'researcher knows and developed the method, and an independent '
+                                        'second human review is absent.',
+                               'evidence': 'docs/project/2026-12-18-phase6-decimal-repair.json; '
+                                           'docs/project/2026-12-18-phase6-benchmark-count-repair.json; '
+                                           'docs/project/2026-12-18-phase6-exact-match-repair.json; '
+                                           'docs/project/2026-12-19-phase6-native-count-repair.json; '
                                            'outputs/exports/phase6/editorial_corrections/2026-12-18-reviewer-attribution/correction_record.json; '
                                            'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/run_record.json'},
  'research_questions_answered': {'status': 'supported',
-                                 'notes': 'MAIN und SQ1–SQ4 sind nachfolgend anhand konkreter Ergebnisse '
-                                          'beantwortet, einschließlich negativer und nicht entscheidbarer '
-                                          'Befunde. Konzeptionelle Typen, implementierte Ausführung und '
-                                          'empirische Absicherung werden getrennt. Keine allgemeine '
-                                          'Zuverlässigkeit, kausale Erklärung, GBP-Validierung, '
-                                          'repräsentative Prävalenz, statistische Signifikanz oder '
-                                          'nachgewiesene Nutzbarkeit wird aus diesen Ergebnissen abgeleitet. '
-                                          'Die formale Schlussbestätigung betrifft die Durchsicht dieser neu '
-                                          'formulierten Schlussfolgerungen und ist von den vorherigen '
-                                          'Reviews zu unterscheiden.',
+                                 'notes': 'MAIN and SQ1–SQ4 are answered below using concrete results, '
+                                          'including negative and inconclusive findings. Conceptual types, '
+                                          'implementation and empirical support remain distinct. These '
+                                          'findings do not establish general reliability, causal '
+                                          'explanations, GBP validation, representative prevalence, '
+                                          'statistical significance or demonstrated usefulness. Formal final '
+                                          'confirmation concerns review of these newly formulated '
+                                          'conclusions and is distinct from the preceding reviews.',
                                  'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/research_questions.csv; '
                                              'outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_assessment_draft.json; '
                                              'docs/project/bachelor_thesis_project_plan.md; '
@@ -194,189 +227,178 @@ FINAL_ASSESSMENTS = {'core_assessments': {'status': 'infeasible_with_consequence
                                              'B2B wholesale customers can be automatically identified, '
                                              'classified, and described in an explainable manner based on '
                                              'ERP order data?',
-                                 'answer': 'Das entwickelte Verfahren kann anhand monatlicher '
-                                           'ERP-Auftragsprofile gerichtete Änderungen der Bestellaktivität '
-                                           '(ACT_UP/ACT_DOWN), des erfassten Nettoauftragswerts '
-                                           '(VAL_UP/VAL_DOWN) sowie ein ganzes auftragsfreies '
-                                           'Vergleichsfenster (ACT_ZERO als ACT_DOWN-Untertyp) regelbasiert '
-                                           'erkennen, zuordnen und anhand tatsächlicher '
-                                           'Fenster-/Maß-/Regelbelege beschreiben. Kombinationen der beiden '
-                                           'Kerndimensionen sind vorgesehen. Die empirische '
-                                           'Leistungsfähigkeit ist jedoch bedingungsabhängig: Kontrollierte '
-                                           'Erkennung schwankt deutlich zwischen Szenarien; die '
-                                           'zurückgehaltenen Historien liefern vier automatisch zugewiesene '
-                                           'Ereignisse, aber nur einen unabhängig vorab beurteilten, '
-                                           'vollständig negativen Typenreferenzfall. Beschreibungen sind in '
-                                           'den 89 geprüften faktischen Claims korrekt, erfüllen jedoch nur '
-                                           '19/35 erforderliche Text- und 14/20 Evidenzitems vollständig. '
-                                           'Damit ist die implementierte und nachvollziehbare Durchführung '
-                                           'belegt, eine allgemein zuverlässige Erkennung oder unabhängige '
-                                           'Bestätigung sämtlicher positiver Typen und ihres praktischen '
-                                           'Nutzens hingegen nicht.',
+                                 'answer': 'The developed procedure can use monthly ERP order profiles to '
+                                           'detect and assign directed changes in ordering activity '
+                                           '(ACT_UP/ACT_DOWN), recorded net order value (VAL_UP/VAL_DOWN), '
+                                           'and an entirely zero-order comparison window (ACT_ZERO as an '
+                                           'ACT_DOWN subtype), and describe them through rules and actual '
+                                           'window, measure and condition evidence. Combinations across the '
+                                           'two core dimensions are supported by the design. Empirical '
+                                           'performance is conditional, however: controlled detection varies '
+                                           'substantially across scenarios; the held-out histories produce '
+                                           'four automatically assigned events, but only one independently '
+                                           'assessed initial type-reference case, whose judgments are all '
+                                           'negative. The 89 assessed factual claims in the descriptions are '
+                                           'correct, but only 19/35 required text items and 14/20 evidence '
+                                           'items are fully satisfied. This supports implemented, traceable '
+                                           'execution, but does not establish generally reliable detection, '
+                                           'independent confirmation of every positive type or practical '
+                                           'usefulness.',
                                  'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/controlled_summary.csv; '
                                              'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/primary_assignments.csv; '
                                              'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/classification_types.csv; '
                                              'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/description_summary.csv; '
                                              'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/taxonomy_review.csv',
-                                 'limitations': '24 Monate Beispielhistorien eines Unternehmenskontexts; '
-                                                'zwölf ausgewählte Kunden und eine kleine initiale '
-                                                'Referenzbasis; empirisch nur EUR, monetäre Beispielwerte '
-                                                'randomisiert; unbekannte B-Betragssemantik; mathematisch '
-                                                'abhängige Maße sowie überlappende Fenster/Ereignisse; '
-                                                'KI-Unterstützung und methodenkundiger alleiniger '
-                                                'menschlicher Reviewer. Keine Nutzendenstudie. Die drei Maße '
-                                                'liefern keine unabhängige Bestätigung; AVGORDERNETVALUE '
-                                                'bleibt beschreibend. B-Ausschluss erhält hier alle vier '
-                                                'Ereignisresultate, betrifft aber nur drei Aufträge.',
-                                 'unsupported_claims': 'Keine generelle oder unternehmensübergreifende '
-                                                       'Zuverlässigkeit; keine unabhängige Validierung aller '
-                                                       'fünf positiven Typen; keine kausalen Kundenmotive, '
-                                                       'realisierten Umsätze, Gewinn-/Churnaussagen, '
-                                                       'statistische Signifikanz oder nachgewiesene '
-                                                       'Nutzbarkeit.'},
+                                 'limitations': 'Twenty-four months of example histories from a '
+                                                'single-company context; twelve selected customers and a '
+                                                'small initial reference base; empirical evidence only for '
+                                                'EUR and randomised example monetary values; unknown B '
+                                                'amount semantics; mathematically dependent measures and '
+                                                'overlapping windows/events; AI assistance and a sole human '
+                                                'reviewer familiar with the method. No user study. The three '
+                                                'measures do not provide independent confirmation; '
+                                                'AVGORDERNETVALUE remains descriptive. B exclusion preserves '
+                                                'all four event results here, but affects only three orders.',
+                                 'unsupported_claims': 'No general or cross-company reliability; no '
+                                                       'independent validation of all five positive types; '
+                                                       'no causal customer motives, realised revenue, '
+                                                       'profitability/churn conclusions, statistical '
+                                                       'significance or demonstrated usefulness.'},
                         'SQ1': {'question': 'To what extent can purchasing behaviour changes be detected '
                                             'through time-window-based comparisons of customer profiles '
                                             'derived from ERP data, according to the defined significance '
                                             'criteria?',
-                                'answer': 'Die festen angrenzenden Sechsmonatsfenster erkennen ausgewählte '
-                                          'Veränderungen unter ausreichender Beobachtung und Evidenz, decken '
-                                          'aber nicht jede Abweichung ab. Über 27 kontrollierte '
-                                          'Konfigurationen mit je 200 Realisationen treten keine '
-                                          'Verarbeitungsfehler auf. Bei primär ±2 Monaten reicht der Recall '
-                                          'abrupter Konfigurationen von 22,5 bis 75,5 %, schwacher '
-                                          'Änderungen von 19,5 bis 29,5 %; das spärliche Änderungsszenario '
-                                          'erreicht 3,0 %. Gewöhnliche Nullkontrollen S01–S04 erzeugen 328 '
-                                          'Alarme in 1600 beobachteten Historienjahren (0,205/Jahr); '
-                                          'Einzelauftrags- und Saisonstress bleiben getrennt. Kurze '
-                                          'temporäre Zustände, nahe Änderungen, fehlende Evidenz und nicht '
-                                          'vollständig beobachtbare Randlagen begrenzen die Erfassung. Die '
-                                          'Matching-Sensitivität liefert für ±1/±2/±3 insgesamt '
-                                          '1409/1806/2180 Treffer bei identischen erkannten Ereignissen; das '
-                                          'ist eine Bewertungsänderung. In den realen Beispielhistorien '
-                                          'erlaubt die unvollständige Referenz keine umfassende '
-                                          'Erkennungsgenauigkeit.',
+                                'answer': 'The fixed adjacent six-month windows detect selected changes when '
+                                          'observation and evidence are sufficient, but do not capture every '
+                                          'deviation. Across 27 controlled configurations with 200 '
+                                          'realisations each, there are no processing failures. At the '
+                                          'primary ±2-month tolerance, recall ranges from 22.5% to 75.5% for '
+                                          'abrupt configurations and from 19.5% to 29.5% for weak changes; '
+                                          'the sparse-change scenario reaches 3.0%. Ordinary null controls '
+                                          'S01–S04 produce 328 alarms in 1600 observed history-years '
+                                          '(0.205/year); isolated-large-order and seasonal stress cases '
+                                          'remain separate. Short temporary states, nearby changes, missing '
+                                          'evidence and incompletely observable edge positions limit '
+                                          'detection. Matching sensitivity yields a total of 1409/1806/2180 '
+                                          'matches at ±1/±2/±3, with identical detected events; this changes '
+                                          'scoring. The incomplete reference in the real example histories '
+                                          'does not permit a comprehensive estimate of detection accuracy.',
                                 'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/controlled_summary.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/workflow_reference_correspondence.csv; '
                                             'outputs/exports/phase6/analysis/20261218T221414272672Z-e739d65a/benchmark_interpretation.md',
-                                'limitations': 'Szenariomix und EUR-Generator erlauben keine universelle '
-                                               'Accuracy. MCSE beschreibt Simulationsstreuung unter dem '
-                                               'jeweiligen Szenario, keine Kundenpopulationsunsicherheit. '
-                                               'Das allmähliche Szenario nutzt ein sechsmonatiges '
-                                               'Referenzintervall; sein Recall 83,5 % ist nicht direkt mit '
-                                               'punktuellen Referenzen vergleichbar. Die Randfälle liegen '
-                                               'außerhalb vollständig beobachtbarer 6+6-Vergleiche. '
-                                               'Überlappende Fenster sind abhängig.',
-                                'unsupported_claims': 'Keine allgemeine Vollständigkeit oder statistische '
-                                                      'Signifikanz; kein tatsächlicher Fehlalarmnachweis für '
-                                                      'die vier zusätzlichen realen Detektionen; keine '
-                                                      'Gleichsetzung ausbleibender Erkennung mit '
-                                                      'unverändertem Verhalten.'},
+                                'limitations': 'The scenario mix and EUR generator do not support a '
+                                               'universal accuracy estimate. MCSE describes simulation '
+                                               'variation under each scenario, not uncertainty about a '
+                                               'customer population. The gradual scenario uses a six-month '
+                                               'reference interval; its recall of 83.5% is not directly '
+                                               'comparable with point references. The edge cases lie outside '
+                                               'fully observable 6+6 comparisons. Overlapping windows are '
+                                               'dependent.',
+                                'unsupported_claims': 'No general completeness or statistical significance; '
+                                                      'no established false-alarm judgment for the four '
+                                                      'additional real-history detections; no equation of '
+                                                      'non-detection with unchanged behaviour.'},
                         'SQ2': {'question': 'Which interpretable change types can be developed from the '
                                             'examined behavioural patterns and conceptual and '
                                             'domain-informed reasoning, and which characteristics '
                                             'distinguish these types and support their combination?',
-                                'answer': 'Die Taxonomie trennt gerichtete Aktivitäts- und '
-                                          'Nettoauftragswertänderungen und erlaubt gleichzeitige '
-                                          'dimensionsübergreifende Typen. ACT_ZERO präzisiert den '
-                                          'Aktivitätsrückgang durch ein ganzes auftragsfreies '
-                                          'Vergleichsfenster; Durchschnittswerte ergänzen die Beschreibung. '
-                                          'Diese Unterscheidungen sind definiert und an Development-Fällen '
-                                          'konstruiert. Die zurückgehaltene Referenz zeigt als Gegenbeispiel '
-                                          'eine dreimonatige Unterbrechung mit Wiederaufnahme: Über das '
-                                          'feste Vergleichshalbjahr bleiben drei Aufträge, der '
-                                          'Aktivitätsrückgang übersteigt die doppelte AAD nicht strikt, und '
-                                          'der Wert-Rückgang erreicht die Variabilitätsbedingung nicht. Kein '
-                                          'Typ qualifiziert. Das dokumentiert eine Reichweitengrenze der '
-                                          'festen Aggregation und Signifikanzoperationalisierung. Die vier '
-                                          'automatischen Ereignisse illustrieren Einzeltypen und ACT_UP mit '
-                                          'VAL_UP, bestätigen deren unabhängige Angemessenheit jedoch nicht.',
+                                'answer': 'The taxonomy separates directed changes in ordering activity and '
+                                          'recorded net order value and allows simultaneous types across '
+                                          'dimensions. ACT_ZERO refines activity decrease through an '
+                                          'entirely zero-order comparison window; averages supplement the '
+                                          'description. These distinctions are defined and were constructed '
+                                          'using development cases. The held-out reference provides a '
+                                          'counterexample involving a three-month interruption followed by '
+                                          'resumed ordering: three orders remain in the fixed comparison '
+                                          'half-year, the activity decrease does not strictly exceed twice '
+                                          'AAD, and the value decrease fails the variability condition. No '
+                                          'type qualifies. This documents a reach limit of the fixed '
+                                          'aggregation and operationalised significance criteria. The four '
+                                          'automatic events illustrate individual types and ACT_UP combined '
+                                          'with VAL_UP, but do not independently confirm their adequacy.',
                                 'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/taxonomy_review.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/reference_measurements.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/reference_type_outcomes.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/primary_assignments.csv; '
                                             'data/data-example/processed/phase5_classification/current/phase6_handoff.json',
-                                'limitations': 'Nur ein bestimmbar negativer isolierter Referenzfall und '
-                                               'keine unabhängig vorab gelabelten positiven Typen. '
-                                               'Kombinationen, Hierarchie und Unterscheidbarkeit sind '
-                                               'dadurch nicht umfassend empirisch geprüft. Der Forschende '
-                                               'ist zugleich Methodenentwickler; automatische Zuordnungen '
-                                               'sind keine unabhängige Taxonomievalidierung.',
-                                'unsupported_claims': 'Keine vollständige Taxonomievalidität, repräsentative '
-                                                      'Typverteilung oder allein aus diesem Nichttreffer '
-                                                      'nachgewiesene konzeptionelle Lücke; keine '
-                                                      'nachträgliche Umdeutung der Unterbrechung zu '
-                                                      'ACT_ZERO.'},
+                                'limitations': 'Only one determinately negative isolated reference case and '
+                                               'no independently labelled initial positive types. '
+                                               'Combinations, hierarchy and distinctiveness are therefore '
+                                               'not comprehensively assessed empirically. The researcher '
+                                               'also developed the method; automatic assignments are not '
+                                               'independent taxonomy validation.',
+                                'unsupported_claims': 'No complete taxonomy validity, representative type '
+                                                      'distribution or conceptual gap established solely by '
+                                                      'this non-match; no retrospective reinterpretation of '
+                                                      'the interruption as ACT_ZERO.'},
                         'SQ3': {'question': 'How reliably can detected change events be assigned to the '
                                             'developed types using documented rules, and which cases remain '
                                             'ambiguous or unassigned?',
-                                'answer': 'Im isolierten Vergleich des direkt vorgegebenen manuellen '
-                                          'Referenzereignisses stimmen automatische und manuelle positive '
-                                          'Typenmengen exakt überein: beide sind leer, Exact Match daher '
-                                          '1/1. Für jeden der fünf Typen liegt genau ein bestimmbar '
-                                          'negatives Referenzurteil vor; TP, FP und FN sind jeweils null, '
-                                          'Referenzpositive null, typspezifische Precision und Recall '
-                                          'undefiniert. Der Fall bleibt mit begründet nicht erfüllten '
-                                          'Kriterien unzugewiesen (1/1); es liegen dort weder Mehrdeutigkeit '
-                                          'noch technischer Fehler vor. Im automatischen Workflow werden '
-                                          'vier Ereignisse ohne Konflikt zugewiesen, eines mit partieller '
-                                          'Beurteilbarkeit der anderen Dimension. Diese Ausführung ist '
-                                          'dokumentiert, positive unabhängige Zuordnungszuverlässigkeit '
-                                          'bleibt mangels positiver Referenzen offen.',
+                                'answer': 'In the isolated comparison of the directly supplied manual '
+                                          'reference event, the automatic and manual positive type sets '
+                                          'agree exactly: both are empty, yielding exact match 1/1. Each of '
+                                          'the five types has exactly one determinate negative reference '
+                                          'judgment; TP, FP and FN are all zero, reference positives are '
+                                          'zero, and type-specific precision and recall are undefined. The '
+                                          'case remains unassigned for explained unmet criteria (1/1); '
+                                          'neither ambiguity nor a technical failure occurs in that case. In '
+                                          'the automatic workflow, four events are assigned without '
+                                          'conflicts, one with partial assessability of the other dimension. '
+                                          'This execution is documented, while independent '
+                                          'positive-assignment reliability remains unresolved because '
+                                          'positive references are absent.',
                                 'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/classification_summary.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/classification_types.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/reference_rule_conditions.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/primary_assignments.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/primary_type_outcomes.csv',
-                                'limitations': 'Ein einzelner leerer Referenzsatz kann keine positive '
-                                               'Sensitivität/Präzision, Klassenunterscheidung oder '
-                                               'allgemeine Genauigkeit belegen. Die vier offengelegten '
-                                               'automatischen Ereignisse sind keine unabhängig gebildeten '
-                                               'Referenzlabels. Technische Vertragstests und '
-                                               'Development-Konformität ersetzen diese Evidenz nicht.',
-                                'unsupported_claims': 'Keine Interpretation von 1/1 als allgemeine '
-                                                      '100-%-Accuracy, keine Nullwerte für undefinierte '
-                                                      'positive Typmetriken und keine erzwungene Zuordnung '
-                                                      'bei fehlenden Kriterien oder unzureichender Evidenz.'},
+                                'limitations': 'A single empty reference set cannot establish positive '
+                                               'sensitivity/precision, class discrimination or general '
+                                               'accuracy. The four disclosed automatic events are not '
+                                               'independently formed reference labels. Technical contract '
+                                               'tests and development conformity do not replace this '
+                                               'evidence.',
+                                'unsupported_claims': 'No interpretation of 1/1 as general 100% accuracy, no '
+                                                      'zero values for undefined positive-type metrics, and '
+                                                      'no forced assignment when criteria are unmet or '
+                                                      'evidence is insufficient.'},
                         'SQ4': {'question': 'To what extent do the generated descriptions represent the '
                                             'detected changes and the rationale for their type assignments '
                                             'accurately, completely and in a manner traceable to the '
                                             'underlying data?',
-                                'answer': 'Die fünf bewerteten Beschreibungen enthalten 89 als korrekt '
-                                          'quellengestützt bewertete faktische Claims, darunter 28 '
-                                          'numerische; die faktische Textkorrektheit beträgt 89/89. Es '
-                                          'wurden keine falschen Werte/Einheiten oder unbelegten kausalen '
-                                          'bzw. dauerhaften Aussagen festgestellt. Vollständigkeit ist '
-                                          'deutlich geringer: 19 von 35 erforderlichen Textitems (54,3 %) '
-                                          'und 14 von 20 Evidenzitems (70,0 %) sind vollständig erfüllt. '
-                                          'Zusammen bleiben 21 Items teilweise und eines unerfüllt. '
-                                          'Tatsächliche Maßfenster und verknüpfte Drei-Maß-Werte sind '
-                                          'nachvollziehbar, aber quantitative Kriterienbegründungen und '
-                                          'relevante Einschränkungen werden teilweise nicht vollständig '
-                                          'kommuniziert. Besonders der negative Referenzkurztext enthält '
-                                          'keine vollständige quantitative Vorher-/Nachher-Erklärung. '
-                                          'Faktische Korrektheit koexistiert daher mit relevanten '
-                                          'Auslassungen.',
+                                'answer': 'The five assessed descriptions contain 89 factual claims judged '
+                                          'correct and source-supported, including 28 numeric claims; text '
+                                          'factual correctness is 89/89. No incorrect values/units or '
+                                          'unsupported causal or persistence statements were found. '
+                                          'Completeness is substantially lower: 19 of 35 required text items '
+                                          '(54.3%) and 14 of 20 evidence items (70.0%) are fully satisfied. '
+                                          'Overall, 21 items remain partially satisfied and one is missing. '
+                                          'Actual measure windows and linked three-measure values are '
+                                          'traceable, but quantitative condition rationale and relevant '
+                                          'limitations are not always fully communicated. In particular, the '
+                                          'short negative-reference text lacks a complete quantitative '
+                                          'before/after explanation. Factual correctness therefore coexists '
+                                          'with consequential omissions.',
                                 'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/description_summary.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/claims.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/required_items.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/primary_description_evidence.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/reference_description_records.csv; '
                                             'outputs/exports/phase6/analysis/20261218T225909381091Z-df807bc2/description_review.md',
-                                'limitations': 'Projektbezogene atomare Claim- und binäre Itemprüfung unter '
-                                               'vorgegebener Rundung; fünf Texte, kleine und abhängige '
-                                               'Fallbasis, methodenkundiger menschlicher Review mit '
-                                               'KI-Unterstützung. Evidenzschicht und Textschicht sind '
-                                               'unterschiedliche Nenner, nicht zwei unabhängige faktische '
-                                               'Korrektheitsscores. Beim Referenz-Description-Record fehlt '
-                                               'eine direkte Codebook-Version-/Hashangabe; die globale '
-                                               'eingefrorene Kette ist vorhanden, die lokale Vollständigkeit '
-                                               'wurde konservativ bewertet.',
-                                'unsupported_claims': 'Keine nachgewiesene Verständlichkeit, Nützlichkeit '
-                                                      'oder Akzeptanz im Vertrieb; keine originale '
-                                                      'FineSurE-Evaluation, keine unabhängige '
-                                                      'intersubjektive Übereinstimmung und keine aus 89 '
-                                                      'korrekten Claims abgeleitete vollständige '
-                                                      'Erklärung.'}}}
+                                'limitations': 'Project-specific atomic-claim and binary-item assessment '
+                                               'under the predefined rounding policy; five texts, a small '
+                                               'and dependent case base, and human review familiar with the '
+                                               'method and assisted by AI. The evidence and text layers have '
+                                               'different denominators, rather than providing two '
+                                               'independent factual-correctness scores. The reference '
+                                               'description record lacks a direct codebook version/hash '
+                                               'entry; the global frozen provenance chain is available, and '
+                                               'local completeness was assessed conservatively.',
+                                'unsupported_claims': 'No demonstrated comprehensibility, usefulness or '
+                                                      'acceptance by sales staff; no original FineSurE '
+                                                      'evaluation, independent intersubjective agreement, or '
+                                                      'inference of complete explanation from 89 correct '
+                                                      'claims.'}}}
 
 
 # In[2]:
@@ -450,7 +472,7 @@ def definitions(path, tag):
 
 
 def evaluation_protocol(root):
-    return json.loads(safe_path(root,'docs/superpowers/plans/2026-12-14-phase6-protocol.json').read_text())
+    return json.loads(safe_path(root,'docs/project/2026-12-14-phase6-protocol.json').read_text())
 
 
 def verify_protocol(protocol, expected_hash):
@@ -970,10 +992,10 @@ def evidence_implementation_hash(root):
     Publications/final sign-off still bind implementation_hash(root), the actual source.
     This separate identity retains original blind reviews and the untouched benchmark.
     """
-    root=Path(root);record_path=root/'docs/superpowers/plans/2026-12-19-phase6-publication-repair.json'
+    root=Path(root);record_path=root/'docs/project/phase6-source-compatibility.json'
     if not record_path.is_file():return implementation_hash(root)
     record=json.loads(record_path.read_text())
-    if canonical_digest(record)!='f8d0f6b2c41b320e800509890e81cb21474bbf49d96eae11a2590d6f03e6b25c':raise ValueError('Scoring repair record changed; evidence reuse rejected')
+    if canonical_digest(record)!='34aa93bb7d54db9181702f017f7ae94ce6549af6cbbd2ada571774d410e7d162':raise ValueError('Scoring repair record changed; evidence reuse rejected')
     transient={'MODE','REVIEWER','HISTORY_RECEIPT_APPROVAL','REFERENCE_RECEIPT_APPROVAL','ITEMS_RECEIPT_APPROVAL','DESCRIPTION_RECEIPT_APPROVAL',
                'ADJUDICATION_CHANGES','RUN_FINAL_BENCHMARK','RUN_PILOT_BENCHMARK','BENCHMARK_ROLE','DIAGNOSTIC_CUSTOMERS','FINAL_RESEARCHER_CONFIRMED','FINAL_ASSESSMENTS','FINAL_ASSESSMENT_BINDING'}
     material=[];seen=set();guards=0;added=set();markdown_seen=set()

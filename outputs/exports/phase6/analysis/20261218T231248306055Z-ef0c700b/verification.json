@@ -17,7 +17,7 @@
   "description_receipt_hash": "563ecea0f9c0958c5a932844411c3ab0c06c38a9ae3c16432965b8525c94e1f2",
   "actual_new_implementation_hash": "1dee6a0c1da31def50b1f2aa23c6dab9417f46267564e8eabb940f1046df0693",
   "retained_evidence_implementation_hash": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
-  "native_count_repair": "docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json",
+  "native_count_repair": "docs/project/2026-12-19-phase6-native-count-repair.json",
   "next_mode": "final",
   "final_researcher_confirmed": false,
   "final_assessments": "Empty until actual B sensitivity and final draft outputs are reviewed.",

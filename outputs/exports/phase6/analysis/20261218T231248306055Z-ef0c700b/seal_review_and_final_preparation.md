@@ -16,7 +16,7 @@ The correction normalises only ORDERCOUNT scalars in a separate input copy of th
 
 The new bound repair proof extends the previous narrow source-compatibility proof. The original repair protocol is preserved unchanged. Complete source reconstruction safeguards the three permitted function changes and the checker itself; new publications receive the actual new implementation hash. The four existing seals and controlled benchmark remain usable under this exactly verified compatibility. This is a technical scalar adaptation, not calibration, a new reference assessment or a repetition of the analysis. The agent executed neither the actual B sensitivity nor final analysis mode.
 
-Repair record: `docs/superpowers/plans/2026-12-19-phase6-native-count-repair.json`.
+Repair record: `docs/project/2026-12-19-phase6-native-count-repair.json`.
 
 ## Next user run
 

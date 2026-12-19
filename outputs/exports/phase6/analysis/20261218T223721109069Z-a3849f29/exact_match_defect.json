@@ -27,7 +27,7 @@
   "handling": "Original publication and scores retained unchanged. Published exact score must not be used as a valid evaluation finding. Item preparation and sealing do not correct or approve this score; source correction and provenance reconciliation remain required before final completion.",
   "resolution": {
     "status": "Source corrected, fixture-tested and researcher-managed reevaluation verified.",
-    "repair_record": "docs/superpowers/plans/2026-12-18-phase6-exact-match-repair.json",
+    "repair_record": "docs/project/2026-12-18-phase6-exact-match-repair.json",
     "actual_new_implementation_hash": "3fdb034c76152ece4aad2448e7dfc480e57b580f331146d7ab93b87c3b01b2b5",
     "note": "Original erroneous output remains unchanged. The review run publishes matching empty type sets and EXACT=True. No positive-reference accuracy is established.",
     "verified_reevaluation_run": "20261218T225909381091Z-df807bc2",
