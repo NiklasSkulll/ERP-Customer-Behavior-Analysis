@@ -34,8 +34,7 @@ class DependencyCompatibilityTests(unittest.TestCase):
             os.environ, {"MPLBACKEND": "Agg", "MPLCONFIGDIR": folder}
         ):
             for name in (
-                "duckdb", "markdown", "numpy", "pandas", "pyarrow", "scipy",
-                "sklearn", "ruptures", "matplotlib", "seaborn", "plotly.express",
+                "duckdb", "markdown", "numpy", "pandas", "pyarrow", "matplotlib",
                 "jupyterlab.labapp", "jupyter_server.serverapp", "ipykernel.kernelapp",
             ):
                 with self.subTest(module=name):

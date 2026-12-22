@@ -18,6 +18,7 @@ Detection, typology and explainable description of purchasing changes in B2B who
 - [Overview](#overview)
 - [Project status](#project-status)
 - [Methodology](#methodology)
+- [Reproducing the analysis](#reproducing-the-analysis)
 - [Getting started](#getting-started)
 - [Automated checks](#automated-checks)
 - [Documentation](#documentation)
@@ -49,11 +50,11 @@ Start with the [bachelor's thesis project plan](docs/project/bachelor_thesis_pro
 
 Phase 2 includes partially rejected B orders using stored header amounts with explicit unknown-amount-semantics limitations; unknown rejection/processing eligibility restricts complete affected monthly measures. The extraction timestamp remains unknown. These accepted restrictions are not claimed to be ERP clarifications. Phase 5 assignment/descriptions are complete for development evidence; Phase 6 has separately evaluated the frozen method using controlled scenarios and reserved example histories, with explicit limitations on independent positive-reference coverage. The released taxonomy distinguishes ordering-activity increases/decreases (`ACT_UP`, `ACT_DOWN`), recorded net order value increases/decreases (`VAL_UP`, `VAL_DOWN`) and the zero-order subtype (`ACT_ZERO`). Fourteen development-case assessments support the documented definitions and restrictions; they are not independent evaluation labels. Empirical taxonomy support is EUR-only, actual per-metric windows remain explicit and average order value remains descriptive. Example identifiers and monetary amounts are randomized; monetary rankings and trends are not preserved, so the findings do not establish original ERP monetary behaviour.
 
-The [Phase 6 notebook](src/notebooks/006_E_phase_notebook.ipynb) and confirmed run `20261219T000713462439Z-b43049f4` complete the evaluation: 27 controlled configurations × 200 realisations, twelve held-out customers, sealed taxonomy/assignment/description reviews, B-exclusion and matching-tolerance sensitivities, and evidence-based answers to the main question and all four sub-questions. The exact final release, seven completion criteria, run record and [final handoff](outputs/exports/phase6/current/phase6_handoff.json) agree. See the [final report](outputs/exports/phase6/current/phase6_report.md), [evidence index](outputs/exports/phase6/README.md) and [backlog](BACKLOG.md#phase-6---evaluate-and-discuss-findings).
+The [Phase 6 notebook](src/notebooks/006_E_phase_notebook.ipynb) and current confirmed publication `20261219T150311260403Z-b43049f4` complete the evaluation: 27 controlled configurations × 200 realisations, twelve held-out customers, sealed taxonomy/assignment/description reviews, B-exclusion and matching-tolerance sensitivities, and evidence-based answers to the main question and all four sub-questions. This publication follows completion run `20261219T000713462439Z-b43049f4` and records the relocated source identity with unchanged scientific results. The exact final release, seven completion criteria, run record and [final handoff](outputs/exports/phase6/current/phase6_handoff.json) agree. See the [final report](outputs/exports/phase6/current/phase6_report.md), [evidence index](outputs/exports/phase6/README.md) and [backlog](BACKLOG.md#phase-6---evaluate-and-discuss-findings).
 
 **Evaluation findings remain bounded:** detection varies substantially by scenario. The sole independently formed isolated reference has no positive type labels; exact match 1/1 therefore does not establish positive-type accuracy or broad taxonomy validity. Five descriptions have 89/89 correct assessed factual claims but only 19/35 fully communicated required text items and 14/20 evidence items. Researcher review of AI-assisted preparation is documented; there is no external independent second human review or user study establishing usefulness. Randomised monetary values, EUR-only empirical support, unknown B semantics and dependent measures/windows remain explicit limits.
 
-**Next step:** Use the confirmed research-question assessment and its negative/inconclusive results for thesis reporting. No mandatory analytical phase remains; additional reviewers, user studies or scenarios are optional separately scoped work. Retain the sixteen staged runs, original review/receipt bundles and pinned source/protocol/repair records; current is the replaceable latest copy.
+**Next step:** Use the confirmed research-question assessment and its negative/inconclusive results for thesis reporting. No mandatory analytical phase remains; additional reviewers, user studies or scenarios are optional separately scoped work. Retain all seventeen staged runs, original review/receipt bundles and pinned source/protocol/repair records; current is the replaceable latest copy.
 
 Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject.toml) and resolved in [uv.lock](uv.lock). The [contributor setup script](setup/initial_setup.sh) prepares the local environment, Git hooks, and Git LFS. Separate example and production configurations are available in [src/config](src/config/).
 
@@ -77,6 +78,14 @@ Time-window-based comparison of monthly customer profiles is the planned main de
 Taxonomy development is researcher-led and data-informed. Documented rules classify change events, allowing compatible labels and explicit ambiguous or unassigned outcomes. Standardised descriptions explain the observed differences and assignment evidence. One notebook per phase follows the [shared template](docs/project/notebook_template.md), recording purpose, inputs, configuration, execution, validation, findings, exports and report, and completion and handoff.
 
 Development is iterative, while final evaluation uses controlled cases and held-out real customer histories. Preparation rules, detection settings, taxonomy criteria, and description rules are fixed before final evaluation. Selected sensitivity analyses are reported separately. Description evaluation addresses factual correctness, completeness, and traceability. Without a user study, it does not establish comprehensibility or usefulness for sales staff. Optional refinements, such as ordering-gap descriptions, a second detection method, or expert feedback, follow completion of the core workflow and evaluation.
+
+## Reproducing the analysis
+
+Start with the [reproduction guide](docs/setup/reproduce_analysis.md) before executing a notebook. It identifies the approved inputs and run dependencies, explains Phase 6 modes and review approvals, and separates inspecting retained evidence, recalculating a phase, reconstructing a historical execution and conducting a new analysis.
+
+Each rerun creates new publication metadata, and later notebooks pin specific predecessor runs. Recalculate a selected phase in an isolated checkout with its original predecessors; running all six consecutively does not preserve the accepted lineage. Phase 6 is saved in `final` mode, so Run All is not a readiness-only check. Retain all seventeen historical runs and original reviews.
+
+The guide also records historical source-recovery limits and frozen-document reading notes. Integrity and invented-fixture checks are available; an independent complete analytical replay remains to be recorded. DOI-download/LFS completeness and immutable website links are release checks still to perform.
 
 ## Getting started
 
@@ -243,6 +252,7 @@ The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapsho
 | [Literature overview](docs/literature/literature_overview.md)                                | Paper summaries and their relevance to the research question.                           |
 | [Bibliography](docs/literature/bibliography.md) · [BibTeX](docs/literature/bibliography.bib) | References used throughout the project.                                                 |
 | [Environment setup](docs/setup/manage_uv_environment.md)                                     | Dependency management and environment activation with uv.                               |
+| [Reproduction guide](docs/setup/reproduce_analysis.md) | Approved input/run chain, isolated phase replay, Phase 6 approvals, output comparisons and historical limits. |
 | [Contributor setup script](setup/initial_setup.sh)                                          | Interactive installation, local Git hooks, LFS retrieval, and environment setup.        |
 | [Notebook configurations](src/config/)                                                       | Explicit example and production data and output paths.                                 |
 | [Notebook mirror workflow](docs/setup/create_raw_python_files.md)                            | Exporting notebooks for read-only code navigation.                                      |

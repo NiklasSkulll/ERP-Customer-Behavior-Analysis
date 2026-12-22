@@ -14,7 +14,7 @@ from unittest.mock import patch
 import pandas as pd
 
 from test_phase3_contracts import load_helpers as phase3_helpers, invented_profiles, invented_quality
-from test_phase5_contracts import load_helpers as phase5_helpers, invented_event
+from test_phase5_contracts import load_helpers as phase5_helpers
 from test_phase4_contracts import load_helpers as phase4_helpers
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -109,7 +109,7 @@ class CoreContracts(unittest.TestCase):
                 self.ns['restore_detection_specification'](broken,helpers)
 
     def test_serialized_reference_configuration_matches_typed_fixture_measurements(self):
-        helpers,adapter=self.ns['evaluation_helpers']({'root':ROOT},'fixture','invented')
+        helpers,_=self.ns['evaluation_helpers']({'root':ROOT},'fixture','invented')
         cfg=helpers['default_detection_config']();spec={'configuration':cfg,'config_id':helpers['config_id'](cfg)}
         serialized=json.loads(json.dumps(spec,default=str))
         restored=self.ns['restore_detection_specification'](serialized,helpers)
@@ -125,7 +125,7 @@ class CoreContracts(unittest.TestCase):
 
     def test_fixture_benchmark_processes_all_configurations_after_json_restoration(self):
         # All behavioral inputs use the technical fixture seed namespace; never pilot/final.
-        helpers,adapter=self.ns['evaluation_helpers']({'root':ROOT},'fixture','invented-fixture-integration')
+        helpers,_=self.ns['evaluation_helpers']({'root':ROOT},'fixture','invented-fixture-integration')
         serialized=json.loads(json.dumps({'configuration':helpers['default_detection_config']()},default=str))
         spec=self.ns['restore_detection_specification'](serialized,helpers)
         protocol=self.ns['evaluation_protocol'](ROOT)
@@ -373,7 +373,7 @@ class CoreContracts(unittest.TestCase):
         with self.assertRaises(ValueError):self.ns['evaluation_helpers'](ctx,'evaluation','')
 
     def test_independent_classifier_and_full_pipeline_on_invented_history(self):
-        h,adapter=self.ns['evaluation_helpers']({'root':ROOT},'fixture','invented')
+        h,_=self.ns['evaluation_helpers']({'root':ROOT},'fixture','invented')
         p4=phase4_helpers();p5=phase5_helpers();cfg=h['default_detection_config']();spec={'configuration':cfg,'config_id':h['config_id'](cfg)}
         ctx={'p3':h,'p4':p4,'p5':p5,'specification':spec,'book':p4['make_codebook'](spec),
              'method':{'version':'invented','codebook_version':'invented','codebook_hash':'invented','description_policy':p5['description_policy']()}}
@@ -382,7 +382,7 @@ class CoreContracts(unittest.TestCase):
         self.assertGreater(len(result['events']),0);self.assertEqual(len(result['events']),len(result['descriptions']))
         self.assertTrue(result['description_records'].EVIDENCE_PARTITION.eq('evaluation').all())
         ref=events([13],True);ref['START']=pd.Timestamp('2025-01-01');ref['END']=ref.START
-        evidence,excluded=self.ns['reference_evidence'](history,ref,spec,h)
+        evidence,_=self.ns['reference_evidence'](history,ref,spec,h)
         assigned=p5['classify_events'](evidence,ctx['book'],spec,p4)
         self.assertEqual(assigned['assignments'].iloc[0].LOGICAL_LABELS,'ACT_UP')
 
