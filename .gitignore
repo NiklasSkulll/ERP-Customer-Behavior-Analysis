@@ -32,4 +32,3 @@ __pycache__/
 .serena/cache/
 .serena/logs/
 .serena/project.local.yml
-.serena/memories/

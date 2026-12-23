@@ -290,6 +290,7 @@ def main() -> int:
         project_root / "outputs" / "exports" / "phase3" / "archive",
         project_root / "outputs" / "exports" / "phase4" / "archive",
         project_root / "outputs" / "exports" / "phase5" / "archive",
+        project_root / "data" / "data-example" / "processed" / "phase4_taxonomy" / "archive",
     }
 
     sources = sorted(

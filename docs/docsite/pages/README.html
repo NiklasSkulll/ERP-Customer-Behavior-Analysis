@@ -88,7 +88,7 @@
 </tr>
 </tbody>
 </table>
-<p>Time-window-based comparison of monthly customer profiles is the planned main detection approach. A qualifying change must exceed usual variability, reach a justified minimum magnitude, and have sufficient supporting evidence. This operational definition does not itself imply statistical significance. Exploration proceeds from the data inventory and overall monthly summaries to industry summaries, customer histories, and individual events. An aggregate change is not a prerequisite for examining a customer.</p>
+<p>Time-window-based comparison of monthly customer profiles is the implemented main detection approach, using adjacent six-month windows. A qualifying change must exceed usual variability, reach a justified minimum magnitude, and have sufficient supporting evidence. This operational definition does not itself imply statistical significance. Exploration proceeds from the data inventory and overall monthly summaries to industry summaries, customer histories, and individual events. An aggregate change is not a prerequisite for examining a customer.</p>
 <p>Taxonomy development is researcher-led and data-informed. Documented rules classify change events, allowing compatible labels and explicit ambiguous or unassigned outcomes. Standardised descriptions explain the observed differences and assignment evidence. One notebook per phase follows the <a href="notebook_template.docs.project.html" target="_self">shared template</a>, recording purpose, inputs, configuration, execution, validation, findings, exports and report, and completion and handoff.</p>
 <p>Development is iterative, while final evaluation uses controlled cases and held-out customer histories from the transformed ERP-faithful example dataset. Preparation rules, detection settings, taxonomy criteria, and description rules are fixed before final evaluation. Selected sensitivity analyses are reported separately. Description evaluation addresses factual correctness, completeness, and traceability. Without a user study, it does not establish comprehensibility or usefulness for sales staff. Optional refinements, such as ordering-gap descriptions, a second detection method, or expert feedback, follow completion of the core workflow and evaluation.</p>
 <h2 id="reproducing-the-analysis">Reproducing the analysis</h2>
@@ -246,7 +246,7 @@ bash<span style="color: #6E7681"> </span>setup/initial_setup.sh<span style="colo
 .venv/bin/python<span style="color: #6E7681"> </span>-B<span style="color: #6E7681"> </span>-m<span style="color: #6E7681"> </span>unittest<span style="color: #6E7681"> </span>discover<span style="color: #6E7681"> </span>-s<span style="color: #6E7681"> </span>setup/tests<span style="color: #6E7681"> </span>-v
 </code></pre></div>
 
-<p>The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapshots, Phase 1 publication/evidence preservation, Phase 2 preparation, Phase 3 detection, Phase 4 taxonomy/review and Phase 5 classification/description contracts, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. Phase 1 execution checks run only against invented temporary inputs; no checks use repository datasets or regenerate repository mirrors. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.</p>
+<p>The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapshots, Phase 1 publication/evidence preservation, Phase 2 preparation, Phase 3 detection, Phase 4 taxonomy/review, Phase 5 classification/description and Phase 6 evaluation contracts, publication editorial identity checks, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. Phase 1 execution checks run only against invented temporary inputs; no checks use repository datasets or regenerate repository mirrors. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.</p>
 <h2 id="documentation">Documentation</h2>
 <table>
 <thead>
@@ -273,6 +273,10 @@ bash<span style="color: #6E7681"> </span>setup/initial_setup.sh<span style="colo
 <td>Shared eight-section structure and configuration setup for one notebook per FUUCCE phase.</td>
 </tr>
 <tr>
+<td><a href="GLOSSARY.html" target="_self">Glossary</a></td>
+<td>Preferred English and German terminology for the method, implementation and evaluation.</td>
+</tr>
+<tr>
 <td><a href="literature_overview.docs.literature.html" target="_self">Literature overview</a></td>
 <td>Paper summaries and their relevance to the research question.</td>
 </tr>
@@ -287,6 +291,10 @@ bash<span style="color: #6E7681"> </span>setup/initial_setup.sh<span style="colo
 <tr>
 <td><a href="reproduce_analysis.docs.setup.html" target="_self">Reproduction guide</a></td>
 <td>Approved input/run chain, isolated phase replay, Phase 6 approvals, output comparisons and historical limits.</td>
+</tr>
+<tr>
+<td><a href="publication_editorial_integrity.docs.project.html" target="_self">Publication editorial integrity</a></td>
+<td>Exact publication-edition mappings to retained historical evidence identities and review requirements for new executions.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/initial_setup.sh" target="_blank" rel="noopener noreferrer">Contributor setup script</a></td>
@@ -463,7 +471,7 @@ bash<span style="color: #6E7681"> </span>setup/initial_setup.sh<span style="colo
 <p>The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/.githooks/pre-commit" target="_blank" rel="noopener noreferrer">pre-commit hook</a> checks Git's index for these paths and blocks a commit if any are tracked. The contributor setup script activates this guard and the existing LFS hooks locally. The guard checks paths; it does not detect production results embedded in a public notebook. Keep production imports, saved outputs, and analysis results in private notebook copies.</p>
 <p>Edit source notebooks in <code>src/notebooks/</code>. Python files in <code>src/raw-notebooks/</code> are generated mirrors for read-only inspection; the <a href="create_raw_python_files.docs.setup.html" target="_self">mirror guide</a> documents their generation.</p>
 <h2 id="ai-assistance">AI assistance</h2>
-<p>AI tools have supported literature research, framework development, repository tooling, and the Phase 1 and Phase 2 notebooks. The <a href="AI_TOOL_DISCLOSURE.html" target="_self">AI tool disclosure</a> records tools, purposes, context, verification, and responsibility. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/docs/prompts" target="_blank" rel="noopener noreferrer">prompt records</a> preserve available literature-research prompts; their historical scope does not override the current project plan.</p>
+<p>AI tools have supported literature research, framework development, repository tooling, all six phase notebooks, repository cleanup and thesis writing. The <a href="AI_TOOL_DISCLOSURE.html" target="_self">AI tool disclosure</a> records tools, purposes, context, verification, and responsibility. Reviewed project memories under <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/.serena/memories" target="_blank" rel="noopener noreferrer">.serena/memories/</a> provide reusable technical guidance; they contain no private analysis data or local client settings. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/docs/prompts" target="_blank" rel="noopener noreferrer">prompt records</a> preserve available literature-research prompts; their historical scope does not override the current project plan.</p>
 <h2 id="license">License</h2>
 <p>No project license file is currently included.</p>
     </main>

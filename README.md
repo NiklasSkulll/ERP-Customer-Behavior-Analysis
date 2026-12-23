@@ -75,7 +75,7 @@ Python dependencies and Jupyter tools are declared in [pyproject.toml](pyproject
 | **5. Classify and explain** | Apply the criteria automatically and generate evidence-based descriptions, including ambiguity and insufficient evidence. |
 | **6. Evaluate and discuss** | Assess detection, taxonomy applicability, assignment quality, and description correctness and completeness. |
 
-Time-window-based comparison of monthly customer profiles is the planned main detection approach. A qualifying change must exceed usual variability, reach a justified minimum magnitude, and have sufficient supporting evidence. This operational definition does not itself imply statistical significance. Exploration proceeds from the data inventory and overall monthly summaries to industry summaries, customer histories, and individual events. An aggregate change is not a prerequisite for examining a customer.
+Time-window-based comparison of monthly customer profiles is the implemented main detection approach, using adjacent six-month windows. A qualifying change must exceed usual variability, reach a justified minimum magnitude, and have sufficient supporting evidence. This operational definition does not itself imply statistical significance. Exploration proceeds from the data inventory and overall monthly summaries to industry summaries, customer histories, and individual events. An aggregate change is not a prerequisite for examining a customer.
 
 Taxonomy development is researcher-led and data-informed. Documented rules classify change events, allowing compatible labels and explicit ambiguous or unassigned outcomes. Standardised descriptions explain the observed differences and assignment evidence. One notebook per phase follows the [shared template](docs/project/notebook_template.md), recording purpose, inputs, configuration, execution, validation, findings, exports and report, and completion and handoff.
 
@@ -241,7 +241,7 @@ uv sync --locked
 .venv/bin/python -B -m unittest discover -s setup/tests -v
 ```
 
-The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapshots, Phase 1 publication/evidence preservation, Phase 2 preparation, Phase 3 detection, Phase 4 taxonomy/review and Phase 5 classification/description contracts, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. Phase 1 execution checks run only against invented temporary inputs; no checks use repository datasets or regenerate repository mirrors. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.
+The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapshots, Phase 1 publication/evidence preservation, Phase 2 preparation, Phase 3 detection, Phase 4 taxonomy/review, Phase 5 classification/description and Phase 6 evaluation contracts, publication editorial identity checks, documentation generation, dependency imports, and notebook HTML/Python exports. They use invented records and temporary directories or in-memory notebooks. Phase 1 execution checks run only against invented temporary inputs; no checks use repository datasets or regenerate repository mirrors. Documentation builds run only in isolated fixture trees. These checks verify software behavior, not empirical phase completion or methodological validity.
 
 ## Documentation
 
@@ -251,10 +251,12 @@ The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapsho
 | [FUUCCE framework](docs/framework/fuucce_framework.md) | Six-phase workflow with procedures, inputs, outputs, and completion criteria. |
 | [Data description](docs/project/data_description.md) | Two main raw ERP datasets, two lookup datasets, their relationships, and the order-level interim and monthly customer-currency target schemas. |
 | [Notebook template](docs/project/notebook_template.md) | Shared eight-section structure and configuration setup for one notebook per FUUCCE phase. |
+| [Glossary](GLOSSARY.md) | Preferred English and German terminology for the method, implementation and evaluation. |
 | [Literature overview](docs/literature/literature_overview.md)                                | Paper summaries and their relevance to the research question.                           |
 | [Bibliography](docs/literature/bibliography.md) · [BibTeX](docs/literature/bibliography.bib) | References used throughout the project.                                                 |
 | [Environment setup](docs/setup/manage_uv_environment.md)                                     | Dependency management and environment activation with uv.                               |
 | [Reproduction guide](docs/setup/reproduce_analysis.md) | Approved input/run chain, isolated phase replay, Phase 6 approvals, output comparisons and historical limits. |
+| [Publication editorial integrity](docs/project/publication_editorial_integrity.md) | Exact publication-edition mappings to retained historical evidence identities and review requirements for new executions. |
 | [Contributor setup script](setup/initial_setup.sh)                                          | Interactive installation, local Git hooks, LFS retrieval, and environment setup.        |
 | [Notebook configurations](src/config/)                                                       | Explicit example and production data and output paths.                                 |
 | [Notebook mirror workflow](docs/setup/create_raw_python_files.md)                            | Exporting notebooks for read-only code navigation.                                      |
@@ -366,7 +368,7 @@ Edit source notebooks in `src/notebooks/`. Python files in `src/raw-notebooks/` 
 
 ## AI assistance
 
-AI tools have supported literature research, framework development, repository tooling, and the Phase 1 and Phase 2 notebooks. The [AI tool disclosure](AI_TOOL_DISCLOSURE.md) records tools, purposes, context, verification, and responsibility. The [prompt records](docs/prompts/) preserve available literature-research prompts; their historical scope does not override the current project plan.
+AI tools have supported literature research, framework development, repository tooling, all six phase notebooks, repository cleanup and thesis writing. The [AI tool disclosure](AI_TOOL_DISCLOSURE.md) records tools, purposes, context, verification, and responsibility. Reviewed project memories under [.serena/memories/](.serena/memories/) provide reusable technical guidance; they contain no private analysis data or local client settings. The [prompt records](docs/prompts/) preserve available literature-research prompts; their historical scope does not override the current project plan.
 
 ## License
 

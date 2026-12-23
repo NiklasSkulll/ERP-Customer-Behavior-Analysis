@@ -74,7 +74,7 @@
 <ul>
 <li>Source notebooks: <code>src/notebooks/</code></li>
 <li>Read-only Python mirrors: <code>src/raw-notebooks/</code></li>
-<li>Refresh mirrors using the repository's existing export workflow in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/docs/setup/Create_raw_Python_files.md" target="_blank" rel="noopener noreferrer">docs/setup/Create_raw_Python_files.md</a> before initial indexing and after notebook changes.</li>
+<li>Refresh mirrors using the repository's existing export workflow in <a href="create_raw_python_files.docs.setup.html" target="_self">docs/setup/create_raw_python_files.md</a> before initial indexing and after notebook changes.</li>
 <li>Keep <code>src/raw-notebooks/</code> accessible to Serena.</li>
 <li>Agents must not regenerate or edit mirrors.</li>
 </ul>
@@ -205,6 +205,7 @@ claude<span style="color: #6E7681"> </span>mcp<span style="color: #6E7681"> </sp
 <p>Use either the extension UI or the JSON configuration. If <code>.mcp.json</code> already contains other servers, add <code>serena</code> to the existing <code>mcpServers</code> object without replacing those entries. Start a new conversation and approve the project MCP server if prompted. Enter <code>/mcp</code> to check the connection or reconnect Serena. If Serena was already registered through Claude Code CLI for this repository, use that existing registration instead of adding a duplicate. No separate CLI installation is required for the extension setup (Anthropic, n.d.-a, n.d.-b).</p>
 <h3 id="onboarding">Onboarding</h3>
 <p>Onboarding is performed by the connected AI agent using Serena, resulting in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/.serena/memories" target="_blank" rel="noopener noreferrer">.serena/memories/</a> files (Oraios AI &amp; Oraios Software, n.d.-b).</p>
+<p>This repository keeps reviewed, reusable project guidance in that folder available for version control. Read the existing memories before considering new onboarding; do not replace them with a session transcript. Before staging memory changes, check their content for private data or results, credentials, personal identifiers and local workstation paths. References to protected directory names are access restrictions, not permission to inspect those directories. Serena caches, logs and <code>.serena/project.local.yml</code> remain ignored. Removing an ignore rule only makes files eligible for staging; include the reviewed memory files in the release commit for them to be available after cloning.</p>
 <p><strong>Once connected, ask the agent to:</strong></p>
 <blockquote>
 <p>Onboard this repository using Serena. First follow the startup sequence in <code>AGENTS.md</code>. Inspect the project structure, dependency files, Python modules, notebooks and Markdown documentation. Do not execute notebooks or regenerate data.</p>
@@ -221,11 +222,15 @@ claude<span style="color: #6E7681"> </span>mcp<span style="color: #6E7681"> </sp
 <span style="color: #7EE787">language_servers</span><span style="color: #E6EDF3">:</span>
 <span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">python</span>
 <span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">markdown</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">latex</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">bash</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">json</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">yaml</span>
 
 <span style="color: #7EE787">agent_interface</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">REPL</span>
 
 <span style="color: #7EE787">encoding</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"utf-8"</span>
-<span style="color: #7EE787">ignore_all_files_in_gitignore</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #7EE787">ignore_all_files_in_gitignore</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
 
 <span style="color: #7EE787">ignored_paths</span><span style="color: #E6EDF3">:</span>
 <span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"data/data-prd/**"</span>
@@ -239,6 +244,7 @@ claude<span style="color: #6E7681"> </span>mcp<span style="color: #6E7681"> </sp
 <span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"**/.ipynb_checkpoints/**"</span>
 <span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">".serena/cache/**"</span>
 <span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">".serena/logs/**"</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"docs/.bachelor-thesis/.venv/**"</span>
 
 <span style="color: #7EE787">read_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
 
@@ -301,7 +307,7 @@ claude<span style="color: #6E7681"> </span>mcp<span style="color: #6E7681"> </sp
 <ul>
 <li><code>agent_interface: REPL</code>: Lets the agent combine Serena operations in one call. It does not connect Serena to the Jupyter kernel.</li>
 <li><code>read_only: false</code>: Allows normal editing and memory updates.</li>
-<li><code>ignore_all_files_in_gitignore: true</code>: Ignores all files, which are defined in the <code>.gitignore</code>. Important ignores are defined under <code>ignored_paths</code> as well.</li>
+<li><code>ignore_all_files_in_gitignore: false</code>: Matches the committed project configuration. Git-ignored files are not automatically excluded from Serena; the explicit <code>ignored_paths</code> patterns still exclude the production roots and other listed paths. A client requiring all Git exclusions can set this to <code>true</code>, which further narrows navigation, including access to the ignored local thesis sources.</li>
 <li>Ignore rules filter Serena's project operations. They are not filesystem access controls. Likewise, the read-only mirror policy is an agent instruction, not a per-directory permission enforced by <code>read_only: false</code>.</li>
 </ul>
 <hr />
