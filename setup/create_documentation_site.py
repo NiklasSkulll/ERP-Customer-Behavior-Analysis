@@ -254,7 +254,16 @@ def set_link_targets(
 def main() -> int:
     # Create argument parser and the argument '--help'
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+    parser.add_argument(
+        "--github-ref", default="main",
+        help="GitHub branch, tag or commit for external repository links (default: main).",
+    )
+    args = parser.parse_args()
+    if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", args.github_ref)
+            or any(part in ("", ".", "..") or part.endswith((".lock", "."))
+                   for part in args.github_ref.split("/"))
+            or ".." in args.github_ref):
+        parser.error("--github-ref must be a nonempty URL-safe Git branch, tag or commit")
 
     # Resolve project root path, relative to this script
     project_root = Path(__file__).resolve().parent.parent
@@ -290,6 +299,7 @@ def main() -> int:
         project_root / "outputs" / "exports" / "phase3" / "archive",
         project_root / "outputs" / "exports" / "phase4" / "archive",
         project_root / "outputs" / "exports" / "phase5" / "archive",
+        project_root / "data" / "data-example" / "processed" / "phase4_taxonomy" / "archive",
     }
 
     sources = sorted(
@@ -383,7 +393,7 @@ def main() -> int:
 
                 # Reference the raw image on GitHub
                 repo_path = image_source.relative_to(project_root).as_posix()
-                github_path = f"/NiklasSkulll/ERP-Customer-Behavior-Analysis/main/{repo_path}"
+                github_path = f"/NiklasSkulll/ERP-Customer-Behavior-Analysis/{args.github_ref}/{repo_path}"
 
                 image.set(
                     "src",
@@ -420,7 +430,7 @@ def main() -> int:
                         continue
                     repo_path = linked_source.relative_to(project_root).as_posix()
                     view = "tree" if url.path.endswith("/") else "blob"
-                    github_path = f"/NiklasSkulll/ERP-Customer-Behavior-Analysis/{view}/main/{repo_path}"
+                    github_path = f"/NiklasSkulll/ERP-Customer-Behavior-Analysis/{view}/{args.github_ref}/{repo_path}"
                     link.set("href", urlunsplit(("https", "github.com", quote(github_path), url.query, url.fragment)))
                     continue
 

@@ -70,7 +70,7 @@ The developed procedure can use monthly ERP order profiles to detect and assign 
 
 **Evidence:** outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/controlled_summary.csv; outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/primary_assignments.csv; outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/classification_types.csv; outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/description_summary.csv; outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/taxonomy_review.csv
 
-**Limitations:** Twenty-four months of example histories from a single-company context; twelve selected customers and a small initial reference base; empirical evidence only for EUR and randomised example monetary values; unknown B amount semantics; mathematically dependent measures and overlapping windows/events; AI assistance and a sole human reviewer familiar with the method. No user study. The three measures do not provide independent confirmation; AVGORDERNETVALUE remains descriptive. B exclusion preserves all four event results here, but affects only three orders.
+**Limitations:** Twenty-four months of example histories from a single example business setting; twelve selected customers and a small initial reference base; empirical evidence only for EUR and randomised example monetary values; unknown B amount semantics; mathematically dependent measures and overlapping windows/events; AI assistance and a sole human reviewer familiar with the method. No user study. The three measures do not provide independent confirmation; AVGORDERNETVALUE remains descriptive. B exclusion preserves all four event results here, but affects only three orders.
 
 **Unsupported claims:** No general or cross-company reliability; no independent validation of all five positive types; no causal customer motives, realised revenue, profitability/churn conclusions, statistical significance or demonstrated usefulness.
 
@@ -78,13 +78,13 @@ The developed procedure can use monthly ERP order profiles to detect and assign 
 
 To what extent can purchasing behaviour changes be detected through time-window-based comparisons of customer profiles derived from ERP data, according to the defined significance criteria?
 
-The fixed adjacent six-month windows detect selected changes when observation and evidence are sufficient, but do not capture every deviation. Across 27 controlled configurations with 200 realisations each, there are no processing failures. At the primary ±2-month tolerance, recall ranges from 22.5% to 75.5% for abrupt configurations and from 19.5% to 29.5% for weak changes; the sparse-change scenario reaches 3.0%. Ordinary null controls S01–S04 produce 328 alarms in 1600 observed history-years (0.205/year); isolated-large-order and seasonal stress cases remain separate. Short temporary states, nearby changes, missing evidence and incompletely observable edge positions limit detection. Matching sensitivity yields a total of 1409/1806/2180 matches at ±1/±2/±3, with identical detected events; this changes scoring. The incomplete reference in the real example histories does not permit a comprehensive estimate of detection accuracy.
+The fixed adjacent six-month windows detect selected changes when observation and evidence are sufficient, but do not capture every deviation. Across 27 controlled configurations with 200 realisations each, there are no processing failures. At the primary ±2-month tolerance, recall ranges from 22.5% to 75.5% for abrupt configurations and from 19.5% to 29.5% for weak changes; the sparse-change scenario reaches 3.0%. Ordinary null controls S01–S04 produce 328 alarms in 1600 observed history-years (0.205/year); isolated-large-order and seasonal stress cases remain separate. Short temporary states, nearby changes, missing evidence and incompletely observable edge positions limit detection. Matching sensitivity yields a total of 1409/1806/2180 matches at ±1/±2/±3, with identical detected events; this changes scoring. The incomplete reference in the observed example histories does not permit a comprehensive estimate of detection accuracy.
 
 **Evidence:** outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/controlled_summary.csv; outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/workflow_reference_correspondence.csv; outputs/exports/phase6/analysis/20261218T221414272672Z-e739d65a/benchmark_interpretation.md
 
 **Limitations:** The scenario mix and EUR generator do not support a universal accuracy estimate. MCSE describes simulation variation under each scenario, not uncertainty about a customer population. The gradual scenario uses a six-month reference interval; its recall of 83.5% is not directly comparable with point references. The edge cases lie outside fully observable 6+6 comparisons. Overlapping windows are dependent.
 
-**Unsupported claims:** No general completeness or statistical significance; no established false-alarm judgment for the four additional real-history detections; no equation of non-detection with unchanged behaviour.
+**Unsupported claims:** No general completeness or statistical significance; no established false-alarm judgment for the four additional example-history detections; no equation of non-detection with unchanged behaviour.
 
 ### SQ2
 
@@ -124,7 +124,7 @@ The five assessed descriptions contain 89 factual claims judged correct and sour
 
 ## Final artifacts and retention
 
-[Final handoff](outputs/exports/phase6/current/phase6_handoff.json) links the protocol, controlled results, real-case assessment, workflow/sensitivity results, answers, exact final release and integrity inventory. Paths inside that handoff are relative to its publication directory.
+[Final handoff](outputs/exports/phase6/current/phase6_handoff.json) links the protocol, controlled results, example-case assessment, workflow/sensitivity results, answers, exact final release and integrity inventory. Paths inside that handoff are relative to its publication directory.
 
 [Evidence index](outputs/exports/phase6/README.md) records the retained benchmark, staged publications, original sealed reviews and correction chain. Keep those dependencies; current is only the latest replaceable publication copy. No snapshot or session handover is generated.
 

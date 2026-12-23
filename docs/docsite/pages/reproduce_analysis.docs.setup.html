@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>reproduce_analysis</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="page-nav" aria-label="Site navigation">
+        <a class="back-link" href="../index.html" target="_self"><span aria-hidden="true">&larr;</span> Documentation overview</a>
+    </nav>
+    <main>
+        <div align="center">
+<h1 id="reproduce-the-analysis">Reproduce the analysis</h1>
+<p>This guide explains how to inspect the retained evidence, recalculate a phase using its approved inputs, and begin a new reviewed analysis. It supplements the frozen notebooks without changing their scientific specifications or accepted results.</p>
+</div>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#choose-the-reproduction-target" target="_self">Choose the reproduction target</a></li>
+<li><a href="#prepare-an-isolated-checkout" target="_self">Prepare an isolated checkout</a></li>
+<li><a href="#preserve-the-approved-input-chain" target="_self">Preserve the approved input chain</a></li>
+<li><a href="#inspect-retained-publications" target="_self">Inspect retained publications</a></li>
+<li><a href="#recalculate-one-phase" target="_self">Recalculate one phase</a></li>
+<li><a href="#phase-6-modes-and-approvals" target="_self">Phase 6 modes and approvals</a></li>
+<li><a href="#compare-the-results" target="_self">Compare the results</a></li>
+<li><a href="#begin-a-new-reviewed-analysis" target="_self">Begin a new reviewed analysis</a></li>
+<li><a href="#historical-limits-and-frozen-documentation" target="_self">Historical limits and frozen documentation</a></li>
+<li><a href="#verification-and-release-checks" target="_self">Verification and release checks</a></li>
+</ul>
+<hr />
+<h2 id="choose-the-reproduction-target">Choose the reproduction target</h2>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Procedure</th>
+<th>Meaning of success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspect the published evidence</td>
+<td>Read the retained reports, tables, run records, reviews and manifests without executing notebooks.</td>
+<td>The cited files exist, their integrity checks agree, and conclusions can be traced to the recorded evidence.</td>
+</tr>
+<tr>
+<td>Recalculate a phase against approved inputs</td>
+<td>Run that phase in a separate checkout while keeping its original predecessors intact.</td>
+<td>The relevant scientific values, decisions and descriptions agree under the documented comparison rules. New publication metadata are expected.</td>
+</tr>
+<tr>
+<td>Reconstruct a particular historical execution</td>
+<td>Recover its source, configuration, inputs, software and review state before attempting execution.</td>
+<td>The recovered identities match the historical record. Availability is limited as explained below.</td>
+</tr>
+<tr>
+<td>Conduct a new analysis or independent review</td>
+<td>Establish a new provenance chain and perform the affected reviews.</td>
+<td>The new findings and approvals are recorded separately from the retained study.</td>
+</tr>
+</tbody>
+</table>
+<p>The current publication edition includes an explicitly authorized wording revision. Read <a href="publication_editorial_integrity.docs.project.html" target="_self">publication editorial integrity</a> and retain its pinned map and verification module. Physical manifests identify the current bytes; historical source, input and review identities remain distinct. The exact adapters allow the listed editorial representations to satisfy historical checks. They do not authorize further edits. A new final-stage execution still requires inspection and confirmation of its newly calculated final binding.</p>
+<p>The six notebooks form a pinned publication chain. A new upstream execution creates a new run ID and changes downstream provenance even when numerical results agree. Running notebooks 1 through 6 consecutively with the committed expectations is therefore not a recipe for recreating the accepted chain. Use a separate untouched checkout for each phase-specific replay.</p>
+<h2 id="prepare-an-isolated-checkout">Prepare an isolated checkout</h2>
+<p>Use the release tag or full commit identified with the publication. Replace <code>RELEASE_TAG</code> below with that actual tag; the example does not assert that a release or DOI already exists. Keep the original evidence checkout separate.</p>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #D2A8FF; font-weight: bold">git</span><span style="color: #6E7681"> </span>clone<span style="color: #6E7681"> </span>--branch<span style="color: #6E7681"> </span>RELEASE_TAG<span style="color: #6E7681"> </span>https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis.git<span style="color: #6E7681"> </span>erp-reproduction
+<span style="color: #E6EDF3">cd</span><span style="color: #6E7681"> </span>erp-reproduction
+<span style="color: #D2A8FF; font-weight: bold">git</span><span style="color: #6E7681"> </span>rev-parse<span style="color: #6E7681"> </span>HEAD
+<span style="color: #D2A8FF; font-weight: bold">git</span><span style="color: #6E7681"> </span>lfs<span style="color: #6E7681"> </span>version
+<span style="color: #D2A8FF; font-weight: bold">git</span><span style="color: #6E7681"> </span>lfs<span style="color: #6E7681"> </span>pull<span style="color: #6E7681"> </span>--include<span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #A5D6FF">"data/data-example/**,outputs/exports/**"</span><span style="color: #6E7681"> </span>--exclude<span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #A5D6FF">""</span>
+<span style="color: #D2A8FF; font-weight: bold">uv</span><span style="color: #6E7681"> </span>sync<span style="color: #6E7681"> </span>--locked
+</code></pre></div>
+
+<p>For a full commit instead of a tag, clone into the separate directory, check out that commit there, and retrieve its LFS objects before setup. Record the full commit, Python version, uv version, operating system and intended phase/mode in your reproduction notes. A downloaded source archive needs the same actual data files; a Git LFS pointer is not a dataset. The <a href="git_lfs_setup_handling.docs.setup.html" target="_self">LFS guide</a> covers retrieval problems and access limits.</p>
+<p>Use the checked-out <code>pyproject.toml</code> and <code>uv.lock</code> together. The project selects Python 3.12; Phase 1 and Phase 2 records identify Python 3.12.3 for their accepted runs. See <a href="manage_uv_environment.docs.setup.html#reproduce-a-fixed-revision" target="_self">fixed-revision environment setup</a> for the distinction between the selected minor version and a historical interpreter. Do not update dependencies during a replay.</p>
+<p>Launch Jupyter from this reproduction checkout:</p>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #79C0FF">PYTHONPATH</span><span style="color: #FF7B72; font-weight: bold">=</span><span style="color: #A5D6FF">"</span><span style="color: #79C0FF">$PWD</span><span style="color: #A5D6FF">/src"</span><span style="color: #6E7681"> </span>uv<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>--locked<span style="color: #6E7681"> </span>jupyter<span style="color: #6E7681"> </span>lab
+</code></pre></div>
+
+<p>Select its <code>.venv/bin/python</code>, open a source notebook under <code>src/notebooks/</code>, and use the explicit example configuration. Mirrors under <code>src/raw-notebooks/</code> are navigation copies, not execution entry points. The published analysis uses the fixed example data; production data are unnecessary.</p>
+<p>Do not run <code>create_example_dataset.py</code> to prepare a replay of the published study. It uses <code>SystemRandom</code>, does not export its mappings and does not provide a seed for reconstructing the same randomized identifiers and amounts. Retrieve the versioned example CSV/Parquet files instead. The thesis also scopes reproducibility to those fixed inputs.</p>
+<h2 id="preserve-the-approved-input-chain">Preserve the approved input chain</h2>
+<p>The following IDs identify the accepted publications in this release's evidence chain. A notebook's own rerun will have a new ID; its committed downstream consumers still expect the original predecessor shown here.</p>
+<table>
+<thead>
+<tr>
+<th>Phase notebook</th>
+<th>Accepted publication</th>
+<th>Required predecessors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/001_F_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">1: Familiarise</a></td>
+<td><code>20261208T224414Z-318f2659</code></td>
+<td>Fixed raw example files and the original evidence reservation; see the Phase 1 source-identity limit below.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/002_U_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">2: Prepare</a></td>
+<td><code>20261209T185626Z-c75173e1</code></td>
+<td>The accepted Phase 1 publication, raw inputs and reservation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/003_U_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">3: Detect</a></td>
+<td><code>20261210T135943Z-19a2b465</code></td>
+<td>The accepted Phase 2 publication, canonical orders/profiles, linked quality and original reservation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/004_C_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">4: Construct</a></td>
+<td><code>20261213T143844Z-5a568dd5</code></td>
+<td>The accepted Phase 3 publication/reusable evidence and its verified predecessor chain.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/005_C_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">5: Classify</a></td>
+<td><code>20261213T232713Z-34aa53f6</code></td>
+<td>The accepted Phase 4 publication/taxonomy, Phase 3 evidence and verified source/review identities.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/006_E_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">6: Evaluate</a></td>
+<td><code>20261219T150311260403Z-b43049f4</code></td>
+<td>The frozen Phase 5 handoff, all verified predecessors, original review bundles, protocol, compatibility records and retained benchmark.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep the complete checkout together. The important preservation groups are:</p>
+<ul>
+<li>The four raw example tables under <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/raw" target="_blank" rel="noopener noreferrer">raw inputs</a>, including the actual Parquet inputs.</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/interim/phase1_evidence/current" target="_blank" rel="noopener noreferrer">Phase 1 evidence</a> and the Phase 1 output publication. Preserve the existing customer assignment across all currencies; do not delete it to obtain a new split.</li>
+<li>Canonical <code>data/data-example/interim/001_order_header_data</code> and <code>data/data-example/processed/001_customer_monthly_profiles</code>, each with <code>.csv</code>, <code>.parquet</code> and <code>.schema.json</code> companions, plus <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase2_quality/current" target="_blank" rel="noopener noreferrer">Phase 2 quality</a>.</li>
+<li>Phase 1 through Phase 5 <code>outputs/exports/phaseN/current/</code> publications and the reusable <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase3_evidence/current" target="_blank" rel="noopener noreferrer">Phase 3 evidence</a>, <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase4_taxonomy/current" target="_blank" rel="noopener noreferrer">Phase 4 taxonomy</a> and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase5_classification/current" target="_blank" rel="noopener noreferrer">Phase 5 classification</a> directories.</li>
+<li>All <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/outputs/exports/phase6/runs" target="_blank" rel="noopener noreferrer">Phase 6 runs</a>, the original <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase6_evaluation/reviews" target="_blank" rel="noopener noreferrer">review bundles</a>, the <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/docs/project/2026-12-14-phase6-protocol.json" target="_blank" rel="noopener noreferrer">protocol</a>, historical repair records and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/docs/project/phase6-source-compatibility.json" target="_blank" rel="noopener noreferrer">active compatibility record</a>.</li>
+<li>Source notebooks, configuration and bound test files. Phase 5 includes <code>test_phase3_contracts.py</code>, <code>test_phase4_contracts.py</code> and <code>test_phase5_contracts.py</code> in its input fingerprints. The <a href="bachelor_thesis_project_plan.docs.project.html" target="_self">project plan</a>, <a href="fuucce_framework.docs.framework.html" target="_self">framework</a>, <a href="data_description.docs.project.html" target="_self">data description</a> and <a href="notebook_template.docs.project.html" target="_self">notebook template</a> are also fingerprinted inputs.</li>
+</ul>
+<p>Phase 2 report/quality snapshots exclude its canonical order/profile files. An archived output report has rebased links and a corresponding changed manifest; it is not a byte-identical substitute for the original <code>current/</code> publication expected by a downstream loader. Restore a consistent revision through Git/LFS rather than mixing files from different runs. The general CSV converter must not overwrite Phase 2's schema-verified canonical Parquet files with inferred types.</p>
+<h2 id="inspect-retained-publications">Inspect retained publications</h2>
+<p>Start with each phase's <code>run_record.json</code>, report and <code>artifacts/artifact_manifest.csv</code>. Use the <a href="README.outputs.exports.phase6.html" target="_self">Phase 6 index</a> to select a historical stage. Its <code>current/</code> copy identifies the latest publication, not every stage of evaluation.</p>
+<p>Some historical Phase 6 report inventories link to <code>outputs/exports/phase6/current/</code>. For those reports' own published files, resolve that prefix against the report's <code>outputs/exports/phase6/runs/&lt;run_id&gt;/</code> directory. For example, the retained <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/tables" target="_blank" rel="noopener noreferrer">benchmark table directory</a> contains its <code>profiles.csv</code>, although the later final <code>current/</code> does not. Keep explicit references to other runs unchanged. Older moved references are explained by the <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_path_relocations.json" target="_blank" rel="noopener noreferrer">editorial path map</a> and the compatibility record's <code>path_relocations</code>.</p>
+<p>The following read-only check verifies Phase 6 manifest payloads without executing notebook cells or reading tables into an analysis. Run it from the repository root after retrieving LFS contents:</p>
+<div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>.venv/bin/python<span style="color: #6E7681"> </span>-B<span style="color: #6E7681"> </span>-<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&lt;&lt;'PY'</span>
+<span style="color: #A5D6FF">import csv</span>
+<span style="color: #A5D6FF">import hashlib</span>
+<span style="color: #A5D6FF">from pathlib import Path</span>
+
+<span style="color: #A5D6FF">base = Path("outputs/exports/phase6")</span>
+<span style="color: #A5D6FF">publications = [base / "current", *sorted((base / "runs").iterdir())]</span>
+<span style="color: #A5D6FF">for publication in publications:</span>
+<span style="color: #A5D6FF">    manifest = publication / "artifacts/artifact_manifest.csv"</span>
+<span style="color: #A5D6FF">    with manifest.open(encoding="utf-8", newline="") as stream:</span>
+<span style="color: #A5D6FF">        rows = list(csv.DictReader(stream, delimiter=";"))</span>
+<span style="color: #A5D6FF">    for row in rows:</span>
+<span style="color: #A5D6FF">        relative = Path(row["FILE"])</span>
+<span style="color: #A5D6FF">        if relative.is_absolute() or ".." in relative.parts:</span>
+<span style="color: #A5D6FF">            raise ValueError("Invalid manifest path")</span>
+<span style="color: #A5D6FF">        path = publication / relative</span>
+<span style="color: #A5D6FF">        if any(part.is_symlink() for part in (path, *path.parents)):</span>
+<span style="color: #A5D6FF">            raise ValueError("Symlink publication path")</span>
+<span style="color: #A5D6FF">        with path.open("rb") as stream:</span>
+<span style="color: #A5D6FF">            digest = hashlib.file_digest(stream, "sha256").hexdigest()</span>
+<span style="color: #A5D6FF">        if path.stat().st_size != int(row["BYTES"]) or digest != row["SHA256"]:</span>
+<span style="color: #A5D6FF">            raise ValueError(f"Manifest mismatch: {path}")</span>
+<span style="color: #A5D6FF">    print(publication.name, len(rows), "payload entries verified")</span>
+<span style="color: #A5D6FF">PY</span>
+</code></pre></div>
+
+<p>This checks bytes against the retained manifest; it does not regenerate results, establish scientific validity or replace source/review binding checks. Read CSV files with the documented semicolon separator and retain identifiers as strings. Use schema sidecars for exact types and decimal representations.</p>
+<h2 id="recalculate-one-phase">Recalculate one phase</h2>
+<ol>
+<li>Prepare a separate checkout for the selected phase. Leave its accepted predecessors and their <code>current/</code>/reusable pairs unchanged. Check their run IDs against the table above and inspect the notebook's prerequisites and configuration before execution.</li>
+<li>Record the target outputs and comparison criteria. Preserve the original publications outside the execution checkout. Ordinary runs replace the selected phase's <code>current/</code>; Phase 2 also replaces its canonical datasets. Phase 6 retains a new run directory and replaces its own <code>current/</code>.</li>
+<li>Use the source notebook's existing accepted configuration and reviews for a replay of those judgments. Save only deliberate configuration changes, restart the project kernel and execute from the first cell. Do not format or rewrite bound source cells. Review-input reuse is not a new independent assessment.</li>
+<li>Inspect the validation, findings, export and completion sections, including warnings and full supporting evidence. If a source, run, protocol, evidence or review binding is rejected, stop and recover the matching input/source state. Do not suppress guards or replace recorded hashes to force agreement.</li>
+<li>Compare the scientific outputs with the original target as described below. Keep the new publication and reproduction notes separate. To replay a different phase, start from another untouched checkout with its original predecessors, rather than continuing through newly generated upstream runs.</li>
+</ol>
+<p>For Phase 4, keep the original Phase 3 inputs. For Phase 5, keep the original Phase 4 publication and taxonomy; rerunning Phase 4 first would change the expected predecessor. For Phase 6, retain the original Phase 1–5 chain and use the mode instructions below. Phase 1 reruns exercise the current source against fixed inputs; exact recovery of its recorded historical notebook bytes is not demonstrated.</p>
+<h2 id="phase-6-modes-and-approvals">Phase 6 modes and approvals</h2>
+<p><strong>Inspect the saved configuration before Run All.</strong> The committed <code>p6-03</code> configuration cell saves <code>MODE='final'</code> and <code>FINAL_RESEARCHER_CONFIRMED=True</code>. Its nearby Markdown describes readiness as a default, but opening the notebook does not reset those saved values. Running it unchanged attempts a final-stage publication.</p>
+<p>For a provenance-only starting point in the disposable checkout, set <code>MODE='readiness'</code>, save, restart and Run All. This checks the frozen chain before reserved behavioural loading, but still publishes a readiness run and replaces Phase 6 <code>current/</code>. Mode and documented runtime inputs are excluded from the implementation identity; arbitrary source or Markdown changes are not.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Mode / explicit inputs</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provenance preflight</td>
+<td><code>readiness</code></td>
+<td>Verify prerequisites without loading reserved behaviour.</td>
+</tr>
+<tr>
+<td>Prepare blind histories</td>
+<td><code>blind</code></td>
+<td>Publish selected profiles/quality and locate the initial history form.</td>
+</tr>
+<tr>
+<td>Seal reviewed histories</td>
+<td><code>seal_history</code>, truthful <code>REVIEWER</code></td>
+<td>Seal completed history judgments; obtain <code>HISTORY_RECEIPT_APPROVAL</code>.</td>
+</tr>
+<tr>
+<td>Prepare/review reference evidence</td>
+<td><code>reference</code>, then <code>seal_reference</code></td>
+<td>Require the history approval; review primitive measurements, labels, taxonomy and required items before disclosure. Obtain <code>REFERENCE_RECEIPT_APPROVAL</code>.</td>
+</tr>
+<tr>
+<td>Disclose automatic results</td>
+<td><code>disclose</code>, then <code>seal_items</code></td>
+<td>Require reference approval; complete operational required items before exposing text. Obtain <code>ITEMS_RECEIPT_APPROVAL</code>.</td>
+</tr>
+<tr>
+<td>Review descriptions/workflow</td>
+<td><code>review</code>, then <code>seal_description</code></td>
+<td>Require item approval; complete factual claims, completeness and workflow assessments. Obtain <code>DESCRIPTION_RECEIPT_APPROVAL</code>.</td>
+</tr>
+<tr>
+<td>Recalculate the controlled benchmark</td>
+<td><code>benchmark</code> and <code>RUN_FINAL_BENCHMARK=True</code></td>
+<td>Run 27 configurations with 200 realisations each; this does not complete the held-out review stages.</td>
+</tr>
+<tr>
+<td>Replay final calculations and publication</td>
+<td><code>final</code>, four approvals, accepted <code>FINAL_ASSESSMENTS</code>, exact <code>FINAL_ASSESSMENT_BINDING</code> and explicit confirmation</td>
+<td>Reuse a verified matching benchmark; run final workflow/sensitivity calculations and assess publication completion. Keep <code>RUN_FINAL_BENCHMARK=False</code> when benchmark recomputation is not intended.</td>
+</tr>
+<tr>
+<td>Optional supplements</td>
+<td><code>pilot</code>, <code>diagnose</code>, <code>adjudicate</code></td>
+<td>Separate pilot seeds or disclosed supplementary work; these do not replace the original primary references.</td>
+</tr>
+</tbody>
+</table>
+<p>For recalculation of the accepted final assessment, retain its existing review bundles and approvals. Do not revisit blind/sealing modes merely to reuse already accepted reviews. Each mode is a separate saved, restarted execution; the table is a dependency map, not an instruction to rerun every stage for every reproduction.</p>
+<p>The protocol separates fixture seed <code>61001</code>, pilot <code>61002</code>, final <code>61003</code> and sampling <code>61004</code>. Fixture/pilot benchmark roles use two realisations per configuration; the final benchmark role uses 200. A final-stage publication normally consumes the retained controlled benchmark, so the sequence of final publications is not a sequence of independent benchmark replications.</p>
+<p>The following exported receipts identify the active approvals. Read the full <code>receipt_hash</code> field, not a shortened display or the actor field, and match it to the saved configuration and sealed forms:</p>
+<table>
+<thead>
+<tr>
+<th>Configuration input</th>
+<th>Retained receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HISTORY_RECEIPT_APPROVAL</code></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261218T131520445101Z-3c978877/history_receipt" target="_blank" rel="noopener noreferrer">History receipt</a></td>
+</tr>
+<tr>
+<td><code>REFERENCE_RECEIPT_APPROVAL</code></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261218T223047333482Z-79a708bf/reference_receipt" target="_blank" rel="noopener noreferrer">Reference receipt</a></td>
+</tr>
+<tr>
+<td><code>ITEMS_RECEIPT_APPROVAL</code></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261218T224518118529Z-6ce1d78f/items_receipt" target="_blank" rel="noopener noreferrer">Required-item receipt</a></td>
+</tr>
+<tr>
+<td><code>DESCRIPTION_RECEIPT_APPROVAL</code></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261218T231248306055Z-ef0c700b/description_receipt" target="_blank" rel="noopener noreferrer">Description/workflow receipt</a></td>
+</tr>
+</tbody>
+</table>
+<p>Editable forms and their seals are under <code>data/data-example/processed/phase6_evaluation/reviews/</code>. Stage <code>review_location</code> payloads identify exact form paths. A seal identifies the originally reviewed form under <code>sealed/&lt;receipt_hash&gt;/</code>. The publication edition has explicitly mapped editorial representations of some forms; both copies must match their exact authorized bytes. Further changes invalidate reuse. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review" target="_blank" rel="noopener noreferrer">researcher execution and review instructions</a> specify the required fields and stage gates.</p>
+<p><code>FINAL_ASSESSMENT_BINDING</code> is a separate assessment identity, not one of these receipt hashes. For a changed assessment, inspect the unconfirmed final draft first and follow the notebook's binding/confirmation sequence. For a replay, reused researcher judgments and confirmation must be described as retained inputs, not as the new operator's independent review.</p>
+<p>The actual <code>implementation_hash</code> and reconstructed <code>evidence_implementation_hash</code> have different roles. The active editorial map pins the current permitted representation for reuse of the original evidence; actual publication identity still follows the saved implementation. Retain the protocol, all repair records, relocation maps and reviews together. Historical IDs embedded in repair records can describe earlier representations; obtain active approvals from the receipts above. Do not update the compatibility record or its pins to accommodate unrelated source edits.</p>
+<h2 id="compare-the-results">Compare the results</h2>
+<p>Choose the comparison before execution and record any difference. Keep original identifiers and evidence keys when comparing a phase against unchanged predecessors.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Expected comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prepared data and quality</td>
+<td>Match row membership, keys, schemas, exact counts/decimal values, missingness and eligibility/coverage restrictions.</td>
+</tr>
+<tr>
+<td>Detection and taxonomy</td>
+<td>Match comparison windows, evidence, criteria, events/memberships, type definitions and assignments under the same frozen inputs/settings.</td>
+</tr>
+<tr>
+<td>Descriptions</td>
+<td>Match structured evidence and rendered text under the same policy; distinguish an incorrect fact from missing required content.</td>
+</tr>
+<tr>
+<td>Controlled evaluation</td>
+<td>Match scenario/repetition/seed roles, TP/FP/FN counts, exclusions, undefined ratios and scenario-specific metrics; retain the protocol's separate sensitivities.</td>
+</tr>
+<tr>
+<td>Review-based evaluation</td>
+<td>Match accepted reference sets, claims, required items, judgments, denominators and resulting scores. Reusing the judgments supplies no new independent labels.</td>
+</tr>
+<tr>
+<td>Publication metadata</td>
+<td>Expect new run IDs/timestamps and variable test runtime text. Record these differences separately from scientific differences.</td>
+</tr>
+</tbody>
+</table>
+<p>Do not require every report, manifest, Parquet byte stream or full publication directory to be byte-identical after a new execution. Byte-preserving an accepted publication means retaining its original files. Conversely, do not discard all ID differences as cosmetic: a new upstream run ID changes detector configuration/event identities and review bindings. Such a run starts a different lineage and needs its own reconciliation.</p>
+<h2 id="begin-a-new-reviewed-analysis">Begin a new reviewed analysis</h2>
+<p>Use a separate analysis checkout and retain the accepted study as historical evidence. Establish input versions, coverage, eligibility and evidence partition before exploration; preserve the rule that all currencies of a customer share one role. Declare new exposure honestly: an already disclosed history cannot become a fresh blind evaluation merely by copying forms or changing a seed.</p>
+<p>Changing upstream inputs or run expectations requires updating the dependent configuration deliberately and reviewing the affected evidence. In Phase 3, the Phase 2 run ID enters <code>data_version</code>, configuration and event identities; reconcile case reviews with the newly identified evidence. Phase 4 requires its case reviews and scientific summaries. Phase 5 requires event reviews, summaries and the final binding sequence described in its Section 8. Phase 6 requires its staged forms, receipts and final assessment. A confirmation flag does not replace these reviews.</p>
+<p>For genuinely independent review, obtain new judgments under the declared disclosure conditions. Preserve original reviewers, notes, approvals and corrections as original evidence; do not relabel them as the new review. A changed scientific method is further development with its own evaluation claims.</p>
+<h2 id="historical-limits-and-frozen-documentation">Historical limits and frozen documentation</h2>
+<p>The documentation audit on 2026-12-23 identified the following limits and reading notes. They are recorded here because changing frozen source prose or specifications would affect existing fingerprints.</p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Reading note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1 run record</td>
+<td>Its source hash covers the entire notebook file, including outputs/counters. Neither the current file nor the two versions found in its available Git path history matches the recorded bytes. This check does not establish a scientific-code regression, but exact historical saved-file recovery is not demonstrated.</td>
+</tr>
+<tr>
+<td>Phase 2 historical review prose</td>
+<td>Earlier review run IDs remain part of the approval history. The accepted publication consumed by Phase 3 is <code>20261209T185626Z-c75173e1</code>, as shown in the run records.</td>
+</tr>
+<tr>
+<td>Phase 5 introductory status</td>
+<td>The frozen introduction still says execution/review is pending. The accepted run record and release fields establish its completed development status. Statements in producer handoffs about evaluation still being future work are correct for those handoffs' historical time.</td>
+</tr>
+<tr>
+<td>Phase 6 configuration and relocation prose</td>
+<td>The saved mode is final; readiness is not automatically selected. The later publication <code>20261219T150311260403Z-b43049f4</code> already published the relocated source identity referred to as a future action in frozen prose.</td>
+</tr>
+<tr>
+<td>Phase 6 historical source snapshots</td>
+<td>The 17 records have distinct full <code>source_authored_hash</code> values. The available Git path history contained one committed notebook version, matching the latest publication. Earlier complete authored states were not found by that check. Runtime input changes also affect this full hash; the pinned repair reconstruction addresses a narrower implementation identity. Full historical source/configuration recovery cannot be assumed from hashes alone.</td>
+</tr>
+<tr>
+<td>Shared notebook template, snapshot section</td>
+<td>The helper supports Phase 1–5 targets listed in README, beyond the four Phase 1/2 targets in the older template text. It provides no Phase 6 target.</td>
+</tr>
+<tr>
+<td>Shared template, documentation-only edits</td>
+<td>Retaining a completed result does not require rerunning it because prose changes. Executing a frozen downstream loader requires the fingerprinted bytes or their exact, explicitly authorized representation in the publication editorial map. Further edits need separate review; the map is not a general exception.</td>
+</tr>
+</tbody>
+</table>
+<p>Historical replay needs more than a run ID: recover the source/configuration, software, predecessor bytes, review state and applicable corrections for that execution. A digest identifies a state; it does not supply missing bytes. Mark unavailable states explicitly rather than manufacturing a matching hash or asserting that current code reproduces an old defect. The original disclosure's incorrect exact-match score remains historical evidence; use the corrected later assessment for the current conclusion.</p>
+<h2 id="verification-and-release-checks">Verification and release checks</h2>
+<p>The 2026-12-23 read-only audit found the 17 Phase 6 run manifests plus <code>current/</code> consistent across 1,478 payload entries. Phase 4's 115 and Phase 5's 271 current input references existed and matched their stored hashes; their source/library identities also matched. These are integrity observations, not an independent rerun of the six analytical notebooks.</p>
+<p>A fresh environment with the reduced lockfile passed the existing invented-fixture software suite during release cleanup. That verifies software checks in that environment, not full analytical reproduction. A complete isolated phase replay and its scientific output comparison remain to be recorded before claiming independently demonstrated execution reproducibility.</p>
+<p>Before publishing a DOI, verify that the distributed download actually contains all required LFS contents, sources, canonical datasets, predecessor publications, review bundles and retained Phase 6 runs. The <a href="release_and_doi.docs.setup.html" target="_self">release guide</a> documents <code>setup/verify_release_archive.py</code>, which compares ZIP/TAR file contents with a local release tag or commit without extraction. Scientific manifests provide a separate evidence check. Record the release commit and environment; do not assume that a website or source archive contains the full payload. Build the documentation with <code>--github-ref v1.0.0</code> to pin external repository links and images to this release; omitting the option retains the development default <code>main</code>. Remote LFS availability and completeness of a future DOI download were not established by this local audit.</p>
+    </main>
+</body>
+</html>

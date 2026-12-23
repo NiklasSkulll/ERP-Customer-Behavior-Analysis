@@ -27,14 +27,24 @@
 <h2 id="table-of-contents">Table of Contents</h2>
 <ul>
 <li><a href="#overview" target="_self">Overview</a></li>
+<li><a href="#supporting-tools-used-with-codex" target="_self">Supporting tools used with Codex</a></li>
 <li><a href="#ai-use-by-project-stage" target="_self">AI use by project stage</a></li>
 <li><a href="#verification-data-protection-and-responsibility" target="_self">Verification, data protection and responsibility</a></li>
 <li><a href="#bibliography" target="_self">Bibliography</a></li>
 </ul>
 <hr />
 <h2 id="overview">Overview</h2>
-<p>This document discloses the AI tools used in preparing this bachelor's thesis project and carrying out its analysis. It identifies the tools and models, the tasks for which they were used, the material provided as context and the kinds of output they produced. The project follows the six-phase <a href="fuucce_framework.docs.framework.html" target="_self">FUUCCE framework</a>. The recorded use currently covers project preparation and Phases 1–2; later-phase use will be documented when it occurs.</p>
+<p>This document discloses the AI tools used in preparing this bachelor's thesis project, carrying out its analysis and supporting the writing of the thesis. It identifies the tools and models, the tasks for which they were used, the material provided as context and the kinds of output they produced. The project follows the six-phase <a href="fuucce_framework.docs.framework.html" target="_self">FUUCCE framework</a>. The recorded use covers project preparation, all six phases, repository cleanup and thesis writing support. For Phases 1–6, cleanup and thesis writing support, I used GPT-6.1 Sol via Codex (OpenAI, 2026d).</p>
 <p>AI tools supported research, planning, documentation and programming. Their outputs were suggestions and working material. The selection of sources, methodological decisions, interpretation of findings and final project content remain my responsibility. This disclosure follows the German Research Foundation's recommendation to make the purpose and extent of generative AI use transparent (Deutsche Forschungsgemeinschaft, 2023).</p>
+<h3 id="supporting-tools-used-with-codex">Supporting tools used with Codex</h3>
+<p>I used the following tools and skills only in conjunction with GPT-6.1 Sol via Codex (OpenAI, 2026d). They supported Codex in accessing project context, structuring tasks, checking documentation and revising text. Their use was intended to make this work more effective and efficient; no measured efficiency gain is claimed.</p>
+<ul>
+<li><strong>MCP Serena</strong> supported targeted navigation and inspection of source code, including symbols and references, and access to project context through stored memories (Oraios AI, 2026).</li>
+<li><strong>Superpowers</strong> supplied workflows for task clarification, planning, systematic debugging, testing, review and verification (Vincent, 2026).</li>
+<li><strong>ARS-Codex</strong> supplied structured skills for academic research and writing assistance, including text revision and checks of terminology and citations (Wu, 2026).</li>
+<li>The repository-local <strong><a href="SKILL..agents.skills.docs-audit.html" target="_self">docs-audit skill</a></strong> guided comparisons of technical documentation and methodological descriptions with the implementation. It supported the identification of outdated statements, contradictions and missing documentation. This project file is linked directly rather than attributed to an external publication.</li>
+</ul>
+<p>These supporting tools were applied as appropriate to the task; their inclusion here does not imply that every tool was used in every phase. Their outputs remained subject to my review and did not constitute independent scientific validation.</p>
 <hr />
 <h2 id="ai-use-by-project-stage">AI use by project stage</h2>
 <table>
@@ -81,13 +91,49 @@
 <td><strong>Phase 1:</strong> Data understanding</td>
 <td>GPT-6.1 Sol via Codex (OpenAI, 2026d)</td>
 <td>Phase 1 requirements, the project documentation and the structure of the example datasets.</td>
-<td>Assistance with generating the Phase 1 notebook. Its analytical content and results require review against the underlying data.</td>
+<td>Assistance with implementing and revising the Phase 1 notebook and documenting data quality and suitability. I executed the notebook and reviewed its analytical content and results against the example data.</td>
 </tr>
 <tr>
 <td><strong>Phase 2:</strong> Data preparation and profile validation</td>
-<td>Codex (OpenAI; exact model variant not recorded for this session)</td>
+<td>GPT-6.1 Sol via Codex (OpenAI, 2026d)</td>
 <td>Project specifications, Phase 1 example-data evidence, researcher decisions, public notebook outputs and reported errors.</td>
 <td>Preparation notebook, synthetic tests, debugging, export review, snapshot support and documentation alignment. The researcher executed and accepted the reviewed example-data workflow.</td>
+</tr>
+<tr>
+<td><strong>Phase 3:</strong> Change detection and characterisation</td>
+<td>GPT-6.1 Sol via Codex (OpenAI, 2026d)</td>
+<td>Prepared monthly profiles, detection requirements, calculation rules, researcher decisions and example-data results.</td>
+<td>Assistance with implementing and debugging change detection, linked feature evidence and the collection of cases for taxonomy development. I executed and reviewed the resulting workflow and outputs.</td>
+</tr>
+<tr>
+<td><strong>Phase 4:</strong> Taxonomy construction</td>
+<td>GPT-6.1 Sol via Codex (OpenAI, 2026d)</td>
+<td>Change candidates and their evidence, taxonomy requirements and researcher decisions about type definitions and criteria.</td>
+<td>Assistance with implementing and documenting the codebook, development-case reviews and the handoff to Phase 5. I reviewed and confirmed the taxonomy and its documented limits.</td>
+</tr>
+<tr>
+<td><strong>Phase 5:</strong> Classification and explanation</td>
+<td>GPT-6.1 Sol via Codex (OpenAI, 2026d)</td>
+<td>The confirmed codebook, linked change evidence, assignment and description requirements, and researcher feedback.</td>
+<td>Assistance with implementing automatic type assignment, condition traces, evidence-based descriptions, review records and the frozen evaluation handoff. I executed the workflow and reviewed the assignments and descriptions.</td>
+</tr>
+<tr>
+<td><strong>Phase 6:</strong> Evaluation and discussion</td>
+<td>GPT-6.1 Sol via Codex (OpenAI, 2026d)</td>
+<td>The frozen method, evaluation commitments, controlled scenarios, reserved example-data histories and researcher review decisions.</td>
+<td>Assistance with implementing evaluation and sensitivity workflows, checking exported evidence and drafting summaries of findings and limitations. I executed and reviewed the evaluation and confirmed the conclusions within the documented evidence limits.</td>
+</tr>
+<tr>
+<td><strong>Repository cleanup and release preparation</strong></td>
+<td>GPT-6.1 Sol via Codex (OpenAI, 2026d)</td>
+<td>Repository files, reported issues, documentation and terminology, and requirements for reproducibility and preservation of existing run evidence.</td>
+<td>Suggestions and revisions for code cleanup, utility fixes, documentation consistency and release preparation, with supporting checks. I reviewed changes and verification results before accepting them.</td>
+</tr>
+<tr>
+<td><strong>Bachelor's thesis writing support</strong></td>
+<td>GPT-6.1 Sol via Codex (OpenAI, 2026d)</td>
+<td>Draft passages, the research question, methodological descriptions, documented findings and terminology requirements.</td>
+<td>Suggestions for structure, wording, terminology and consistency, and revisions of draft passages. I selected, checked and revised the adopted text and remain responsible for its scientific content and citations.</td>
 </tr>
 </tbody>
 </table>
@@ -96,7 +142,7 @@
 <h2 id="verification-data-protection-and-responsibility">Verification, data protection and responsibility</h2>
 <p>I read AI-generated text and code before adopting it and requested detailed explanations of generated code to understand its operation. For the literature work, I searched for the publications independently, obtained available PDFs, generated AI-assisted summaries and reviewed the summaries alongside the papers. I also used Consensus for additional AI-assisted checks of references.</p>
 <p>I ran the AI-assisted scripts and notebooks myself, inspected their outputs and analysed the resulting data and findings. I compared the results with the underlying data, the documented calculation rules and the intended analytical steps, and revised the code where necessary. I also read the generated code and requested detailed explanations to understand how it works.</p>
-<p>AI tools were provided with example datasets, project documentation and analyses of the example data. Original company ERP data were not provided to these tools; access to those data remained with me. Findings from example data must not be presented as findings from the original company data.</p>
+<p>AI tools were provided with example datasets, project documentation and analyses of the example data. The published datasets are ERP-faithful example data further transformed with setup/create_example_dataset.py. Findings are limited to these examples and the separately documented controlled evaluation scenarios.</p>
 <p>I decide which suggestions to adopt, revise or reject. I remain responsible for source selection and citation accuracy, the correctness of incorporated code and text, the interpretation of analytical results and the final contents of this repository. AI tools are not authors of the project.</p>
 <hr />
 <h2 id="bibliography">Bibliography</h2>

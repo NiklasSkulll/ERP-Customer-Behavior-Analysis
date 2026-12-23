@@ -74,7 +74,7 @@ serena project create --name ERP-Customer-Behavior-Analysis --language python --
 
 - Source notebooks: `src/notebooks/`
 - Read-only Python mirrors: `src/raw-notebooks/`
-- Refresh mirrors using the repository's existing export workflow in [docs/setup/Create_raw_Python_files.md](docs/setup/Create_raw_Python_files.md) before initial indexing and after notebook changes.
+- Refresh mirrors using the repository's existing export workflow in [docs/setup/create_raw_python_files.md](docs/setup/create_raw_python_files.md) before initial indexing and after notebook changes.
 - Keep `src/raw-notebooks/` accessible to Serena.
 - Agents must not regenerate or edit mirrors.
 
@@ -193,6 +193,8 @@ Use either the extension UI or the JSON configuration. If `.mcp.json` already co
 
 Onboarding is performed by the connected AI agent using Serena, resulting in [.serena/memories/](.serena/memories/) files (Oraios AI & Oraios Software, n.d.-b).
 
+This repository keeps reviewed, reusable project guidance in that folder available for version control. Read the existing memories before considering new onboarding; do not replace them with a session transcript. Before staging memory changes, check their content for private data or results, credentials, personal identifiers and local workstation paths. References to protected directory names are access restrictions, not permission to inspect those directories. Serena caches, logs and `.serena/project.local.yml` remain ignored. Removing an ignore rule only makes files eligible for staging; include the reviewed memory files in the release commit for them to be available after cloning.
+
 **Once connected, ask the agent to:**
 > Onboard this repository using Serena. First follow the startup sequence in `AGENTS.md`. Inspect the project structure, dependency files, Python modules, notebooks and Markdown documentation. Do not execute notebooks or regenerate data.
 >
@@ -214,11 +216,15 @@ language_backend: LSP
 language_servers:
   - python
   - markdown
+  - latex
+  - bash
+  - json
+  - yaml
 
 agent_interface: REPL
 
 encoding: "utf-8"
-ignore_all_files_in_gitignore: true
+ignore_all_files_in_gitignore: false
 
 ignored_paths:
   - "data/data-prd/**"
@@ -232,13 +238,14 @@ ignored_paths:
   - "**/.ipynb_checkpoints/**"
   - ".serena/cache/**"
   - ".serena/logs/**"
+  - "docs/.bachelor-thesis/.venv/**"
 
 read_only: false
 
 initial_prompt: |
   This repository supports a bachelor's thesis on detecting,
   classifying and explaining changes in B2B wholesale customers'
-  purchasing behavior using ERP-derived time series.
+  purchasing behavior using ERP-structured order time series.
 
   Session workflow:
   - Read AGENTS.md first, then the newest HANDOVER.md entry in full,
@@ -293,7 +300,7 @@ initial_prompt: |
 **Explanation of this configuration (Oraios AI & Oraios Software, n.d.-a):**
 - `agent_interface: REPL`: Lets the agent combine Serena operations in one call. It does not connect Serena to the Jupyter kernel.
 - `read_only: false`: Allows normal editing and memory updates.
-- `ignore_all_files_in_gitignore: true`: Ignores all files, which are defined in the `.gitignore`. Important ignores are defined under `ignored_paths` as well.
+- `ignore_all_files_in_gitignore: false`: Matches the committed project configuration. Git-ignored files are not automatically excluded from Serena; the explicit `ignored_paths` patterns still exclude the production roots and other listed paths. A client requiring all Git exclusions can set this to `true`, which further narrows navigation, including access to the ignored local thesis sources.
 - Ignore rules filter Serena's project operations. They are not filesystem access controls. Likewise, the read-only mirror policy is an agent instruction, not a per-directory permission enforced by `read_only: false`.
 
 ---

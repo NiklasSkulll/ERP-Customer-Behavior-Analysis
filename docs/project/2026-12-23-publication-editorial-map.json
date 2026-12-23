@@ -1,0 +1,2781 @@
+{
+  "version": "publication-editorial-v1",
+  "authorized_on": "2026-12-23",
+  "authorization": "Researcher explicitly approved the current-tree example-data wording cleanup; website and mirrors are regenerated separately. No new scientific review or analytical execution.",
+  "baseline_commit": "2bb8dc7c2e52ecb39f432069212092758fd8a55b",
+  "baseline_working_tree": "Included previously approved uncommitted glossary and README terminology edits.",
+  "scope": "Exact editorial representations only; original execution, review and scientific identities remain historical. Actual publication manifests use current bytes.",
+  "files": {
+    ".serena/project.yml": {
+      "before_sha256": "382f3b0e8e742a6765136e74dffe1248797404cb0ea1d5c46c85bbddbfdee227",
+      "after_sha256": "167b80fb53760237031b4803314d1e41b7005f26ee6eace52177a07efc547238",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "AI_TOOL_DISCLOSURE.md": {
+      "before_sha256": "581ec57edb7a2e544b49c13dcc70dd2e68a84a1c392f49a49a845da5c3976f92",
+      "after_sha256": "1be7e28b6d4a8d8546d346e3220feee412e09ef479cf5c2c1efbcddbf6ae7d1e",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "BACKLOG.md": {
+      "before_sha256": "53811b63826caf285511f5c56b7ceab2f25d530391f09f2e1c58bb553f59934f",
+      "after_sha256": "67ef3c7ae219ab864d87608c3d21ed28e5834d89208a19f1f5f717c5b098797b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "GLOSSARY.md": {
+      "before_sha256": "4b6c7c6242ce47b904079db6c0eb1bcb4f39fa0192be8a04931ccbb5b5d198fc",
+      "after_sha256": "446ad24dce4fc381d7884c697dc513207d561520910ec4343520916f64fa1ee6",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "HANDOVER.md": {
+      "before_sha256": "601ec8651f2fe56c513d9beebbf8dbb470b5c697c035e6bd6b42e3fad451182d",
+      "after_sha256": "f7b898a5c523fd55cf4798feacec36c903743507ded343e7a4277bd4ca524612",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "README.md": {
+      "before_sha256": "8efab0e89d93533b3489752d6bea305ee99224107469c3c43b6e254ebd0d974c",
+      "after_sha256": "2fd06448cc483868c088698db7b4d42a0ed087e4f40cd04e0fe34a8f5e1076a3",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase3_evidence/archive/cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase3_evidence/archive/cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase3_evidence/current/cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase3_evidence/current/cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase4_taxonomy/archive/cases.csv": {
+      "before_sha256": "f38679f650e064f73945c142382b1ee3fc29e4bf2cd40725ab05b0184e1f1bae",
+      "after_sha256": "2aea71339863d0957bc64b335b547db77188449c0b49588e79ef67c68edc5f70",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/archive/cases.parquet": {
+      "before_sha256": "f3cc5cdeaafafaa3abc7d0f2510da55bed14958dce6603672fe4b722b9d3ea1a",
+      "after_sha256": "a3736ecf55c8d788c150d945fc93d599247e3a2ce08791cc37818f04732f3f7b",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase4_taxonomy/archive/codebook.csv": {
+      "before_sha256": "f11b7476589cae0c7c0998700a52fc75d7d5b7313335db35e9a866f45e2e6123",
+      "after_sha256": "9b9190bcb144285f309ec11faf0d88bcdc036355d3614ad10a1ba15c2fd139cb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/archive/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase4_taxonomy/archive/scope_restrictions.csv": {
+      "before_sha256": "8b28d6c581362141886d9e536aa2a4dd6344ce23cff60c920ab254ad187de7a4",
+      "after_sha256": "18a7fc61c61487100d8b3330a953dedcf10a20a892862e3b4a091468dd02a2a7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/archive/scope_restrictions.parquet": {
+      "before_sha256": "c3083ca9a03d003b0149d1c277ea903892e90c95d9d4a87db36c89e86eaef463",
+      "after_sha256": "980219cd40be139e5b98a05c7b4c53f82b4d3b3d90c5d0104aaf96e25f16eff4",
+      "text_fields": [
+        {
+          "column": "DESCRIPTION",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "a7b7358464ed18453d4bbd7ec9bb2f981e04ea2e1bafd6936fdd6b82914223ab",
+              "after_value_sha256": "844a8dd1a985c435cc0978ad24f359b1108b6c3ae7e491d6b1c3c6283e0f7390"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase4_taxonomy/archive/taxonomy_overview.md": {
+      "before_sha256": "98bf45abf8dec722a56a5605a1ca1994e507e8c51f63ac0d7ed651950453c225",
+      "after_sha256": "d7579b9246e15801b258ab1632728fd399e1fee66c4fcaf3f13e382f47172fcb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/archive/type_codebook.md": {
+      "before_sha256": "fba36c979d9b887b68a78eb9ff29ce410aa1b3de75353b8d49a7cc2c8c25dfd7",
+      "after_sha256": "1c4437adbf6fb5296e7aea43e34165723137816994d002733330de499044fc90",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/current/cases.csv": {
+      "before_sha256": "f38679f650e064f73945c142382b1ee3fc29e4bf2cd40725ab05b0184e1f1bae",
+      "after_sha256": "2aea71339863d0957bc64b335b547db77188449c0b49588e79ef67c68edc5f70",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/current/cases.parquet": {
+      "before_sha256": "f3cc5cdeaafafaa3abc7d0f2510da55bed14958dce6603672fe4b722b9d3ea1a",
+      "after_sha256": "a3736ecf55c8d788c150d945fc93d599247e3a2ce08791cc37818f04732f3f7b",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase4_taxonomy/current/codebook.csv": {
+      "before_sha256": "f11b7476589cae0c7c0998700a52fc75d7d5b7313335db35e9a866f45e2e6123",
+      "after_sha256": "9b9190bcb144285f309ec11faf0d88bcdc036355d3614ad10a1ba15c2fd139cb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/current/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase4_taxonomy/current/scope_restrictions.csv": {
+      "before_sha256": "8b28d6c581362141886d9e536aa2a4dd6344ce23cff60c920ab254ad187de7a4",
+      "after_sha256": "18a7fc61c61487100d8b3330a953dedcf10a20a892862e3b4a091468dd02a2a7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/current/scope_restrictions.parquet": {
+      "before_sha256": "c3083ca9a03d003b0149d1c277ea903892e90c95d9d4a87db36c89e86eaef463",
+      "after_sha256": "980219cd40be139e5b98a05c7b4c53f82b4d3b3d90c5d0104aaf96e25f16eff4",
+      "text_fields": [
+        {
+          "column": "DESCRIPTION",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "a7b7358464ed18453d4bbd7ec9bb2f981e04ea2e1bafd6936fdd6b82914223ab",
+              "after_value_sha256": "844a8dd1a985c435cc0978ad24f359b1108b6c3ae7e491d6b1c3c6283e0f7390"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase4_taxonomy/current/taxonomy_overview.md": {
+      "before_sha256": "98bf45abf8dec722a56a5605a1ca1994e507e8c51f63ac0d7ed651950453c225",
+      "after_sha256": "d7579b9246e15801b258ab1632728fd399e1fee66c4fcaf3f13e382f47172fcb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase4_taxonomy/current/type_codebook.md": {
+      "before_sha256": "fba36c979d9b887b68a78eb9ff29ce410aa1b3de75353b8d49a7cc2c8c25dfd7",
+      "after_sha256": "1c4437adbf6fb5296e7aea43e34165723137816994d002733330de499044fc90",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/archive/codebook.csv": {
+      "before_sha256": "f11b7476589cae0c7c0998700a52fc75d7d5b7313335db35e9a866f45e2e6123",
+      "after_sha256": "9b9190bcb144285f309ec11faf0d88bcdc036355d3614ad10a1ba15c2fd139cb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/archive/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/archive/phase3_cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/archive/phase3_cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/archive/phase3_review_history.csv": {
+      "before_sha256": "3a1626a93c0eab733dad590a3e6dd5f572c1a696b0b73c29cc506d6e090d5a58",
+      "after_sha256": "a5479eb9e383317381b920cf71d361804d631c83ff16940a1b031a135108a95b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/archive/phase3_review_history.parquet": {
+      "before_sha256": "f5767d39924a4026f6875f32ea19d51117650c94f60a7da224354ed396e6010d",
+      "after_sha256": "1d574c7a774f2a27f5c05487e691a1a24ce1f8905a86539051d21a7c3022d53a",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 8,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/archive/phase4_cases.csv": {
+      "before_sha256": "f38679f650e064f73945c142382b1ee3fc29e4bf2cd40725ab05b0184e1f1bae",
+      "after_sha256": "2aea71339863d0957bc64b335b547db77188449c0b49588e79ef67c68edc5f70",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/archive/phase4_cases.parquet": {
+      "before_sha256": "f3cc5cdeaafafaa3abc7d0f2510da55bed14958dce6603672fe4b722b9d3ea1a",
+      "after_sha256": "a3736ecf55c8d788c150d945fc93d599247e3a2ce08791cc37818f04732f3f7b",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/archive/scope_restrictions.csv": {
+      "before_sha256": "8b28d6c581362141886d9e536aa2a4dd6344ce23cff60c920ab254ad187de7a4",
+      "after_sha256": "18a7fc61c61487100d8b3330a953dedcf10a20a892862e3b4a091468dd02a2a7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/archive/scope_restrictions.parquet": {
+      "before_sha256": "c3083ca9a03d003b0149d1c277ea903892e90c95d9d4a87db36c89e86eaef463",
+      "after_sha256": "980219cd40be139e5b98a05c7b4c53f82b4d3b3d90c5d0104aaf96e25f16eff4",
+      "text_fields": [
+        {
+          "column": "DESCRIPTION",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "a7b7358464ed18453d4bbd7ec9bb2f981e04ea2e1bafd6936fdd6b82914223ab",
+              "after_value_sha256": "844a8dd1a985c435cc0978ad24f359b1108b6c3ae7e491d6b1c3c6283e0f7390"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/current/codebook.csv": {
+      "before_sha256": "f11b7476589cae0c7c0998700a52fc75d7d5b7313335db35e9a866f45e2e6123",
+      "after_sha256": "9b9190bcb144285f309ec11faf0d88bcdc036355d3614ad10a1ba15c2fd139cb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/current/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/current/phase3_cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/current/phase3_cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/current/phase3_review_history.csv": {
+      "before_sha256": "3a1626a93c0eab733dad590a3e6dd5f572c1a696b0b73c29cc506d6e090d5a58",
+      "after_sha256": "a5479eb9e383317381b920cf71d361804d631c83ff16940a1b031a135108a95b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/current/phase3_review_history.parquet": {
+      "before_sha256": "f5767d39924a4026f6875f32ea19d51117650c94f60a7da224354ed396e6010d",
+      "after_sha256": "1d574c7a774f2a27f5c05487e691a1a24ce1f8905a86539051d21a7c3022d53a",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 8,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/current/phase4_cases.csv": {
+      "before_sha256": "f38679f650e064f73945c142382b1ee3fc29e4bf2cd40725ab05b0184e1f1bae",
+      "after_sha256": "2aea71339863d0957bc64b335b547db77188449c0b49588e79ef67c68edc5f70",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/current/phase4_cases.parquet": {
+      "before_sha256": "f3cc5cdeaafafaa3abc7d0f2510da55bed14958dce6603672fe4b722b9d3ea1a",
+      "after_sha256": "a3736ecf55c8d788c150d945fc93d599247e3a2ce08791cc37818f04732f3f7b",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase5_classification/current/scope_restrictions.csv": {
+      "before_sha256": "8b28d6c581362141886d9e536aa2a4dd6344ce23cff60c920ab254ad187de7a4",
+      "after_sha256": "18a7fc61c61487100d8b3330a953dedcf10a20a892862e3b4a091468dd02a2a7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "data/data-example/processed/phase5_classification/current/scope_restrictions.parquet": {
+      "before_sha256": "c3083ca9a03d003b0149d1c277ea903892e90c95d9d4a87db36c89e86eaef463",
+      "after_sha256": "980219cd40be139e5b98a05c7b4c53f82b4d3b3d90c5d0104aaf96e25f16eff4",
+      "text_fields": [
+        {
+          "column": "DESCRIPTION",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "a7b7358464ed18453d4bbd7ec9bb2f981e04ea2e1bafd6936fdd6b82914223ab",
+              "after_value_sha256": "844a8dd1a985c435cc0978ad24f359b1108b6c3ae7e491d6b1c3c6283e0f7390"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/forms.json": {
+      "before_sha256": "54d0fecdd8def8d7c35421f9f9213eb815dd6840f338a4a5de1a5b88ca829d90",
+      "after_sha256": "fa8dac47e08ed5e819e3f97f79308213510f0b9cdfd6f22f20992f6a2b7d7cf2",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/5d808fb04fdaf936bc7e3478bb178b396f14d7938d167a04458f91573ac3a96b/history/sealed/eb1424bf58f32ebb4898c334d2426aa95d0cb3e351535368ede0a9fc29126d47/forms.json": {
+      "before_sha256": "54d0fecdd8def8d7c35421f9f9213eb815dd6840f338a4a5de1a5b88ca829d90",
+      "after_sha256": "fa8dac47e08ed5e819e3f97f79308213510f0b9cdfd6f22f20992f6a2b7d7cf2",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/d116ced6a3b0a360ab7b13cbb0cf6a8fa0e4d5f0923d612e3a353db031dcae57/forms.json": {
+      "before_sha256": "c37138a2d3b303c55bfce861c0c9d14d37ac48cf3efb5e5c1fcc9930c7951854",
+      "after_sha256": "e8477ecbb95be247b6d1d0a00a8a1e628f3524b935793148957b5de51d2d0f85",
+      "review_note_changes": [
+        {
+          "path": [
+            "claims",
+            84,
+            "NOTES"
+          ],
+          "before_value_sha256": "b4b5fbb2343fb26bd4b6e835bc46a854787ae8bfa3be100dee24d91bd4a67651",
+          "after_value_sha256": "b6de294622dfa79cfe9eea262c8b8f6ab86af0ff302b52e72abc969da0650ec2"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/description/d116ced6a3b0a360ab7b13cbb0cf6a8fa0e4d5f0923d612e3a353db031dcae57/sealed/563ecea0f9c0958c5a932844411c3ab0c06c38a9ae3c16432965b8525c94e1f2/forms.json": {
+      "before_sha256": "c37138a2d3b303c55bfce861c0c9d14d37ac48cf3efb5e5c1fcc9930c7951854",
+      "after_sha256": "e8477ecbb95be247b6d1d0a00a8a1e628f3524b935793148957b5de51d2d0f85",
+      "review_note_changes": [
+        {
+          "path": [
+            "claims",
+            84,
+            "NOTES"
+          ],
+          "before_value_sha256": "b4b5fbb2343fb26bd4b6e835bc46a854787ae8bfa3be100dee24d91bd4a67651",
+          "after_value_sha256": "b6de294622dfa79cfe9eea262c8b8f6ab86af0ff302b52e72abc969da0650ec2"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/forms.json": {
+      "before_sha256": "81648d8e08c61a28f755f8e19b15f2999c470171a742dc82b09eacea0016ed4d",
+      "after_sha256": "2647715b7446ddbf3d5cd03d602ae8b63dfd3818d23bf688a8406461263e8869",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/history/sealed/b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672/forms.json": {
+      "before_sha256": "81648d8e08c61a28f755f8e19b15f2999c470171a742dc82b09eacea0016ed4d",
+      "after_sha256": "2647715b7446ddbf3d5cd03d602ae8b63dfd3818d23bf688a8406461263e8869",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/forms.json": {
+      "before_sha256": "e1ed1ca542a53376d641eccaac214d8acd22b191b5996c1c9c07c9b40c1ddbb1",
+      "after_sha256": "5f668b0ecd816f1e173fd9e28700cd4803775a61b039c412e310aad602523ffa",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference/f5db653738ab51eee53dd1db7de6b031b0e96c8ab4af9e6282a31ea5574d9ed3/sealed/0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f/forms.json": {
+      "before_sha256": "e1ed1ca542a53376d641eccaac214d8acd22b191b5996c1c9c07c9b40c1ddbb1",
+      "after_sha256": "5f668b0ecd816f1e173fd9e28700cd4803775a61b039c412e310aad602523ffa",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/69f592b2f1eaf8cfa9a9e55d76b323a5109f2e63780b0fd28a30ad4b5bfebdc1/reference_draft/forms.json": {
+      "before_sha256": "8cc10529372d6a8be23a532f2d81feb1b674b2539b572783cd5f59f0941b03c3",
+      "after_sha256": "df4debe9129fe57f24b4f02fe4582e4c227c837198a36f7c42d7071f576b4f2d",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/forms.json": {
+      "before_sha256": "cd789dc174d36960d8746f01f7fa84c24a45c8cd352574e006e9aa982ff3e142",
+      "after_sha256": "3657bf0a522475d34d9713f591800eb2c95c8c2741eb2a7d7ba3a8c8382ab4d8",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/history/sealed/96cbab74481a739f13af4520eae7c6773fcf7f7173d81fc3dc5f4b45bce9fe1f/forms.json": {
+      "before_sha256": "cd789dc174d36960d8746f01f7fa84c24a45c8cd352574e006e9aa982ff3e142",
+      "after_sha256": "3657bf0a522475d34d9713f591800eb2c95c8c2741eb2a7d7ba3a8c8382ab4d8",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "data/data-example/processed/phase6_evaluation/reviews/6f7d501bc83a8a80e8fa7560f03a77a0c9f66542e16acda8cea82a088f0613da/reference/d74a2a3221d30e3e232071d02a3671a0bad80359f7922da1af60a7618e417ef3/forms.json": {
+      "before_sha256": "9d4c7909d38e531ed94b486bff27a0530018dc1bd4841b771fbf6125fa3ed6c6",
+      "after_sha256": "0141c18973e1e25c4fdc174f62a87d46e77aadf38a0db9cf9a136df0aa3697a3",
+      "review_note_changes": [
+        {
+          "path": [
+            "review_provenance",
+            "INFERENCE_LIMITS"
+          ],
+          "before_value_sha256": "57e6d51ac1920a8c19adacbbc4d046d7c4bdaf1b582076d6f9f53015d460242d",
+          "after_value_sha256": "d3b7a1ea0fd3eab7c235b2a82f27707362399287c4a8bd623d7362ad7551f88b"
+        }
+      ]
+    },
+    "docs/framework/fuucce_framework.md": {
+      "before_sha256": "70ee3ddf382d956bbc2beb2d4d4cea02ddf854ffaa32df3343455e057927fc60",
+      "after_sha256": "79c081d0bc48cf6bd2c3a26318b64ce8b640e3fca351f48c866ff297b49deb55",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/project/2026-12-14-phase6-protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/project/2026-12-18-phase6-exact-match-repair.json": {
+      "before_sha256": "e5066f12ac39edae4b02c5b0510778f0c466fcec2312fd8a5b5b4654d8203125",
+      "after_sha256": "cabf92a55b2e47fd80ef5c3663501f94fd831e283cbf338ff2cced94f9de7243",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/project/2026-12-19-phase6-native-count-repair.json": {
+      "before_sha256": "53ba62d1352d82a7a80323df769632959b96e7ac1697ecbe5c6905410bed3f88",
+      "after_sha256": "5b40ecd8fd927720820a3c39a2060dd08b2ec23f232929ee086dd412c2a2d7ca",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/project/2026-12-19-phase6-publication-repair.json": {
+      "before_sha256": "dbe44e5ea0692871f94c922e7683dcbcd3a39e459dc645361f829d6e491b18c3",
+      "after_sha256": "741e4c36efd3bd6d339703afc889aa8d9988f5ac164333b49253c7395b337eb9",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/project/bachelor_thesis_project_plan.md": {
+      "before_sha256": "882086e01ad92bc302888cc035c63feb82c1066dad01b7cf38b7ec352c566c85",
+      "after_sha256": "a9172c1c67fa1c8bdce4c39590684a4e69940aa031f50d33785a95da90004f18",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/project/data_description.md": {
+      "before_sha256": "c16ccc7268cefc755c9e45d3442f0b87192b28b3c4af7b4cf9f4b0accb94cb78",
+      "after_sha256": "4dd17151b410562a33d1914bb1be4e4694b4fa41c10988592176e446d9bf3f0e",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/project/phase6-source-compatibility.json": {
+      "before_sha256": "fcaf1418e9685f43621a2cc34ea8d96d599a48fc26bae84f0f79074ae7f07362",
+      "after_sha256": "61932fb0f6261d88f034502786b74183ea1e6242c9c9e3377fe18e18d7872401",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/prompts/001_literature_prompts.md": {
+      "before_sha256": "ad3dc23dcee641f3204ae5d2fd13586740f9f940c6fca6a71198136604069ea3",
+      "after_sha256": "dfc7ed1e785c1c4c00472967aa04aa64e7970a6d3a1f76b040adea701d23c138",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/setup/mcp_serena_setup.md": {
+      "before_sha256": "9f6dce2dec1db0829b16aed5a83bc1fb5ba064fc866fab8b9e865258121cddb0",
+      "after_sha256": "08a87c89f1b7e93c0d0023152493bf4791a3b9bb6b2c69e88efa857b44b582b6",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "docs/setup/reproduce_analysis.md": {
+      "before_sha256": "36fe3af18718b65aeee7823b7ebe1a0e9957177bed3cc9f081661d91ad4c7705",
+      "after_sha256": "18c9fe904d66d0910fc82d4806820646a7a6bb107d1605c96e6a2880860f4c9c",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase3/archive/artifacts/artifact_manifest.csv": {
+      "before_sha256": "4b7ecd0e61f0021e370e5c2bb4da44c576d9db861a2aef96c9f152146544f0ff",
+      "after_sha256": "676a4b1a3f6740810029b075d56790fdca59cf6c9b31e08b89224b2116354004",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase3/archive/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "30a711ebece451fdc57eac92da0b8adc1ab99163891e21a4d3f92e4dbccb13a7",
+      "after_sha256": "831b6c478afde339833c7edf4b11970a10979f724040b7a7953719ef681af414",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase3/archive/tables/case_review_reconciliation.csv": {
+      "before_sha256": "3a1626a93c0eab733dad590a3e6dd5f572c1a696b0b73c29cc506d6e090d5a58",
+      "after_sha256": "a5479eb9e383317381b920cf71d361804d631c83ff16940a1b031a135108a95b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase3/archive/tables/case_review_reconciliation.parquet": {
+      "before_sha256": "f5767d39924a4026f6875f32ea19d51117650c94f60a7da224354ed396e6010d",
+      "after_sha256": "1d574c7a774f2a27f5c05487e691a1a24ce1f8905a86539051d21a7c3022d53a",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 8,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase3/archive/tables/cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase3/archive/tables/cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase3/current/artifacts/artifact_manifest.csv": {
+      "before_sha256": "2c6438ce74ff5d07507e20caf1cb855d697a917e0600b7242d72a627985c6fec",
+      "after_sha256": "3bcb298cf38ee75cc86df9ca37b3deaee38407de187571e73a70954444acae69",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase3/current/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "268417189debc9a4b3fc74f6cf07252dca5c6f77c58e1430a64737d71d7a8c6b",
+      "after_sha256": "c3b43fc7deb28bfe8fd69b84a3ea23e704d9edb3ca6ab5a82ae0d2b9ddb8b47c",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase3/current/tables/case_review_reconciliation.csv": {
+      "before_sha256": "3a1626a93c0eab733dad590a3e6dd5f572c1a696b0b73c29cc506d6e090d5a58",
+      "after_sha256": "a5479eb9e383317381b920cf71d361804d631c83ff16940a1b031a135108a95b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase3/current/tables/case_review_reconciliation.parquet": {
+      "before_sha256": "f5767d39924a4026f6875f32ea19d51117650c94f60a7da224354ed396e6010d",
+      "after_sha256": "1d574c7a774f2a27f5c05487e691a1a24ce1f8905a86539051d21a7c3022d53a",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 8,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase3/current/tables/cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase3/current/tables/cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/archive/artifacts/artifact_manifest.csv": {
+      "before_sha256": "0f394bcee9bbdf699c58df6ead8c7ef814c19b8befd68c25832fc6f8e9322b31",
+      "after_sha256": "79f22c106bc5c87cda90628fb9bb6a1b19857791209a41c77ff0b8d6df957e4f",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase4/archive/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "bae18d85ea51a27c235a651756fac3999dabd39d2a9a981a272e82226f2bfe02",
+      "after_sha256": "4709525f888815dc9582c69459f51c26377b2336237831ffd5814f7af460eff2",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/archive/phase4_report.md": {
+      "before_sha256": "da48de4b4897eecb5884612afc3bc26c88c696f9236221bf485cba2b5120e9eb",
+      "after_sha256": "d955fc7c68c7cd150848cf4b7a001083d9f96527adedf218d9b20073ae2b5f0a",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/run_record.json": {
+      "before_sha256": "8620964ebb15b445acfc33ab9a4b0c036ac1640da5cbb185c2278579db04eafd",
+      "after_sha256": "8c809651c96b956143839391bc3fe8956867e06900e434fd81054bd1c893fb6b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/tables/cases.csv": {
+      "before_sha256": "f38679f650e064f73945c142382b1ee3fc29e4bf2cd40725ab05b0184e1f1bae",
+      "after_sha256": "2aea71339863d0957bc64b335b547db77188449c0b49588e79ef67c68edc5f70",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/tables/cases.parquet": {
+      "before_sha256": "f3cc5cdeaafafaa3abc7d0f2510da55bed14958dce6603672fe4b722b9d3ea1a",
+      "after_sha256": "a3736ecf55c8d788c150d945fc93d599247e3a2ce08791cc37818f04732f3f7b",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/archive/tables/codebook.csv": {
+      "before_sha256": "f11b7476589cae0c7c0998700a52fc75d7d5b7313335db35e9a866f45e2e6123",
+      "after_sha256": "9b9190bcb144285f309ec11faf0d88bcdc036355d3614ad10a1ba15c2fd139cb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/tables/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/archive/tables/phase3_cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/tables/phase3_cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/archive/tables/phase3_review_history.csv": {
+      "before_sha256": "3a1626a93c0eab733dad590a3e6dd5f572c1a696b0b73c29cc506d6e090d5a58",
+      "after_sha256": "a5479eb9e383317381b920cf71d361804d631c83ff16940a1b031a135108a95b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/tables/phase3_review_history.parquet": {
+      "before_sha256": "f5767d39924a4026f6875f32ea19d51117650c94f60a7da224354ed396e6010d",
+      "after_sha256": "1d574c7a774f2a27f5c05487e691a1a24ce1f8905a86539051d21a7c3022d53a",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 8,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/archive/tables/researcher_review.csv": {
+      "before_sha256": "3b9c3715d5a20fd6f63b3e5884990d605a358734b8af0faaf6a9f41edfab743e",
+      "after_sha256": "851fb539873621545084930f02c48abdec3383694318852ea217e59d3b2a141a",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/tables/researcher_review.parquet": {
+      "before_sha256": "1403a9c3cf98f7ec169c12ce572a70d81f0de483acfac87ed75bb5c5b466c314",
+      "after_sha256": "f2df6c3801522a74ed1e81adc0e1c03b8ab9d1aed5cb0ccaa57974248bd55b6e",
+      "text_fields": [
+        {
+          "column": "ASSESSMENT",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "cd46b703289f2c692d4d7a2d577c2c76af82a5cb00e28f47b7e265231f0910ba",
+              "after_value_sha256": "ff2dcc572813df518a9b085811d372721da8492c5b3f9b609f1f83021a74261f"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/archive/tables/scope_restrictions.csv": {
+      "before_sha256": "8b28d6c581362141886d9e536aa2a4dd6344ce23cff60c920ab254ad187de7a4",
+      "after_sha256": "18a7fc61c61487100d8b3330a953dedcf10a20a892862e3b4a091468dd02a2a7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/tables/scope_restrictions.parquet": {
+      "before_sha256": "c3083ca9a03d003b0149d1c277ea903892e90c95d9d4a87db36c89e86eaef463",
+      "after_sha256": "980219cd40be139e5b98a05c7b4c53f82b4d3b3d90c5d0104aaf96e25f16eff4",
+      "text_fields": [
+        {
+          "column": "DESCRIPTION",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "a7b7358464ed18453d4bbd7ec9bb2f981e04ea2e1bafd6936fdd6b82914223ab",
+              "after_value_sha256": "844a8dd1a985c435cc0978ad24f359b1108b6c3ae7e491d6b1c3c6283e0f7390"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/archive/taxonomy_overview.md": {
+      "before_sha256": "98bf45abf8dec722a56a5605a1ca1994e507e8c51f63ac0d7ed651950453c225",
+      "after_sha256": "d7579b9246e15801b258ab1632728fd399e1fee66c4fcaf3f13e382f47172fcb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/archive/type_codebook.md": {
+      "before_sha256": "fba36c979d9b887b68a78eb9ff29ce410aa1b3de75353b8d49a7cc2c8c25dfd7",
+      "after_sha256": "1c4437adbf6fb5296e7aea43e34165723137816994d002733330de499044fc90",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/artifacts/artifact_manifest.csv": {
+      "before_sha256": "f0cf1167b9c833fb79419895e23bed0979382d1bbbfa7d0cc4e7cd34bbe1df54",
+      "after_sha256": "15a3ee96033488470b6d7007ed3d94d4bfa782c11b9421ce60c6341c938e5eaf",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase4/current/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "3692e18cd281b68212439b2127308bc04b582062ab0c9fd0e97736d1bfa3e3cc",
+      "after_sha256": "1c3772f749fd01630414ad4d4c2aba285e6df0cfb686959bcfe7a78c90a53471",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/current/phase4_report.md": {
+      "before_sha256": "20ac61b2472706bdff975cec52cb61a1ee8eed6bf04861d639191f301d990bd8",
+      "after_sha256": "68e348d5c29234609cb552382b360e5160dd414402e919643a27791ef304dc46",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/run_record.json": {
+      "before_sha256": "8620964ebb15b445acfc33ab9a4b0c036ac1640da5cbb185c2278579db04eafd",
+      "after_sha256": "8c809651c96b956143839391bc3fe8956867e06900e434fd81054bd1c893fb6b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/tables/cases.csv": {
+      "before_sha256": "f38679f650e064f73945c142382b1ee3fc29e4bf2cd40725ab05b0184e1f1bae",
+      "after_sha256": "2aea71339863d0957bc64b335b547db77188449c0b49588e79ef67c68edc5f70",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/tables/cases.parquet": {
+      "before_sha256": "f3cc5cdeaafafaa3abc7d0f2510da55bed14958dce6603672fe4b722b9d3ea1a",
+      "after_sha256": "a3736ecf55c8d788c150d945fc93d599247e3a2ce08791cc37818f04732f3f7b",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/current/tables/codebook.csv": {
+      "before_sha256": "f11b7476589cae0c7c0998700a52fc75d7d5b7313335db35e9a866f45e2e6123",
+      "after_sha256": "9b9190bcb144285f309ec11faf0d88bcdc036355d3614ad10a1ba15c2fd139cb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/tables/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/current/tables/phase3_cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/tables/phase3_cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/current/tables/phase3_review_history.csv": {
+      "before_sha256": "3a1626a93c0eab733dad590a3e6dd5f572c1a696b0b73c29cc506d6e090d5a58",
+      "after_sha256": "a5479eb9e383317381b920cf71d361804d631c83ff16940a1b031a135108a95b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/tables/phase3_review_history.parquet": {
+      "before_sha256": "f5767d39924a4026f6875f32ea19d51117650c94f60a7da224354ed396e6010d",
+      "after_sha256": "1d574c7a774f2a27f5c05487e691a1a24ce1f8905a86539051d21a7c3022d53a",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 8,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/current/tables/researcher_review.csv": {
+      "before_sha256": "3b9c3715d5a20fd6f63b3e5884990d605a358734b8af0faaf6a9f41edfab743e",
+      "after_sha256": "851fb539873621545084930f02c48abdec3383694318852ea217e59d3b2a141a",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/tables/researcher_review.parquet": {
+      "before_sha256": "1403a9c3cf98f7ec169c12ce572a70d81f0de483acfac87ed75bb5c5b466c314",
+      "after_sha256": "f2df6c3801522a74ed1e81adc0e1c03b8ab9d1aed5cb0ccaa57974248bd55b6e",
+      "text_fields": [
+        {
+          "column": "ASSESSMENT",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "cd46b703289f2c692d4d7a2d577c2c76af82a5cb00e28f47b7e265231f0910ba",
+              "after_value_sha256": "ff2dcc572813df518a9b085811d372721da8492c5b3f9b609f1f83021a74261f"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/current/tables/scope_restrictions.csv": {
+      "before_sha256": "8b28d6c581362141886d9e536aa2a4dd6344ce23cff60c920ab254ad187de7a4",
+      "after_sha256": "18a7fc61c61487100d8b3330a953dedcf10a20a892862e3b4a091468dd02a2a7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/tables/scope_restrictions.parquet": {
+      "before_sha256": "c3083ca9a03d003b0149d1c277ea903892e90c95d9d4a87db36c89e86eaef463",
+      "after_sha256": "980219cd40be139e5b98a05c7b4c53f82b4d3b3d90c5d0104aaf96e25f16eff4",
+      "text_fields": [
+        {
+          "column": "DESCRIPTION",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "a7b7358464ed18453d4bbd7ec9bb2f981e04ea2e1bafd6936fdd6b82914223ab",
+              "after_value_sha256": "844a8dd1a985c435cc0978ad24f359b1108b6c3ae7e491d6b1c3c6283e0f7390"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase4/current/taxonomy_overview.md": {
+      "before_sha256": "98bf45abf8dec722a56a5605a1ca1994e507e8c51f63ac0d7ed651950453c225",
+      "after_sha256": "d7579b9246e15801b258ab1632728fd399e1fee66c4fcaf3f13e382f47172fcb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase4/current/type_codebook.md": {
+      "before_sha256": "fba36c979d9b887b68a78eb9ff29ce410aa1b3de75353b8d49a7cc2c8c25dfd7",
+      "after_sha256": "1c4437adbf6fb5296e7aea43e34165723137816994d002733330de499044fc90",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/archive/artifacts/artifact_manifest.csv": {
+      "before_sha256": "595c513cb848b76bd95bf31f06c7e5caac91a1810438ca6407324454f3d85852",
+      "after_sha256": "946cebdba2947ba0e46475d52f96f71daa63f63b0975ce3eba17bddbd87abea9",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase5/archive/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "9c8f503061910038898738e4d1a6c5ad305659ddf262a17b89701d97f3eec5b4",
+      "after_sha256": "b41c5dd89686729ed50ed974743ab639a98e32a835391db44be7e7afb619a185",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/archive/tables/codebook.csv": {
+      "before_sha256": "f11b7476589cae0c7c0998700a52fc75d7d5b7313335db35e9a866f45e2e6123",
+      "after_sha256": "9b9190bcb144285f309ec11faf0d88bcdc036355d3614ad10a1ba15c2fd139cb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/archive/tables/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/archive/tables/phase3_cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/archive/tables/phase3_cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/archive/tables/phase3_review_history.csv": {
+      "before_sha256": "3a1626a93c0eab733dad590a3e6dd5f572c1a696b0b73c29cc506d6e090d5a58",
+      "after_sha256": "a5479eb9e383317381b920cf71d361804d631c83ff16940a1b031a135108a95b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/archive/tables/phase3_review_history.parquet": {
+      "before_sha256": "f5767d39924a4026f6875f32ea19d51117650c94f60a7da224354ed396e6010d",
+      "after_sha256": "1d574c7a774f2a27f5c05487e691a1a24ce1f8905a86539051d21a7c3022d53a",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 8,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/archive/tables/phase4_cases.csv": {
+      "before_sha256": "f38679f650e064f73945c142382b1ee3fc29e4bf2cd40725ab05b0184e1f1bae",
+      "after_sha256": "2aea71339863d0957bc64b335b547db77188449c0b49588e79ef67c68edc5f70",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/archive/tables/phase4_cases.parquet": {
+      "before_sha256": "f3cc5cdeaafafaa3abc7d0f2510da55bed14958dce6603672fe4b722b9d3ea1a",
+      "after_sha256": "a3736ecf55c8d788c150d945fc93d599247e3a2ce08791cc37818f04732f3f7b",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/archive/tables/scope_restrictions.csv": {
+      "before_sha256": "8b28d6c581362141886d9e536aa2a4dd6344ce23cff60c920ab254ad187de7a4",
+      "after_sha256": "18a7fc61c61487100d8b3330a953dedcf10a20a892862e3b4a091468dd02a2a7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/archive/tables/scope_restrictions.parquet": {
+      "before_sha256": "c3083ca9a03d003b0149d1c277ea903892e90c95d9d4a87db36c89e86eaef463",
+      "after_sha256": "980219cd40be139e5b98a05c7b4c53f82b4d3b3d90c5d0104aaf96e25f16eff4",
+      "text_fields": [
+        {
+          "column": "DESCRIPTION",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "a7b7358464ed18453d4bbd7ec9bb2f981e04ea2e1bafd6936fdd6b82914223ab",
+              "after_value_sha256": "844a8dd1a985c435cc0978ad24f359b1108b6c3ae7e491d6b1c3c6283e0f7390"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/current/artifacts/artifact_manifest.csv": {
+      "before_sha256": "1528aad777e0df6953d7509ac5bd796eff2e51d96b29033a6f0ab6b4a6c54f82",
+      "after_sha256": "14cc0f2bd1a3a149aa23e474270930d38a740b79bf844408daf3ffccd45fc457",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase5/current/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "a7ed30eaf8937cc24bb8d5b28057c595e761bd99305a4dd7399795281fa385a8",
+      "after_sha256": "78833d176c23b9475fbdaa5b824ef9a2e53a565e63be4fd7dbfe659d205a5834",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/current/tables/codebook.csv": {
+      "before_sha256": "f11b7476589cae0c7c0998700a52fc75d7d5b7313335db35e9a866f45e2e6123",
+      "after_sha256": "9b9190bcb144285f309ec11faf0d88bcdc036355d3614ad10a1ba15c2fd139cb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/current/tables/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/current/tables/phase3_cases.csv": {
+      "before_sha256": "e37c01401b7e118d3ed44630db4a7933e0d88c5472779fbe7eda3aa66bdefa2a",
+      "after_sha256": "c35695af0f5fcaef131a4c7c6cb97745ad6b96087bf57d9b233e2eb467c43505",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/current/tables/phase3_cases.parquet": {
+      "before_sha256": "97adf8589f543ad9d76b2d3a407c1c460e85aa5e8f9cef4d3335021dca33dec3",
+      "after_sha256": "bcdc4e88f60f678009f43e189a27f0b5124776ded3741986ec184d9e8687032e",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/current/tables/phase3_review_history.csv": {
+      "before_sha256": "3a1626a93c0eab733dad590a3e6dd5f572c1a696b0b73c29cc506d6e090d5a58",
+      "after_sha256": "a5479eb9e383317381b920cf71d361804d631c83ff16940a1b031a135108a95b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/current/tables/phase3_review_history.parquet": {
+      "before_sha256": "f5767d39924a4026f6875f32ea19d51117650c94f60a7da224354ed396e6010d",
+      "after_sha256": "1d574c7a774f2a27f5c05487e691a1a24ce1f8905a86539051d21a7c3022d53a",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 8,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/current/tables/phase4_cases.csv": {
+      "before_sha256": "f38679f650e064f73945c142382b1ee3fc29e4bf2cd40725ab05b0184e1f1bae",
+      "after_sha256": "2aea71339863d0957bc64b335b547db77188449c0b49588e79ef67c68edc5f70",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/current/tables/phase4_cases.parquet": {
+      "before_sha256": "f3cc5cdeaafafaa3abc7d0f2510da55bed14958dce6603672fe4b722b9d3ea1a",
+      "after_sha256": "a3736ecf55c8d788c150d945fc93d599247e3a2ce08791cc37818f04732f3f7b",
+      "text_fields": [
+        {
+          "column": "REVIEW_NOTES",
+          "changes": [
+            {
+              "row": 10,
+              "before_value_sha256": "90e0fede4d91c00ab78b7a9591b98ee707141ad5fab3a454362a5bde34d282ff",
+              "after_value_sha256": "155d0e2c515ef031003d5e39abd423ac4e5be99e592f64ff93a4ed444c693a5c"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase5/current/tables/scope_restrictions.csv": {
+      "before_sha256": "8b28d6c581362141886d9e536aa2a4dd6344ce23cff60c920ab254ad187de7a4",
+      "after_sha256": "18a7fc61c61487100d8b3330a953dedcf10a20a892862e3b4a091468dd02a2a7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase5/current/tables/scope_restrictions.parquet": {
+      "before_sha256": "c3083ca9a03d003b0149d1c277ea903892e90c95d9d4a87db36c89e86eaef463",
+      "after_sha256": "980219cd40be139e5b98a05c7b4c53f82b4d3b3d90c5d0104aaf96e25f16eff4",
+      "text_fields": [
+        {
+          "column": "DESCRIPTION",
+          "changes": [
+            {
+              "row": 0,
+              "before_value_sha256": "a7b7358464ed18453d4bbd7ec9bb2f981e04ea2e1bafd6936fdd6b82914223ab",
+              "after_value_sha256": "844a8dd1a985c435cc0978ad24f359b1108b6c3ae7e491d6b1c3c6283e0f7390"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/README.md": {
+      "before_sha256": "be22c598cd2498c39cf4d13f8e673397a8ce2b9f92be880d90e11d85cc0d74df",
+      "after_sha256": "92e411e01164ebac3d63c1eab1b544c9d9c606b0f07644dd5e4d84d4a06dd08b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_assessment_draft.json": {
+      "before_sha256": "a3006fbc4e6834142e3f8e57088c9a29a36171bc19c709890ecd513b0db69214",
+      "after_sha256": "c458bec850832af1025427dc2a2b70afa2b38cbe942625b495f541e24f406e1d",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/analysis/20261218T233120525453Z-b43049f4/final_draft_review.md": {
+      "before_sha256": "56096d7afba1b28a0f2ce1dafc598e2f5a9b9c544b756dfdf890f1b4e1c88666",
+      "after_sha256": "ea44bb765c4e060b7ba7861e340b887c477fb6114f4d6ab82cee30d94b26ef96",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/analysis/20261218T234956626382Z-b43049f4/publication_closure/phase6_report_preview.md": {
+      "before_sha256": "6defcbbb6dbb2c87753a0570cbaba7bd806b6c41d2ad90debd249a4caf50cfaa",
+      "after_sha256": "1576652cc07c8e2f5e7a851b445360fa392146b684a5ed8c9bd3e5ba0cebf6d7",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/current/artifacts/artifact_manifest.csv": {
+      "before_sha256": "3a0924a48cd55d75c1b706ce186daff6f7708c2ca79f26c7525c1c0a130dad63",
+      "after_sha256": "0ee9a3fb8fd22ddfb86bdf2f1df4b556f3bdedb2c4af37cbde017cb5cbfcb68d",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/current/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "af1456614630365f71b33357c8adc25d3e2b218485adf24f1667ccff571a9786",
+      "after_sha256": "25d5ac1926e1745a6b0a1b3485af7c18639d962c434ed718cb9cc8c2ef3ef8d0",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/current/final_assessments": {
+      "before_sha256": "41b7fdcd4e8d1383bede7574c201d517dcccbb39fc9dec1821ed1927ca9d6a1b",
+      "after_sha256": "2b212b100cd9f5209e1ce7517a64807ec5fa235229f97b61b062c19f81fd43c9",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/current/phase6_report.md": {
+      "before_sha256": "a385ab07d801553fa9aca3a57941d43b501e4aff0d5d6f0e004af90f2159d3fe",
+      "after_sha256": "97c6b5d98440ca79f0d72d65d7993742a49e0b7af991dcc49d99455f0e0d24c3",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/current/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/current/research_question_assessment": {
+      "before_sha256": "f9e68f701cc24053aa8b38deafe624b93077047790c50c27c2db38cd14e28a48",
+      "after_sha256": "09e83236d151cb9ec86b8de6ceb69e410a755450df85c2b907421ccaa13efedb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/current/tables/claims.csv": {
+      "before_sha256": "4ac8c6c8065368bd16572dce0bd16cc8e78fcebdd12b51cca5590cff9e971da8",
+      "after_sha256": "4d9867763275ecb229cae9026f739e98d84c91c71f424e03024c4ce2c00652cf",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/current/tables/claims.parquet": {
+      "before_sha256": "68c24b0799c060c08c3fd69ccfa2a17794c6478ac26ea5ba9970d6aba56e75ea",
+      "after_sha256": "4b6f2eed724a22efca477151f754f5149845f508e3f839d0598b377343b7709f",
+      "text_fields": [
+        {
+          "column": "NOTES",
+          "changes": [
+            {
+              "row": 84,
+              "before_value_sha256": "b4b5fbb2343fb26bd4b6e835bc46a854787ae8bfa3be100dee24d91bd4a67651",
+              "after_value_sha256": "b6de294622dfa79cfe9eea262c8b8f6ab86af0ff302b52e72abc969da0650ec2"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/artifacts/artifact_manifest.csv": {
+      "before_sha256": "9668ce741f337d4e647f8458dba7384c4fc15854414402dec6e7ef0e23833419",
+      "after_sha256": "ee5b158e9fbac05f1edba9f28ed36a6905b50c254c8c9215013f7599797af3a8",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "b676c395b394403c2873bf824ed1cd9320a1766ac5d6e2ceb1752519c15b82f8",
+      "after_sha256": "0ad9297af85dcf1366e69b0c473deb8fbbdfb73e4bb0b8d2d234fb10708c6369",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261214T115709244845Z-0e5fb09f/artifacts/artifact_manifest.csv": {
+      "before_sha256": "1c90da1c926ce4d7b6c7b90c3e1333e2411c61eb5152ce576fe86fa83c2d8bd6",
+      "after_sha256": "ba8f308a317c1007282104ff6385ea123b9d5590fbed16d4ff7a7ef21410d323",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261214T115709244845Z-0e5fb09f/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "aee55e7b560d29c7c7a1992e31f98fcab7d732afab194999c81abbd916593948",
+      "after_sha256": "d3285f69bf5f520c922662d5d0cf844106792b0c04f2c87ce69d0785caa20ec6",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261214T115709244845Z-0e5fb09f/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261214T125915744946Z-3c978877/artifacts/artifact_manifest.csv": {
+      "before_sha256": "dc67b983978405aec8e4a83f5cff48e251cf4638651e12a4d35c15b518d381b3",
+      "after_sha256": "b29ee0446fc48bf4383ceb1a69dfbf73d71f879f2bd36a544e5458eedc767a8a",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261214T125915744946Z-3c978877/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "b0a785df8b2f9d36bc557eec58122ff4d6fc4b882928fdda937a8c213ae956c8",
+      "after_sha256": "35dccf57a921a62cdeadbaa933925e6488e5e32b7a448d98d1e4fc0d2e49bcfd",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261214T125915744946Z-3c978877/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T123901888354Z-3c978877/artifacts/artifact_manifest.csv": {
+      "before_sha256": "e02cc5fa77f718ad8d3d0513e3971081a1a7ad442f8539a4c808ca7a78aa3fa1",
+      "after_sha256": "1ace05f1bd2887f0b00512c3e595f8093475b31b61135be7f9b4f9ff5493bab7",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T123901888354Z-3c978877/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "800712c32bdaba62e70f6926e2480f1f44a76cd815af22744cac85a1b0c1cc26",
+      "after_sha256": "d1dd19a4c99c4fec703e52bb239f981303f332202b780f87595c5f7e88da04bb",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T123901888354Z-3c978877/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T131520445101Z-3c978877/artifacts/artifact_manifest.csv": {
+      "before_sha256": "e31cefc4cad57bdd46e1422619679c36f7e6a90dda2d5a7d82e37eebdc5799b5",
+      "after_sha256": "a7b4990c8be5bd5df8fd2bcc81c12bc3274757d71729f99792d118b170c359bc",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T131520445101Z-3c978877/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "ec5bf239663c9cac1d6f491dd2a355b63fbc3899c0b6b57daa5f8148b5b6842f",
+      "after_sha256": "f0ac6c24ee634269085101ee0e1278cb65ddc2f15efa09e34ff6fa181de15eb5",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T131520445101Z-3c978877/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/artifacts/artifact_manifest.csv": {
+      "before_sha256": "c0229ee1ad0693fc5fc62047a1943cdc4a02d39b3c5c93ed1d90f91978bf7968",
+      "after_sha256": "6ace2c37580dc34d17cc859d528ed5ec6cb8a9c291b0b946c1e2474c52650cb9",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "96f8fc071069728a65babf3872793d553a93208279c7b2b16d866a632fd486ee",
+      "after_sha256": "99314a44fb448c110c504e6e396b1ee168e4509c374fcac5b8bb21f827d70336",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T222409646128Z-f8f9d689/artifacts/artifact_manifest.csv": {
+      "before_sha256": "65aa303f435f8f22467095c25b2af5132063b7d6a614b2c86fb30b6a2a3c739c",
+      "after_sha256": "a19ae2a7a2e5cb3c910d09997973c8fa521d810f2e65f6840b3c6ff641aec39d",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T222409646128Z-f8f9d689/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "3b555600121d1a61f32ce12466d5be673970a95a7ab777220e298ea15f62ef49",
+      "after_sha256": "4f3e9058ea5821cb2555a4c38969b0b387b461a87b8004bd286b7b3c7bf8dded",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T222409646128Z-f8f9d689/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T222409646128Z-f8f9d689/tables/codebook.csv": {
+      "before_sha256": "a927bd8066c21865de4b8b0daebe467b4c846c7dea6686773f2027386238c1ec",
+      "after_sha256": "3fa6c0a242ac3f1511d049e60e7c621768add6ff8b5f7bcee503a4b973904dbc",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T222409646128Z-f8f9d689/tables/codebook.parquet": {
+      "before_sha256": "54b5613f9062d757b3b5cb160cfe1d98dcd4625d8e619a218641c3602e28e132",
+      "after_sha256": "ba51ff4492195c12d9ef88adab84e4a15c8250fe2978d83f06ed0c727a484c52",
+      "text_fields": [
+        {
+          "column": "DISTINCTION",
+          "changes": [
+            {
+              "row": 2,
+              "before_value_sha256": "6abe84f1c2eafaa8e52ee55c6d003b30f9526684477867b391fbc1f6850287f1",
+              "after_value_sha256": "09573228133c6cb2a55ce5d929de0862cc06db495a2c3cddd765279a0cf50873"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T223047333482Z-79a708bf/artifacts/artifact_manifest.csv": {
+      "before_sha256": "b1f6700191845e9c7ef94a968ed4d85f242d54cb94bd37a3554751c3eb8e2677",
+      "after_sha256": "a65858be779e8f05a2e67541fb88bc2cfad449a22a149353790989ba37c18f1c",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T223047333482Z-79a708bf/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "ca9fa89524d82029e1c1751f0e23e1035d8764e096438719f462b54ce70c82ae",
+      "after_sha256": "4fc4060e421c7525ba2245319d819c790fe04445ca0fa313ff7999f3ae6c7b09",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T223047333482Z-79a708bf/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T223721109069Z-a3849f29/artifacts/artifact_manifest.csv": {
+      "before_sha256": "04673ef461c08dc8f0cee754b7087539dffe1134e9812f80c44831db9dc2bff6",
+      "after_sha256": "4d65f23f0ecabcc5d4289406bd15219420c75f31416395d695c5a662f4747a26",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T223721109069Z-a3849f29/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "87ff5a37fc12c38424b2e5b075acfe85b9af82708b2cd9a8f5e330d3c15d5159",
+      "after_sha256": "3397a1546aa2a63ac38a04983766ec5b8b29c8deeb2194ebced8f0ac19c8971c",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T223721109069Z-a3849f29/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T224518118529Z-6ce1d78f/artifacts/artifact_manifest.csv": {
+      "before_sha256": "0695a401885ea20ab94ee5cbb7d98fb1dfc746812bef0574fe98f37ee2a8369e",
+      "after_sha256": "4981b2b2bd8d60ded042652a2a9719491cfd1e836738a35f77569456dcb0c588",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T224518118529Z-6ce1d78f/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "2dfd6eccab915cd393722ad7ff88446b544a1def6c239e9fb5e129c85ec6fb05",
+      "after_sha256": "3c20b2cf28b021bb49c25c1ad42a45365cda5b5f9fcd6b5b7646baaa7399586f",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T224518118529Z-6ce1d78f/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T225909381091Z-df807bc2/artifacts/artifact_manifest.csv": {
+      "before_sha256": "488bfd4ffb11235839565025faeee0d57d3202d3c72d95b914a81fd7a366f3cd",
+      "after_sha256": "bdc8f860c6a1739f0710febd1d561fb9752f082b76ac212cedccceba053d02c9",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T225909381091Z-df807bc2/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "7ba2b594774d4b775ffc029a8cd60f368587a1137517fbcb2903e2d160f7886a",
+      "after_sha256": "5d45826a4a7bfef11df3104e46e9a34d5d34dd467cb53b5946975274fcc2b80f",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T225909381091Z-df807bc2/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T231248306055Z-ef0c700b/artifacts/artifact_manifest.csv": {
+      "before_sha256": "cef1cf539e7b460a106fd304d169388d1be5034be618f180f2dd8b0807a89da1",
+      "after_sha256": "03e05c753e6db0cf73f49a90736e402f483745760fffcc25771e990621a622e5",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T231248306055Z-ef0c700b/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "79fadf81d6b7e6188511010bae488764d2b392d46b129a58dbf0475373ca55bf",
+      "after_sha256": "89a6a7e6f59b07f0ef4e7957398e96747b01c3c7e5052927a6fe1007ce28c9a9",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T231248306055Z-ef0c700b/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/artifacts/artifact_manifest.csv": {
+      "before_sha256": "78dd562cbfba738038872dcbffd6b01fdd8a01e4d8857378f45bdb957616fd5e",
+      "after_sha256": "e98f475ff0a1fa8dd7b4fe33ec2cac00161a9b7d555352d3abbb2965b5d84e23",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "47c3bb2529cd77457fbebd90c286174605464726da0b8394543d2d1cd6547934",
+      "after_sha256": "6557ef5350c34d9a70fbc9da8ff75fecb8506bc7317390584d8c91a830203b62",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/claims.csv": {
+      "before_sha256": "4ac8c6c8065368bd16572dce0bd16cc8e78fcebdd12b51cca5590cff9e971da8",
+      "after_sha256": "4d9867763275ecb229cae9026f739e98d84c91c71f424e03024c4ce2c00652cf",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/claims.parquet": {
+      "before_sha256": "68c24b0799c060c08c3fd69ccfa2a17794c6478ac26ea5ba9970d6aba56e75ea",
+      "after_sha256": "4b6f2eed724a22efca477151f754f5149845f508e3f839d0598b377343b7709f",
+      "text_fields": [
+        {
+          "column": "NOTES",
+          "changes": [
+            {
+              "row": 84,
+              "before_value_sha256": "b4b5fbb2343fb26bd4b6e835bc46a854787ae8bfa3be100dee24d91bd4a67651",
+              "after_value_sha256": "b6de294622dfa79cfe9eea262c8b8f6ab86af0ff302b52e72abc969da0650ec2"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T234344125975Z-b43049f4/artifacts/artifact_manifest.csv": {
+      "before_sha256": "e6e442d8eacb3c8e18a701ee98ee965b5825ee3b6c42ad2549ea23d2c530cb07",
+      "after_sha256": "d727cf982951cf1c9548c9ed01cc1bd862e9c71de9ea3b019125d143a6e6ee48",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T234344125975Z-b43049f4/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "ecd6b9d9c144f31774085596e66b8c6065393fb8722eeb4aa58a864b87858302",
+      "after_sha256": "414dd1f9da57dacbc7bbbf7dadb73eb60c7eefc7db8157c1238e0af80ea5696d",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T234344125975Z-b43049f4/final_assessments": {
+      "before_sha256": "cb3cebec9cf1e41f34a32d07c25a3e8f495e81357ff292e62c30bca12ef24df9",
+      "after_sha256": "35686cdf4e0804b6c7a9155192213959bd31b9eadd0d3b4df2bfde05fa365057",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T234344125975Z-b43049f4/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T234344125975Z-b43049f4/research_question_assessment": {
+      "before_sha256": "654d45dc394b457faab0f0c4fc62a3e3b39334a23d1147ec52f7bc08826d29ac",
+      "after_sha256": "c4aa8df477be0f16804ce88550643e4cc0c159fb229576f4f3381dc4da0fa25e",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T234344125975Z-b43049f4/tables/claims.csv": {
+      "before_sha256": "4ac8c6c8065368bd16572dce0bd16cc8e78fcebdd12b51cca5590cff9e971da8",
+      "after_sha256": "4d9867763275ecb229cae9026f739e98d84c91c71f424e03024c4ce2c00652cf",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T234344125975Z-b43049f4/tables/claims.parquet": {
+      "before_sha256": "68c24b0799c060c08c3fd69ccfa2a17794c6478ac26ea5ba9970d6aba56e75ea",
+      "after_sha256": "4b6f2eed724a22efca477151f754f5149845f508e3f839d0598b377343b7709f",
+      "text_fields": [
+        {
+          "column": "NOTES",
+          "changes": [
+            {
+              "row": 84,
+              "before_value_sha256": "b4b5fbb2343fb26bd4b6e835bc46a854787ae8bfa3be100dee24d91bd4a67651",
+              "after_value_sha256": "b6de294622dfa79cfe9eea262c8b8f6ab86af0ff302b52e72abc969da0650ec2"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T234956626382Z-b43049f4/artifacts/artifact_manifest.csv": {
+      "before_sha256": "27b2198ef2dc85e3015dc60d6c1aac9e633581f848d71d24bc048abe2a7c22f7",
+      "after_sha256": "a646cef109db8e8345f84c1d34c87e5e51d7b638ac3e2cbde31f41dc9e12d2d4",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261218T234956626382Z-b43049f4/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "7c914ffd40c17e0a97ac82bcd377076ddf2b0a40f48fe16071130b9fa53a98b2",
+      "after_sha256": "049a01c5ea3058aaa8f73c4ed345696ef2d41355c62434487420810f81c73e2b",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261218T234956626382Z-b43049f4/final_assessments": {
+      "before_sha256": "cb3cebec9cf1e41f34a32d07c25a3e8f495e81357ff292e62c30bca12ef24df9",
+      "after_sha256": "35686cdf4e0804b6c7a9155192213959bd31b9eadd0d3b4df2bfde05fa365057",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T234956626382Z-b43049f4/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T234956626382Z-b43049f4/research_question_assessment": {
+      "before_sha256": "654d45dc394b457faab0f0c4fc62a3e3b39334a23d1147ec52f7bc08826d29ac",
+      "after_sha256": "c4aa8df477be0f16804ce88550643e4cc0c159fb229576f4f3381dc4da0fa25e",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T234956626382Z-b43049f4/tables/claims.csv": {
+      "before_sha256": "4ac8c6c8065368bd16572dce0bd16cc8e78fcebdd12b51cca5590cff9e971da8",
+      "after_sha256": "4d9867763275ecb229cae9026f739e98d84c91c71f424e03024c4ce2c00652cf",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261218T234956626382Z-b43049f4/tables/claims.parquet": {
+      "before_sha256": "68c24b0799c060c08c3fd69ccfa2a17794c6478ac26ea5ba9970d6aba56e75ea",
+      "after_sha256": "4b6f2eed724a22efca477151f754f5149845f508e3f839d0598b377343b7709f",
+      "text_fields": [
+        {
+          "column": "NOTES",
+          "changes": [
+            {
+              "row": 84,
+              "before_value_sha256": "b4b5fbb2343fb26bd4b6e835bc46a854787ae8bfa3be100dee24d91bd4a67651",
+              "after_value_sha256": "b6de294622dfa79cfe9eea262c8b8f6ab86af0ff302b52e72abc969da0650ec2"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/artifacts/artifact_manifest.csv": {
+      "before_sha256": "22fbd7e2c3ae7d6b4c728504bed1f08419a1a91877dbca382cc951c40fd6ff85",
+      "after_sha256": "5894fb563fdc8651e4407ea04424d4406576f272d9f239989fe747e89e68e3f3",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "0e1e8233e7303020392f166ee7136ac145c05341d6a08407e1fe2ea837aa71b4",
+      "after_sha256": "bc2f83c7ae84f364663fa708b20b4dea119a7fa7f9c7eb10e82d6fc022c2d8ff",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/final_assessments": {
+      "before_sha256": "cb3cebec9cf1e41f34a32d07c25a3e8f495e81357ff292e62c30bca12ef24df9",
+      "after_sha256": "35686cdf4e0804b6c7a9155192213959bd31b9eadd0d3b4df2bfde05fa365057",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/phase6_report.md": {
+      "before_sha256": "670bbc3b89609fe298c1b1c9bc279c7b64367e228da1fa9bcc49c3ba3d2ea053",
+      "after_sha256": "e9347c8018c5e9c7c7ab859d7fbaef034186a6709bca2e1a7ac71391c09806c8",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/research_question_assessment": {
+      "before_sha256": "654d45dc394b457faab0f0c4fc62a3e3b39334a23d1147ec52f7bc08826d29ac",
+      "after_sha256": "c4aa8df477be0f16804ce88550643e4cc0c159fb229576f4f3381dc4da0fa25e",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/tables/claims.csv": {
+      "before_sha256": "4ac8c6c8065368bd16572dce0bd16cc8e78fcebdd12b51cca5590cff9e971da8",
+      "after_sha256": "4d9867763275ecb229cae9026f739e98d84c91c71f424e03024c4ce2c00652cf",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T000713462439Z-b43049f4/tables/claims.parquet": {
+      "before_sha256": "68c24b0799c060c08c3fd69ccfa2a17794c6478ac26ea5ba9970d6aba56e75ea",
+      "after_sha256": "4b6f2eed724a22efca477151f754f5149845f508e3f839d0598b377343b7709f",
+      "text_fields": [
+        {
+          "column": "NOTES",
+          "changes": [
+            {
+              "row": 84,
+              "before_value_sha256": "b4b5fbb2343fb26bd4b6e835bc46a854787ae8bfa3be100dee24d91bd4a67651",
+              "after_value_sha256": "b6de294622dfa79cfe9eea262c8b8f6ab86af0ff302b52e72abc969da0650ec2"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261219T150311260403Z-b43049f4/artifacts/artifact_manifest.csv": {
+      "before_sha256": "3a0924a48cd55d75c1b706ce186daff6f7708c2ca79f26c7525c1c0a130dad63",
+      "after_sha256": "0ee9a3fb8fd22ddfb86bdf2f1df4b556f3bdedb2c4af37cbde017cb5cbfcb68d",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved."
+    },
+    "outputs/exports/phase6/runs/20261219T150311260403Z-b43049f4/artifacts/artifact_manifest.parquet": {
+      "before_sha256": "af1456614630365f71b33357c8adc25d3e2b218485adf24f1667ccff571a9786",
+      "after_sha256": "25d5ac1926e1745a6b0a1b3485af7c18639d962c434ed718cb9cc8c2ef3ef8d0",
+      "change": "Physical checksum/size refresh; file membership and all other fields preserved.",
+      "csv_parquet_roundtrip_verified": true
+    },
+    "outputs/exports/phase6/runs/20261219T150311260403Z-b43049f4/final_assessments": {
+      "before_sha256": "41b7fdcd4e8d1383bede7574c201d517dcccbb39fc9dec1821ed1927ca9d6a1b",
+      "after_sha256": "2b212b100cd9f5209e1ce7517a64807ec5fa235229f97b61b062c19f81fd43c9",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T150311260403Z-b43049f4/phase6_report.md": {
+      "before_sha256": "a385ab07d801553fa9aca3a57941d43b501e4aff0d5d6f0e004af90f2159d3fe",
+      "after_sha256": "97c6b5d98440ca79f0d72d65d7993742a49e0b7af991dcc49d99455f0e0d24c3",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T150311260403Z-b43049f4/protocol.json": {
+      "before_sha256": "afdec6235d78bebd9e70f0c9024f82d9543c1e3d015105e0531451c850166862",
+      "after_sha256": "f430a61ee181297417323c181bd2a4308664d492e300651701f73d264657dd08",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T150311260403Z-b43049f4/research_question_assessment": {
+      "before_sha256": "f9e68f701cc24053aa8b38deafe624b93077047790c50c27c2db38cd14e28a48",
+      "after_sha256": "09e83236d151cb9ec86b8de6ceb69e410a755450df85c2b907421ccaa13efedb",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T150311260403Z-b43049f4/tables/claims.csv": {
+      "before_sha256": "4ac8c6c8065368bd16572dce0bd16cc8e78fcebdd12b51cca5590cff9e971da8",
+      "after_sha256": "4d9867763275ecb229cae9026f739e98d84c91c71f424e03024c4ce2c00652cf",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "outputs/exports/phase6/runs/20261219T150311260403Z-b43049f4/tables/claims.parquet": {
+      "before_sha256": "68c24b0799c060c08c3fd69ccfa2a17794c6478ac26ea5ba9970d6aba56e75ea",
+      "after_sha256": "4b6f2eed724a22efca477151f754f5149845f508e3f839d0598b377343b7709f",
+      "text_fields": [
+        {
+          "column": "NOTES",
+          "changes": [
+            {
+              "row": 84,
+              "before_value_sha256": "b4b5fbb2343fb26bd4b6e835bc46a854787ae8bfa3be100dee24d91bd4a67651",
+              "after_value_sha256": "b6de294622dfa79cfe9eea262c8b8f6ab86af0ff302b52e72abc969da0650ec2"
+            }
+          ]
+        }
+      ],
+      "csv_parquet_roundtrip_verified": true
+    },
+    "setup/tests/test_phase3_contracts.py": {
+      "before_sha256": "60457dae6fec926c978f121c71887dd93050c8e90427794592027981d87cdb64",
+      "after_sha256": "1cc5287e24a762ffedc741af2f7881539b0533ee2637b9858828ac3488f93df3",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "setup/tests/test_phase6_contracts.py": {
+      "before_sha256": "1abb3a389152a1594109d226d7f5ea4b7b7429c2663c790142442f31cc6b2965",
+      "after_sha256": "23d1b91143211e44f659d4bff287362c6d4b43c443e5d64b559eec097b3d700f",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately."
+    },
+    "src/notebooks/003_U_phase_notebook.ipynb": {
+      "before_sha256": "6cab026623463734c99a387b07d3be23c68c43b82f3517b0a3f5f743c41c2ab3",
+      "after_sha256": "2402f3e4448205109f25d64ec4026dc619fa55537d634ba2c9691d6a8d6de9f8",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately.",
+      "identities": {
+        "authored": {
+          "before": "097575cdab0fa02db05716c43829f58667f69b3792bda778d6e8a8d87849d96a",
+          "after": "3f77b3b81ea0f6f23c5caf15cc0a169cdfaba13bc4e3e6aca0e1a5ccd4b83182"
+        },
+        "library": {
+          "before": "e906f1dc115593874b8d530d36ad61a715e7984676a5f7886ba3912c5374d275",
+          "after": "b5195fea9ee83696c955d4f4a05b7a6fbb07abead64302577229f2455298ad90"
+        }
+      }
+    },
+    "src/notebooks/004_C_phase_notebook.ipynb": {
+      "before_sha256": "3d53ac6f53f5536d52201426552a6358024aedec9b65a67987f6a5941de98034",
+      "after_sha256": "b6df05dab1bc1ff3d60d6c3e3db399a71e12d9e169c8ee2fec25f0b1e0b9da21",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately.",
+      "identities": {
+        "authored": {
+          "before": "de5cffb807a686701f339ed857b9c8b700709da5136cb051748848c836ae9abe",
+          "after": "279c55cd1f463248a0bd615566dd2c8038a5fcff6a71b987e87a857a6403bb1d"
+        },
+        "library": {
+          "before": "2f32dac0776a5e0eca79d6adc351d1ca2eb37d513c1cb5eeb67aba526b82dcd6",
+          "after": "f37ed34e7cc3ef188f30a2ce3dc9fd44d1e28cc08a92576ee1df46fef62ba0ff"
+        }
+      }
+    },
+    "src/notebooks/005_C_phase_notebook.ipynb": {
+      "before_sha256": "18bc9468a7585501c09ba306f099a0509be879ef165b25ce40cbf86b521c5722",
+      "after_sha256": "dd5d052ca5177dd856d03e323ae125a26058ae5ba548566c8446fbd4850af83b",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately.",
+      "identities": {
+        "authored": {
+          "before": "b896023ecfe6c02016ba26b4f755103818dbb8cae535f4059694870414b5c19c",
+          "after": "775420e146fa630b06dac7acbb43021963065abe5c12fae92359d741eb79b944"
+        },
+        "library": {
+          "before": "5fbb886388f51ed6bce81a12bca096306a38b0d900c66564488085350e60ae64",
+          "after": "ea72a804d3acac237b190e31f06930e63718a4c7c69fb9f06f12ac7122785491"
+        },
+        "operational": {
+          "before": "4f7aa1772936f72733b09c2ef71e05f3edbdca71350cc4e59d220e8cc287d774",
+          "after": "a83a51cca5c29dff0f800672c35c98cf4ef77107ead9e7e1ba8b23070f370a28"
+        }
+      }
+    },
+    "src/notebooks/006_E_phase_notebook.ipynb": {
+      "before_sha256": "36ea1c2d69caa1a177c59fa1f206bfe30f648859eab4a5aaf4e8cb85b4186651",
+      "after_sha256": "c45c3471e2f68e950dacb42e2a007d64a7d2021e608e6c142f8e5f77e93b96dc",
+      "change": "Publication wording or explicitly scoped historical-verification adapter; scientific invariants verified separately.",
+      "identities": {
+        "authored": {
+          "before": "414423948b07bafcd55ec9ce887c27bfb86e21ba70e48d48fc33f7aab1741967",
+          "after": "46306b88abba8f61e8c18e9c37eb6e5f0ace5b3f1de540dd06b11e3a06041459"
+        },
+        "library": {
+          "before": "db5ff188109309b40e591eb24698e5bef9e2ff1a80e6fe2e375c10fb4a9df129",
+          "after": "2756562fa7cd2e237c734e7979d00487a128c188f90592d8c30ccf1e2de66307"
+        }
+      }
+    }
+  },
+  "values": {
+    "phase6.implementation": {
+      "before": "829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1",
+      "after": "fa3031b88d510d17e47e5096a722ca0d27b69925199bf2e1c23b2c848c9b4e86",
+      "witnesses": [
+        "docs/project/phase6-source-compatibility.json"
+      ],
+      "note": "Exact implementation fingerprint excludes the fourteen documented transient inputs, outputs and counters. Historical evidence identity is retained; new publication metadata uses actual implementation_hash."
+    },
+    "phase6.protocol": {
+      "before": "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013",
+      "after": "9685d301612e68fd776466f5eeb97ffe98327874853af682c83fa9ee151c2f40",
+      "witnesses": [
+        "docs/project/2026-12-14-phase6-protocol.json"
+      ],
+      "note": "Reviewed protocol identity only for existing review location and benchmark reuse; actual protocol hashes remain actual."
+    },
+    "phase4.codebook": {
+      "before": "2aa01a352014663131c20331870d8aa0512198979c5a82f16c48e3deb14be152",
+      "after": "b6448b2411e538e7b43730bf74fec67f49086fa0bd33140cbe9bdf67298033ae",
+      "witnesses": [
+        "data/data-example/processed/phase4_taxonomy/current/codebook.parquet"
+      ],
+      "note": "Only the explanatory distinction wording changes; type definitions, rule expressions, parameters and relationships are preserved."
+    }
+  },
+  "verification_module_template_sha256": "aed70ac1c49bf14d81785b0b75b1618e214380ad901c95b953e0d3db12fbe380",
+  "source_invariants": {
+    "3": {
+      "unchanged_functions": [
+        {
+          "function": "default_detection_config",
+          "ast_sha256": "80cb03f6bd298714d74f96c81aa0eeb66ccf6a5a0f88fd0b610d6d9c550599f2"
+        },
+        {
+          "function": "exact_sum",
+          "ast_sha256": "81761ed3d6a86846454125113930dfd8430197c1a8aacd5e48920e795db3e849"
+        },
+        {
+          "function": "divide",
+          "ast_sha256": "0fe4505486d7eba0fb4a86cfd4870e509bb29420282198ff3bb81184bf2ae084"
+        },
+        {
+          "function": "stable_id",
+          "ast_sha256": "03cb64f6bacad4e4fe395f96d691aa8a59b1f080b12d9fce7d382150cf10c2a8"
+        },
+        {
+          "function": "config_id",
+          "ast_sha256": "9ef9cf43f4ba129a4520e6a3ee54b5c1e4ca58031fcba075139a2f891beb882c"
+        },
+        {
+          "function": "validate_config",
+          "ast_sha256": "36138af3e77072ebc1836496ba5b927114995709e9b3bb2e45b781ceea366a36"
+        },
+        {
+          "function": "prepare_development",
+          "ast_sha256": "cf2606ebe60d7afd0d729e6e00a2bfc5af75570c8a518440f819fab449a945c1"
+        },
+        {
+          "function": "window_summary",
+          "ast_sha256": "b0207ba6a8752667e3450bda6b810ed5ff403cec8ad4206148d61ce83341e0ab"
+        },
+        {
+          "function": "comparison_columns",
+          "ast_sha256": "97806918f9e21e6eade4ce6b6f6617c0204fe982a3a23d4c98bbc890b3ca7d0c"
+        },
+        {
+          "function": "compare_history",
+          "ast_sha256": "c2445585b6e5ff2ddf16cc0bfcc6d0ae1de72e3882702110510292e823c0bf41"
+        },
+        {
+          "function": "month_distance",
+          "ast_sha256": "035fbfcf7306d4fcd8ecb922ea5aade2f234ecbf5e01f0e18977a1b5fd018576"
+        },
+        {
+          "function": "consolidate",
+          "ast_sha256": "2a99cb04d0021a7ad21f51698eaffe14a3c670a312b05bf37d4fa10eaf2ebad5"
+        },
+        {
+          "function": "feature_evidence",
+          "ast_sha256": "178140a2cac5905bcd9831916ca912a46405c938aa13e2d7ed7b40242b6f83a4"
+        },
+        {
+          "function": "detect_changes",
+          "ast_sha256": "1e3ae3d42970ff254bb76023d22cc5f1cc78b889d9fea2c2b8d3cc1a2d945897"
+        },
+        {
+          "function": "validate_results",
+          "ast_sha256": "643ad3d1e370490c0d8b97b03ab6962c233630f5e07df323f966805545197141"
+        },
+        {
+          "function": "select_cases",
+          "ast_sha256": "7577cd653ea160bfad69ab2cb8f0a938ea7544cbbe2545bffa541654f68a2f91"
+        },
+        {
+          "function": "reconcile_case_reviews",
+          "ast_sha256": "f5e122071ed4b4813d5647ea5ba83df67d7a89b1acceb09c7a7c5146139eca0d"
+        },
+        {
+          "function": "schema_description",
+          "ast_sha256": "8b68093fb48e74e443461a9bfa4c8ad0530b92a192d2554eb3e48b9934c43df8"
+        },
+        {
+          "function": "export_typed",
+          "ast_sha256": "967f630fefe490af3c91d492bacc503d601f103910a93f160087df33644abb09"
+        },
+        {
+          "function": "sha256_file",
+          "ast_sha256": "078dc209a24d1e5540f6356fc99ec2b7bb5de899a1dc7319770f8b99bb7596ea"
+        },
+        {
+          "function": "reject_symlink_path",
+          "ast_sha256": "78b93b923f34e98321ccba543162ff8e273f8e45441e6e62eebb30a4dae50cef"
+        },
+        {
+          "function": "verify_manifest",
+          "ast_sha256": "e1de3eafa0b50a6f7408969934d63a4c416309126936fc90f9d7856f27bea5ea"
+        },
+        {
+          "function": "read_typed",
+          "ast_sha256": "6a0018936e7feec89773d19580ce57a028f78b89a7176232b5d2d6f442b50848"
+        },
+        {
+          "function": "source_fingerprint",
+          "ast_sha256": "5c8a6fc4c0373bf363d52a3aba73a5f9bd861a82af93de8a79b2b6ec17c02396"
+        },
+        {
+          "function": "load_phase2_inputs",
+          "ast_sha256": "1e4c8e070aac593c19921e92b50d7be6c9fbc8c39543ac2ea05b55dce1c817ac"
+        },
+        {
+          "function": "schema_for",
+          "ast_sha256": "8057298b4e2f9fd9092afbc4a6083372b25b08b0759be2d4151e9ca0efff9de5"
+        },
+        {
+          "function": "publish_targets",
+          "ast_sha256": "cca14d7fc16a27a3d6de9a051bb09064acd2b6bd63e393438599763a767e84bc"
+        },
+        {
+          "function": "processing_summary",
+          "ast_sha256": "5ff7dab7f6a808c1580ac8e8b81b6d8eb9b9fad725f860f8952231b8242c4d12"
+        },
+        {
+          "function": "order_review_evidence",
+          "ast_sha256": "119cd643d7699b3bf47d72ca14f3811a157534cdb56c1b2f70a0fa18b2e2f6ff"
+        },
+        {
+          "function": "plot_case",
+          "ast_sha256": "d772d3eaa428796e5a9cc3e4a3f9c2ce674dcb7f9a5117ccf09b861a50b8a3c1"
+        },
+        {
+          "function": "completion_phase3",
+          "ast_sha256": "261ff500120a00b151f7097dc957b5b0ba2adaca723ac03a6b91f7b55e5b146c"
+        },
+        {
+          "function": "publish_phase3",
+          "ast_sha256": "2bd8094bf50153a5c8831670bd4b4018a1ee19d5e0d86ba6ebedee2d9c012a12"
+        },
+        {
+          "function": "show_table",
+          "ast_sha256": "3dfbd3167d1c9a6b73dd2855fa709d2b76104ea97adf2fe2a97ed860e0b67dbf"
+        },
+        {
+          "function": "technical_checks",
+          "ast_sha256": "c0cadc9bde10a53501085ed36ea7d72d54f5f39c73c987362d6260fda6251d98"
+        },
+        {
+          "function": "pilot_cases",
+          "ast_sha256": "b46bd34e54766f9267f2f02ef1546cf2285bbe378ada891744a6e9b82c9530df"
+        },
+        {
+          "function": "calibration_checks",
+          "ast_sha256": "67e33dfa461b5388d0fdeae28be9cf97af640f28015a75c6b6a9d4d160c6d980"
+        },
+        {
+          "function": "review_context",
+          "ast_sha256": "bc271107c796006dc7b834e096912937e423b68cb4decfbb4b362099c9cc7ce7"
+        },
+        {
+          "function": "phase3_report",
+          "ast_sha256": "26a931262e982756553f23b1406203673ec05f7b48ca6b608d685e08e9204d08"
+        }
+      ],
+      "wording_only_functions": [],
+      "historical_verification_adapters": [
+        {
+          "function": "verify_fingerprints",
+          "before_ast_sha256": "e7390a520ffe8e7ae72140feb8eaf1b07608408b876c49be9a83607bc8980dcb",
+          "after_ast_sha256": "5efaa4352417bc8c5da4d429f441c8b14a346e2c2d6e90b80df60ffe94b03bb1"
+        }
+      ],
+      "notebook_outputs_metadata_execution_counts": "byte-value identical in parsed notebook",
+      "scientific_and_review_input_AST": "identical after only the listed wording substitutions and actual protocol pin; adapter functions checked separately"
+    },
+    "4": {
+      "unchanged_functions": [
+        {
+          "function": "export_typed",
+          "ast_sha256": "967f630fefe490af3c91d492bacc503d601f103910a93f160087df33644abb09"
+        },
+        {
+          "function": "publish_targets",
+          "ast_sha256": "c2ef940cdc4153ad08119ead7d6a87891a4301fc4d5f52ed176288ff48c2af82"
+        },
+        {
+          "function": "read_typed",
+          "ast_sha256": "6a0018936e7feec89773d19580ce57a028f78b89a7176232b5d2d6f442b50848"
+        },
+        {
+          "function": "reject_symlink_path",
+          "ast_sha256": "78b93b923f34e98321ccba543162ff8e273f8e45441e6e62eebb30a4dae50cef"
+        },
+        {
+          "function": "schema_description",
+          "ast_sha256": "8b68093fb48e74e443461a9bfa4c8ad0530b92a192d2554eb3e48b9934c43df8"
+        },
+        {
+          "function": "schema_for",
+          "ast_sha256": "8fe2b2fb272a1ccf8cc5e0cfe7e763ae6c6a1e4f511600d056df092a7631041b"
+        },
+        {
+          "function": "sha256_file",
+          "ast_sha256": "078dc209a24d1e5540f6356fc99ec2b7bb5de899a1dc7319770f8b99bb7596ea"
+        },
+        {
+          "function": "source_fingerprint",
+          "ast_sha256": "5c8a6fc4c0373bf363d52a3aba73a5f9bd861a82af93de8a79b2b6ec17c02396"
+        },
+        {
+          "function": "verify_manifest",
+          "ast_sha256": "e1de3eafa0b50a6f7408969934d63a4c416309126936fc90f9d7856f27bea5ea"
+        },
+        {
+          "function": "canonical_hash",
+          "ast_sha256": "104dd7923469f4691585ea52589e0adc3e6f7e6a49b7fc210e7bf6be389d6403"
+        },
+        {
+          "function": "validate_codebook",
+          "ast_sha256": "e00f196e5cb9e261e8138d56060f9c767238b789b9f1850af8164575caa95c64"
+        },
+        {
+          "function": "type_relationships",
+          "ast_sha256": "5f62a49c25e967f24edb96a5c96e750f2b1f2c84c8d9dbb4efd5b10e3737a422"
+        },
+        {
+          "function": "require_development",
+          "ast_sha256": "98766441802da3713a701d5404af07f1b0c5989b6ba457f373c01ce630be4ad1"
+        },
+        {
+          "function": "validate_evidence",
+          "ast_sha256": "ada3bd6702fd391c49f257fb9aac9b00a42b9a1ff116ab04c5adc149a2f3dd2b"
+        },
+        {
+          "function": "probe_type",
+          "ast_sha256": "8ec8f117c27ce6734b23d699e6cecb8fc6c3d39af0c35701d0341a267ea6e0ba"
+        },
+        {
+          "function": "window_relation",
+          "ast_sha256": "3411422eead3100ee259aba7e608e780e6ed4959561fb9d207837ab172b792e4"
+        },
+        {
+          "function": "case_bindings",
+          "ast_sha256": "aea852ca702e43ae68781c8f204da44ef7a03ebc3de230e85d37eab3ba2d6618"
+        },
+        {
+          "function": "reconcile_reviews",
+          "ast_sha256": "2bc5817c28411524740b50ac5fedbd1bfcbd03d79a976a7b4aa82142d0edb78a"
+        },
+        {
+          "function": "completion_phase4",
+          "ast_sha256": "a631126b07245be113dfa57359dce5775ff321634d3734ceb342fc65ef0222ac"
+        },
+        {
+          "function": "read_selected_typed",
+          "ast_sha256": "ffd960daa9ca293a3dfc3615e46c9409d85353a16cc21c0d5b1ebc25b371ad93"
+        },
+        {
+          "function": "load_selected_context",
+          "ast_sha256": "8b3d64d5c870a132d4b2bcad97492ed027e59fe9ff3ddf76e6e9c80a171007fa"
+        },
+        {
+          "function": "publish_phase4",
+          "ast_sha256": "c884ed7c015d8023b3e7ad3ae7bc4dd27e2845a5fe235f3605addaa346a156f6"
+        },
+        {
+          "function": "parameter_table",
+          "ast_sha256": "655b39f691a7445ae57c181f9e4189ae0566a114421b5273ad832faa995d6eeb"
+        },
+        {
+          "function": "codebook_fingerprint",
+          "ast_sha256": "7009ac33f434bbd879cd50767705b4ce81a67570c32da01b8572d99ac0d1fb63"
+        },
+        {
+          "function": "select_development_cases",
+          "ast_sha256": "19ab3db193040c76187ec8fbd2ab7ee1d2db365c2f9375551801781e0b576740"
+        },
+        {
+          "function": "development_probes",
+          "ast_sha256": "86ea87ba10c151658a3d4708b9a3143b00da12530e860fb83a9a06c707c60b36"
+        },
+        {
+          "function": "combination_review",
+          "ast_sha256": "083c678dd044a6dde40e89606bf6a19c7af866477e68cf2f19be5710d999369c"
+        },
+        {
+          "function": "coverage_table",
+          "ast_sha256": "d3d3b72c9b76c9836a93ea8282953f5148c9c9e41a28c8986476a5cd859b3568"
+        },
+        {
+          "function": "type_examples",
+          "ast_sha256": "a1b35197eb965b0da432c47232ef323fedfc7a924968731349a3c9fe870b1c1a"
+        },
+        {
+          "function": "decision_record",
+          "ast_sha256": "9465f5a65285a9d1f194675c28aa1d8976ce01a034eebd814fb48fdff5748dd2"
+        },
+        {
+          "function": "context_reconciliation",
+          "ast_sha256": "f0bcdbd5595b152b5eac69e2e92b81d0e7d31364b78040da3e8f385d97576b29"
+        },
+        {
+          "function": "revision_table",
+          "ast_sha256": "205acce8cedb4aedff30fc03b05e52f9f367c7da8fc0769cb8338ab78e2442f8"
+        },
+        {
+          "function": "assessment_binding",
+          "ast_sha256": "07191fc8059221032f96cdbc0f70049f9d21babf5d959e73fc97416ad7fb3f41"
+        },
+        {
+          "function": "library_fingerprint",
+          "ast_sha256": "98f65fa15efc48eadc4738fc21a6c1366a6dc98e970086b0a5527237797c786c"
+        },
+        {
+          "function": "final_review_supported",
+          "ast_sha256": "ed6e34207799c83027a3381dcf061c7cdce5ac85af73a6e59397f5384c3b7161"
+        },
+        {
+          "function": "review_draft_table",
+          "ast_sha256": "5fcf702c11caec6ecdb694104aae1581ec3638e00beb78626ee5c6527f4e78fe"
+        },
+        {
+          "function": "review_template_for",
+          "ast_sha256": "cfac68a49ef19f4f520416e4cef5fbc36cff21b189da40aeee5e4a139b5a8cea"
+        },
+        {
+          "function": "codebook_markdown",
+          "ast_sha256": "4d51e0689e0b9bc2748c02bb7c4b0ef7dd56cc7afd64b8d63f1f213a4f3d7d0b"
+        },
+        {
+          "function": "phase5_handoff",
+          "ast_sha256": "9ab4ec0bc689cf1baab3d3ded51fb26b8d29ebc51f7cfdc8909ea560368a2521"
+        },
+        {
+          "function": "extension_candidates",
+          "ast_sha256": "629bed25ef187f9160d4dd18b8f7f3fdbb99e1b41b977866caebb918ab0d053d"
+        },
+        {
+          "function": "plot_case_context",
+          "ast_sha256": "81b586529dadaa07b6dd98c00f2f7ba606b67285316408affa4bff7c08fe91bb"
+        },
+        {
+          "function": "plot_case_type_matrix",
+          "ast_sha256": "418fca8cac65b786ad91d07200896966adceccc4c51fd582ba023a02d0f2e692"
+        },
+        {
+          "function": "show_table",
+          "ast_sha256": "4395adab27cedf34f911e6dd0d222f05a4d5601df545a123713e525e359421a3"
+        }
+      ],
+      "wording_only_functions": [
+        {
+          "function": "make_codebook",
+          "before_ast_sha256": "071ad6a9ecb77bee8710bb643c1a9d18220a086c3dd26cc3fec457cbe4af8684",
+          "after_ast_sha256": "8afaa2cecdd8331bd13b667d1791c6c12e1e6f3faefc39b403deb6dc1ab9155a"
+        },
+        {
+          "function": "taxonomy_overview",
+          "before_ast_sha256": "7d47c8393ac442fc5b73d2a0f4dea7d50b066bcb58efe09170e021b72791ba38",
+          "after_ast_sha256": "6e17682ad9c5d89ff011d9ed9780a1326f9d24666d83eb5b10b14067d4cf2d27"
+        },
+        {
+          "function": "scope_restrictions",
+          "before_ast_sha256": "1f940813e65b9d0a631a748e462d4497bc24e9bea6d1bc8dec28e27ca60d1f7f",
+          "after_ast_sha256": "776df43b1705d722434d82fa5bae94d04419485717321feeabeffd35b7eaa8f7"
+        },
+        {
+          "function": "phase4_report",
+          "before_ast_sha256": "72e15889ec3051924b540deff3864a5330198ab724be88b12f5842081b6b6a94",
+          "after_ast_sha256": "0f311c7f2e67b06ee2e129ec2b9617b37441ea1cdd3a9ad5a1a9b2b3e2e759cd"
+        }
+      ],
+      "historical_verification_adapters": [
+        {
+          "function": "verify_fingerprints",
+          "before_ast_sha256": "e7390a520ffe8e7ae72140feb8eaf1b07608408b876c49be9a83607bc8980dcb",
+          "after_ast_sha256": "5efaa4352417bc8c5da4d429f441c8b14a346e2c2d6e90b80df60ffe94b03bb1"
+        },
+        {
+          "function": "load_phase4_inputs",
+          "before_ast_sha256": "24d5bf498d22a998dcb2b8325709dfc70e4473ab6287668970a555ffb8ca0424",
+          "after_ast_sha256": "a234faa4be0807e01acb5c67fd2fdf576313fb9a19a55ca6e69b121015d37152"
+        }
+      ],
+      "notebook_outputs_metadata_execution_counts": "byte-value identical in parsed notebook",
+      "scientific_and_review_input_AST": "identical after only the listed wording substitutions and actual protocol pin; adapter functions checked separately"
+    },
+    "5": {
+      "unchanged_functions": [
+        {
+          "function": "plain",
+          "ast_sha256": "b167e28e6302d80d524feaf58b9d22ab9c5bbe3d62175494fa020c9a98c2050c"
+        },
+        {
+          "function": "digest",
+          "ast_sha256": "243f9bf2128b4338bcc2cf81df51dab882a4427e378235219abf704a6c2d4f31"
+        },
+        {
+          "function": "load_definitions",
+          "ast_sha256": "eb82028ce3bbd5b81417563899004d2be5336898843afde19dde805c041ba81c"
+        },
+        {
+          "function": "legacy_codebook_hash",
+          "ast_sha256": "e8c5dd82d8f0985a5e9f865e3923bdc4f4ab1758b544828aad96e05208379b93"
+        },
+        {
+          "function": "frame_records",
+          "ast_sha256": "8ab9df423e37a44ac22717a7c7ef7ec30182b8dcc23121147b7f62337f7d3b2a"
+        },
+        {
+          "function": "check_keys",
+          "ast_sha256": "6b34d2c86a9a9985f0116fa674aeb1defdec9a4c048d0e88e187f741ec2fa626"
+        },
+        {
+          "function": "number",
+          "ast_sha256": "f564cb129408179299a71bb5ec464af8058c4ab65e81c1e7fd14175a8d29c28c"
+        },
+        {
+          "function": "validate_event_contract",
+          "ast_sha256": "26c208a6326afb82c13928826eaaacf3924c22ddf9263e4cb84b00cec395af7b"
+        },
+        {
+          "function": "comparison_conditions",
+          "ast_sha256": "6f7368d8947e792b5f6e82e24c55ff10b36401a5256ad9bd1e0fc58fa45b7b1c"
+        },
+        {
+          "function": "reconcile_labels",
+          "ast_sha256": "1dec569d42294dba5b4ceb0c8515b31677fb5b2fc9fdde29da062ec4f42cfa3d"
+        },
+        {
+          "function": "classify_events",
+          "ast_sha256": "82232c05fa5d5707bd4fd3caebb24cb89401b22989254dbd84d51ee280e4a866"
+        },
+        {
+          "function": "description_policy",
+          "ast_sha256": "e2a7b97cbe50c6534c946cf255ad15b537eaabd7edc2dce00c66b30e4561999f"
+        },
+        {
+          "function": "format_number",
+          "ast_sha256": "5ae31f58fc7d81fd20b109968e6fbf2a6998700ad4607563a2ab1d3f5968fbdf"
+        },
+        {
+          "function": "window_text",
+          "ast_sha256": "b0188eddc8e2003d0032aa513e65e0de360f2fa4a44a9973defb740b648f0f0d"
+        },
+        {
+          "function": "describe_events",
+          "ast_sha256": "07de623a821852988953e25d82d95f3aa2cb1ab7fe14b724b2bb87b30d35a4f2"
+        },
+        {
+          "function": "validate_descriptions",
+          "ast_sha256": "b5cbb87d5624e5fea1dfdddf321ceff4cbc87e7e722b14aea59fb79f748bed0d"
+        },
+        {
+          "function": "safe_reference",
+          "ast_sha256": "849739fff0e43ecd705a372db6d2732340e24b11cb291bb9adfba274b7b5d624"
+        },
+        {
+          "function": "authored_fingerprint",
+          "ast_sha256": "062c7e284889000feba7e0c3a8f577a978fe2643209b8a68df23dc107e0f3921"
+        },
+        {
+          "function": "library_fingerprint",
+          "ast_sha256": "297e1e2fc1d23dcb8095f51377a81ac38e063be14763c105d40cedf1fb9b86f0"
+        },
+        {
+          "function": "operational_fingerprint",
+          "ast_sha256": "0d38d32a3366d1133ee7d942a843ef639a3b2702193aaa9badff70ed657b320a"
+        },
+        {
+          "function": "phase5_schema",
+          "ast_sha256": "ec397f78c23851787586d1a31825c55216791bae305fb7c88e4950666ca03d29"
+        },
+        {
+          "function": "review_topics",
+          "ast_sha256": "6b8e2a07b3b3863c9a6f6201436237c5c206e72238f9cbc6d78a92adf9741f0a"
+        },
+        {
+          "function": "review_state",
+          "ast_sha256": "4262c887e159e5e1b6189ca758ed18f71447be1a3f87fbc8a005176a3ec9a7c3"
+        },
+        {
+          "function": "final_binding_current",
+          "ast_sha256": "2e75583b4d802c3b96876968895e0425942d16d6f1c89271da00dadde562e42b"
+        },
+        {
+          "function": "compare_phase4_probes",
+          "ast_sha256": "fd5673ef2daf9dc1ece5b640bc47618ab7afff5b3042657a9c64330e9cf273b9"
+        },
+        {
+          "function": "run_contract_tests",
+          "ast_sha256": "c8d6cf75f2cf77bc31639f3411959b054e16723b19231b9017f2f31bfa2b0eb3"
+        },
+        {
+          "function": "plot_assignment_summary",
+          "ast_sha256": "acb1959037ee84e4602d88df92ab9e60d9771d3b29c441a753806dacc419840a"
+        },
+        {
+          "function": "verify_results",
+          "ast_sha256": "283fce0da3bca90377c2f348f60153c0ff93db1995f047d3fd2375b0d4d6bb80"
+        },
+        {
+          "function": "phase5_report",
+          "ast_sha256": "bc195850d5a6a1c00b08cf9dc77eff02b5f4b6efdb2fdcbc331f02cd728211c1"
+        },
+        {
+          "function": "publish_phase5",
+          "ast_sha256": "3a1c0454afe9a3228ad96e87cc7134f53415076b11c8d898d5265fadc15b84d9"
+        }
+      ],
+      "wording_only_functions": [],
+      "historical_verification_adapters": [
+        {
+          "function": "load_phase5_inputs",
+          "before_ast_sha256": "1bdbec2ab0e541d373694273a19ff990719969e8d3f654ed3d26398695c8bb4d",
+          "after_ast_sha256": "12bab43e79c220c8acbd6da6588eb84f1e51e010ea64b858289b41329aa83f23"
+        }
+      ],
+      "notebook_outputs_metadata_execution_counts": "byte-value identical in parsed notebook",
+      "scientific_and_review_input_AST": "identical after only the listed wording substitutions and actual protocol pin; adapter functions checked separately"
+    },
+    "6": {
+      "unchanged_functions": [
+        {
+          "function": "json_value",
+          "ast_sha256": "bca34d21ea899365d1b0e2e01ba2dd8c32bf0f469a43f78787498e380bf4217f"
+        },
+        {
+          "function": "canonical_digest",
+          "ast_sha256": "438e08067025c41eaa8639898cb86a218e0520568f43f3aef265fbedee64528e"
+        },
+        {
+          "function": "file_hash",
+          "ast_sha256": "ab041d9fb9ba82e641b013fb3aba24045f4bf53a66df794ad2cd8be700940f01"
+        },
+        {
+          "function": "safe_path",
+          "ast_sha256": "d0dc7cbd88152ebde7ba17e66d43b6657269d1c82a94d7e6131a386e7df033b3"
+        },
+        {
+          "function": "definitions",
+          "ast_sha256": "ece67e4ad67a952d3a7cd873116395adefd623c8329f01fe9b88e52e8c860651"
+        },
+        {
+          "function": "evaluation_protocol",
+          "ast_sha256": "40ce03f4c12308f2ee21fa20b5e2b49eb78c418ea7869daf7ca1ebd4e2b7cd8f"
+        },
+        {
+          "function": "verify_protocol",
+          "ast_sha256": "b2f303449de57b837448b21e5f713263b07b37154ede4d2e9b90b94b4ff8230d"
+        },
+        {
+          "function": "divide_exact",
+          "ast_sha256": "6972f734d6de8f0a2f3a3899f1cafe0a0abdb0b52b684086835cbb5aed323a00"
+        },
+        {
+          "function": "restore_detection_specification",
+          "ast_sha256": "9f07d4a999501c95b0da39689f01e384575f64fb36590c268c637b2946551bd5"
+        },
+        {
+          "function": "load_reserved",
+          "ast_sha256": "7e9b7845234975bdbb0d524478080beafd4f5bd1c2f3d55dae4930d696dfc1ca"
+        },
+        {
+          "function": "select_histories",
+          "ast_sha256": "9d56a78c93f2800b61b097a50da36ff9394b55726fc0472c752e0c1e7ef5561c"
+        },
+        {
+          "function": "seal_review",
+          "ast_sha256": "4f2f8a22e62111fdc1ea5f625707e8d002ee3b3d211bedf7a8cf7c0d8c929f28"
+        },
+        {
+          "function": "require_release",
+          "ast_sha256": "cdd53c777c52c24663e628637de5be28c28a45d64f855f80da5b24cfe31a4b89"
+        },
+        {
+          "function": "month_index",
+          "ast_sha256": "4182268e8516c55b20122d85b39f2fbf4b7ca1264eec46688ff458f5718bc83f"
+        },
+        {
+          "function": "match_events",
+          "ast_sha256": "c5ffedbe9ffad1d8f6798b3f69eab57c454806d8da3e917626e7c8f4d29d0df6"
+        },
+        {
+          "function": "ratio",
+          "ast_sha256": "518673e5e2d2efd685ffac32bdd216c83f8537e2cd7a73815427e8d2846e0fac"
+        },
+        {
+          "function": "detection_scores",
+          "ast_sha256": "01b7d343bd7e782fa3e701ce6876f2fab1760de4d88722058c7a0c497516786d"
+        },
+        {
+          "function": "generate_history",
+          "ast_sha256": "cdbceeb12101669511b823fb02f193b09456cf53af7cdf1af9a875288af32939"
+        },
+        {
+          "function": "check_handoff_identity",
+          "ast_sha256": "900ced335893a88e0450d74d97d1effd92560efddd9ca3328d2bbc5b36ceca07"
+        },
+        {
+          "function": "classification_scores",
+          "ast_sha256": "c3042ce8eee653c79bdc71df01b0e459d155f0a38189ff5d1ec18e593d49b8b1"
+        },
+        {
+          "function": "numeric_claim_matches",
+          "ast_sha256": "e8a381be588533e5ce7937701df92368363e2c045fd3ef323032e138970f976d"
+        },
+        {
+          "function": "description_scores",
+          "ast_sha256": "92942b6b8ac5d69b889913d280abfce410bc3af5526c78b5421520bbd8d97ad3"
+        },
+        {
+          "function": "validate_reference_reviews",
+          "ast_sha256": "3344ca8cc62871f049cbf1ea757622d5ad410f272541da63b8c4870cc18dfc11"
+        },
+        {
+          "function": "completion_status",
+          "ast_sha256": "c32a5a1f4ce5f9e26c81ac276c8604f3a4f930e6db678b276354fb60221fedad"
+        },
+        {
+          "function": "schema_phase6",
+          "ast_sha256": "2e2cd365a77c08b257fa636aa7ed3c5214387c5f2e1c80f074829c89055bef0c"
+        },
+        {
+          "function": "write_table",
+          "ast_sha256": "a37c61abdfb1fc9ee1f1bacb7ebd82d4c2b85a71b71a519673bf5e0df76ab976"
+        },
+        {
+          "function": "read_phase6",
+          "ast_sha256": "37c5294873b4e02000cc328fade970123e2c578209165754d96b6b1d2d1e84ca"
+        },
+        {
+          "function": "publication_complete",
+          "ast_sha256": "f7126085e328ed5278a6c628ebb391ea1fd0ffb44aae22ca8af5cef74f1382d8"
+        },
+        {
+          "function": "publish_stage",
+          "ast_sha256": "17b360e64d99e653c8a35d6ed6549f9e4e72756f9c35015d6919bad65dec8069"
+        },
+        {
+          "function": "joined_history",
+          "ast_sha256": "403477fc2d76c5b6f94783af31f6e2a833586f217d3630211a669440f82d25b9"
+        },
+        {
+          "function": "evaluate_histories",
+          "ast_sha256": "4949734c6a29ef577cb6f4125825534f524c6e6e5f108b714d24617f16c26601"
+        },
+        {
+          "function": "reference_evidence",
+          "ast_sha256": "e0ff3e1233459b2a41d72318c907afa852b8d2770baf2c7339ee4b830fa6311f"
+        },
+        {
+          "function": "exclude_b",
+          "ast_sha256": "c702ed7c6b738d810286cc90868bf3afd12d6d86c9aa3888e9e37f743360c9c6"
+        },
+        {
+          "function": "phase2_definitions",
+          "ast_sha256": "bffc50c6e42d99d390a9385d49a1310b3aaf511529192e5e8b53d9e278b0370b"
+        },
+        {
+          "function": "compare_runs",
+          "ast_sha256": "f660732965aab960ca82d78cb08de88c0b3655a358a0f61d9300c886cb55f14c"
+        },
+        {
+          "function": "run_benchmark",
+          "ast_sha256": "75573f4efd22a0d6ae69e2d1c695dac60c71465922d032b0cb8b51bcf603cc53"
+        },
+        {
+          "function": "evaluation_helpers",
+          "ast_sha256": "8656023db265711d9993adb1e4ed2a11de277a477804a7e79a837eabf3e22cec"
+        },
+        {
+          "function": "records",
+          "ast_sha256": "80baf8d3cbf124788fc29b544c898756d2f1337fa8c2a03ddbf2f1453f945ec6"
+        },
+        {
+          "function": "write_forms",
+          "ast_sha256": "610a26f9703f424600f09ef10b90aacd02b14889078ffdb1f46b024ab345077c"
+        },
+        {
+          "function": "validate_history_review",
+          "ast_sha256": "1b15e1bcecd1820fd5c82eef4553df4e2022ac585a955a409d67d2ac2e7a8667"
+        },
+        {
+          "function": "item_templates",
+          "ast_sha256": "84dadfe965abea4c0ed6abfb2fe6fd5e4a11d5e9656d615284a046e02a7f54f9"
+        },
+        {
+          "function": "validate_required_items",
+          "ast_sha256": "c7b805a416458fdad3c8c767407bbfa17b87dbcca105be0296b7cef5e8dfc371"
+        },
+        {
+          "function": "resolve_evidence",
+          "ast_sha256": "9626a9505c351ee4ff060714764dd254322e0c71ff4ee2f10faacc2d715e25b5"
+        },
+        {
+          "function": "validate_description_review",
+          "ast_sha256": "226fe19f0f808811614c6fa676fd695daecb359380bf2079a3e2a008895bcc90"
+        },
+        {
+          "function": "reference_classification",
+          "ast_sha256": "9702e7098520e00cb519f4ca9b2f42a40c09de5bd71ddbc6087cc4ce4e1a8341"
+        },
+        {
+          "function": "review_tables",
+          "ast_sha256": "2e1f4d2829644dc3d567a88028c1bd23afdc1b2a5f65ea09594269e90615459d"
+        },
+        {
+          "function": "publish_result",
+          "ast_sha256": "ceaab939260848133898f73e147effbd91f482a68971f876555df10991de0e14"
+        },
+        {
+          "function": "implementation_hash",
+          "ast_sha256": "9e0ae30268a7b6bef197672b1c9948343043b0b7ccfbb85e082fb1622adf6693"
+        },
+        {
+          "function": "verify_publication",
+          "ast_sha256": "acc6d305715a9ffd805fa2093a64289366d013aa727f2e1223505679c75e2b6f"
+        },
+        {
+          "function": "benchmark_supported",
+          "ast_sha256": "76def2dfd193054580ef268af4e32ca1a23e1cae7cdf5143bb43cadaaabd96ed"
+        },
+        {
+          "function": "validate_taxonomy_rows",
+          "ast_sha256": "08d084ca72312ebf93b4859322b6f875f5d50317a25f00a8cd76d0d5a9fde1d2"
+        },
+        {
+          "function": "validate_workflow_reviews",
+          "ast_sha256": "f2f9fd3ca65c2164e14c476c0ae6d4daa3c28e78f31bc034e7d9c1821f03f38c"
+        },
+        {
+          "function": "append_adjudication",
+          "ast_sha256": "36c9b344e1f2a621e2a012c9614f8884a42d2663eaef4092e990f44057a09972"
+        },
+        {
+          "function": "validate_numeric_review",
+          "ast_sha256": "456cd7342f26755fbb04a2ed8b2e15f29c117fd25eea63ce64097033271375b1"
+        },
+        {
+          "function": "make_figures",
+          "ast_sha256": "4484190cd11f5a45a3b4d2b6edd861f1d2a0ea88bf2e1f34874e8bc1c6b2303d"
+        },
+        {
+          "function": "primitive_measurements",
+          "ast_sha256": "16751b63db7c55a3600b94552c4760bbb616511797eaad45a3274edf0ebb0c78"
+        },
+        {
+          "function": "evidence_registry",
+          "ast_sha256": "f1048de29dd07a0fce2c9813f4704f82be3975c450c20454c9aebcac608cbafa"
+        },
+        {
+          "function": "research_questions",
+          "ast_sha256": "05eb3677571b185bc82bf374114fababa1e19309ad12e3201b651d2ea7e4fb8e"
+        },
+        {
+          "function": "assessment_template",
+          "ast_sha256": "804fe7fd488992ad2f7ab0365302226d4334eb2da29cc540f3bb900efafe5319"
+        },
+        {
+          "function": "register_diagnostic",
+          "ast_sha256": "372ceee16f1f4df6578823d0888e466868977de97739413e309d6359796b0217"
+        }
+      ],
+      "wording_only_functions": [
+        {
+          "function": "report_text",
+          "before_ast_sha256": "6dc50e6fcd1904f3fce62f336b841d8d116fa6f67234ccda6c082bd8b262fa04",
+          "after_ast_sha256": "08bbdd9760b45fab40203c28a5ae3c0746d70bc72a1cf859294b25029e2c5f2b"
+        }
+      ],
+      "historical_verification_adapters": [
+        {
+          "function": "verify_freeze",
+          "before_ast_sha256": "4a971ab2cbb728631a78e2db1987ac9fea643c3e6db1175cbfe9eac972b0fcc2",
+          "after_ast_sha256": "36fc9ed48ea643adfc7fd2d367edec8c2bba1cf0112bc38871c694e38525a610"
+        },
+        {
+          "function": "verify_receipt",
+          "before_ast_sha256": "d1619c3005410b6f340779f0d1fbc64e77951dc0fa042181ab5d4b3246dda6de",
+          "after_ast_sha256": "47c41bb4fe32f36a26a72c882b3d359c79dfe5b23d4e8e40cae8bd719ad7076f"
+        },
+        {
+          "function": "evidence_implementation_hash",
+          "before_ast_sha256": "c3b016f797438a9d746058c5d15b86b24cddb5757d1332b98a5cfd001b76cfbd",
+          "after_ast_sha256": "44ddfa34df440020f56aa0836fc4d33c789fd53e0e61f6f0aaeba1cad39e6438"
+        },
+        {
+          "function": "stage_state",
+          "before_ast_sha256": "cd5058b762ccd500b045dac353c0037c524037da320dadeb35cee30800d463df",
+          "after_ast_sha256": "bf4b8f87b58932fb587ee625587bb00f1c9c1519c9351f08e26c4a4131193bb9"
+        },
+        {
+          "function": "execute_stage",
+          "before_ast_sha256": "5ab63a170020245f23c3b360178dc0ee2364a80d7f3e7b823829208aed7653ce",
+          "after_ast_sha256": "863a56faf5b3aa15a6e73d4d45394b797561afc3eb40111af376d4d4127361f4"
+        }
+      ],
+      "notebook_outputs_metadata_execution_counts": "byte-value identical in parsed notebook",
+      "scientific_and_review_input_AST": "identical after only the listed wording substitutions and actual protocol pin; adapter functions checked separately"
+    }
+  }
+}

@@ -61,15 +61,56 @@ class DocumentationSiteTests(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return path
 
-    def build(self):
+    def build(self, *args):
         result = subprocess.run(
-            [sys.executable, "-B", str(self.script)], cwd=self.root,
+            [sys.executable, "-B", str(self.script), *args], cwd=self.root,
             capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def page(self, name):
         return Document((self.site / "pages" / name).read_text(encoding="utf-8"))
+
+    def test_release_ref_pins_files_folders_and_images_without_changing_site_links(self):
+        self.write("README.md", """# Release
+
+[Page](docs/other.md?view=full#details)
+[File](setup/invented%20tool.py?download=1#code)
+[Folder](src/config/)
+![Figure](outputs/invented%20figure.svg?view=full#plot)
+[External](https://example.com/main/file)
+""")
+        self.write("docs/other.md", "# Details")
+        self.build("--github-ref", "v1.0.0")
+        page = self.page("README.html")
+        self.assertIn("other.docs.html?view=full#details", page.links)
+        self.assertIn(
+            "https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/"
+            "blob/v1.0.0/setup/invented%20tool.py?download=1#code", page.links,
+        )
+        self.assertIn(
+            "https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/"
+            "tree/v1.0.0/src/config", page.links,
+        )
+        self.assertEqual(page.images, [
+            "https://raw.githubusercontent.com/NiklasSkulll/"
+            "ERP-Customer-Behavior-Analysis/v1.0.0/outputs/"
+            "invented%20figure.svg?view=full#plot",
+        ])
+        self.assertIn("https://example.com/main/file", page.links)
+
+    def test_invalid_ref_fails_before_replacing_existing_site(self):
+        self.write("README.md", "# Original")
+        self.build()
+        previous = (self.site / "index.html").read_bytes()
+        for ref in ("", "bad ref", "../main", "v1?download=1", "main#fragment"):
+            with self.subTest(ref=ref):
+                result = subprocess.run(
+                    [sys.executable, "-B", str(self.script), "--github-ref", ref],
+                    cwd=self.root, capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual((self.site / "index.html").read_bytes(), previous)
 
     def test_root_based_images_use_github_raw_urls_and_keep_external_urls(self):
         self.write("outputs/exports/invented figure.svg", "<svg/>")

@@ -2,32 +2,32 @@
 # coding: utf-8
 
 # # Phase 6 - Evaluate and discuss findings
-# 
+#
 # ## 1 Purpose and context
-# 
+#
 # Evaluate the frozen ERP customer-behaviour method on example data, separating detection, taxonomy applicability, assignment and descriptions. Main/SQ1–SQ4 are loaded from the project plan. Protocol `phase6-evaluation-v1.0.0` was confirmed in chat on 2026-12-14 before implementation and result exploration; this is not public preregistration.
-# 
+#
 # The researcher executed and comprehensively reviewed the evaluation, culminating in confirmed run `20261218T234956626382Z-b43049f4`. The publication-only closure revision corrects completion metadata and consolidates that accepted assessment. It does not change scientific rules, labels, thresholds or accepted conclusions. Actual completion of each new publication still requires its exact source-bound release and all seven reviewed criteria. Framework 6.3–6.5 and P6.01–P6.27 define the scope.
-# 
+#
 
 # ## 2 Inputs and prerequisites
-# 
+#
 # Use the frozen Phase 5 handoff and original customer reservation. Verify sources, runs, hashes, codebook and assessment before behavioral loading. No reference labels exist until researcher review. EUR/GBP stay separate; randomized example money is not original economic evidence. Do not execute protected production paths. The retained protocol, review decisions and staged researcher instructions follow below.
-# 
+#
 # ### Retained design and review decisions
-# 
+#
 # The internally confirmed protocol was fixed before implementation/evaluation; it is not a public preregistration. The researcher reported only the repository-documented activities. Knowledge of the method and involvement in development limit reviewer independence; blinding concerns concrete automatic outputs. The [canonical protocol](docs/project/2026-12-14-phase6-protocol.json) retains the 27 scenario configurations, 200 realisations each, separate fixture/pilot/final/sampling seeds, compound count/value generator and exact scoring policy. Scenario families group related mechanisms, not extra samples or pooled accuracy targets. DGP changes are references independent of detector gates, not automatically positive taxonomy labels. Null, stress, weak, gradual and edge scenarios remain separate. Matching maximises one-to-one cardinality before minimising temporal distance; displacement is retrospective localisation, not online detection delay. Undefined denominators stay undefined; technical failures are not successful empty outputs.
-# 
+#
 # The frozen method, all-currency customer reservation, A/B recorded-value policy, six-month comparisons and five logical types remain unchanged. The Phase-6-only role adapter replaces only the comparator's development-access guard, as explicitly approved; it does not relabel customers or change calculations. Exact Decimal restoration, native-integer comparator copies and empty-label-set scoring repairs are recorded in the retained JSON evidence. No primary tuning, favourable-seed selection, forced labels or composite performance score is introduced. B exclusion rebuilds all measures and quality on the same universe; matching sensitivities change scoring only. No user study or independent external second review is claimed.
-# 
+#
 # #### Retained Phase 5 review
-# 
-# The full-register development review found no material rule, arithmetic, trace or text discrepancy requiring a method change. Thirty events were reviewed, including four with insufficient monetary reference support, five with different count/value windows, two ACT_ZERO cases, an ambiguous case and an event affected by unknown B semantics. All-event assignment coverage is expected from detected candidates and is not accuracy. Exact endpoints and differences are rounded separately for display. The researcher accepted all event reviews and six scientific assessments, then executed the verified frozen release; the source notebook's initial pending prose remains historical and its computed final status authoritative. The [initial proposals](docs/project/2026-12-14-phase5-review-proposals.json) and [confirmation](docs/project/2026-12-14-phase5-confirmation.json) retain their original intermediate statuses. Final accepted notes, bindings and results remain in the unchanged [Phase 5 notebook](src/notebooks/005_C_phase_notebook.ipynb) and its frozen handoff; development consistency is not independent evaluation.
-# 
+#
+# The full-register development review found no material rule, arithmetic, trace or text discrepancy requiring a method change. Thirty events were reviewed, including four with insufficient monetary reference support, five with different count/value windows, two ACT_ZERO cases, an ambiguous case and an event affected by unknown B semantics. All-event assignment coverage is expected from detected candidates and is not accuracy. Exact endpoints and differences are rounded separately for display. The researcher accepted all event reviews and six scientific assessments, then executed the verified frozen release; the source notebook's initial pending prose remains historical and its computed final status authoritative. The [initial proposals](docs/project/2026-12-14-phase5-review-proposals.json) and [confirmation](docs/project/2026-12-14-phase5-confirmation.json) retain their original intermediate statuses. Final accepted notes, bindings and results remain in the frozen evidence represented by the [Phase 5 notebook](src/notebooks/005_C_phase_notebook.ipynb) and its frozen handoff; development consistency is not independent evaluation.
+#
 # ### Researcher execution and review
-# 
+#
 # Use one mode per saved, restarted **Run All**. Keep prior approvals until the corresponding evidence changes; use truthful `REVIEWER` attribution. Actual analytical stages are researcher-managed, not agent verification.
-# 
+#
 # | Stage | Mode / input | Gate and permitted next view |
 # | --- | --- | --- |
 # | Provenance | `readiness` | Verify frozen sources, releases, reservation and protocol before behavioural loading. |
@@ -39,26 +39,26 @@
 # | Controlled evaluation | `benchmark` with `RUN_FINAL_BENCHMARK=True` | Separate 27 × 200 controlled execution; never bypasses held-out review gates. Existing verified results can be reused. |
 # | Final assessment | `final` | Complete `FINAL_ASSESSMENTS`, inspect the draft with confirmation False, then enter its exact `FINAL_ASSESSMENT_BINDING` and explicit confirmation. |
 # | Optional supplements | `pilot`, `diagnose`, `adjudicate` | Separate pilot seeds; at most four additional diagnostic customers; append post-disclosure adjudication, excluded from initial primary reference scores. |
-# 
+#
 # Selection retains twelve available customers with all currencies in disjoint quality/activity strata, with deterministic refill and explicit shortages. Missing references are not complete negatives. Editable forms live under `CONFIG.data_dir / "processed/phase6_evaluation/reviews/<binding>/"`: `history/forms.json`, `reference/<binding>/forms.json`, `operational_items/<binding>/forms.json`, and `description/<binding>/forms.json`. Each stage's `review_location` supplies the exact path. Sealing stores exact form bytes and a receipt under `sealed/<receipt_hash>/`; changing a sealed form is rejected. Routine reruns do not reseal or advance disclosure automatically.
-# 
+#
 # - **History:** each customer needs `STATUS` (`reviewed`/`uncertain`) and substantive `NOTES`. Optional `events` need `REFERENCE_ID`, customer/currency, month-start `START`, `END`, `BOUNDARY`, and supporting/uncertainty notes. `START`/`END` locate an observed point/transition interval; independently chosen `BOUNDARY` defines the isolated 6+6 comparison. Keep intervals disjoint; combine simultaneous dimensions. Unobservable comparison windows are excluded, never moved to an automatic anchor.
 # - **Reference/taxonomy:** retain the sealed history inventory. Give all five logical types `criteria_met`, `criteria_not_met`, `indeterminate`, or `not_applicable`, with decisive evidence. ACT_ZERO retains directly qualifying ACT_DOWN; opposing directions cannot both qualify. Taxonomy `REPRESENTATION` is `full`/`partial`/`none`/`uncertain`; `CLARITY`, `DISTINGUISHABILITY`, `COMBINATIONS`, `HIERARCHY`, `SCOPE` use `adequate`/`problematic`/`not_applicable`/`uncertain`. Explain `LIMIT_REASON` and `NOTES`; distinguish missing evidence, nonqualification, scope, detection omission and conceptual gaps.
 # - **Required items:** stable `ITEM_ID`, `EXPECTED`, JSON-encoded `SOURCE_REF` (`table`, `key`, optional `field`), `REQUIRED` and `APPLICABILITY`. Preserve mandatory groups; optional/nonapplicable exclusions need a reason. Stable aliases include `reference_measurements`, `profiles`/`blind_profiles`, `quality`/`blind_quality`, `codebook`, then disclosed `primary_`/`reference_` evidence tables. Numeric evidence needs exactly one row and a field. Do not use generated text as its own completeness reference. Require context/currency, actual windows, before/after/change, labels/rationale, other-dimension status, consequential limits and linked three-measure evidence.
 # - **Descriptions:** inventory every text with `STATUS="reviewed"`, `CLAIMS_COMPLETE=True` only after complete checking, and notes. Claims need `CLAIM_ID`, `DESCRIPTION_ID`, exact Python `START_CHAR`/`END_CHAR`, matching `CLAIM`, evidence, status, reason and `ERROR_CATEGORY`. Separate independently testable propositions without inflating the denominator through repeated context. Claim statuses are `correct`, `false`, `unsupported`, `misleading`, `unassessable`; item statuses are `correct`, `partial`, `missing`, `false`, `misleading`, `unassessable`, `not_applicable`. A sealed required item cannot be waived as not applicable after text disclosure. Only fully correct required items earn binary credit. Check counts/dates/units/currency exactly and display money/rates to two decimals, percentages to one with HALF_UP; gates use unrounded evidence. Resolvable links alone do not prove support or usefulness. Numeric claims additionally need `NUMERIC_KIND` (`count`, `rate`, `money`, `average`, `percent`) and `DISPLAY_VALUE` as a number without units. Percentages reference `RELATIVE_CHANGE` or explicitly declare `SOURCE_UNIT="fraction"`; the exact source fraction is multiplied by 100. Omitting `NUMERIC_KIND` skips the dedicated numeric check.
 # - **Workflow:** cover every `reference:<id>` and `automatic:<id>` unit; `STATUS` is `reviewed`/`uncertain`. Explain `ERROR_ORIGIN` (`none`, `detection`, `consolidation`, `evidence`, `taxonomy`, `classification`, `description`, `quality`, `unassessable`, `unresolved`) and grouping/split effects. An additional detection is not a proven false positive without adequate references. Optional adjudication needs `ORIGINAL_ID`, `REVISED_JUDGMENT`, `RATIONALE` and reviewer; it leaves initial scores separate.
-# 
+#
 # Final criterion entries need `status`, `notes`, `evidence`; MAIN/SQ1–SQ4 need `answer`, `evidence`, `limitations`, `unsupported_claims`. Negative/inconclusive results and justified infeasibility with consequences are valid conclusions; missing technical execution is not cured by prose or confirmation. Changed source/evidence invalidates affected bindings. The seven reviewed criteria, release, report, run record and handoff must agree. Preserve all staged runs and review bundles; `current` is a replaceable latest copy. No Phase 6 snapshot CLI target is assumed.
-# 
+#
 # ### Retained machine-readable evidence
-# 
+#
 # Protocol, initial review/confirmation records and the five historical repair records live in `docs/project/`, outside disposable implementation plans. The active [source-compatibility record](docs/project/phase6-source-compatibility.json) pins the exact path/Markdown-only revision and reconstructs the original evidence identity; it also maps historical plan paths to their retained JSON or this notebook. Historic signed payloads and executed-run provenance retain their recorded identities. This documentation move does not recalibrate the method or constitute a new execution/review. The next researcher-managed `final` run publishes the relocated source identity; keep benchmark rerunning disabled unless separately intended.
-# 
+#
 
 # ## 3 Configuration
-# 
+#
 # Each Run All executes exactly one mode. Default `readiness` reads provenance, not reserved behavior. Sealing requires manual completed forms and reviewer attribution; disclosure requires the separately entered receipt hash. Final benchmark and final sign-off require separate explicit inputs.
-# 
+#
 
 # In[1]:
 
@@ -75,7 +75,7 @@ if str(repository_root / "src") not in sys.path:
     sys.path.insert(0, str(repository_root / "src"))
 from config.example import CONFIG
 MODE = 'final'
-EXPECTED_PROTOCOL_HASH = "3c933c1e39a6eee22070dba3e414abc2e4e519861e040139be00d5a912817013"
+EXPECTED_PROTOCOL_HASH = "9685d301612e68fd776466f5eeb97ffe98327874853af682c83fa9ee151c2f40"
 REVIEWER = "Researcher (human review; AI-assisted design)"
 HISTORY_RECEIPT_APPROVAL = 'b307cda95f8498d833145e6878bfd51b97eafc2bd73ad9b77778506e3cae5672'
 REFERENCE_RECEIPT_APPROVAL = '0c9a474fc193530135948d95b73f0551ec2bb9a78d7c20df6fe5691991ae3e0f'
@@ -250,7 +250,7 @@ FINAL_ASSESSMENTS = {'core_assessments': {'status': 'infeasible_with_consequence
                                              'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/description_summary.csv; '
                                              'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/taxonomy_review.csv',
                                  'limitations': 'Twenty-four months of example histories from a '
-                                                'single-company context; twelve selected customers and a '
+                                                'single example business setting; twelve selected customers and a '
                                                 'small initial reference base; empirical evidence only for '
                                                 'EUR and randomised example monetary values; unknown B '
                                                 'amount semantics; mathematically dependent measures and '
@@ -281,7 +281,7 @@ FINAL_ASSESSMENTS = {'core_assessments': {'status': 'infeasible_with_consequence
                                           'evidence and incompletely observable edge positions limit '
                                           'detection. Matching sensitivity yields a total of 1409/1806/2180 '
                                           'matches at ±1/±2/±3, with identical detected events; this changes '
-                                          'scoring. The incomplete reference in the real example histories '
+                                          'scoring. The incomplete reference in the observed example histories '
                                           'does not permit a comprehensive estimate of detection accuracy.',
                                 'evidence': 'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/controlled_summary.csv; '
                                             'outputs/exports/phase6/runs/20261218T233120525453Z-b43049f4/tables/workflow_reference_correspondence.csv; '
@@ -296,7 +296,7 @@ FINAL_ASSESSMENTS = {'core_assessments': {'status': 'infeasible_with_consequence
                                                'dependent.',
                                 'unsupported_claims': 'No general completeness or statistical significance; '
                                                       'no established false-alarm judgment for the four '
-                                                      'additional real-history detections; no equation of '
+                                                      'additional example-history detections; no equation of '
                                                       'non-detection with unchanged behaviour.'},
                         'SQ2': {'question': 'Which interpretable change types can be developed from the '
                                             'examined behavioural patterns and conceptual and '
@@ -505,6 +505,7 @@ def restore_detection_specification(specification,helpers):
 
 
 def verify_freeze(root, protocol, data_dir=None, output_dir=None):
+    from config.publication_integrity import file_identity_matches, source_identity_matches, reviewed_digest
     root=Path(root);out=Path(output_dir) if output_dir is not None else root/'outputs/exports';data=Path(data_dir) if data_dir is not None else root/'data/data-example'
     p5=definitions(safe_path(root,'src/notebooks/005_C_phase_notebook.ipynb'),'phase5-library')
     record=json.loads(safe_path(root,(out/'phase5/current/run_record.json').relative_to(root)).read_text())
@@ -520,8 +521,8 @@ def verify_freeze(root, protocol, data_dir=None, output_dir=None):
         raise ValueError('Frozen method/policy changed')
     source=safe_path(root,record['source_notebook'])
     for field,computed in [('source_notebook_sha256',p5['authored_fingerprint'](source)),('library_hash',p5['library_fingerprint'](source,'phase5-library'))]:
-        if computed!=record[field]:raise ValueError('Phase 5 source changed: '+field)
-    if p5['operational_fingerprint'](source)!=method['operational_source_hash'] or p5['digest'](method)!=record['method_hash']:
+        if not source_identity_matches(root, source, 'authored' if field=='source_notebook_sha256' else 'library', computed, record[field]):raise ValueError('Phase 5 source changed: '+field)
+    if not source_identity_matches(root, source, 'operational', p5['operational_fingerprint'](source), method['operational_source_hash']) or p5['digest'](method)!=record['method_hash']:
         raise ValueError('Operational/method hash changed')
     p3=definitions(safe_path(root,'src/notebooks/003_U_phase_notebook.ipynb'),'phase3-library')
     p4=definitions(safe_path(root,'src/notebooks/004_C_phase_notebook.ipynb'),'phase4-library')
@@ -532,29 +533,29 @@ def verify_freeze(root, protocol, data_dir=None, output_dir=None):
             if len({e['FILE'] for e in entries})!=len({(e['FILE'],e['SHA256']) for e in entries}):raise ValueError('Conflicting duplicate fingerprint input')
             for e in entries:
                 path=safe_path(root,e['FILE'])
-                if file_hash(path)!=e['SHA256']:raise ValueError('Changed bound input: '+e['FILE'])
+                if not file_identity_matches(root, path, e['SHA256']):raise ValueError('Changed bound input: '+e['FILE'])
         p3['verify_manifest'](out/f'phase{phase}/current')
         if not rr.get('phase_complete') or not rr.get('review_confirmed'):raise ValueError('Unconfirmed predecessor')
         if phase<5:
             src=safe_path(root,rr['source_notebook'])
-            if p5['authored_fingerprint'](src)!=rr['source_notebook_sha256']:raise ValueError('Predecessor source changed')
+            if not source_identity_matches(root, src, 'authored', p5['authored_fingerprint'](src), rr['source_notebook_sha256']):raise ValueError('Predecessor source changed')
     runs={i:json.loads(safe_path(root,(out/f'phase{i}/current/run_record.json').relative_to(root)).read_text()) for i in [1,2,3,4]}
     if any(not runs[i].get('phase_complete') or not runs[i].get('review_confirmed') for i in runs):raise ValueError('Incomplete predecessor')
     for i in [2,3,4]:
         if runs[i]['phase1_run_id']!=runs[1]['run_id']:raise ValueError('Phase 1 provenance mismatch')
     if runs[3]['phase2_run_id']!=runs[2]['run_id'] or runs[4]['phase3_run_id']!=runs[3]['run_id'] or record['phase4_run_id']!=runs[4]['run_id']:
         raise ValueError('Run chain mismatch')
-    if p5['authored_fingerprint'](safe_path(root,runs[2]['source_notebook']))!=runs[2]['source_notebook_sha256']:raise ValueError('Phase 2 source changed')
+    if not source_identity_matches(root, safe_path(root,runs[2]['source_notebook']), 'authored', p5['authored_fingerprint'](safe_path(root,runs[2]['source_notebook'])), runs[2]['source_notebook_sha256']):raise ValueError('Phase 2 source changed')
     for name,digest in runs[2]['evidence_file_sha256'].items():
         if file_hash(safe_path(root,(data/'interim/phase1_evidence/current'/name).relative_to(root)))!=digest:raise ValueError('Original reservation changed')
     manifest=p3['read_typed'](data/'interim/phase1_evidence/current/evidence_manifest')
     if manifest.CUSTOMER_ID.isna().any() or not manifest.CUSTOMER_ID.is_unique or manifest.ROLE.value_counts().to_dict()!={'development':327,'evaluation':83}:
         raise ValueError('Invalid original reservation')
     book=p3['read_typed'](data/'processed/phase4_taxonomy/current/codebook')
-    if p5['legacy_codebook_hash'](book,method['detection_specification'],method['codebook_version'],p4)!=expected['codebook_hash']:
+    if reviewed_digest(root, 'phase4.codebook', p5['legacy_codebook_hash'](book,method['detection_specification'],method['codebook_version'],p4))!=expected['codebook_hash']:
         raise ValueError('Codebook mismatch')
     reviews=p3['read_typed'](data/'processed/phase5_classification/current/review_template')
-    if not reviews.STATUS.eq('confirmed').all() or p5['final_binding_current'](method,reviews,record['review_summaries'])!=record['assessment_binding']:
+    if not reviews.STATUS.eq('confirmed').all() or reviewed_digest(root, 'phase5.assessment', p5['final_binding_current'](method,reviews,record['review_summaries']))!=record['assessment_binding']:
         raise ValueError('Accepted assessment changed')
     return dict(root=root,data=data,out=out,p3=p3,p4=p4,p5=p5,record=record,method=method,book=book,manifest=manifest,
                 specification=restore_detection_specification(method['detection_specification'],p3),start=pd.Timestamp(protocol['start']),end=pd.Timestamp(protocol['end']),
@@ -622,11 +623,16 @@ def seal_review(directory,binding,actor):
 
 
 def verify_receipt(directory,binding):
-    directory=Path(directory);receipt=json.loads((directory/'receipt.json').read_text())
+    from config.publication_integrity import file_identity_matches
+    directory=Path(directory)
+    for root in (directory, *directory.parents):
+        if (root/'src/notebooks/006_E_phase_notebook.ipynb').is_file():break
+    else:root=directory  # Invented isolated fixtures have no repository.
+    receipt=json.loads((directory/'receipt.json').read_text())
     h=receipt.get('receipt_hash');body={k:v for k,v in receipt.items() if k!='receipt_hash'}
     if h!=canonical_digest(body) or receipt['binding']!=binding:raise ValueError('Stale review receipt')
     sealed=directory/'sealed'/h
-    if file_hash(directory/'forms.json')!=receipt['forms_sha256'] or file_hash(sealed/'forms.json')!=receipt['forms_sha256']:
+    if not file_identity_matches(root, directory/'forms.json', receipt['forms_sha256']) or not file_identity_matches(root, sealed/'forms.json', receipt['forms_sha256']):
         raise ValueError('Initial review changed; preserve it and create an amendment')
     if json.loads((sealed/'receipt.json').read_text())!=receipt:raise ValueError('Changed sealed receipt')
     return receipt
@@ -987,49 +993,15 @@ def publish_stage(context,tables,payloads,stage,protocol):
         raise
 
 def evidence_implementation_hash(root):
-    """Reuse unchanged evidence only across the explicitly pinned scalar and publication repairs.
+    """Retain reviewed evidence only for the exactly pinned publication edition.
 
-    Publications/final sign-off still bind implementation_hash(root), the actual source.
-    This separate identity retains original blind reviews and the untouched benchmark.
+    This is an evidence identity, not the actual implementation identity.
+    New publications continue to record implementation_hash(root).
     """
-    root=Path(root);record_path=root/'docs/project/phase6-source-compatibility.json'
-    if not record_path.is_file():return implementation_hash(root)
-    record=json.loads(record_path.read_text())
-    if canonical_digest(record)!='34aa93bb7d54db9181702f017f7ae94ce6549af6cbbd2ada571774d410e7d162':raise ValueError('Scoring repair record changed; evidence reuse rejected')
-    transient={'MODE','REVIEWER','HISTORY_RECEIPT_APPROVAL','REFERENCE_RECEIPT_APPROVAL','ITEMS_RECEIPT_APPROVAL','DESCRIPTION_RECEIPT_APPROVAL',
-               'ADJUDICATION_CHANGES','RUN_FINAL_BENCHMARK','RUN_PILOT_BENCHMARK','BENCHMARK_ROLE','DIAGNOSTIC_CUSTOMERS','FINAL_RESEARCHER_CONFIRMED','FINAL_ASSESSMENTS','FINAL_ASSESSMENT_BINDING'}
-    material=[];seen=set();guards=0;added=set();markdown_seen=set()
-    for index,cell in enumerate(json.loads((root/'src/notebooks/006_E_phase_notebook.ipynb').read_text())['cells']):
-        source=''.join(cell['source'])
-        if cell['cell_type']=='markdown' and str(index) in record.get('markdown_replacements',{}):
-            replacement=record['markdown_replacements'][str(index)]
-            if canonical_digest(source)!=replacement['allowed_source_hash']:raise ValueError('Unapproved publication Markdown; evidence reuse rejected')
-            markdown_seen.add(str(index));source=replacement['previous_source']
-        if cell['cell_type']=='code':
-            tree=ast.parse(source);body=[]
-            for node in tree.body:
-                if isinstance(node,ast.FunctionDef) and node.name=='evidence_implementation_hash':
-                    guards+=1;guard=ast.parse(ast.unparse(node)).body[0]
-                    for token in ast.walk(guard):
-                        if isinstance(token,ast.Constant) and token.value==canonical_digest(record):token.value='RECORD_DIGEST'
-                    if canonical_digest(ast.dump(guard,include_attributes=False))!=record['guard_template_ast_hash']:
-                        raise ValueError('Scoring repair guard changed; evidence reuse rejected')
-                    continue
-                if isinstance(node,ast.FunctionDef) and node.name in record.get('added_function_ast_hashes',{}):
-                    if node.name in added or canonical_digest(ast.dump(node,include_attributes=False))!=record['added_function_ast_hashes'][node.name]:raise ValueError('Unapproved publication helper; evidence reuse rejected')
-                    added.add(node.name);continue
-                if isinstance(node,ast.FunctionDef) and node.name in record['old_functions']:
-                    if node.name in seen or canonical_digest(ast.dump(node,include_attributes=False))!=record['allowed_repaired_function_ast_hashes'][node.name]:
-                        raise ValueError('Source exceeds the pinned scoring correction; evidence reuse rejected')
-                    seen.add(node.name);node=ast.parse(record['old_functions'][node.name]).body[0]
-                if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name) and node.targets[0].id in transient:continue
-                body.append(node)
-            tree.body=body;source=ast.dump(tree,include_attributes=False)
-        material.append(dict(cell_type=cell['cell_type'],source=source))
-    baseline=canonical_digest(material)
-    if seen!=set(record['old_functions']) or added!=set(record.get('added_function_ast_hashes',{})) or markdown_seen!=set(record.get('markdown_replacements',{})) or guards!=1 or baseline!=record['previous_implementation_hash']:
-        raise ValueError('Source outside the scoring repair changed; evidence reuse rejected')
-    return baseline
+    from config.publication_integrity import reviewed_digest
+    actual = implementation_hash(root)
+    if actual is None:return None  # Data-free temporary fixtures have no source.
+    return reviewed_digest(root, 'phase6.implementation', actual, required=True)
 
 
 # In[4]:
@@ -1242,10 +1214,11 @@ def write_forms(directory,forms):
 
 
 def stage_state(context,protocol,profiles,quality):
+    from config.publication_integrity import reviewed_digest
     selection,inventory=select_histories(profiles,quality,context['manifest'],protocol['seeds']['sampling'])
     ids=set(selection.CUSTOMER_ID);p=profiles.loc[profiles.CUSTOMER_ID.isin(ids)].sort_values(['CUSTOMER_ID','TRANSACTIONCURRENCY','PERIODSTART'])
     q=quality.loc[quality.CUSTOMER_ID.isin(ids)].sort_values(['CUSTOMER_ID','TRANSACTIONCURRENCY','PERIODSTART'])
-    binding=canonical_digest(dict(implementation=evidence_implementation_hash(context['root']),protocol=canonical_digest(protocol),method=context['record']['method_hash'],selection=records(selection),profiles=records(p),quality=records(q)))
+    binding=canonical_digest(dict(implementation=evidence_implementation_hash(context['root']),protocol=reviewed_digest(context['root'], 'phase6.protocol', canonical_digest(protocol)),method=context['record']['method_hash'],selection=records(selection),profiles=records(p),quality=records(q)))
     base=context['data']/'processed/phase6_evaluation/reviews'/binding
     return dict(selection=selection,inventory=inventory,profiles=p,quality=q,binding=binding,base=base)
 
@@ -1382,7 +1355,7 @@ def report_text(stage,tables,status,payloads=None):
                 '**Limitations:** '+str(item.get('limitations','')),'',
                 '**Unsupported claims:** '+str(item.get('unsupported_claims','')),'']
         lines+=['## Final artifacts and retention','',
-            '[Final handoff](outputs/exports/phase6/current/phase6_handoff.json) links the protocol, controlled results, real-case assessment, workflow/sensitivity results, answers, exact final release and integrity inventory. Paths inside that handoff are relative to its publication directory.','',
+            '[Final handoff](outputs/exports/phase6/current/phase6_handoff.json) links the protocol, controlled results, example-case assessment, workflow/sensitivity results, answers, exact final release and integrity inventory. Paths inside that handoff are relative to its publication directory.','',
             '[Evidence index](outputs/exports/phase6/README.md) records the retained benchmark, staged publications, original sealed reviews and correction chain. Keep those dependencies; current is only the latest replaceable publication copy. No snapshot or session handover is generated.','']
     lines+=['## Complete table inventory','']
     for name,frame in tables.items():
@@ -1399,6 +1372,7 @@ def publish_result(context,protocol,mode,tables,payloads=None,status='Stage comp
 
 
 def execute_stage(context,protocol,mode,options):
+    from config.publication_integrity import reviewed_digest
     modes={'readiness','blind','seal_history','reference','seal_reference','benchmark','disclose','seal_items','review','seal_description','final','diagnose','adjudicate','pilot'}
     if mode not in modes:raise ValueError('Unknown execution mode')
     if mode=='readiness':
@@ -1508,7 +1482,7 @@ def execute_stage(context,protocol,mode,options):
     b_comparison_profiles['ORDERCOUNT']=pd.Series([None if pd.isna(v) else int(v) for v in b['profiles'].ORDERCOUNT],index=b['profiles'].index,dtype=object)
     alternative=evaluate_histories(joined_history(b_comparison_profiles,b['quality'],context['start'],context['end']).assign(EVIDENCE_ROLE='evaluation'),runtime)
     tables.update({'b_'+k:v for k,v in b.items()});tables.update({'b_pipeline_'+k:v for k,v in alternative.items()});tables.update({'sensitivity_'+k:v for k,v in compare_runs(primary,alternative).items()})
-    # Correspondence to limited human observations is not exhaustive real-history detection accuracy.
+    # Correspondence to limited human observations is not exhaustive example-history detection accuracy.
     realrefs=pd.DataFrame(history['events'],columns=['REFERENCE_ID','CUSTOMER_ID','TRANSACTIONCURRENCY','START','END','BOUNDARY','NOTES'])
     tables['workflow_reference_correspondence']=match_events(realrefs,primary['events'],2)
     validate_workflow_reviews(descforms['workflow_reviews'],ids,actual_ids)
@@ -1521,7 +1495,7 @@ def execute_stage(context,protocol,mode,options):
     for p in (context['out']/'phase6/runs').glob('*/run_record.json'):
         rr=verify_publication(p.parent)
         if rr.get('implementation_hash') not in {implementation_hash(context['root']),evidence_implementation_hash(context['root'])}:continue
-        if rr.get('stage')=='benchmark' and rr.get('protocol_hash')==canonical_digest(protocol) and rr.get('method_hash')==context['record']['method_hash']:
+        if rr.get('stage')=='benchmark' and rr.get('protocol_hash') in {canonical_digest(protocol), reviewed_digest(context['root'], 'phase6.protocol', canonical_digest(protocol))} and rr.get('method_hash')==context['record']['method_hash']:
             benchmark_runs.append(p.parent)
     if benchmark_runs:
         bench=read_phase6(sorted(benchmark_runs)[-1]/'tables/summary')
@@ -1676,11 +1650,11 @@ def register_diagnostic(directory,customers,permitted):
 
 
 # ## 4 Execution
-# 
+#
 # The approved design separates 27 controlled configurations × 200 final realizations, twelve primary held-out customers and at most four separately diagnosed customers. Detection matching is maximum-cardinality, then minimum total distance, then stable IDs; primary ±2 months, score-only ±1/±3. Root seeds 61001/61002/61003/61004 separate fixtures/pilot/final/sampling. See the protocol for all denominator and missingness rules.
-# 
+#
 # Methodological anchors: [Truong et al. (2020)](https://doi.org/10.1016/j.sigpro.2019.107299) supports time-tolerant offline detection evaluation; [Morris et al. (2019)](https://doi.org/10.1002/sim.8086) informs ADEMP scenario planning and Monte Carlo uncertainty. [Kundisch et al. (2022)](https://doi.org/10.1007/s12599-021-00723-x) distinguishes taxonomy development and purpose-specific evaluation. [Zhang and Zhou (2014)](https://doi.org/10.1109/TKDE.2013.39) motivates exact label-set and per-label assessment; [Opitz (2024)](https://aclanthology.org/2024.tacl-1.46/) motivates explicit metric/denominator interpretation. [Song et al. (2024)](https://aclanthology.org/2024.acl-long.51/) informs the separation of factual support and completeness. The scenario values, ±2-month tolerance, matching optimization, manual ERP claim checklist and review stages are project-specific adaptations, not externally validated universal settings or the original FineSurE evaluator.
-# 
+#
 
 # In[6]:
 
@@ -1692,9 +1666,9 @@ STAGE_RESULT = execute_stage(CONTEXT, PROTOCOL, MODE, dict(reviewer=REVIEWER, hi
 
 
 # ## 5 Validation of results
-# 
+#
 # Technical fixtures are run outside analytical orchestration. Passing tests do not establish independent performance. Runtime checks enforce input hashes, evidence membership, complete monthly grids, review receipts and schema-preserving exports. Scores include raw counts, missing-reference cases, failures and explicit NA denominators.
-# 
+#
 
 # In[7]:
 
@@ -1704,20 +1678,20 @@ display(pd.DataFrame([dict(STAGE=MODE, STATUS=STAGE_RESULT["status"], RUN=STAGE_
 
 
 # ## 6 Findings and decisions
-# 
+#
 # ### Confirmed findings and interpretation
-# 
+#
 # The following interpretation is anchored to the researcher-confirmed evaluation `20261218T234956626382Z-b43049f4`; numerical tables and exact release state for the selected execution are displayed/exported separately. The complete accepted MAIN/SQ1–SQ4 assessment is rendered in the final report, including evidence references and unsupported claims.
-# 
+#
 # - **Detection:** 27 configurations × 200 realisations produced 5400 controlled histories, with no processing failures. At primary ±2 months, abrupt-scenario recall ranges from 22.5% to 75.5%; weak-change recall is 19.5–29.5%, and sparse-change recall 3%. Ordinary null controls produce 328 alarms in 1600 observed history-years (0.205/year). Stress cases and interval references remain separate. Score-only ±1/±3 sensitivities do not change detection.
 # - **Taxonomy and assignment:** Twelve held-out customers were examined. The sole independently formed initial event has five determinate negative type judgments; exact match is 1/1 for empty positive sets. No positive-reference precision/recall is estimable. The observed three-month interruption does not qualify in the fixed six-month comparison; this establishes a reach limit, not by itself a conceptual taxonomy defect. Four automatic events at two customers illustrate rule execution but do not independently validate positive types. One has partial assessability of the other dimension.
 # - **Descriptions:** Five descriptions contain 89 assessed correct source-supported factual claims (28 numeric). Completeness is 19/35 required text items and 14/20 evidence items; 21 items are partial and one missing. Quantitative rationale and consequential limits are incompletely communicated. Correct facts do not imply complete explanations or demonstrated user usefulness.
 # - **Workflow and sensitivity:** Additional automatic detections cannot be labelled false positives without exhaustive independent reference evidence. Four workflow reviews remain uncertain. Excluding three B orders changes three monthly profiles and 30/312 metric-window comparison rows, including internal criteria in four rows. Final comparison statuses, four events, memberships, types, event evidence and descriptions remain unchanged. The affected B customers have no detected event, limiting this robustness finding.
-# 
+#
 # ### Decisions and limits
-# 
-# Retain the primary method and all negative/inconclusive findings. No evaluation-driven threshold, taxonomy or template tuning was performed. Limited positive reference coverage is explicitly accepted with consequences under Framework 6.5; it is not replaced by development cases or forced labels. The 24-month, single-company example scope, randomised monetary values, EUR-only empirical evidence, unknown B amount semantics, dependent measures/windows/events and method-knowing human reviewer with AI assistance limit interpretation. No second independent human review or user study establishes broader validity, comprehensibility or usefulness.
-# 
+#
+# Retain the primary method and all negative/inconclusive findings. No evaluation-driven threshold, taxonomy or template tuning was performed. Limited positive reference coverage is explicitly accepted with consequences under Framework 6.5; it is not replaced by development cases or forced labels. The 24-month, scope of one example business setting, randomised monetary values, EUR-only empirical evidence, unknown B amount semantics, dependent measures/windows/events and method-knowing human reviewer with AI assistance limit interpretation. No second independent human review or user study establishes broader validity, comprehensibility or usefulness.
+#
 
 # In[8]:
 
@@ -1726,11 +1700,11 @@ display(STAGE_RESULT.get("summary", pd.DataFrame([dict(STATUS="No evaluated resu
 
 
 # ## 7 Exports and report
-# 
+#
 # Final publications retain all typed CSV/Parquet/schema tables, two configured figures, the actual assessment and the complete report under `outputs/exports/phase6/current/`, with immutable execution provenance under `outputs/exports/phase6/runs/`. The report renders the already accepted findings and MAIN/SQ1–SQ4 answers with their limitations; the full report is linked rather than repeated inline.
-# 
+#
 # `phase6_handoff.json` identifies the exact run, actual source/method/protocol identities, final release, completion checklist and the five required evidence groups. Paths in that handoff are relative to its publication directory. The manifest covers the handoff and all other published payloads. Keep the referenced benchmark and staged evidence runs, original review bundles under `data/data-example/processed/phase6_evaluation/reviews/`, and documented correction/source-compatibility records; the output evidence index lists their roles. `current` is a replaceable latest copy, not extra independent evidence. No snapshot/archive, documentation site, raw Python mirror or session handover is generated.
-# 
+#
 
 # In[9]:
 
@@ -1740,13 +1714,15 @@ if STAGE_RESULT.get("run"):
 
 
 # ## 8 Completion and handoff
-# 
+#
 # The displayed seven-row checklist implements Framework 6.5. Final publication completion requires MODE=final, an exact confirmed assessment binding and all seven distinct criteria both supported and reviewed. Missing, duplicate, false or unreviewed criteria cannot establish completion. `run_record.phase_complete`, the report and `phase6_handoff.json` use the same completion predicate.
-# 
+#
 # The accepted scope includes explicitly explained inconclusive positive taxonomy/assignment evidence, incomplete description content and reviewer/data limits. Completion does not imply a favourable performance threshold, external validity or demonstrated user usefulness. The publication-only correction retains the original reviews, benchmark and historical results with a pinned source-reconstruction proof; new publication metadata and release still bind the actual updated source.
-# 
-# The final handoff supplies the evaluation protocol, controlled results, real-case assessment, workflow/sensitivity findings and research-question assessment for thesis reporting. There is no subsequent analytical phase. Optional independent review, user testing or additional scenarios are future work requiring their own evidence. Repository-wide status maintenance is outside this revision; session closure remains an explicit separate user action.
-# 
+#
+# The final handoff supplies the evaluation protocol, controlled results, example-case assessment, workflow/sensitivity findings and research-question assessment for thesis reporting. There is no subsequent analytical phase. Optional independent review, user testing or additional scenarios are future work requiring their own evidence. Repository-wide status maintenance is outside this revision; session closure remains an explicit separate user action.
+#
+# The current publication wording edition uses a [pinned editorial map](docs/project/2026-12-23-publication-editorial-map.json) and [separate historical identity checks](docs/project/publication_editorial_integrity.md). Existing scientific approvals are retained as historical inputs. A newly executed final stage needs its new assessment binding to be inspected and explicitly confirmed.
+#
 
 # In[10]:
 
@@ -1754,4 +1730,3 @@ if STAGE_RESULT.get("run"):
 COMPLETION = STAGE_RESULT.get("completion", completion_status({}, {}, False))
 display(COMPLETION)
 print("Phase 6 complete:", bool(COMPLETION.REVIEWED_AND_SUPPORTED.all()))
-

@@ -1020,7 +1020,7 @@
       "CLAIM": "No taxonomy type is assigned.",
       "STATUS": "correct",
       "SOURCE_REF": "{\"field\": \"ASSIGNMENT_STATUS\", \"key\": {\"EVENT_ID\": \"ai-blind-CU325528539473-202511-pause\"}, \"table\": \"reference_assignments\"}",
-      "NOTES": "The automatic logical type set is indeed empty; all five outcomes are assessable non-matches. No statement about unchanged real behaviour.",
+      "NOTES": "The automatic logical type set is indeed empty; all five outcomes are assessable non-matches. No statement about unchanged behaviour in the example histories.",
       "ERROR_CATEGORY": "none"
     },
     {

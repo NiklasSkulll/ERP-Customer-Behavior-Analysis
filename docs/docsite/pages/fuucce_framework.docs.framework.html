@@ -126,6 +126,7 @@
 </ul>
 <hr />
 <h2 id="overview-of-the-fuucce-framework">Overview of the FUUCCE framework</h2>
+<p>The published implementation uses ERP-faithful example data further transformed with <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/setup/create_example_dataset.py" target="_blank" rel="noopener noreferrer">setup/create_example_dataset.py</a>. References to the focal wholesaler describe the modelled business setting; the published findings concern those example histories and separately controlled scenarios.</p>
 <p>The <strong>FUUCCE framework</strong> operationalises the <a href="bachelor_thesis_project_plan.docs.project.html" target="_self">thesis project plan</a>, the source of truth for research objectives, scope and evaluation strategy, through six phases: familiarising with and assessing the data, preparing customer profiles, uncovering and characterising changes, constructing a change taxonomy, classifying and explaining events, and evaluating the findings.</p>
 <p>It defines the core activities, expected outputs and completion criteria for a reproducible workflow, prioritising a complete core analysis before optional extensions. Development proceeds iteratively, while the final evaluation uses separate evidence to assess the individual components and the complete workflow.</p>
 <hr />
@@ -136,7 +137,7 @@
 <li><strong>Load:</strong> Read the required datasets from their Parquet files.</li>
 <li><strong>Analyse:</strong> Perform preparation, calculations and analyses in the relevant notebook or script.</li>
 <li><strong>Export:</strong> Save newly created or updated datasets as CSV.</li>
-<li><strong>Convert:</strong> Convert the exported CSV files to Parquet, retaining both formats. Phase 2 uses schema-bound conversion inside its notebook; the general <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/csv_to_parquet.py" target="_blank" rel="noopener noreferrer">CSV converter</a> remains available for other documented inputs/stages.</li>
+<li><strong>Convert:</strong> Convert the exported CSV files to Parquet, retaining both formats. Phase 2 uses schema-bound conversion inside its notebook; the general <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/setup/csv_to_parquet.py" target="_blank" rel="noopener noreferrer">CSV converter</a> remains available for other documented inputs/stages.</li>
 <li><strong>Reuse:</strong> Load the resulting Parquet files in subsequent processing steps or phases.</li>
 </ol>
 <p>After conversion, verify that both files represent the same dataset and that the Parquet version preserves the intended schema and missing values. Regenerate the corresponding Parquet file whenever an exported CSV dataset changes.</p>
@@ -179,7 +180,7 @@
 <p>Record unusual values as investigation flags. Neither a large order amount nor an uncommon status code automatically establishes a data error or an analytical exclusion.</p>
 <h4 id="132-establish-development-and-evaluation-boundaries">1.3.2 Establish development and evaluation boundaries</h4>
 <p>Reserve evidence for final evaluation before inspecting individual behavioural patterns to select comparison windows, thresholds or taxonomy types.</p>
-<p>Customer-level separation is the starting option for held-out real histories. Where a customer has orders in several currencies, keep all of that customer's currency histories in the same partition. If temporal separation is chosen instead, address shared observations, overlapping comparison windows and the resulting limits on independence.</p>
+<p>Customer-level separation is the starting option for held-out example histories. Where a customer has orders in several currencies, keep all of that customer's currency histories in the same partition. If temporal separation is chosen instead, address shared observations, overlapping comparison windows and the resulting limits on independence.</p>
 <p>General structural checks may cover the full extracts. Behavioural exploration used to develop analytical rules must use the declared development evidence. Record any previous exposure to reserved cases that limits their independence.</p>
 <p>Document which cases and observations are available for development, which are reserved for evaluation and how those boundaries will be enforced in subsequent phases.</p>
 <h4 id="133-assess-observation-coverage-and-customer-histories">1.3.3 Assess observation coverage and customer histories</h4>
@@ -256,7 +257,7 @@
 <li><strong>Preparation decisions and open issues:</strong> Recommended rules, evidence, effects and dependencies requiring clarification.</li>
 <li><strong>Evidence-use record:</strong> Development examples, reserved evaluation evidence and known prior exposure.</li>
 </ol>
-<p>These outputs may be sections and tables within the same notebook. Export figures and tables to the directory specified by the project configuration in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/config" target="_blank" rel="noopener noreferrer">src/config</a>. The default export directory is <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports" target="_blank" rel="noopener noreferrer">outputs/exports</a>. Outputs derived from production data must use <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/.exports" target="_blank" rel="noopener noreferrer">outputs/.exports</a>. Use the configured path consistently throughout the notebook.</p>
+<p>These outputs may be sections and tables within the same notebook. Export figures and tables to the directory specified by the project configuration in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/config" target="_blank" rel="noopener noreferrer">src/config</a>. The default export directory is <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports" target="_blank" rel="noopener noreferrer">outputs/exports</a>. Outputs derived from production data must use <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/.exports" target="_blank" rel="noopener noreferrer">outputs/.exports</a>. Use the configured path consistently throughout the notebook.</p>
 <h3 id="15-completion-criteria">1.5 Completion criteria</h3>
 <p><strong>Phase 1 is complete when:</strong></p>
 <ul>
@@ -874,7 +875,7 @@
 <h2 id="phase-6-evaluate-and-discuss-findings">Phase 6 - Evaluate and discuss findings</h2>
 <h3 id="61-purpose">6.1 Purpose</h3>
 <p>Evaluate change detection, taxonomy applicability, automatic type assignment and generated descriptions using the procedures established in the project plan.</p>
-<p>The evaluation combines controlled cases, held-out real customer histories and a limited sensitivity analysis. It examines the components separately and their interaction within the complete workflow.</p>
+<p>The evaluation combines controlled cases, held-out example customer histories and a limited sensitivity analysis. It examines the components separately and their interaction within the complete workflow.</p>
 <p>The main output is an evidence-based assessment of the research questions, including successful results, errors, uncertainty and limitations. Evaluation does not require favourable findings or complete assignment coverage.</p>
 <blockquote>
 <p><strong>Methodological basis:</strong> Detection evaluation draws on Truong et al. (2020), while controlled scenario design is informed by Morris et al. (2019). Taxonomy assessment follows Kundisch et al. (2022). Classification measures draw on Zhang and Zhou (2014) and Opitz (2024). Description assessment adapts the distinction between faithfulness and completeness in Song et al. (2024). Sampling, matching rules and review criteria are project-specific operational decisions.</p>
@@ -884,7 +885,7 @@
 <li>The fixed detection procedure, preparation rules and feature definitions.</li>
 <li>The versioned taxonomy, assignment implementation and parameter configuration.</li>
 <li>Description templates and verification results from Phase 5.</li>
-<li>Controlled evaluation scenarios and reserved real customer histories.</li>
+<li>Controlled evaluation scenarios and reserved example customer histories.</li>
 <li>Records of development exposure and case-selection procedures.</li>
 <li>The main research question, four sub-questions and agreed evaluation scope.</li>
 </ul>
@@ -936,9 +937,9 @@
 </tbody>
 </table>
 <p>Report undefined ratios explicitly when their denominators are zero. Accompany scores with counts, scenario characteristics and the numbers of excluded, unassessable or technically failed histories.</p>
-<p>Do not automatically treat real histories as no-change controls. If changes are injected into real backgrounds, additional detections may reflect pre-existing changes. Only calculate precision or false-alarm measures where the reference information supports those judgements.</p>
+<p>Do not automatically treat example histories as no-change controls. If changes are injected into example backgrounds, additional detections may reflect pre-existing changes. Only calculate precision or false-alarm measures where the reference information supports those judgements.</p>
 <h4 id="633-assess-taxonomy-applicability">6.3.3 Assess taxonomy applicability</h4>
-<p>Examine a documented selection of held-out real cases against the fixed taxonomy. Include straightforward patterns, combined changes, borderline cases and events with insufficient evidence or no assignment. Record the selection rationale and both customer and event counts.</p>
+<p>Examine a documented selection of held-out example cases against the fixed taxonomy. Include straightforward patterns, combined changes, borderline cases and events with insufficient evidence or no assignment. Record the selection rationale and both customer and event counts.</p>
 <p><strong>Assess:</strong></p>
 <ul>
 <li>whether the observed patterns can be represented within the declared scope.</li>
@@ -1000,7 +1001,7 @@
 <p>Record errors with their supporting evidence and report the numbers of descriptions and claims assessed. Missing descriptions remain recorded as output failures.</p>
 <p>These measures adapt the evaluation dimensions discussed by Song et al. (2024). They do not constitute an implementation of the original FineSurE evaluator. Without a suitable user study, the findings do not establish comprehensibility or usefulness for sales staff.</p>
 <h4 id="636-examine-the-complete-workflow-and-sensitivity">6.3.6 Examine the complete workflow and sensitivity</h4>
-<p>Process selected held-out customer histories through detection, automatic assignment and description generation. Reuse the real-case collection where appropriate. Complete any blinded assignment review before revealing the corresponding automatic results.</p>
+<p>Process selected held-out customer histories through detection, automatic assignment and description generation. Reuse the example-case collection where appropriate. Complete any blinded assignment review before revealing the corresponding automatic results.</p>
 <p>Examine how earlier errors or uncertainty affect later outputs. Include missed changes or false detections only where the reference evidence supports those judgements. Perform a limited sensitivity analysis using the alternatives specified in the protocol. Prioritise consequential choices such as comparison-window length, detection thresholds or assignment thresholds.</p>
 <p><strong>Distinguish changes in:</strong></p>
 <ul>
@@ -1023,7 +1024,7 @@
 <tbody>
 <tr>
 <td><strong>SQ1 - Detection</strong></td>
-<td>Detection performance and failure conditions under the evaluated scenarios and available real-case evidence.</td>
+<td>Detection performance and failure conditions under the evaluated scenarios and available example-case evidence.</td>
 </tr>
 <tr>
 <td><strong>SQ2 - Taxonomy</strong></td>
@@ -1039,14 +1040,14 @@
 </tr>
 </tbody>
 </table>
-<p>Use these findings to answer the main research question. Distinguish the developed taxonomy, implemented procedure and empirical results. Discuss limitations arising from the observation window, customer selection, sparse activity, data quality, scenario assumptions, reviewer availability and the single-company context.</p>
+<p>Use these findings to answer the main research question. Distinguish the developed taxonomy, implemented procedure and empirical results. Discuss limitations arising from the observation window, customer selection, sparse activity, data quality, scenario assumptions, reviewer availability and the single example business setting.</p>
 <p>If evaluation prompts a correction, preserve the original results and document the revision. Reassessment using the same cases is development-informed. An independent reassessment requires suitable unused evidence.</p>
 <h3 id="64-required-outputs">6.4 Required outputs</h3>
 <p><strong>Produce:</strong></p>
 <ol>
 <li><strong>Evaluation protocol:</strong> Claims, evidence roles, sampling, matching, metrics and fixed configurations.</li>
 <li><strong>Controlled benchmark results:</strong> Scenario definitions, reference events, scores and relevant uncertainty.</li>
-<li><strong>Real-case assessment:</strong> Taxonomy findings, assignment comparisons and description checks.</li>
+<li><strong>Example-case assessment:</strong> Taxonomy findings, assignment comparisons and description checks.</li>
 <li><strong>Complete-workflow and sensitivity findings:</strong> Error propagation, alternative-setting results and failure cases.</li>
 <li><strong>Research-question assessment:</strong> Supported conclusions, limitations and unresolved questions.</li>
 </ol>

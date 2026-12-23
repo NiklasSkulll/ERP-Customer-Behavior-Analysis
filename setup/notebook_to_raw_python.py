@@ -6,6 +6,12 @@ from pathlib import Path
 import sys
 import tempfile
 
+
+def markdown_comments(text: str) -> str:
+    """Render Markdown as comments without generating trailing whitespace."""
+    return "\n".join(f"# {line}".rstrip(" \t") for line in text.split("\n"))
+
+
 def main() -> int:
     # Require exactly one conversion mode. --help is provided by argparse
     parser = argparse.ArgumentParser(description=__doc__)
@@ -69,6 +75,7 @@ def main() -> int:
 
     try:
         exporter = PythonExporter()
+        exporter.register_filter("comment_lines", markdown_comments)
     except Exception as exc:
         parser.exit(status=1, message=f"Error: Could not initialize nbconvert: {exc}\n")
 
@@ -97,7 +104,8 @@ def main() -> int:
                 delete=False,
             ) as handle:
                 temp_target = Path(handle.name)
-                handle.write(python_code)
+                # Normalize template padding at EOF, preserving code/string whitespace.
+                handle.write(python_code.rstrip("\n") + "\n")
             temp_target.replace(target)
         except Exception as exc:
             failures += 1

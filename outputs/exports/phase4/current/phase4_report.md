@@ -14,7 +14,7 @@ Provisional matches are criteria probes, not researcher-confirmed labels. Origin
 
 The following summaries are analyst-prepared assessments. Researcher confirmation: True. Per-case provenance is retained in analyst_case_reviews.
 
-purpose_and_scope: Researcher-confirmed assessment on 2026-12-13 of run 20261213T133403Z-e6113aff: retain the five-type, event-level descriptive taxonomy of ordering activity and recorded net order value at the focal wholesaler. All fourteen case assessments and six scientific summaries were explicitly approved in chat. Empirical support remains EUR example data; randomized amounts do not establish original ERP monetary trends.
+purpose_and_scope: Researcher-confirmed assessment on 2026-12-13 of run 20261213T133403Z-e6113aff: retain the five-type, event-level descriptive taxonomy of ordering activity and recorded net order value at the focal wholesaler. All fourteen case assessments and six scientific summaries were explicitly approved in chat. Empirical support remains EUR example data; randomized amounts do not establish monetary trends outside the transformed examples.
 
 interpretive_value_and_type_boundaries: Retain ACT_UP, ACT_DOWN, VAL_UP, VAL_DOWN and ACT_ZERO. Four directional labels operationalize interpretable dimensions but mostly reuse detection; the distinct zero-order end state, explicit hierarchy and window/evidence boundaries provide additional structure. ACT_ZERO entails ACT_DOWN and requires a qualifying count decrease to exactly zero in its complete comparison window. Average and temporal properties remain descriptors; no new threshold is justified.
 
@@ -94,7 +94,7 @@ phase5_readiness_and_restrictions: The researcher approved this version for Phas
 
 ## Restrictions
 
-No original ERP monetary trends, churn, motives, realised revenue, exact onset or uninterrupted persistence follow. Same-event labels can use different windows. No detection is not stability. B-exclusion sensitivity remains Phase 6 work.
+No monetary trends outside the transformed examples, churn, motives, realised revenue, exact onset or uninterrupted persistence follow. Same-event labels can use different windows. No detection is not stability. B-exclusion sensitivity remains Phase 6 work.
 
 ## Manual review
 

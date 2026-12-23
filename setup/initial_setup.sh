@@ -146,9 +146,8 @@ import sys
 target = tuple(map(int, sys.argv[1].split('.')))
 if sys.version_info[:len(target)] != target:
     raise SystemExit(1)
-for package in ('duckdb', 'markdown', 'matplotlib', 'numpy', 'pandas', 'plotly',
-                'pyarrow', 'ruptures', 'scikit-learn', 'scipy', 'seaborn',
-                'anywidget', 'ipykernel', 'jupyterlab', 'nbconvert'):
+for package in ('duckdb', 'markdown', 'matplotlib', 'numpy', 'pandas',
+                'pyarrow', 'ipykernel', 'jupyterlab', 'nbconvert'):
     try:
         importlib.metadata.version(package)
     except importlib.metadata.PackageNotFoundError:
@@ -251,8 +250,8 @@ configure_python() {
     step 'Verify the Python environment'
     uv run --locked --no-sync --python "$PYTHON_VERSION" python -c '
 import sys
-import duckdb, markdown, matplotlib, numpy, pandas, plotly, pyarrow
-import ruptures, sklearn, scipy, seaborn, anywidget, ipykernel, jupyterlab, nbconvert
+import duckdb, markdown, matplotlib, numpy, pandas, pyarrow
+import ipykernel, jupyterlab, nbconvert
 print("Python:", sys.version.split()[0])
 print("Interpreter:", sys.executable)
 print("Analysis and Jupyter imports: OK")

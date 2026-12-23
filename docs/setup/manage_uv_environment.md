@@ -12,6 +12,7 @@ This guide explains how to create and synchronize the project's Python environme
 
 - [Overview](#overview)
 - [Create or synchronize the project environment](#create-or-synchronize-the-project-environment)
+- [Reproduce a fixed revision](#reproduce-a-fixed-revision)
 - [Add development dependencies](#add-development-dependencies)
 - [Activation and deactivation](#activation-and-deactivation)
 - [Bibliography](#bibliography)
@@ -49,6 +50,18 @@ uv lock
 ```
 
 Review the changes, then run `uv sync --locked` again. Commit any related changes to `pyproject.toml` and `uv.lock` together.
+
+---
+
+## Reproduce a fixed revision
+
+Use a separate checkout of the publication's release tag or full commit. Keep its `pyproject.toml` and `uv.lock` together and retrieve the actual Git LFS data before executing notebooks. Synchronize with `uv sync --locked`; keep `uv lock`, `uv add` and dependency upgrades for deliberate environment development.
+
+The repository's `.python-version` selects Python 3.12 without fixing its patch release. The accepted Phase 1 and Phase 2 run records identify Python 3.12.3. When matching that interpreter, install it explicitly and use `uv sync --locked --python 3.12.3` in the reproduction checkout. Record the full Python and uv versions, operating system and Git commit; the historical records do not capture every platform detail. A matching lockfile alone does not establish byte-identical rendering or a complete analytical rerun.
+
+For a historical software environment, recover the lockfile from the same revision as its sources and inputs. Do not combine an old lockfile with an arbitrary current manifest or use a newer environment silently. The release cleanup removed unused dependencies while retaining every remaining external package's locked record; its fresh-environment software checks do not replace analytical reproduction.
+
+Follow the [reproduction guide](docs/setup/reproduce_analysis.md) for the approved predecessor files, review bindings, Phase 6 execution modes, expected output comparisons and limitations of historical source recovery.
 
 ---
 

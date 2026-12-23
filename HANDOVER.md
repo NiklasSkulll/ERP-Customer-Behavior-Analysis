@@ -150,7 +150,7 @@
 - New `phase4_taxonomy_contracts`: reusable type, window, review-binding, release and Phase 5 consumption contracts; no customer findings or session history.
 
 ### Open or Unresolved
-- No mandatory Phase 4 task remains open. Empirical support is EUR example evidence only; GBP applicability is specified but empirical support is unestablished. Randomized monetary amounts do not preserve original ERP trends. B semantics, sparse evidence, limited follow-up and detector omissions remain explicit restrictions; preserve Phase 6 B-exclusion sensitivity.
+- No mandatory Phase 4 task remains open. Empirical support is EUR example evidence only; GBP applicability is specified but empirical support is unestablished. Randomized monetary amounts do not preserve monetary trends outside the transformed examples. B semantics, sparse evidence, limited follow-up and detector omissions remain explicit restrictions; preserve Phase 6 B-exclusion sensitivity.
 - Full-register classification, explanations, final method freeze and independent evaluation remain Phase 5/6 work. The intentionally nonexhaustive, event-multilabel taxonomy adapts the conceptual framework; no representativeness, saturation or accuracy score is claimed.
 - Closure documentation needs the user's commit; do not commit, push or begin a new session automatically.
 
@@ -161,7 +161,7 @@
 ### Session Summary
 - Implemented and completed FUUCCE Phase 3 for the analysis of ERP-structured example data. The accepted detector, linked candidate/feature evidence, selected-case review, current reports and manual archives are ready for Phase 4.
 - Investigated real-run export failures and subsequent consistency/review-selection issues; fixes preserve exact values, event membership and explicit review provenance. All mandatory P3.01–P3.19 tasks are complete; optional P3.O1 is deferred.
-- The researcher accepted the operational settings and restrictions; findings describe example data with randomized monetary amounts, not original ERP monetary trends or detection accuracy.
+- The researcher accepted the operational settings and restrictions; findings describe example data with randomized monetary amounts, not monetary trends outside the transformed examples or detection accuracy.
 
 ### Changes & Findings
 - Commit `facda0b`: Phase 3 notebook, detection/characterisation, evidence exports, snapshot targets and initial tests. Commit `561d0e7`: review reconciliation, regression checks, completed publication, archives and documentation. Commit `543c7fe`: user-generated read-only notebook mirror.
