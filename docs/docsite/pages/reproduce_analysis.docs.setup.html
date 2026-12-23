@@ -93,32 +93,32 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/001_F_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">1: Familiarise</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/001_F_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">1: Familiarise</a></td>
 <td><code>20261208T224414Z-318f2659</code></td>
 <td>Fixed raw example files and the original evidence reservation; see the Phase 1 source-identity limit below.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/002_U_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">2: Prepare</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/002_U_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">2: Prepare</a></td>
 <td><code>20261209T185626Z-c75173e1</code></td>
 <td>The accepted Phase 1 publication, raw inputs and reservation.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/003_U_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">3: Detect</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/003_U_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">3: Detect</a></td>
 <td><code>20261210T135943Z-19a2b465</code></td>
 <td>The accepted Phase 2 publication, canonical orders/profiles, linked quality and original reservation.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/004_C_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">4: Construct</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/004_C_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">4: Construct</a></td>
 <td><code>20261213T143844Z-5a568dd5</code></td>
 <td>The accepted Phase 3 publication/reusable evidence and its verified predecessor chain.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/005_C_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">5: Classify</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/005_C_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">5: Classify</a></td>
 <td><code>20261213T232713Z-34aa53f6</code></td>
 <td>The accepted Phase 4 publication/taxonomy, Phase 3 evidence and verified source/review identities.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/006_E_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">6: Evaluate</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/006_E_phase_notebook.ipynb" target="_blank" rel="noopener noreferrer">6: Evaluate</a></td>
 <td><code>20261219T150311260403Z-b43049f4</code></td>
 <td>The frozen Phase 5 handoff, all verified predecessors, original review bundles, protocol, compatibility records and retained benchmark.</td>
 </tr>
@@ -126,17 +126,17 @@
 </table>
 <p>Keep the complete checkout together. The important preservation groups are:</p>
 <ul>
-<li>The four raw example tables under <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/data/data-example/raw" target="_blank" rel="noopener noreferrer">raw inputs</a>, including the actual Parquet inputs.</li>
-<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/data/data-example/interim/phase1_evidence/current" target="_blank" rel="noopener noreferrer">Phase 1 evidence</a> and the Phase 1 output publication. Preserve the existing customer assignment across all currencies; do not delete it to obtain a new split.</li>
-<li>Canonical <code>data/data-example/interim/001_order_header_data</code> and <code>data/data-example/processed/001_customer_monthly_profiles</code>, each with <code>.csv</code>, <code>.parquet</code> and <code>.schema.json</code> companions, plus <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/data/data-example/processed/phase2_quality/current" target="_blank" rel="noopener noreferrer">Phase 2 quality</a>.</li>
-<li>Phase 1 through Phase 5 <code>outputs/exports/phaseN/current/</code> publications and the reusable <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/data/data-example/processed/phase3_evidence/current" target="_blank" rel="noopener noreferrer">Phase 3 evidence</a>, <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/data/data-example/processed/phase4_taxonomy/current" target="_blank" rel="noopener noreferrer">Phase 4 taxonomy</a> and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/data/data-example/processed/phase5_classification/current" target="_blank" rel="noopener noreferrer">Phase 5 classification</a> directories.</li>
-<li>All <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/outputs/exports/phase6/runs" target="_blank" rel="noopener noreferrer">Phase 6 runs</a>, the original <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/data/data-example/processed/phase6_evaluation/reviews" target="_blank" rel="noopener noreferrer">review bundles</a>, the <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/docs/project/2026-12-14-phase6-protocol.json" target="_blank" rel="noopener noreferrer">protocol</a>, historical repair records and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/docs/project/phase6-source-compatibility.json" target="_blank" rel="noopener noreferrer">active compatibility record</a>.</li>
+<li>The four raw example tables under <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/raw" target="_blank" rel="noopener noreferrer">raw inputs</a>, including the actual Parquet inputs.</li>
+<li><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/interim/phase1_evidence/current" target="_blank" rel="noopener noreferrer">Phase 1 evidence</a> and the Phase 1 output publication. Preserve the existing customer assignment across all currencies; do not delete it to obtain a new split.</li>
+<li>Canonical <code>data/data-example/interim/001_order_header_data</code> and <code>data/data-example/processed/001_customer_monthly_profiles</code>, each with <code>.csv</code>, <code>.parquet</code> and <code>.schema.json</code> companions, plus <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase2_quality/current" target="_blank" rel="noopener noreferrer">Phase 2 quality</a>.</li>
+<li>Phase 1 through Phase 5 <code>outputs/exports/phaseN/current/</code> publications and the reusable <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase3_evidence/current" target="_blank" rel="noopener noreferrer">Phase 3 evidence</a>, <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase4_taxonomy/current" target="_blank" rel="noopener noreferrer">Phase 4 taxonomy</a> and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase5_classification/current" target="_blank" rel="noopener noreferrer">Phase 5 classification</a> directories.</li>
+<li>All <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/outputs/exports/phase6/runs" target="_blank" rel="noopener noreferrer">Phase 6 runs</a>, the original <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/data/data-example/processed/phase6_evaluation/reviews" target="_blank" rel="noopener noreferrer">review bundles</a>, the <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/docs/project/2026-12-14-phase6-protocol.json" target="_blank" rel="noopener noreferrer">protocol</a>, historical repair records and <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/docs/project/phase6-source-compatibility.json" target="_blank" rel="noopener noreferrer">active compatibility record</a>.</li>
 <li>Source notebooks, configuration and bound test files. Phase 5 includes <code>test_phase3_contracts.py</code>, <code>test_phase4_contracts.py</code> and <code>test_phase5_contracts.py</code> in its input fingerprints. The <a href="bachelor_thesis_project_plan.docs.project.html" target="_self">project plan</a>, <a href="fuucce_framework.docs.framework.html" target="_self">framework</a>, <a href="data_description.docs.project.html" target="_self">data description</a> and <a href="notebook_template.docs.project.html" target="_self">notebook template</a> are also fingerprinted inputs.</li>
 </ul>
 <p>Phase 2 report/quality snapshots exclude its canonical order/profile files. An archived output report has rebased links and a corresponding changed manifest; it is not a byte-identical substitute for the original <code>current/</code> publication expected by a downstream loader. Restore a consistent revision through Git/LFS rather than mixing files from different runs. The general CSV converter must not overwrite Phase 2's schema-verified canonical Parquet files with inferred types.</p>
 <h2 id="inspect-retained-publications">Inspect retained publications</h2>
 <p>Start with each phase's <code>run_record.json</code>, report and <code>artifacts/artifact_manifest.csv</code>. Use the <a href="README.outputs.exports.phase6.html" target="_self">Phase 6 index</a> to select a historical stage. Its <code>current/</code> copy identifies the latest publication, not every stage of evaluation.</p>
-<p>Some historical Phase 6 report inventories link to <code>outputs/exports/phase6/current/</code>. For those reports' own published files, resolve that prefix against the report's <code>outputs/exports/phase6/runs/&lt;run_id&gt;/</code> directory. For example, the retained <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/main/outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/tables" target="_blank" rel="noopener noreferrer">benchmark table directory</a> contains its <code>profiles.csv</code>, although the later final <code>current/</code> does not. Keep explicit references to other runs unchanged. Older moved references are explained by the <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_path_relocations.json" target="_blank" rel="noopener noreferrer">editorial path map</a> and the compatibility record's <code>path_relocations</code>.</p>
+<p>Some historical Phase 6 report inventories link to <code>outputs/exports/phase6/current/</code>. For those reports' own published files, resolve that prefix against the report's <code>outputs/exports/phase6/runs/&lt;run_id&gt;/</code> directory. For example, the retained <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/tree/v1.0.0/outputs/exports/phase6/runs/20261218T221414272672Z-e739d65a/tables" target="_blank" rel="noopener noreferrer">benchmark table directory</a> contains its <code>profiles.csv</code>, although the later final <code>current/</code> does not. Keep explicit references to other runs unchanged. Older moved references are explained by the <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261214T115412269435Z-311143fe/editorial_path_relocations.json" target="_blank" rel="noopener noreferrer">editorial path map</a> and the compatibility record's <code>path_relocations</code>.</p>
 <p>The following read-only check verifies Phase 6 manifest payloads without executing notebook cells or reading tables into an analysis. Run it from the repository root after retrieving LFS contents:</p>
 <div class="codehilite" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>.venv/bin/python<span style="color: #6E7681"> </span>-B<span style="color: #6E7681"> </span>-<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&lt;&lt;'PY'</span>
 <span style="color: #A5D6FF">import csv</span>
@@ -246,23 +246,23 @@
 <tbody>
 <tr>
 <td><code>HISTORY_RECEIPT_APPROVAL</code></td>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261218T131520445101Z-3c978877/history_receipt" target="_blank" rel="noopener noreferrer">History receipt</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261218T131520445101Z-3c978877/history_receipt" target="_blank" rel="noopener noreferrer">History receipt</a></td>
 </tr>
 <tr>
 <td><code>REFERENCE_RECEIPT_APPROVAL</code></td>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261218T223047333482Z-79a708bf/reference_receipt" target="_blank" rel="noopener noreferrer">Reference receipt</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261218T223047333482Z-79a708bf/reference_receipt" target="_blank" rel="noopener noreferrer">Reference receipt</a></td>
 </tr>
 <tr>
 <td><code>ITEMS_RECEIPT_APPROVAL</code></td>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261218T224518118529Z-6ce1d78f/items_receipt" target="_blank" rel="noopener noreferrer">Required-item receipt</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261218T224518118529Z-6ce1d78f/items_receipt" target="_blank" rel="noopener noreferrer">Required-item receipt</a></td>
 </tr>
 <tr>
 <td><code>DESCRIPTION_RECEIPT_APPROVAL</code></td>
-<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports/phase6/runs/20261218T231248306055Z-ef0c700b/description_receipt" target="_blank" rel="noopener noreferrer">Description/workflow receipt</a></td>
+<td><a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports/phase6/runs/20261218T231248306055Z-ef0c700b/description_receipt" target="_blank" rel="noopener noreferrer">Description/workflow receipt</a></td>
 </tr>
 </tbody>
 </table>
-<p>Editable forms and their seals are under <code>data/data-example/processed/phase6_evaluation/reviews/</code>. Stage <code>review_location</code> payloads identify exact form paths. A seal identifies the originally reviewed form under <code>sealed/&lt;receipt_hash&gt;/</code>. The publication edition has explicitly mapped editorial representations of some forms; both copies must match their exact authorized bytes. Further changes invalidate reuse. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review" target="_blank" rel="noopener noreferrer">researcher execution and review instructions</a> specify the required fields and stage gates.</p>
+<p>Editable forms and their seals are under <code>data/data-example/processed/phase6_evaluation/reviews/</code>. Stage <code>review_location</code> payloads identify exact form paths. A seal identifies the originally reviewed form under <code>sealed/&lt;receipt_hash&gt;/</code>. The publication edition has explicitly mapped editorial representations of some forms; both copies must match their exact authorized bytes. Further changes invalidate reuse. The <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/notebooks/006_E_phase_notebook.ipynb#researcher-execution-and-review" target="_blank" rel="noopener noreferrer">researcher execution and review instructions</a> specify the required fields and stage gates.</p>
 <p><code>FINAL_ASSESSMENT_BINDING</code> is a separate assessment identity, not one of these receipt hashes. For a changed assessment, inspect the unconfirmed final draft first and follow the notebook's binding/confirmation sequence. For a replay, reused researcher judgments and confirmation must be described as retained inputs, not as the new operator's independent review.</p>
 <p>The actual <code>implementation_hash</code> and reconstructed <code>evidence_implementation_hash</code> have different roles. The active editorial map pins the current permitted representation for reuse of the original evidence; actual publication identity still follows the saved implementation. Retain the protocol, all repair records, relocation maps and reviews together. Historical IDs embedded in repair records can describe earlier representations; obtain active approvals from the receipts above. Do not update the compatibility record or its pins to accommodate unrelated source edits.</p>
 <h2 id="compare-the-results">Compare the results</h2>
@@ -350,7 +350,7 @@
 <h2 id="verification-and-release-checks">Verification and release checks</h2>
 <p>The 2026-12-23 read-only audit found the 17 Phase 6 run manifests plus <code>current/</code> consistent across 1,478 payload entries. Phase 4's 115 and Phase 5's 271 current input references existed and matched their stored hashes; their source/library identities also matched. These are integrity observations, not an independent rerun of the six analytical notebooks.</p>
 <p>A fresh environment with the reduced lockfile passed the existing invented-fixture software suite during release cleanup. That verifies software checks in that environment, not full analytical reproduction. A complete isolated phase replay and its scientific output comparison remain to be recorded before claiming independently demonstrated execution reproducibility.</p>
-<p>Before publishing a DOI, verify that the distributed download actually contains all required LFS contents, sources, canonical datasets, predecessor publications, review bundles and retained Phase 6 runs. Verify its manifests after extraction. Record the release commit and environment; do not assume that a website or source archive contains the full payload. The current documentation-site generator sends non-page repository links and images to GitHub <code>main</code>; use the fixed release's local files for reproduction until immutable release links are provided. Remote LFS availability and completeness of a future DOI download were not established by this local audit.</p>
+<p>Before publishing a DOI, verify that the distributed download actually contains all required LFS contents, sources, canonical datasets, predecessor publications, review bundles and retained Phase 6 runs. The <a href="release_and_doi.docs.setup.html" target="_self">release guide</a> documents <code>setup/verify_release_archive.py</code>, which compares ZIP/TAR file contents with a local release tag or commit without extraction. Scientific manifests provide a separate evidence check. Record the release commit and environment; do not assume that a website or source archive contains the full payload. Build the documentation with <code>--github-ref v1.0.0</code> to pin external repository links and images to this release; omitting the option retains the development default <code>main</code>. Remote LFS availability and completeness of a future DOI download were not established by this local audit.</p>
     </main>
 </body>
 </html>

@@ -126,7 +126,7 @@
 </ul>
 <hr />
 <h2 id="overview-of-the-fuucce-framework">Overview of the FUUCCE framework</h2>
-<p>The published implementation uses ERP-faithful example data further transformed with <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/create_example_dataset.py" target="_blank" rel="noopener noreferrer">setup/create_example_dataset.py</a>. References to the focal wholesaler describe the modelled business setting; the published findings concern those example histories and separately controlled scenarios.</p>
+<p>The published implementation uses ERP-faithful example data further transformed with <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/setup/create_example_dataset.py" target="_blank" rel="noopener noreferrer">setup/create_example_dataset.py</a>. References to the focal wholesaler describe the modelled business setting; the published findings concern those example histories and separately controlled scenarios.</p>
 <p>The <strong>FUUCCE framework</strong> operationalises the <a href="bachelor_thesis_project_plan.docs.project.html" target="_self">thesis project plan</a>, the source of truth for research objectives, scope and evaluation strategy, through six phases: familiarising with and assessing the data, preparing customer profiles, uncovering and characterising changes, constructing a change taxonomy, classifying and explaining events, and evaluating the findings.</p>
 <p>It defines the core activities, expected outputs and completion criteria for a reproducible workflow, prioritising a complete core analysis before optional extensions. Development proceeds iteratively, while the final evaluation uses separate evidence to assess the individual components and the complete workflow.</p>
 <hr />
@@ -137,7 +137,7 @@
 <li><strong>Load:</strong> Read the required datasets from their Parquet files.</li>
 <li><strong>Analyse:</strong> Perform preparation, calculations and analyses in the relevant notebook or script.</li>
 <li><strong>Export:</strong> Save newly created or updated datasets as CSV.</li>
-<li><strong>Convert:</strong> Convert the exported CSV files to Parquet, retaining both formats. Phase 2 uses schema-bound conversion inside its notebook; the general <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/setup/csv_to_parquet.py" target="_blank" rel="noopener noreferrer">CSV converter</a> remains available for other documented inputs/stages.</li>
+<li><strong>Convert:</strong> Convert the exported CSV files to Parquet, retaining both formats. Phase 2 uses schema-bound conversion inside its notebook; the general <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/setup/csv_to_parquet.py" target="_blank" rel="noopener noreferrer">CSV converter</a> remains available for other documented inputs/stages.</li>
 <li><strong>Reuse:</strong> Load the resulting Parquet files in subsequent processing steps or phases.</li>
 </ol>
 <p>After conversion, verify that both files represent the same dataset and that the Parquet version preserves the intended schema and missing values. Regenerate the corresponding Parquet file whenever an exported CSV dataset changes.</p>
@@ -257,7 +257,7 @@
 <li><strong>Preparation decisions and open issues:</strong> Recommended rules, evidence, effects and dependencies requiring clarification.</li>
 <li><strong>Evidence-use record:</strong> Development examples, reserved evaluation evidence and known prior exposure.</li>
 </ol>
-<p>These outputs may be sections and tables within the same notebook. Export figures and tables to the directory specified by the project configuration in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/src/config" target="_blank" rel="noopener noreferrer">src/config</a>. The default export directory is <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/exports" target="_blank" rel="noopener noreferrer">outputs/exports</a>. Outputs derived from production data must use <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/main/outputs/.exports" target="_blank" rel="noopener noreferrer">outputs/.exports</a>. Use the configured path consistently throughout the notebook.</p>
+<p>These outputs may be sections and tables within the same notebook. Export figures and tables to the directory specified by the project configuration in <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/src/config" target="_blank" rel="noopener noreferrer">src/config</a>. The default export directory is <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/exports" target="_blank" rel="noopener noreferrer">outputs/exports</a>. Outputs derived from production data must use <a href="https://github.com/NiklasSkulll/ERP-Customer-Behavior-Analysis/blob/v1.0.0/outputs/.exports" target="_blank" rel="noopener noreferrer">outputs/.exports</a>. Use the configured path consistently throughout the notebook.</p>
 <h3 id="15-completion-criteria">1.5 Completion criteria</h3>
 <p><strong>Phase 1 is complete when:</strong></p>
 <ul>

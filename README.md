@@ -87,7 +87,7 @@ Start with the [reproduction guide](docs/setup/reproduce_analysis.md) before exe
 
 Each rerun creates new publication metadata, and later notebooks pin specific predecessor runs. Recalculate a selected phase in an isolated checkout with its original predecessors; running all six consecutively does not preserve the accepted lineage. Phase 6 is saved in `final` mode, so Run All is not a readiness-only check. Retain all seventeen historical runs and original reviews.
 
-The guide also records historical source-recovery limits and frozen-document reading notes. Integrity and invented-fixture checks are available; an independent complete analytical replay remains to be recorded. DOI-download/LFS completeness and immutable website links are release checks still to perform.
+The guide also records historical source-recovery limits and frozen-document reading notes. Integrity and invented-fixture checks are available; an independent complete analytical replay remains to be recorded. The [release guide](docs/setup/release_and_doi.md) explains how to pin website links and verify the actual GitHub/DOI download, including all LFS payloads, against the release commit.
 
 ## Getting started
 
@@ -140,6 +140,7 @@ After pulling dependency changes, run `uv sync --locked` again. See the [environ
 | [CSV to Parquet](setup/csv_to_parquet.py) | Convert immediate CSV files in a selected `raw`, `interim`, or `processed` folder to compressed Parquet files. | `duckdb` |
 | [Notebook export](setup/notebook_to_raw_python.py)       | Export saved source notebooks as Python mirrors without executing cells. See the [conversion guide](docs/setup/create_raw_python_files.md). | `nbconvert`              |
 | [Documentation site](setup/create_documentation_site.py) | Generate a local HTML documentation site at `docs/docsite/index.html`.                                                                      | `markdown`               |
+| [Release archive verification](setup/verify_release_archive.py) | Compare a downloaded ZIP/TAR with a local release tag or commit, requiring actual LFS contents and matching file hashes. | Standard library and Git |
 | [Example data preparation](setup/create_example_dataset.py) | Prepare the four example CSV tables; see the data description for the preparation workflow. | Standard library |
 
 The CSV converter requires `--folder raw`, `--folder interim`, or `--folder processed`. It reads that folder under `data/data-example/` by default and `--prd` selects the same folder under `data/data-prd/`. It scans only immediate CSV files and writes ZSTD-compressed Parquet files beside them, retaining the CSV originals. Existing Parquet files are skipped unless `--update` is supplied. A missing or empty folder produces an error.
@@ -256,6 +257,7 @@ The tests cover dataset randomization, CSV-to-Parquet conversion, manual snapsho
 | [Bibliography](docs/literature/bibliography.md) · [BibTeX](docs/literature/bibliography.bib) | References used throughout the project.                                                 |
 | [Environment setup](docs/setup/manage_uv_environment.md)                                     | Dependency management and environment activation with uv.                               |
 | [Reproduction guide](docs/setup/reproduce_analysis.md) | Approved input/run chain, isolated phase replay, Phase 6 approvals, output comparisons and historical limits. |
+| [Release and DOI guide](docs/setup/release_and_doi.md) | Version 1.0.0 metadata, release-pinned website generation, squash-merge/tag order and verification of downloaded archives. |
 | [Publication editorial integrity](docs/project/publication_editorial_integrity.md) | Exact publication-edition mappings to retained historical evidence identities and review requirements for new executions. |
 | [Contributor setup script](setup/initial_setup.sh)                                          | Interactive installation, local Git hooks, LFS retrieval, and environment setup.        |
 | [Notebook configurations](src/config/)                                                       | Explicit example and production data and output paths.                                 |
