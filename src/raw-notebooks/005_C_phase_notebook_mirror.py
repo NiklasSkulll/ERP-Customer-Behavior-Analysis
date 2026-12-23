@@ -2,23 +2,23 @@
 # coding: utf-8
 
 # # Phase 5 - Classify and explain changes
-# 
+#
 # ## 1 Purpose and context
-# 
+#
 # Implement the released event-level taxonomy as reproducible explicit rules and produce descriptions traceable to measurements and executed criteria. This implements [P5.01–P5.18](BACKLOG.md#phase-5---classify-and-explain-changes) and [FUUCCE Phase 5](docs/framework/fuucce_framework.md#phase-5---classify-and-explain-changes), contributing to SQ3 and SQ4.
-# 
+#
 # **Status:** implementation awaiting manual execution and researcher review. Saved outputs, if present, describe their recorded run only. Independent evaluation is Phase 6 work.
-# 
+#
 # **Scientific basis:** interpretable decision procedures expose the actual computation rather than approximate it after the decision (Rudin, 2019). Content selection, organisation and template realisation adapt data-to-text tasks described by Gatt & Krahmer (2018). The five types, numerical rules, four outcomes, trace schemas and templates are project-specific decisions, not externally validated ERP categories. The taxonomy is inherited from the researcher-confirmed Phase 4 development, informed by Nickerson et al. (2013) and Kundisch et al. (2022).
-# 
+#
 # **Claim boundary:** descriptions report observed eligible orders, recorded net values and rule decisions at the focal wholesaler. They do not interpret customer motives, satisfaction, profitability, competitive behaviour, churn or future activity. No causal/customer-level interpretation is licensed merely by a matched label; a literature citation would not establish a cause for an individual customer either. AAD qualification is not statistical significance.
-# 
+#
 # Sources: [Rudin (2019)](https://doi.org/10.1038/s42256-019-0048-x); [Gatt & Krahmer (2018), sections 2–3](https://doi.org/10.1613/jair.5477); [Nickerson et al. (2013)](https://doi.org/10.1057/ejis.2012.26); [Kundisch et al. (2022)](https://doi.org/10.1007/s12599-021-00723-x). Factual-correctness/completeness checks are project-specific; they are not the LLM evaluator in [FineSurE (Song et al., 2024)](https://aclanthology.org/2024.acl-long.51/) and do not establish comprehensibility or usefulness without a user study.
 
 # ## 2 Inputs and prerequisites
-# 
+#
 # Use the reviewed Phase 3 register and Phase 4 release through their Parquet/schema contracts. Preserve October 2024–September 2026, A/B eligibility and C exclusion, unknown B amount semantics, missing-versus-zero distinctions, the original customer reservation and all actual metric windows.
-# 
+#
 # | Input | Purpose |
 # | --- | --- |
 # | `processed/phase3_evidence/current/` | Events, comparisons, links and feature evidence |
@@ -26,19 +26,19 @@
 # | `interim/phase1_evidence/current/` | Unchanged customer-level development/evaluation reservation |
 # | `outputs/exports/phase3/current/`, `outputs/exports/phase4/current/` | Run records and integrity manifests |
 # | Phase 2 canonical profiles, quality and orders | Verified upstream provenance; selected development context only |
-# 
+#
 # All paths above are under the configured example roots. Inputs are never rewritten. The Phase 4 loader verifies canonical/source fingerprints and development IDs before loading behavioural rows. Evaluation customers are not available for exploration or text design. No fallback to archives or unconfirmed versions occurs.
-# 
+#
 # The legacy codebook hash is reproduced with its authored all-null `CALIBRATION_TASK` object/None representation after byte-level artifact verification. This is compatibility, not a codebook revision. The original hash and artifacts remain unchanged.
-# 
+#
 # Phase 4's fourteen selected cases and seventy probes are development evidence. Two history-only cases do not become automatic events. All confirmed Phase 3 development events are processed, irrespective of selection or review status.
 
 # ## 3 Configuration
-# 
+#
 # The machine-readable codebook/specification supply all scientific thresholds. There are no deferred numerical calibration tasks and no local threshold search. The configuration below controls provenance, presentation and review only.
-# 
+#
 # The primary logical label space contains all five types. ACT_DOWN is evaluated directly and its implication from ACT_ZERO is retained separately. Display suppresses redundant parent wording. Compatible labels are evaluated together; conflicts withhold acceptance.
-# 
+#
 # **Researcher workflow:** after the first run, inspect every event and its evidence. Enter binding-specific `EVENT_REVIEWS`, six substantive summaries and the displayed `FINAL_REVIEW_BINDING`; set confirmation True only after review. Restart and Run All. A flag cannot override failed checks or stale bindings.
 
 # In[1]:
@@ -394,11 +394,11 @@ RESEARCHER_SUMMARIES = {'codebook_conformity': 'All 150 development type outcome
 
 
 # ## 4 Execution
-# 
+#
 # ### 4.1 Definition-only libraries
-# 
+#
 # These cells contain imports/functions only, making them reusable in invented tests and in Phase 6 without running analytical orchestration. Upstream helpers are loaded from fingerprint-verified Phase 4 library cells only. Classification accepts independently supplied reference-event evidence with the same schema; it does not rerun detection or construct reference labels.
-# 
+#
 # The rule structure is applicability → analytical evidence → conjunction of membership/status/direction/gates → optional zero condition. Missing required rows or inconsistent flags are technical failures and raise exceptions. Analytical unavailability produces `indeterminate`. For inherited magnitude, record the absolute-and-relative or absolute-only branch. Decisions use recorded precision; display rounding never enters a condition.
 
 # In[2]:
@@ -1054,6 +1054,7 @@ def load_phase5_inputs(data_dir, output_dir, expected):
     Uses the Phase 4 development-only Phase 3 loader. No notebook analytical
     cell, detector, evaluation history, archive or generator is executed.
     """
+    from config.publication_integrity import source_identity_matches, reviewed_digest
     data_dir,output_dir=Path(data_dir),Path(output_dir);root=data_dir.parent.parent
     current=output_dir/'phase4/current';reusable=data_dir/'processed/phase4_taxonomy/current'
     record_path=current/'run_record.json'
@@ -1067,7 +1068,7 @@ def load_phase5_inputs(data_dir, output_dir, expected):
     if record.get('final_evaluation_released') is not False or record.get('calibration_tasks')!=[]:
         raise ValueError('Unexpected evaluation/calibration contract')
     source=safe_reference(root,record['source_notebook'])
-    if authored_fingerprint(source)!=record['source_notebook_sha256'] or library_fingerprint(source,'phase4-library')!=record['library_hash']:
+    if not source_identity_matches(root, source, 'authored', authored_fingerprint(source), record['source_notebook_sha256']) or not source_identity_matches(root, source, 'library', library_fingerprint(source,'phase4-library'), record['library_hash']):
         raise ValueError('Phase 4 source/library fingerprint changed')
     helpers=load_definitions(source,'phase4-library')
     helpers['verify_manifest'](current)
@@ -1085,7 +1086,7 @@ def load_phase5_inputs(data_dir, output_dir, expected):
         if reference.get(key)!=record.get(key):raise ValueError('Taxonomy reference mismatch')
     taxonomy={name:helpers['read_typed'](reusable/name) for name in names}
     specification=record['detection_specification']
-    if legacy_codebook_hash(taxonomy['codebook'],specification,record['codebook_version'],helpers)!=record['codebook_hash']:
+    if reviewed_digest(root, 'phase4.codebook', legacy_codebook_hash(taxonomy['codebook'],specification,record['codebook_version'],helpers))!=record['codebook_hash']:
         raise ValueError('Reloaded taxonomy differs from released codebook hash')
     for name,value in [('parameters',helpers['parameter_table'](specification)),('relationships',helpers['type_relationships'](taxonomy['codebook']))]:
         if frame_records(taxonomy[name])!=frame_records(value):raise ValueError('Taxonomy '+name+' differs from definitions')
@@ -1267,7 +1268,7 @@ def publish_phase5(data_dir, output_dir, tables, record, helpers, source_noteboo
 
 
 # ### 4.2 Verify released inputs and classify the full development register
-# 
+#
 # Numeric gates are reconstructed from the retained comparison aggregates, with Phase 3's exact cross-multiplied boundary policy. This is an integrity check of already selected evidence, not recalibration or repeated event discovery. All input events must have five criteria outcomes and three linked core descriptors.
 
 # In[8]:
@@ -1307,11 +1308,11 @@ display(results['type_outcomes'].groupby(['TYPE_ID','OUTCOME']).size().rename('E
 
 
 # ### 4.3 Description components and selected displays
-# 
+#
 # Content selection precedes realisation. Context, measurements, labels, executed rationale and consequential limitations have explicit source references. Mandatory evidence tables retain all three core measures and their actual windows. Average order value is anchor-descriptive; do not combine differently dated count/value evidence into one arithmetic identity.
-# 
+#
 # Rates use two decimals, money two and percentages one by default. Exact decision operands remain in traces. Relative values are emitted only under the inherited validity status. Zero orders imply an undefined average, never a zero average. General randomized-example/nominal-currency restrictions apply to the run; concrete B/quality/follow-up restrictions remain event-specific.
-# 
+#
 # Each event is currency-specific. Concurrent labels do not establish a common onset, and a separate follow-up contrast does not establish uninterrupted persistence. The compact text and the linked tables are distinct review objects; source links do not automatically count as required information communicated in the text.
 
 # In[9]:
@@ -1339,11 +1340,11 @@ if CONTEXT_EVENT_IDS:
 
 
 # ## 5 Validation of results
-# 
+#
 # Three distinct levels are retained: independently specified invented-fixture expectations, mechanical consistency/reproduction checks and researcher examination of development evidence. None is independent Phase 6 performance evaluation. Phase 4 probes are a development reconciliation aid, not ground truth. Every difference must be investigated before release; thresholds must not be changed merely to reproduce those probes.
-# 
+#
 # The contract suite uses invented records and temporary trees only, including typed round trips and publication failure checks. It does not execute analytical notebooks, documentation generation, raw-mirror export or archive creation. Disabling it withholds technical sign-off.
-# 
+#
 # Mechanical reconstruction checks do not prove factual correctness or completeness by themselves. Review Description Components and their exact source fields independently, including whether each required item was actually communicated.
 
 # In[10]:
@@ -1362,21 +1363,21 @@ if not TECHNICAL_OK:
 
 
 # ## 6 Findings and decisions
-# 
+#
 # ### 6.1 Adopted decisions and remaining empirical work
-# 
+#
 # The researcher approved the five-label logical space, direct parent checks, compact subtype display and compact descriptions with mandatory linked evidence on 2026-12-13. Existing type meanings, thresholds and upstream evidence remain unchanged.
-# 
+#
 # **Implementation corrections before the first analytical run:** reference-event tests found and corrected the monetary-anchor/average-source distinction, unverified feature changes/units, invalid AAD evidence, missing case-review and follow-up restrictions, and incomplete operational/final-review bindings. These are technical conformance corrections within implementation v0.1.0; no Phase 5 analytical results existed to invalidate and no scientific type meaning or parameter changed. Material later changes require a documented version increment, affected-event/description review and new execution.
-# 
+#
 # The classification contribution is an explicit, faithful application of the released taxonomy, including hierarchy, combinations, withheld decisions and traceability. The four directional types largely inherit detection qualification; high development agreement is not an independent performance result. The description contribution is controlled content selection and evidence-linked communication of measurements, reasons and restrictions, not a new account of customer psychology.
-# 
+#
 # No numerical calibration remains. EUR-only empirical support, randomized monetary trends, unknown B semantics, sparse reference evidence, detector reachability limits, limited follow-up and monthly temporal resolution remain restrictions. Keep the separately reported Phase 6 B-exclusion sensitivity.
-# 
+#
 # ### 6.2 Required researcher review
-# 
+#
 # Review every event's assignments and short description; inspect detailed evidence for zero-order, combined, partly assessable, ambiguous and differing-window cases. Verify quantities and units, actual periods, magnitude branches, omitted information and consequential limitations. Check that the nonqualifying dimension is not described as stable. Check each ACT_ZERO parent relation and that unavailable averages remain undefined.
-# 
+#
 # Enter only your own assessments below via Section 3 configuration. Prior Phase 3/4 reviews do not confirm these new results. Automatic output is immutable within the run; corrections are documented as new method versions/results, not overrides. No description or review establishes user comprehensibility or utility.
 
 # In[11]:
@@ -1392,11 +1393,11 @@ print(json.dumps(frame_records(review['reviews']), indent=2))
 
 
 # ## 7 Exports and report
-# 
+#
 # Publish reusable assignment/trace/description/review tables to `CONFIG.data_dir / processed/phase5_classification/current/` and the report, tables and figures to `CONFIG.output_dir / phase5/current/`. Export CSV first with explicit schemas, convert to Parquet, reload and verify before replacing either complete folder. Publication reuses staged replacement/rollback; it does not claim filesystem-wide atomicity.
-# 
+#
 # The report contains every event description and links the facts, rule conditions and review tables. The JSON handoff binds source/library, method/configuration, upstream provenance and release state. A pending handoff is inspectable but does not permit held-out processing. Both library and all operational/Markdown source content enter the method binding; only the four review-input assignments are excluded there. Their actual review records, authorship, notes and scientific summaries enter the separate final assessment binding.
-# 
+#
 # No archive, docsite or raw-Python mirror is created. Source Phase 1–4 artifacts are retained unchanged. A source change while running stops publication; restart the kernel and Run All after edits.
 
 # In[12]:
@@ -1438,13 +1439,13 @@ display(Markdown(f"[Full report]({record['report_prefix']}phase5_report.md) | [E
 
 
 # ## 8 Completion and handoff
-# 
+#
 # Phase completion requires current binding-specific event reviews, all six substantive summaries, the exact final review binding, successful technical/reconciliation checks and verified staged exports. Publication of provisional results is allowed; it does not grant Phase 6 release.
-# 
+#
 # **Manual sequence:** reload from disk and reconcile unsaved edits → restart kernel → Run All → inspect Sections 5–6 and the full report → enter binding-specific event reviews and substantive summaries while confirmation remains False → restart and Run All to obtain their current final assessment binding → copy that binding and set confirmation True → restart and Run All → verify all completion/export flags. Editing review notes, authorship or summaries changes the final binding; editing operational code/configuration changes the method and affected event bindings. Do not copy an older binding merely to bypass this check.
-# 
+#
 # The frozen method includes preparation/input references and reservation, observation and measure definitions, detection settings and consolidation, the released codebook/parameters, assignment code, label/status semantics, content/rounding/templates, evidence schemas, test sources and verification. Phase 6 reuses definition-only functions and the typed handoff; reference labels and required-description items are established independently before corresponding automatic outputs are revealed. Controlled detection, taxonomy applicability, assignment and descriptions remain separate evaluations. Later sensitivity or further development must preserve the primary frozen results and document exposure/version consequences.
-# 
+#
 # This notebook does not perform evaluation or end the collaboration session. Archives, documentation and mirrors remain researcher-managed.
 
 # In[13]:
@@ -1452,4 +1453,3 @@ display(Markdown(f"[Full report]({record['report_prefix']}phase5_report.md) | [E
 
 display(completion)
 display(Markdown(f"Phase 5 complete: **{published['phase_complete']}**. Method status: **{published['method_status']}**. Released for Phase 6: **{published['released_for_phase6']}**. Independently evaluated: **False**."))
-

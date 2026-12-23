@@ -2,34 +2,34 @@
 # coding: utf-8
 
 # # Phase 4 - Construct the change taxonomy
-# 
+#
 # ## 1 Purpose and context
-# 
+#
 # Construct a compact, interpretable event-level taxonomy for SQ2 using the approved
 # development evidence. The classified object is an event within a customer-currency
 # history, not a permanent customer category. This notebook applies the thesis method
 # to **ERP-structured example data**: randomized monetary amounts preserve neither
 # original monetary ranks nor trends. Independent invented software fixtures are separate.
-# 
+#
 # The researcher accepted the six starting decisions in chat on 2026-12-12:
 # two dimensions with compatible labels; actual metric-window provenance; a provisional
 # zero-activity subtype; average as descriptor; restricted empirical scope and two
 # targeted additional cases; conceptual decisions completed here before Phase 5.
 # This acceptance authorizes development, not final empirical approval of these types.
-# 
+#
 # See [project plan](docs/project/bachelor_thesis_project_plan.md),
 # [FUUCCE Phase 4](docs/framework/fuucce_framework.md#phase-4---construct-the-change-taxonomy),
 # [data contracts](docs/project/data_description.md),
 # [shared template](docs/project/notebook_template.md) and [P4.01-P4.17](BACKLOG.md).
-# 
+#
 # ### Purpose, perspective and scientific method - P4.02/P4.04
-# 
+#
 # Intended users are the researcher and thesis readers. The purpose is descriptive:
 # structure observable changes and their relationships for reproducible interpretation.
 # Meta-characteristic: **observable changes within a customer's purchasing behaviour
 # at the focal wholesaler, represented through differences in behavioural dimensions
 # between documented reference and subsequent periods**.
-# 
+#
 # Nickerson et al. (2013, pp. 340-346) motivate a meta-characteristic and iterative
 # conceptual-to-empirical (C2E) / empirical-to-conceptual (E2C) development.
 # Kundisch et al. (2022, sections 5.1-5.6, Table 3) make purpose, users, evaluation
@@ -38,14 +38,14 @@
 # to a non-exhaustive event-label structure: assessable non-matches and uncovered cases
 # are allowed; uncertainty is not a behavioural characteristic. We do not claim literal
 # fulfilment of all original ending conditions or theoretical saturation.
-# 
+#
 # Sources: [Nickerson et al.](https://doi.org/10.1057/ejis.2012.26),
 # [Kundisch et al.](https://doi.org/10.1007/s12599-021-00723-x),
 # [project literature notes](docs/literature/literature_overview.md).
 # These are methodological foundations, not published validation of our ERP types.
-# 
+#
 # ### Development plan and backlog coverage
-# 
+#
 # 1. Verify the approved Phase 3 publication, original reservation and actual windows
 #    (P4.01). Keep its 12 cases and add the two accepted candidates (P4.03).
 # 2. C2E: specify ACT_UP, ACT_DOWN, VAL_UP, VAL_DOWN and provisional ACT_ZERO, their
@@ -58,31 +58,31 @@
 #    (P4.14). No target label count or assignment rate is an objective.
 # 5. Export the overview, codebook, case record, decision/revision history and gated
 #    Phase 5 handoff (P4.15-P4.17). Final evaluation remains Phase 6 work.
-# 
+#
 # Four directional labels alone largely restate detection. The scientific review must
 # assess whether explicit dimension relationships, the zero subtype, counterexamples
 # and evidence boundaries add useful structure. Do not retain distinctions merely to
 # increase the number of types or the assignment rate.
 
 # ## 2 Inputs and prerequisites
-# 
+#
 # Use reviewed Phase 3 run `20261210T135943Z-19a2b465`, Phase 2 publication
 # `20261209T185626Z-c75173e1` and original Phase 1 reservation. Run records, input hashes,
 # manifests, reusable references, authored notebook fingerprints and schema companions
 # must agree. No archive fallback, redetection, recalibration or input rewriting occurs.
-# 
+#
 # | Input | Meaning |
 # | --- | --- |
 # | processed/phase3_evidence/current/{events,event_links,comparisons,feature_evidence,cases} | Approved candidate identities and actual source comparisons |
 # | Phase 3 current report/run/specification and review reconciliation | Method, interpretation and immutable prior review provenance |
 # | interim/phase1_evidence/current/evidence_manifest | Existing customer roles; all currencies stay together |
 # | Phase 2 canonical profiles, monthly quality, orders and eligibility | Selected development histories/order evidence only, loaded using Parquet predicates |
-# 
+#
 # All paths above are relative to CONFIG.data_dir except report bundles under
 # CONFIG.output_dir. Parquet is authoritative for loading; CSV/schema companions are
 # verified. Identifiers remain strings, missing is not zero, and exact Decimal/logical
 # decimal-text metadata is preserved. No converter command is needed for these approved inputs.
-# 
+#
 # The observation interval remains 2024-10-01 inclusive to 2026-10-01 exclusive.
 # Use otherwise eligible OR/A and OR/B orders with recorded amounts; exclude C.
 # Unknown eligibility restricts complete measures. B semantics and extraction time
@@ -91,22 +91,22 @@
 # accessed by agent verification; private execution is researcher-managed.
 
 # ## 3 Configuration
-# 
+#
 # The public profile is explicit. In a researcher-managed private copy deliberately
 # change the profile discovery/import and SOURCE_NOTEBOOK; do not auto-detect a machine.
 # The upstream run must describe that deliberately selected data basis.
-# 
+#
 # CODEBOOK_VERSION identifies meaning; CODEBOOK_HASH also includes complete definitions,
 # relationships and inherited parameters. CASE_REVIEWS below is a separate Phase 4
 # ledger. Copy each current REVIEW_BINDING from the exported review template, enter a
 # reviewer, substantive NOTES and STATUS='confirmed' or 'needs_revision'. Keep old
 # entries when a binding changes. A Phase 3 review never confirms Phase 4.
-# 
+#
 # Confirming a case means examining all five provisional outcomes, same/different
 # windows, quality concerns, any non-coverage and relevant counterexamples, not merely
 # agreeing with generated labels. An ambiguous Phase 3 case can be reviewed with its
 # restriction retained; unresolved conceptual contradictions require needs_revision.
-# 
+#
 # After all case reviews, write FINAL_REVIEW_SUMMARIES for the six named criteria.
 # Record the displayed ASSESSMENT_BINDING in FINAL_REVIEW_BINDING and only then set
 # RESEARCHER_REVIEW_CONFIRMED=True. Changed code, evidence, selection or definitions
@@ -451,7 +451,7 @@ FINAL_REVIEW_SUMMARIES = {'purpose_and_scope': 'Researcher-confirmed assessment 
                       'retain the five-type, event-level descriptive taxonomy of ordering activity and '
                       'recorded net order value at the focal wholesaler. All fourteen case assessments and '
                       'six scientific summaries were explicitly approved in chat. Empirical support remains '
-                      'EUR example data; randomized amounts do not establish original ERP monetary trends.',
+                      'EUR example data; randomized amounts do not establish monetary trends outside the transformed examples.',
  'interpretive_value_and_type_boundaries': 'Retain ACT_UP, ACT_DOWN, VAL_UP, VAL_DOWN and ACT_ZERO. Four '
                                            'directional labels operationalize interpretable dimensions but '
                                            'mostly reuse detection; the distinct zero-order end state, '
@@ -503,7 +503,7 @@ FINAL_REVIEW_SUMMARIES = {'purpose_and_scope': 'Researcher-confirmed assessment 
 
 
 # ### Definition-only helpers
-# 
+#
 # Tagged cells contain imports and function definitions only. Tests load these definitions
 # with entirely invented fixtures, never orchestration or repository customer data.
 # Serialization, logical decimal metadata and rollback behaviour reuse the verified
@@ -680,13 +680,14 @@ def source_fingerprint(path):
     return hashlib.sha256(json.dumps(material, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 def verify_fingerprints(root, entries):
+    from config.publication_integrity import file_identity_matches
     for entry in entries:
         relative = Path(entry['FILE'])
         if relative.is_absolute() or '..' in relative.parts:
             raise ValueError('Invalid input fingerprint path')
         path = Path(root) / relative
         reject_symlink_path(path)
-        if not path.is_file() or sha256_file(path) != entry['SHA256']:
+        if not path.is_file() or not file_identity_matches(root, path, entry['SHA256']):
             raise ValueError('Input fingerprint mismatch: '+relative.as_posix())
 
 def verify_manifest(directory):
@@ -726,7 +727,7 @@ def make_codebook(specification):
          'A reduced ordering rate is not verified churn or a prediction.'),
         ('VAL_UP', 'Increase in recorded net order value level', 'TOTALORDERNETVALUE', 'increase', None,
          'A qualifying increase in recorded eligible net order value per month within one currency.',
-         'Not realised revenue, profitability, price, quantity, or original ERP monetary trends.'),
+         'Not realised revenue, profitability, price, quantity, or monetary trends outside the transformed examples.'),
         ('VAL_DOWN', 'Decrease in recorded net order value level', 'TOTALORDERNETVALUE', 'decrease', None,
          'A qualifying decrease in recorded eligible net order value per month within one currency.',
          'Not realised revenue, profitability, customer motive, or a confirmed loss to competitors.'),
@@ -983,6 +984,7 @@ def load_selected_context(data_dir, cases, manifest):
 
 
 def load_phase4_inputs(data_dir, output_dir, expected_run):
+    from config.publication_integrity import source_identity_matches
     data_dir,output_dir=Path(data_dir),Path(output_dir);root=data_dir.parent.parent
     current=output_dir/'phase3/current';reusable=data_dir/'processed/phase3_evidence/current'
     manifest_entries=verify_manifest(current);read_typed(current/'artifacts/artifact_manifest')
@@ -1015,7 +1017,7 @@ def load_phase4_inputs(data_dir, output_dir, expected_run):
         source=Path(phase_record['source_notebook'])
         if source.is_absolute() or '..' in source.parts or source.suffix!='.ipynb':raise ValueError('Invalid upstream source reference')
         reject_symlink_path(root/source)
-        if source_fingerprint(root/source)!=phase_record['source_notebook_sha256']:
+        if not source_identity_matches(root, root/source, 'authored', source_fingerprint(root/source), phase_record['source_notebook_sha256']):
             raise ValueError('Upstream authored source changed: '+phase)
         fingerprint_inputs.append(dict(FILE=str(source),SHA256=sha256_file(root/source)))
         if phase=='phase2' and phase_record['run_id']!=record['phase2_run_id']:raise ValueError('Phase 2 run identity mismatch')
@@ -1329,7 +1331,7 @@ def taxonomy_overview(tables,record):
         'Object: an event in one customer-currency history. Meta-characteristic: differences in behavioural dimensions between documented reference and subsequent periods at the focal wholesaler.',
         'ACT_UP / ACT_DOWN describe ordering rate; ACT_ZERO specialises ACT_DOWN. VAL_UP / VAL_DOWN describe recorded net value per month. Compatible labels coexist at event scope; each retains actual comparison dates.',
         'Average order value, magnitude, timing, concentration and follow-up are descriptors. Missing evidence, review ambiguity and quality restrictions are separate statuses.',
-        'Examples are ERP-structured example data. Monetary randomization does not preserve original ERP monetary trends. Empirical support is EUR-only; GBP adequacy is not established.',
+        'Examples are ERP-structured example data. Monetary randomization does not preserve monetary trends outside the transformed examples. Empirical support is EUR-only; GBP adequacy is not established.',
         'The structure adapts Nickerson et al. (2013) and Kundisch et al. (2022). It is deliberately non-exhaustive; no theoretical saturation, general detection performance or demonstrated stakeholder usefulness is claimed.',
         'The zero subtype marks absence of eligible orders in a complete comparison window, not churn. Same-window descriptions require identical actual windows; no exact onset or uninterrupted persistence follows.',
         'Counterexamples and uncovered cases remain visible; no undefined Other category forces a label. Phase 4 probes selected development cases only.']
@@ -1373,7 +1375,7 @@ def phase5_handoff(tables,record):
 
 
 def scope_restrictions():
-    rows=[('randomized_money','Monetary example patterns do not establish original ERP ranks, trends or economic materiality'),
+    rows=[('randomized_money','Monetary example patterns do not establish monetary ranks, trends or economic materiality outside the transformed examples'),
         ('EUR_only_support','Current candidate evidence is EUR-only; GBP rules have no established empirical adequacy'),
         ('reference_support','Sparse/zero references may be unassessable; average-only shifts and activation can be missed'),
         ('timing','6+6 complete-month contrasts and bounded consolidation do not establish exact onset; follow-up is aggregate only'),
@@ -1454,15 +1456,15 @@ def phase4_report(tables,record):
         f'[Phase 5 handoff]({prefix}phase5_handoff.md)',
         '## Evidence tables']
     for name,frame in tables.items():lines.append(f'[{name}]({prefix}tables/{name}.csv): {len(frame)} rows')
-    lines+=['## Restrictions','No original ERP monetary trends, churn, motives, realised revenue, exact onset or uninterrupted persistence follow. Same-event labels can use different windows. No detection is not stability. B-exclusion sensitivity remains Phase 6 work.',
+    lines+=['## Restrictions','No monetary trends outside the transformed examples, churn, motives, realised revenue, exact onset or uninterrupted persistence follow. Same-event labels can use different windows. No detection is not stability. B-exclusion sensitivity remains Phase 6 work.',
         '## Manual review','Inspect every selected case, actual per-feature windows, counterexamples and quality restrictions. Enter binding-specific Phase 4 reviews and final summaries before release. Revisions require affected-case re-examination. No precision/recall/F1 is computed for these development probes.']
     return '\n\n'.join(lines)+'\n'
 
 
 # ## 4 Execution
-# 
+#
 # ### 4.1 Verify the publication and retain the development boundary - P4.01
-# 
+#
 # The loader verifies the exact approved publication and all upstream inputs before
 # reading behavioural evidence. Phase 3 tables must contain development IDs only.
 # Only selected development IDs are used in predicate reads of canonical histories.
@@ -1491,14 +1493,14 @@ show_table(parameters, PREVIEW_ROWS)
 
 
 # ### 4.2 Coverage and targeted case collection - P4.03/P4.05
-# 
+#
 # Retain all original case identities, review fields and manual observations. Add only
 # CU184014210345 (count-only increase, missing from the previously selected collection)
 # and CU532277907562 (money-only increase; the selected money-only case was a decline).
 # These additions were accepted by the researcher. They are new Phase 4 cases, not
 # retrospectively approved Phase 3 reviews. A third same-window example is not added:
 # the existing collection already provides same-window and differing-window contrasts.
-# 
+#
 # The complete event register is used for coverage counts, not full automatic type
 # assignment. Selected non-detections are not verified no-change controls. Preserve
 # history/manual cases without manufacturing automatic event identities.
@@ -1524,11 +1526,11 @@ display(Markdown(f'**Current ASSESSMENT_BINDING:** `{ASSESSMENT_BINDING}`'))
 
 
 # ### 4.3 Provisional selected-case probes and relationships - P4.07-P4.13
-# 
+#
 # The explicit rules reuse qualification of an event-member comparison. This is a
 # starting operationalization of directional level changes, not discovery of types
 # from trigger groups. No average-type threshold or independent corroboration is added.
-# 
+#
 # Four outcomes are retained per case/type. A history without an automatic event is
 # not applicable to this event-level probe; its manual observations remain available
 # for conceptual non-coverage review. A qualifying numeric match is not a scientific
@@ -1563,9 +1565,9 @@ for case in cases.itertuples():
 
 
 # ## 5 Validation of results
-# 
+#
 # ### Structural and current-run checks - P4.11/P4.13
-# 
+#
 # Check codebook consistency, membership, complete selected case/type accounting,
 # conflicting labels and selected monthly reconciliation. Passing these software/data
 # checks does not establish conceptual validity or independent classification accuracy.
@@ -1589,9 +1591,9 @@ revisions = revision_table(REVISION_LOG)
 
 
 # ## 6 Findings and decisions
-# 
+#
 # ### Researcher-confirmed development assessment - 2026-12-13
-# 
+#
 # After examination of run `20261213T133403Z-e6113aff` and its full exports, the
 # researcher explicitly approved all fourteen case assessments and six scientific
 # summaries in chat and requested their binding-specific confirmation in this source.
@@ -1599,7 +1601,7 @@ revisions = revision_table(REVISION_LOG)
 # attribution; `FINAL_REVIEW_BINDING` identifies the approved overall assessment.
 # D08 records this final decision. D01-D07 retain the preceding design and retention
 # decisions as history. Release is determined by the existing completion checks.
-# 
+#
 # Retain ACT_UP, ACT_DOWN, VAL_UP, VAL_DOWN and the ACT_ZERO subtype. No new type,
 # threshold or semantic revision is warranted; REVISION_LOG remains empty. Average
 # order value, magnitude and follow-up remain descriptors. The fourteen cases include
@@ -1608,7 +1610,7 @@ revisions = revision_table(REVISION_LOG)
 # The 70 probes contain 20 met, 38 not-met, two indeterminate and ten not-applicable
 # outcomes. Positive counts ACT_DOWN=8, VAL_DOWN=6, ACT_ZERO=2, ACT_UP=2 and VAL_UP=2
 # overlap and do not estimate prevalence.
-# 
+#
 # The approved boundaries include monetary qualification without unchanged activity,
 # different feature windows within one event, zero activity without monetary
 # qualification, sparse monetary evidence, a one-order average, ambiguous rebound,
@@ -1616,22 +1618,22 @@ revisions = revision_table(REVISION_LOG)
 # restrictions in Phase 5. No churn, motives, exact onset or uninterrupted persistence
 # is inferred. EUR example support and unknown B semantics remain explicit; independent
 # evaluation and B-exclusion sensitivity remain later work.
-# 
+#
 # ### Review provenance and version control
-# 
+#
 # ANALYST_CASE_REVIEWS preserves the original analyst drafts and the source run
 # `20261212T232351Z-6b0273a0`; its pending wording is historical authorship metadata,
 # not the current researcher-review status. Current confirmations are separate in
 # CASE_REVIEWS and the researcher-review table. The reviewed later run verified the
 # missing-parent presentation correction and consistent exports. Type meanings and
 # CODEBOOK_VERSION remain unchanged.
-# 
+#
 # Meaningful future revisions require a REVISION_LOG entry with previous/new meaning,
 # rationale, affected types/cases, version chain, confirmation and completed
 # reassessment. Changed codebook, library, evidence or selection invalidates the
 # relevant review bindings. Keep previous reviews as history and reassess affected
 # bindings; never bypass the release checks. Unsupported extensions remain separate.
-# 
+#
 
 # In[11]:
 
@@ -1676,19 +1678,19 @@ if not (RESEARCHER_REVIEW_CONFIRMED and final_supported and cases.PHASE4_REVIEW_
 
 
 # ## 7 Exports and report
-# 
+#
 # Publish complete tables and all case figures under CONFIG.output_dir / phase4/current.
 # Reusable specification and development records belong under CONFIG.data_dir /
 # processed/phase4_taxonomy/current. They are provisional until the release gate passes.
 # The five required outputs are taxonomy_overview.md, type_codebook.md, case records,
 # decision/revision records and phase5_handoff.md.
-# 
+#
 # CSV-first export, explicit Arrow schemas, logical decimal-text metadata, nullable
 # integer normalization and Parquet reloads preserve source precision and missingness.
 # Stage both destinations before replacement and restore predecessors on replacement
 # failure. This is rollback for ordinary failures, not multi-writer atomic publication.
 # Input/source checks are repeated before publication. No original phase output changes.
-# 
+#
 # After a confirmed run, the researcher may manually snapshot matching outputs and
 # taxonomy targets using setup/archive_snapshot.py --target phase4-outputs and
 # --target phase4-taxonomy (add --overwrite only deliberately). No archive, docsite
@@ -1733,23 +1735,23 @@ display(Markdown(f"[Phase 4 report]({record['report_prefix']}phase4_report.md) |
 
 
 # ## 8 Completion and handoff
-# 
+#
 # The researcher confirmed all fourteen case assessments and six scientific summaries
 # on 2026-12-13 after reviewing run `20261213T133403Z-e6113aff`. These confirmations
 # are stored against the reviewed bindings, not inferred from execution success.
-# 
+#
 # **Final publication:** save/reload this source, select the project interpreter,
 # restart the kernel and Run All. Check `phase_complete=True`,
 # `released_for_phase5=True` and all six `REVIEWED_AND_SUPPORTED` checklist values.
 # The existing gate still requires current bindings and successful technical and
 # round-trip checks; a confirmation flag alone cannot release the codebook.
-# 
+#
 # Only that verified publication establishes the completed Phase 4 version for
 # Phase 5. Final-evaluation release remains False; the later full-method freeze and
 # independent evaluation remain Phase 5/6 work. Changes to definitions, library,
 # evidence or case selection require affected reviews again. Notebook completion
 # does not close this session.
-# 
+#
 
 # In[13]:
 
@@ -1758,4 +1760,3 @@ completion = read_typed(artifact_directory/'tables/completion_checklist')
 display(completion)
 display(Markdown(f"**Phase 4 complete: {published['phase_complete']}; codebook released for Phase 5: {published['released_for_phase5']}.**"))
 display(Markdown(f"[Versioned handoff]({record['report_prefix']}phase5_handoff.md). Independent evaluation remains reserved."))
-

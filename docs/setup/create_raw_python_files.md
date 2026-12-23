@@ -82,6 +82,8 @@ Mirror names and output locations are assigned automatically. No output-name or 
 
 Successful conversion replaces the corresponding mirror. The script writes to a temporary file before replacing the destination, so a failed conversion or write leaves an existing mirror intact.
 
+Generated Markdown comments have no trailing spaces or tabs, and each mirror ends with exactly one newline. Code cells retain nbconvert's output, including significant whitespace within multiline strings.
+
 **The script does not detect unchanged notebooks:** `--all-files` re-exports every selected notebook.
 
 After renaming or deleting a notebook, manually remove its obsolete mirror. The script does not clean up stale mirrors. Markdown cells may appear as comments in the generated Python files.

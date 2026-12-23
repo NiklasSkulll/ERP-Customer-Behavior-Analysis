@@ -2,54 +2,54 @@
 # coding: utf-8
 
 # # Phase 2 - Use ERP data to prepare customer profiles
-# 
+#
 # ## 1 Purpose and context
-# 
+#
 # This notebook implements [FUUCCE Phase 2](docs/framework/fuucce_framework.md#phase-2---use-erp-data-to-prepare-customer-profiles) and [P2.01–P2.19](BACKLOG.md#phase-2---use-erp-data-to-prepare-customer-profiles). It prepares the analytical basis for SQ1–SQ4: an enriched unique order table, monthly customer-currency profiles, linked quality evidence, preparation/feature specifications and reproducible verification.
-# 
+#
 # This public source uses **example data in the documented ERP schema**. Findings describe the inputs loaded for that run. Example monetary randomisation does not preserve original rankings or trends. Software checks and successful preparation do not establish detected changes, taxonomy validity or empirical phase completion.
-# 
+#
 # Technical representation, analytical eligibility and measure assessability remain separate. The researcher adopted the primary **recorded-value policy** on 2026-12-09: include otherwise eligible OR orders with rejection A or B, exclude C, and keep unknown rejection eligibility unresolved. B uses the stored header amount without an invented adjustment. Its relation to rejected portions is unknown; neither rejection nor processing status proves delivery or realised revenue.
-# 
+#
 # Authoritative references: [project plan](docs/project/bachelor_thesis_project_plan.md), [data description](docs/project/data_description.md), [notebook template](docs/project/notebook_template.md). Detection windows/thresholds, taxonomy, recency features and final evaluation remain later-phase work.
-# 
-# 
+#
+#
 # **Reviewed outcome and source updates:** Run `20261209T183226Z-2f9a33d4` completed and received researcher confirmation with the documented restrictions. The later guidance/archiving corrections do not change calculations or that accepted review. Saved exports retain the source/specification versions and metadata used for their run; rerun this source to regenerate matching current metadata and notebook outputs.
-# 
+#
 
 # ## 2 Inputs and prerequisites
-# 
+#
 # Load the four raw Parquet sources defined in the data description from `CONFIG.data_dir / "raw"`:
-# 
+#
 # | File | Meaning / requirements |
 # | --- | --- |
 # | `001_order_header_pos_data.parquet` | Order-item rows; string IDs/codes; consistent repeated header per SALESORDER |
 # | `002_customer_master_data.parquet` | Unique non-null CUSTOMER to industry snapshot |
 # | `003_order_sddocumentreason_mapping.parquet` | Unique non-null reason to description |
 # | `004_customer_industry_mapping.parquet` | Unique non-null industry to description |
-# 
+#
 # Raw Parquet must preserve exact source text. If needed, prepare it **before this notebook** using `uv run --locked python setup/csv_to_parquet.py --folder raw` from the repository root (`--update` only when intentionally refreshing). Original extracts remain unchanged. Floats cannot recover original monetary precision; numeric IDs cannot recover leading zeros. Only whitespace/blank values are normalised to missing; literal NA/NULL codes remain literal.
-# 
+#
 # Required preceding artifacts:
-# 
+#
 # - `CONFIG.output_dir / phase1/current/`: reviewed run record, preparation recommendations and integrity manifest.
 # - `CONFIG.data_dir / interim/phase1_evidence/current/`: existing CSV/Parquet manifest, schema sidecar and evidence record. This notebook **loads and validates** that reservation; it never redraws, rewrites or falls back to an archive.
-# 
+#
 # The configured Phase 1 run is `20261208T224414Z-318f2659`, superseding the older run reference still present in the backlog. Its confirmed interval is **2024-10-01 inclusive to 2026-10-01 exclusive**, with all 24 months covered by explicit researcher confirmation. Bounds and coverage are loaded and verified from that run, not inferred from order extrema. Changed source hashes or evidence membership stop execution for review.
-# 
+#
 # The extraction timestamp and relation between source snapshot timestamps are **unknown**. This limitation does not negate the independently confirmed interval coverage. Industry and status fields are extract snapshots, not verified historical states at order dates.
-# 
+#
 # All recorded in-window customer-currency pairs receive the full monthly interval, including excluded-only histories, before first orders and after last orders. No unobserved currency pair or customer relationship start is invented. Fixed preparation covers all assigned customers; behavioural previews, summaries and review-case selection use development customers only. Reserved histories are retained for fixed-method evaluation and are not displayed or used for tuning.
-# 
+#
 
 # ## 3 Configuration
-# 
+#
 # Paths use the explicit example profile. A private copy deliberately selects the separate production profile and protected output roots according to the shared template. No automatic switching occurs. In a private copy, also set `SOURCE_NOTEBOOK` explicitly to the saved private notebook being executed; otherwise its source fingerprint would identify the public file. Both the import and this source-path declaration are deliberate user settings.
-# 
+#
 # The reviewed Phase 1 inputs and coverage are authoritative for this run. The primary population policy is fixed in the definition-only preparation helpers (`POLICY_VERSION`), rather than adjusted after inspecting outcomes. Unknown document/processing codes remain unresolved for review. Processing A/B/C, missing mappings, missing amounts, and zero/negative/large values do not automatically exclude orders. No reason-based exclusion is configured without verified business evidence.
-# 
+#
 # Researchers must complete the six review summaries in Section 6 and only then confirm the review flag below. New phase review starts False. There is no sampling seed because the existing assignment is reused.
-# 
+#
 
 # In[1]:
 
@@ -98,7 +98,7 @@ SOURCE_NOTEBOOK = src_path / "notebooks" / "002_U_phase_notebook.ipynb"
 
 
 # ### Definition-only preparation and export helpers
-# 
+#
 # These definitions do not read inputs or create directories until explicitly called in the execution sections. Generic parsing, exact arithmetic and join contracts are adapted from Phase 1; the primary population and profile/quality outputs are Phase 2-specific.
 
 # In[3]:
@@ -850,13 +850,13 @@ def assess_amounts(orders,start,end):
 
 
 # ## 4 Execution
-# 
+#
 # ### 4.1 Verify the approved inputs and evidence reservation - P2.01–P2.05
-# 
+#
 # Missing/changed prerequisites stop this run before canonical publication. Existing outputs then remain from the preceding run. Do not repair a mismatch by deleting the reservation or choosing another seed. Review a deliberate input change explicitly.
-# 
+#
 # The source fingerprint covers ordered authored Markdown/code cells, excluding saved outputs and execution counters. Raw-file hashes are checked while loading and again before publication. Phase 1 artifact integrity is verified separately from the changed Phase 2 methodological specifications.
-# 
+#
 
 # In[6]:
 
@@ -903,13 +903,13 @@ for name in ("structural", "relationships", "lookup_quality", "parse_issues"):
 
 
 # ### 4.2 Construct the canonical orders, profiles and linked quality - P2.06–P2.14
-# 
+#
 # The interim table contains the exact 15 documented columns and retains technically representable excluded/out-of-window orders. The profile table contains the exact eight documented columns. Full-row deduplication and header consistency precede one-row-per-order representation and validated left joins. Blank keys never match.
-# 
+#
 # For every recorded in-window customer-currency pair, expand the justified observation interval. **Covered zero eligible orders** means count/total zero and undefined average. An excluded-only month may have zero eligible activity despite recorded orders. Unknown eligibility withholds all three complete measures; missing eligible amounts withhold only money. Observed eligible contributions remain separately labelled in linked quality, not substituted for complete measures.
-# 
+#
 # Compute money with Decimal: exact sums retain source precision; repeating averages use at least 50 significant digits with the documented Decimal division context. Display rounding does not alter decisions or exported values. Money remains currency-specific. B contributions retain their limitation through the linked records, including aggregates and later comparison windows.
-# 
+#
 
 # In[7]:
 
@@ -962,15 +962,15 @@ display(TABLES["development_amount_flags"])
 
 
 # ### 4.3 Development review cases and preparation overview - P2.13–P2.15
-# 
+#
 # Select deterministic development customers for preparation checks: B contributions, unresolved eligibility, money-only restrictions, excluded-only records, sparse and high activity where available. These are review cases, not detected changes or representative prevalence estimates. Inspect the exported selected orders/profiles and linked monthly quality together.
-# 
+#
 # Frequency can remain assessable when money is not. Full monthly rows and long windows are not automatically sufficient evidence for detection. Phase 3 must choose and justify evidence requirements; no minimum annual activity or recent-order filter is introduced here. For any multi-month window, sum complete counts/totals within currency, propagate missing contributions, and recompute total/count average. Do not average monthly averages.
-# 
+#
 # `development_interval_summary` aggregates the entire approved interval per customer/currency. It demonstrates the longer-window sum/average contract, without selecting detection window lengths.
-# 
+#
 # The selected order export retains each selected development customer's full represented extract, including orders outside the approved observation interval. Restrict its dates to the declared start/end when reconciling monthly profiles; outside-interval rows remain inventory context, not profile contributions. Likewise, overlapping-issue summaries may cover the full development extract, while monthly quality and in-window selection rows refer to the 24-month interval.
-# 
+#
 
 # In[8]:
 
@@ -1004,13 +1004,13 @@ if not development_quality.empty:
 
 
 # ## 5 Validation of results
-# 
+#
 # ### 5.1 Current-run reconciliation and invented-fixture contracts - P2.15–P2.17
-# 
+#
 # The run reconciliation checks canonical keys/schemas, eligibility membership, complete pair grids, exact once-per-order amounts, count/total/average formulas, null propagation and zero-month invariance. Raw enrichment was checked against every original header column before projection into the canonical schema.
-# 
+#
 # The definition-only tests below use wholly invented inputs and temporary directories. They do not execute analytical notebook cells or read repository datasets. Their results establish software contracts, not ERP semantics or empirical suitability. Export round trips are verified in Section 7 before publication and completion is evaluated only afterward. If a check fails, resolve it and restart from the beginning; do not confirm the review flag.
-# 
+#
 
 # In[9]:
 
@@ -1331,20 +1331,20 @@ display(Markdown(f"**Invented-fixture verification:** {len(TABLES['synthetic_val
 
 
 # ## 6 Findings and decisions
-# 
+#
 # ### 6.1 Adopted rules, interpretation and researcher review
-# 
+#
 # **Confirmed decisions:** reuse the Phase 1 interval and complete-coverage declaration; reuse its customer reservation; retain sparse customers and missing industry; use recorded in-window pairs across all 24 months; include A/B, exclude C; preserve unknown rejection eligibility. Missing/unknown processing codes are conservatively unresolved rather than interpreted as incomplete A/B/C. The extraction timestamp remains unknown.
-# 
+#
 # **Methodological revision:** B membership is decided, but its amount semantics are not verified. All three measures use the same selected population and unadjusted recorded amounts. Neither order/rejection status establishes delivery. B-related limitations must accompany later window evidence and descriptions. Before final evaluation, predeclare a limited alternative excluding B from all three measures. Execute and report that sensitivity in Phase 6, without choosing the primary policy retrospectively.
-# 
+#
 # **Current findings:** the following values are generated from the current tables. They refer to this run's example inputs and the stated evidence population. Counts of issues overlap and must not be added as disjoint exclusions. Complete monetary aggregates remain missing when a required contribution is unavailable; observed contributions are not substitutes.
-# 
+#
 # **Researcher action:** inspect Section 5, the full selected profile/order/quality exports, the policy effects and the completion checklist. Populate all six `RESEARCHER_REVIEW` summaries with your assessment, investigate unexpected cases, then set `RESEARCHER_REVIEW_CONFIRMED = True` only when supported. Restart the kernel and Run All again. A flag cannot override failed prerequisites. Technical implementation does not complete this phase.
-# 
-# 
+#
+#
 # **Researcher confirmation (2026-12-09):** The researcher explicitly accepted the assessment of run `20261209T170718Z-e505bb02` and its documented limitations. The six review summaries and confirmation flag record that acceptance. Restart the kernel and Run All to regenerate the reviewed report, run record and completion checklist; existing exports still describe the preceding unconfirmed run.
-# 
+#
 
 # In[11]:
 
@@ -1386,23 +1386,23 @@ display(Markdown(findings_text), TABLES["preparation_policy"], TABLES["open_issu
 
 
 # ## 7 Exports and report
-# 
+#
 # ### P2.16–P2.18 - Canonical data, evidence and publication
-# 
+#
 # This notebook implements the required **CSV first, schema-bound conversion to Parquet, verified reload** workflow for both interim and processed stages. It retains CSV, Parquet and schema sidecars. Do not subsequently overwrite these files with the general `csv_to_parquet.py --folder interim/processed --update` commands: that utility currently infers prepared-stage types and cannot guarantee these schemas. Raw prerequisites still use the external `--folder raw` command. No external conversion is required for this notebook's prepared outputs.
-# 
+#
 # Canonical reusable outputs:
-# 
+#
 # - `CONFIG.data_dir / interim/001_order_header_data.{csv,parquet,schema.json}`: all represented orders, exact documented schema.
 # - `CONFIG.data_dir / processed/001_customer_monthly_profiles.{csv,parquet,schema.json}`: all fixed-policy profiles, exact documented schema.
 # - `CONFIG.data_dir / processed/phase2_quality/current/`: order eligibility and monthly quality in both formats with schema sidecars. Includes customer role, B contributions, coverage, observed inventory and restrictions. Downstream phases **must load this companion evidence** alongside profiles; the core schema alone cannot express these limitations.
-# 
+#
 # The report, development-only summaries/review cases, verification tables, figure, run record and integrity manifest are staged under `CONFIG.output_dir / phase2/current/`. Descriptive exports are not additional canonical datasets. The run record hashes canonical data and linked quality, as well as identifying source/specification versions, evidence reservation and manual review.
-# 
+#
 # All destinations are staged and verified before replacement, with rollback across canonical data and the report folder if replacement fails. This protects prior outputs from ordinary publication failures; process/power loss during multiple replacements is not a filesystem-wide transaction. Run a single writer at a time. No automatic archive is created. The snapshot helper supports `phase2-outputs` and `phase2-quality`. From the repository root, run `uv run --locked python setup/archive_snapshot.py --target phase2-outputs` and `uv run --locked python setup/archive_snapshot.py --target phase2-quality`. Each copies its current folder to a sibling archive; add `--overwrite` only to replace an existing snapshot and `--prd` for user-managed private paths. Report links to archived tables/figures and their manifest checksums are reconciled. The canonical interim order and processed monthly-profile files are not included; their links/fingerprints remain references to the original paths.
-# 
+#
 # Reports and figures use repository-root-relative links. Output tables are complete regardless of the eight-row previews. Publication includes unreviewed output with explicit incomplete status; it never makes the phase scientifically complete by itself.
-# 
+#
 
 # In[12]:
 
@@ -1458,17 +1458,17 @@ for figure in FIGURES.values(): plt.close(figure)
 
 
 # ## 8 Completion and handoff
-# 
+#
 # ### P2.19 - Completion requires execution evidence and researcher confirmation
-# 
+#
 # The checklist below derives from the eight Phase 2 framework criteria. A successful export is technical evidence; completion additionally requires substantive review summaries and researcher confirmation. Localised unknown eligibility and B amount limitations remain visible even after an accepted restricted preparation is reviewed. Failed prerequisites or reconciliation cannot be overridden by a flag.
-# 
+#
 # **Manual execution:** reload this source from disk, reconcile unsaved editor edits, restart the configured kernel and Run All. First inspect Sections 4–6, selected orders/profiles/monthly quality, unknown-status restrictions, B contributions and the CSV/Parquet round-trip table. Fill all six review summaries and confirm only after investigation; restart and Run All again. Check report/run-record agreement and every criterion below. Do not infer completion from an old saved output.
-# 
+#
 # **Phase 3 receives:** canonical interim orders, monthly profiles, linked eligibility/monthly quality, unchanged customer evidence roles, feature and policy specifications, input/output hashes and review restrictions. Keep reserved customers out of window/threshold development. No detection settings have been fixed here. Before final evaluation, freeze the full preparation/detection/assignment/description procedure and implement the separately reported B-exclusion sensitivity.
-# 
+#
 # The report is linked below rather than rendered again. Snapshot creation, documentation generation and raw-Python mirror generation remain user-managed and are not performed by this notebook. This notebook's completion does not close the collaboration session.
-# 
+#
 
 # In[13]:
 
@@ -1477,4 +1477,3 @@ display(completion)
 display(Markdown(f"**Phase 2 completion supported:** {published_record['phase_complete']}. "
     "Technical export verification is separate from empirical execution and researcher review."))
 display(Markdown(f"[Open Phase 2 report]({report_link})"))
-

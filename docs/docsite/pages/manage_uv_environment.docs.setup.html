@@ -22,6 +22,7 @@
 <ul>
 <li><a href="#overview" target="_self">Overview</a></li>
 <li><a href="#create-or-synchronize-the-project-environment" target="_self">Create or synchronize the project environment</a></li>
+<li><a href="#reproduce-a-fixed-revision" target="_self">Reproduce a fixed revision</a></li>
 <li><a href="#add-development-dependencies" target="_self">Add development dependencies</a></li>
 <li><a href="#activation-and-deactivation" target="_self">Activation and deactivation</a></li>
 <li><a href="#bibliography" target="_self">Bibliography</a></li>
@@ -65,6 +66,12 @@
 </code></pre></div>
 
 <p>Review the changes, then run <code>uv sync --locked</code> again. Commit any related changes to <code>pyproject.toml</code> and <code>uv.lock</code> together.</p>
+<hr />
+<h2 id="reproduce-a-fixed-revision">Reproduce a fixed revision</h2>
+<p>Use a separate checkout of the publication's release tag or full commit. Keep its <code>pyproject.toml</code> and <code>uv.lock</code> together and retrieve the actual Git LFS data before executing notebooks. Synchronize with <code>uv sync --locked</code>; keep <code>uv lock</code>, <code>uv add</code> and dependency upgrades for deliberate environment development.</p>
+<p>The repository's <code>.python-version</code> selects Python 3.12 without fixing its patch release. The accepted Phase 1 and Phase 2 run records identify Python 3.12.3. When matching that interpreter, install it explicitly and use <code>uv sync --locked --python 3.12.3</code> in the reproduction checkout. Record the full Python and uv versions, operating system and Git commit; the historical records do not capture every platform detail. A matching lockfile alone does not establish byte-identical rendering or a complete analytical rerun.</p>
+<p>For a historical software environment, recover the lockfile from the same revision as its sources and inputs. Do not combine an old lockfile with an arbitrary current manifest or use a newer environment silently. The release cleanup removed unused dependencies while retaining every remaining external package's locked record; its fresh-environment software checks do not replace analytical reproduction.</p>
+<p>Follow the <a href="reproduce_analysis.docs.setup.html" target="_self">reproduction guide</a> for the approved predecessor files, review bindings, Phase 6 execution modes, expected output comparisons and limitations of historical source recovery.</p>
 <hr />
 <h2 id="add-development-dependencies">Add development dependencies</h2>
 <p>Use <code>uv add --dev</code> to declare tools needed for development.</p>

@@ -2,25 +2,25 @@
 # coding: utf-8
 
 # # Phase 1 - Familiarise yourself with the data and assess its suitability
-# 
+#
 # ## 1 Purpose and context
-# 
+#
 # This notebook implements **[FUUCCE Phase 1](docs/framework/fuucce_framework.md#phase-1---familiarise-yourself-with-the-data-and-assess-its-suitability)** and **[backlog P1.01–P1.18](BACKLOG.md#phase-1---familiarise-yourself-with-the-data-and-assess-its-suitability)**.
 # It assesses whether the ERP extracts support customer-level comparisons of ordering
 # activity and recorded net order values over 24 months. It produces the six assessment
 # outputs and actionable preparation recommendations for Phase 2.
-# 
+#
 # **Example data and ERP analysis:** This notebook demonstrates the Phase 1 analysis
 # using example data in the documented ERP schema. The domain checks and calculations
 # follow the intended analysis procedure of the bachelor's thesis. All results refer
 # to the dataset loaded for the current run.
-# 
+#
 # The [main research question](docs/project/bachelor_thesis_project_plan.md#12-research-question) asks which significant purchasing changes can be detected,
 # typed and described explainably. Phase 1 establishes data support for the [sub questions](docs/project/bachelor_thesis_project_plan.md#13-sub-questions) **SQ1** (detection),
 # development/evaluation boundaries for **SQ2** (taxonomy) and **SQ3** (assignment), and
 # traceability and interpretation limits for **SQ4** (descriptions). It does not answer
 # those questions empirically, detect events or establish change types.
-# 
+#
 # > **Authoritative sources:**
 # >- [Project plan](docs/project/bachelor_thesis_project_plan.md)
 # >- [Framework, Phase 1](docs/framework/fuucce_framework.md#phase-1---familiarise-yourself-with-the-data-and-assess-its-suitability)
@@ -29,25 +29,25 @@
 # >- [Backlog](BACKLOG.md)
 # >
 # > **Outside the scope:** Product, quantity, assortment, price and discount analyses.
-# 
+#
 # **Run status:** saved outputs describe the last execution. After source changes or raw
 # Parquet updates, restart the kernel and rerun to refresh them. Phase completion requires
 # actual findings and researcher review.
-# 
+#
 # **Assessment scope:** This completed Phase 1 notebook preserves the provisional population used for its suitability assessment. Its provisional treatment of B orders as unresolved and its status recommendations describe that phase, not the subsequently adopted Phase 2 primary policy. [Phase 2](src/notebooks/002_U_phase_notebook.ipynb) includes otherwise eligible B orders using stored amounts with an explicit semantic limitation and preserves unknown-status restrictions. The original reservation remains authoritative for both phases.
-# 
+#
 
 # ## 2 Inputs and prerequisites
-# 
+#
 # Four documented raw Parquet sources are loaded from `CONFIG.data_dir / "raw"`:
-# 
+#
 # | Source | Row meaning | Expected key / relationship |
 # | --- | --- | --- |
 # | `001_order_header_pos_data.parquet` | Order item with repeated header attributes | `SALESORDER` + `SALESORDERITEM`; consistent header per order |
 # | `002_customer_master_data.parquet` | Customer snapshot with industry | unique non-null `CUSTOMER` |
 # | `003_order_sddocumentreason_mapping.parquet` | Order reason description | unique non-null `SDDOCUMENTREASON` |
 # | `004_customer_industry_mapping.parquet` | Industry description | unique non-null `INDUSTRY` |
-# 
+#
 # There is no preceding phase. Source hashes, software versions and specification hashes
 # identify each run. Original extracts remain unchanged. Identifiers/codes must already
 # be strings in Parquet; numeric conversion can irreversibly lose leading zeros. Decimal
@@ -55,7 +55,7 @@
 # separators. Float amounts are rejected because source precision cannot be recovered.
 # Only blank/whitespace strings are normalised to missing; literal `NULL`/`NA` codes remain
 # visible and require an explicit source decision.
-# 
+#
 # **Before a substantive run:** fill the configuration below from extraction evidence.
 # Prepare the four raw Parquet files before opening this notebook, using
 # `uv run --locked python setup/csv_to_parquet.py --folder raw` from the repository root.
@@ -67,25 +67,25 @@
 # Document prior exposure before reserving customers. No behavioural analysis runs until
 # the evidence manifest is persisted and the consequential configuration/structural checks pass.
 # General structural checks cover all extracts; behavioural tables/plots use development customers only.
-# 
+#
 # This source notebook uses the example configuration. Private production copies use
 # separate protected paths and a separate kernel as described in the notebook template.
 # Keep private-run outputs in those paths.
-# 
+#
 # The analysis interval is October 2024 through September 2026. The user confirmed
 # that all orders in these 24 calendar months are included, so these months are marked
 # covered. Eligibility and monetary assessability are checked separately; unresolved
 # statuses or missing required amounts can still restrict complete comparisons. The user
 # confirmed structural-only prior exposure and the documented provisional eligibility
 # rules. No customer, sales-order-type or status filters are reported.
-# 
+#
 
 # ## 3 Configuration
-# 
+#
 # Use the explicit public example profile. Start Jupyter from the repository root or a
 # subdirectory. In a user-managed private copy, change both the discovery filename and
 # import to the production profile and restart the kernel.
-# 
+#
 
 # In[1]:
 
@@ -174,14 +174,14 @@ RESEARCHER_REVIEW = {
 
 
 # ### Implementation helpers
-# 
+#
 # Helpers keep the procedures reusable for Phase 2. They do not load files when defined.
 # Money is parsed with `Decimal`: totals preserve source precision, averages use at least
 # 50 significant digits, and rounding to binary float is confined to plots.
 # Repeated source headers must agree **before** one row per order is retained. Conflicting
 # orders are quarantined; complete duplicate reference rows are explicitly collapsed and counted; conflicting assignments for a key still fail.
 # All left joins validate cardinality and exclude missing right-side keys.
-# 
+#
 
 # In[3]:
 
@@ -858,19 +858,19 @@ def persist_evidence(manifest, record, directory):
 
 
 # ## 4 Execution
-# 
+#
 # ### 4.1 Inventory and structural assessment - P1.03–P1.06
-# 
+#
 # **Reading this notebook:** Detail tables show at most eight rows, with their full row
 # counts. Complete tables and technical inventories are exported in section 7. Figures,
 # findings, preparation decisions, open issues and the completion checklist remain visible.
 # Use the full exported tables when reviewing evidence beyond a preview.
-# 
+#
 # Facts from the schema remain distinguishable from measured extract properties and
 # user-supplied extraction metadata. Source hashes are checked after loading and again
 # before exports. Empty files yield an explicit incomplete assessment. Missing sources,
 # unsafe types or duplicate lookup keys produce a blocker and a report instead of guessed data.
-# 
+#
 
 # In[5]:
 
@@ -948,26 +948,26 @@ if LOAD_ERRORS:
 
 
 # ### 4.2 Reserve evaluation evidence - P1.07–P1.08
-# 
+#
 # Customer IDs receive a stable SHA-256 assignment using a fixed namespace and seed.
 # The fraction is probabilistic; no seed search or forced reassignment balances the groups.
 # All currency histories of a customer share one role. Known previously explored customers
 # are assigned to development and remain recorded. Prior exposure that cannot be mapped
 # to IDs must be disclosed in the narrative; it limits any claim of untouched evaluation.
-# 
+#
 # The persistent CSV/Parquet manifest and evidence-use record are persisted under
 # `CONFIG.data_dir / "interim" / "phase1_evidence" / "current"` **before** behavioural output, even
 # when general exports are off. Later phases must load this manifest and enforce the same
 # boundaries. Structural checks are permitted on the full extract; behavioural rule choices
 # use development data only. Repeated comparisons within a customer share observations;
 # overlapping window diagnostics are not independent samples.
-# 
+#
 # Routine reruns validate the existing reservation without rewriting it. Changed inputs,
 # exposure or split settings stop execution for explicit boundary review. On first use of
 # `current/`, compatible legacy reservation folders are copied and retained; conflicting
 # legacy reservations block migration. `archive/` is a manually saved snapshot and is never
 # used as an automatic fallback. Do not delete `current/` to obtain a different split.
-# 
+#
 
 # In[6]:
 
@@ -1005,17 +1005,17 @@ if evidence_path is not None and not {"development", "evaluation"}.issubset(set(
 
 
 # ### 4.3 Observation, eligibility and provisional monthly views - P1.09–P1.12
-# 
+#
 # `OR` with rejection `A` is provisionally eligible once the ERP policy is confirmed.
 # Rejection `C` is excluded; `B` remains unresolved pending amount clarification. Unknown
 # document/rejection/processing codes remain unresolved. Processing `A`/`B`/`C`, missing
 # mappings, unusual order values and missing amounts alone do not exclude an order.
 # Reasons only exclude when an explicit business meaning and evidence are supplied.
-# 
+#
 # The same eligible population supplies all measures: distinct order count, header amount
 # retained once, total/count average. Missing eligible amounts leave counts available but
 # invalidate the complete total and average. These measures are mathematically dependent.
-# 
+#
 # Provisional grids include each development customer/currency observed in the declared
 # interval, extending across that interval including months after the last purchase.
 # Covered zero-eligible-order months have zero count/total and undefined average.
@@ -1023,7 +1023,7 @@ if evidence_path is not None and not {"development", "evaluation"}.issubset(set(
 # counts and provisional sums remain separately labelled. Excluded records are still visible.
 # Observed recorded net totals include every reliably represented order regardless of provisional eligibility; missing contributing amounts invalidate that recorded total. They describe the extract inventory, not complete activity when coverage is unknown. Zero eligible orders do not establish absence of recorded orders or activity in other currencies.
 # These assessment tables do not replace the definitive Phase 2 datasets.
-# 
+#
 
 # In[7]:
 
@@ -1077,13 +1077,13 @@ if not BEHAVIOUR_READY:
 
 
 # ### 4.4 Focused development histories and graphics - P1.10–P1.13
-# 
+#
 # Compare overall and industry context first, retaining unknown-industry customers. Then
 # inspect deterministic sparse, ordinary, frequent and difficult histories (missing amounts,
 # unresolved orders or large-order dominance), with their underlying order records.
 # Selection uses development data only and is purposive; it does not estimate prevalence.
 # Industry membership and aggregate changes never decide customer inclusion.
-# 
+#
 # Window diagnostics count adjacent reference/subsequent pairs for 1, 3 and 6 months
 # where complete counts or money are available. They assess computational support, not
 # sufficient behavioural evidence or significance. Zero-reference counts require a later
@@ -1094,7 +1094,7 @@ if not BEHAVIOUR_READY:
 # zero. With assessable months, zero means no covered zero-eligible-order run was found. Large-order dominance uses the
 # largest absolute eligible amount divided by the sum of absolute known amounts; missing
 # amounts limit this diagnostic and signed cancellation does not make it exceed one.
-# 
+#
 # Solid plot lines show complete eligible measures where assessable. Dashed lines show
 # observed eligible inventory; dotted lines show all recorded orders. Observed lines describe
 # the supplied extract only. A zero observed count under unknown coverage is not evidence
@@ -1102,7 +1102,7 @@ if not BEHAVIOUR_READY:
 # limitations remain documented and complete comparisons stay unavailable. All time-series
 # axes use the declared observation bounds, including panels with only one valid point.
 # Unavailable complete series and recorded-but-excluded customer cases are annotated explicitly.
-# 
+#
 # The customer activity figure counts distinct eligible orders per development customer
 # across currencies, including customers with recorded orders but no eligible orders in the
 # window. Its descriptive bins and cumulative concentration curve do not define selection
@@ -1110,7 +1110,7 @@ if not BEHAVIOUR_READY:
 # The monthly eligibility figure combines currency-specific order counts and distinguishes
 # eligible, excluded and unresolved records; a detail panel makes smaller groups visible.
 # Both figures describe observed records, not complete activity or detected changes.
-# 
+#
 
 # In[8]:
 
@@ -1192,15 +1192,15 @@ if BEHAVIOUR_READY:
 
 
 # ## 5 Validation of results
-# 
+#
 # ### Synthetic checks and run reconciliation - P1.17
-# 
+#
 # These wholly invented fixtures check expected outcomes independently of the extracts.
 # They verify implementation behaviour, not empirical suitability or methodological validity.
 # Reconciliation uses the common eligible population and only development customers in the
 # observation interval. Monetary checks compare exact Decimal sums within currency;
 # complete totals remain missing wherever any required contribution is unavailable.
-# 
+#
 
 # In[9]:
 
@@ -1414,29 +1414,29 @@ display(TABLES["validation_results"])
 
 
 # ## 6 Findings and decisions
-# 
+#
 # ### 6.1 Assessment basis
-# 
+#
 # This section records the agreed preparation recommendations and their interpretation.
 # The numerical summary below is generated from the current assessment tables; it is not
 # an independently updated copy of the results. Structural checks cover the supplied
 # example extracts. Behavioural findings use development customers only.
 # Source counts, observed inventory, analytical eligibility and complete activity are
 # separate concepts. These findings do not establish detected changes or taxonomy types.
-# 
+#
 # ### 6.2 Adopted preparation recommendations
-# 
+#
 # Consistent order headers support an enriched table with one row per `SALESORDER`.
 # Collapse only completely identical normalized source rows and report their extent;
 # retain `TOTALNETAMOUNT` once per order. Do not select an arbitrary row when headers or
 # reference assignments conflict. Preserve the original extracts. The cause of repeated
 # source rows remains a preparation question, even when order-level representation works.
-# 
+#
 # Use unique reference keys and validated left joins. Retain otherwise usable orders with
 # missing customer context, industry or descriptions; missing context alone is not a
 # business exclusion. Industry assignments describe the available snapshot, not verified
 # historical membership.
-# 
+#
 # Apply the agreed working population: `OR` with rejection `A` is eligible when other
 # requirements are met; fully rejected `C` is excluded. Keep partially rejected `B` and
 # missing/unknown rejection statuses outside the provisional eligible summaries and report
@@ -1444,21 +1444,21 @@ display(TABLES["validation_results"])
 # incompleteness alone is not an exclusion. Reasons remain context unless a verified
 # business meaning supports an explicit exclusion. Before primary profiles, settle and
 # document the treatment and effects of unresolved statuses; do not infer adjusted amounts.
-# 
+#
 # Missing eligible amounts remain in the order-count population and make the affected
 # complete total and average unavailable. Do not replace missing amounts with zero.
 # Retain zero, negative and large amounts as investigation flags; magnitude alone does not
 # establish an error or project order. Keep EUR and GBP monetary histories separate.
-# 
+#
 # ### 6.3 Observation window and coverage
-# 
+#
 # The user reports no filters on customers, sales-order types or statuses and explicitly
 # confirms that all orders from 2024-10-01 through 2026-09-30 are included. The assessment
 # therefore uses 2024-10-01 inclusive to 2026-10-01 exclusive as its confirmed 24-calendar-month
 # interval, with all 24 months marked covered. This coverage declaration is based on the
 # user's source-completeness confirmation, not inferred from first/last purchases.
 # Original records outside the interval remain preserved and are reported separately.
-# 
+#
 # Within this interval, a customer-month without recorded orders can represent zero
 # recorded ordering activity. Complete eligible counts/totals still require resolved
 # eligibility and the relevant monetary information. An unresolved order does not become
@@ -1466,15 +1466,15 @@ display(TABLES["validation_results"])
 # months have zero count/total and an undefined average where all other requirements hold.
 # Reassess coverage if the input scope or observation interval changes; future unknown or
 # incomplete months must remain distinct from zeros.
-# 
+#
 # ### 6.4 Customer suitability and exploratory interpretation
-# 
+#
 # Retain customers with low activity, including those with at most two eligible orders.
 # Do not require purchases every month/year, a recent or later purchase, known industry,
 # or a conspicuous aggregate industry movement. Determine suitability for each comparison
 # using observation support and the requirements of its measure. Distinguish a supported
 # comparison with no change from one with insufficient evidence.
-# 
+#
 # The customer activity distribution and concentration curve describe recorded in-window
 # development customers, combining only distinct order counts across currencies. They
 # show why overall movements cannot represent every customer. Monthly eligibility and
@@ -1483,44 +1483,44 @@ display(TABLES["validation_results"])
 # excluded/unresolved orders. First/last purchases do not establish acquisition, churn or
 # coverage. GBP is retained separately; very limited observations do not support broad
 # currency-specific conclusions.
-# 
+#
 # ### 6.5 Core measures and later method choices
-# 
+#
 # Use one eligible population for `ORDERCOUNT`, `TOTALORDERNETVALUE` and
 # `AVGORDERNETVALUE`. Recompute averages from complete totals and counts; do not average
 # monthly/customer averages without their weights. The three measures are mathematically
 # related, so simultaneous changes are not independent confirmation.
-# 
+#
 # The current 1/3/6-month diagnostics assess computational comparison support; they do not
 # adopt detection windows, minimum evidence thresholds or significance criteria. Develop
 # those choices on development evidence in Phase 3 and fix them before final evaluation.
 # Unknown coverage or unresolved required contributions must not be interpreted as stability.
-# 
+#
 # ### 6.6 Evidence boundaries, handoff and review
-# 
+#
 # Preserve the persisted customer-level development/evaluation reservation, with all
 # currencies of each customer together. Previously selected development cases remain
 # exploratory evidence. Reserved evaluation histories must not be used to tune rules;
 # shared observations and overlapping windows are dependent.
-# 
+#
 # Phase 2 may implement and verify the enriched order representation and adopted rules.
 # Primary monthly profiles require supported coverage and an explicit treatment of
 # unresolved eligibility. Keep a linked account of exclusions, missingness and restrictions.
 # The decision table below records each recommendation's evidence and concrete next action.
-# 
+#
 # The six review summaries in section 3 record the reviewed Phase 1 decisions, and the
 # saved assessment has researcher confirmation. For a new or materially revised assessment,
 # keep `RESEARCHER_REVIEW_CONFIRMED = False` until the researcher has checked the
 # updated findings, validation and handoff. Confirming the assessment does not declare
 # unknown months covered or settle unresolved ERP semantics. The separate open-issue list
 # remains applicable after assessment completion.
-# 
+#
 # After reviewing sections 5–8 and the six summaries in section 3, set
 # `RESEARCHER_REVIEW_CONFIRMED = True` only if they accurately reflect your assessment.
 # Restart the kernel and run all cells to regenerate the reviewed report and completion
 # checklist. Every completion criterion must be supported; the flag does not override
 # failed prerequisites or remove the recorded Phase 2 restrictions.
-# 
+#
 
 # In[11]:
 
@@ -1634,38 +1634,38 @@ display(Markdown(findings_text), TABLES["preparation_decisions"], TABLES["open_i
 
 
 # ## 7 Exports and report
-# 
+#
 # The full report is saved as `phase1_report.md` and linked below; it is not repeated
 # inside this notebook. Table previews do not limit exported tables or evidence files.
 # Displayed and recorded filesystem paths are relative to the repository root; the
 # workstation-specific checkout location is not included in reports or run records.
 # Detailed validation contracts, input versions and field inventories remain in the exports.
-# 
+#
 # Each export stages a complete assessment and replaces `CONFIG.output_dir / "phase1" /
 # "current"` only after successful writing and verification. Export failure leaves the prior
 # current intact; publication failure restores it. A completed blocked assessment can replace
 # current, and its report/run record explicitly identify the blockers. Replacing the whole
 # folder removes obsolete tables and figures. Old timestamp folders are left untouched.
-# 
+#
 # `current/` contains `tables/`, `figures/`, `artifacts/`, `phase1_report.md` and `run_record.json`.
 # Tables use UTF-8 semicolon CSV, explicit Arrow schemas and verified Parquet round trips.
 # Schema sidecars remain beside their tables. Identifiers remain strings, dates use
 # `YYYY-MM-DD` and Decimal precision is retained. The manifest in `artifacts/` records
 # relative paths, byte counts and SHA-256 hashes for all tables, sidecars, figures, the report
 # and run record. It excludes its own three files to avoid self-referential hashes.
-# 
+#
 # The report links the six assessment outputs, validation, decisions and selected cases.
 # The run record identifies inputs, specifications, software, settings and restrictions.
 # These are assessment outputs; definitive Phase 2 interim tables/profiles are not written here.
 # General exports can be disabled; evidence reservation remains mandatory before exploration.
-# 
+#
 # Save one snapshot manually from the repository root:
-# 
+#
 # ```bash
 # uv run --locked python setup/archive_snapshot.py --target phase1-outputs
 # uv run --locked python setup/archive_snapshot.py --target phase1-evidence
 # ```
-# 
+#
 # Each command snapshots `current/` into its sibling `archive/` without changing current.
 # For output snapshots, report links are rebased to the archive using repository-root paths
 # and the report entry in the artifact manifest is updated. Tables, figures and evidence
@@ -1673,7 +1673,7 @@ display(Markdown(findings_text), TABLES["preparation_decisions"], TABLES["open_i
 # archives require `--overwrite`; `--prd` selects private production locations for user-run
 # commands. Archive replacement limits working-tree size, not committed Git/LFS history.
 # Evidence current remains persistent and must be reused by later phases.
-# 
+#
 
 # In[12]:
 
@@ -1761,31 +1761,31 @@ for fig in FIGURES.values():
 
 
 # ## 8 Completion and handoff
-# 
+#
 # ### P1.18 - Phase completion requires evidence and review
-# 
+#
 # Implementation and synthetic verification establish a usable procedure. They do not
 # establish observed findings or complete this research phase. The checklist below is
 # deliberately conservative: resolve failed prerequisites, inspect all six outputs and
 # record interpretations. Explicit restrictions may be accepted in the thesis only with
 # evidence and concrete next actions; unresolved issues must not silently become adopted rules.
-# 
+#
 # Phase 2 receives source hashes/import rules, technical/header/join checks, declared
 # coverage and provisional eligibility, evidence reservation, measure limitations and
 # preparation recommendations. It must settle partially rejected amounts and any other
 # blockers before writing `001_order_header_data` or `001_customer_monthly_profiles`.
 # Monthly storage is fixed; detection windows and significance criteria remain later work.
-# 
+#
 # Unavailable extraction metadata may remain an explicitly reviewed restriction of the
 # suitability assessment. It is not replaced with guessed facts and does not establish
 # complete observation. Primary Phase 2 profiles and complete comparisons remain blocked
 # where coverage or eligibility evidence is missing, even if the Phase 1 assessment is reviewed.
-# 
+#
 # Review the substantive findings and decisions in section 6. If they accurately describe
 # the assessment, set `RESEARCHER_REVIEW_CONFIRMED = True` in section 3 and rerun. Completion
 # means the suitability assessment is reviewed; it does not remove the listed Phase 2
 # coverage/eligibility restrictions. Leave the confirmation False if revisions are needed.
-# 
+#
 
 # In[13]:
 
@@ -1794,4 +1794,3 @@ display(completion)
 display(Markdown(f"**Phase 1 completion supported by this run: {phase_complete}.** Open issues still constrain Phase 2 even when assessment documentation is complete."))
 if artifact_directory is not None:
     display(Markdown(f"[Open exported report and full completion checklist]({report_link})"))
-

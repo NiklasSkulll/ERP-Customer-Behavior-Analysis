@@ -2,24 +2,24 @@
 # coding: utf-8
 
 # # Phase 3 - Uncover and characterise changes
-# 
+#
 # ## 1 Purpose and context
-# 
+#
 # This notebook implements [FUUCCE Phase 3](docs/framework/fuucce_framework.md#phase-3---uncover-and-characterise-changes) and P3.01-P3.19 for **example data in the documented ERP schema**. It supports SQ1 and supplies candidate evidence for the taxonomy work in SQ2. The unit is a change event within a customer-currency history, not a permanent customer label.
-# 
+#
 # **Researcher-adopted design:** separate ORDERCOUNT and TOTALORDERNETVALUE comparisons; either qualifying dimension can trigger. AVGORDERNETVALUE is mandatory descriptive evidence and is not an independent trigger. Use adjacent six-month windows, monthly movement, local reference mean absolute deviation (AAD), magnitude and evidence gates, and bounded consolidation. Monetary values remain currency-specific. Combined changes are linked observations, not independent confirmations.
-# 
-# **Data basis:** As documented in the [data description](docs/project/data_description.md#overview), these example data resemble ERP structures. Identifiers are consistently replaced and monetary amounts are randomized while preserving zeros, signs and missingness; monetary rankings and trends are not preserved. Findings describe the analysed example data and do not establish original ERP monetary behaviour. Independently invented software fixtures and pilot scenarios remain distinct from these example data.
-# 
+#
+# **Data basis:** As documented in the [data description](docs/project/data_description.md#overview), these example data resemble ERP structures. Identifiers are consistently replaced and monetary amounts are randomized while preserving zeros, signs and missingness; monetary rankings and trends are not preserved. Findings describe the analysed example data and do not establish purchasing behaviour outside the transformed examples. Independently invented software fixtures and pilot scenarios remain distinct from these example data.
+#
 # **Research boundary:** no final taxonomy, automatic type assignment, final rule-based descriptions or final evaluation. The persisted ROLE=development identifies the subset of example-data customers available for method specification, calibration and case review; ROLE=evaluation identifies the separately reserved subset for later evaluation. These are evidence roles within the same example-data analysis. All exploratory, calibration and review outputs use the development subset. No analytical notebook execution is authorised for agents; the researcher manually runs this notebook.
-# 
+#
 # Meeting the operational criteria identifies a candidate, not hypothesis-test significance, a cause, churn, acquisition or realised revenue. Pure variance/rhythm/seasonality changes and average-only shifts may be missed.
-# 
+#
 
 # ## 2 Inputs and prerequisites
-# 
+#
 # Load the approved Phase 2 run `20261209T185626Z-c75173e1` with original Phase 1 run `20261208T224414Z-318f2659`. The declared interval is 2024-10-01 inclusive to 2026-10-01 exclusive. Input hashes, schemas, CSV/Parquet agreement, current artifact integrity, preparation source and unchanged evidence reservation are verified before exploration.
-# 
+#
 # | CONFIG.data_dir-relative input | Meaning / key |
 # | --- | --- |
 # | processed/001_customer_monthly_profiles.parquet | Eight canonical columns; CUSTOMER_ID, PERIODSTART, TRANSACTIONCURRENCY |
@@ -27,22 +27,22 @@
 # | processed/phase2_quality/current/order_eligibility.parquet | SALESORDER; eligibility, reasons and evidence roles |
 # | interim/001_order_header_data.parquet | Unique SALESORDER; exact header amounts and customer/date/currency |
 # | interim/phase1_evidence/current/ | Original customer reservation; no resampling or rewriting |
-# 
+#
 # CSV/schema companions are verified, not regenerated. Phase 1/2 current run records and Phase 2 manifest live under CONFIG.output_dir. Missing or changed prerequisites stop before publication; archive is never an automatic fallback. Entire-population checks are restricted to structure/integrity; behavioural validation, summaries and review filter development first.
-# 
+#
 # **Upstream review provenance:** Some Phase 2 approval prose refers to `20261209T170718Z-e505bb02`, the earlier run inspected when accepting its rules. The canonical publication consumed here is `20261209T185626Z-c75173e1`, as identified by its run record and verified artifact fingerprints. The older narrative identifier is a historical review reference, not the current publication identifier. Phase 2 is left unchanged; current identity is never inferred from its review prose. Literature notes discussing products or algorithm comparisons do not extend the project plan or this phase's scope.
-# 
+#
 # **Preserved policy:** OR/A and OR/B included using stored amounts; C excluded. Unknown eligibility withholds complete affected measures. Missing eligible amounts preserve counts and withhold complete money. B semantics and extraction timestamp remain unknown. Covered zero-order months have zero count/total and undefined average. Industry is optional snapshot context. Phase 6 separately reports complete B exclusion.
-# 
+#
 
 # ## 3 Configuration
-# 
+#
 # Use the explicit example profile and the project Python kernel. In a private user-managed copy, deliberately change the discovery filename, configuration import and SOURCE_NOTEBOOK; do not use automatic environment switching.
-# 
+#
 # ### Parameter status and rationale
-# 
+#
 # The method and numerical settings below were **accepted on 2026-12-10** after the limited checks on the example data and separate invented pilot scenarios. Their rationale, case observations and researcher acceptance are recorded in Section 3. They are study-specific operational choices, not statistically established critical values, an empirical optimum or validated business materiality thresholds. The generated completion checklist evaluates the configured review and publication state; changes to data, methods or selected cases require the relevant checks and review again.
-# 
+#
 # | Parameter | Accepted setting | Rationale and limits |
 # | --- | --- | --- |
 # | Reference/comparison windows | 6 + 6 complete calendar months | Local support versus resolution; 3 + 3 checked on the method-development subset |
@@ -55,13 +55,13 @@
 # | Descriptive average relative floor | 1 EUR/order; 1 GBP/order | Separate units from monthly detection floors; below this, suppress relative average change |
 # | Merge radius | 5 months around representative (window length minus one) | Allow the rolling-window footprint of one isolated step without unlimited chaining; close changes remain review-sensitive |
 # | Follow-up | 3 complete months after comparison | Disjoint window contrast; no continuous duration inferred |
-# 
+#
 # No minimum orders are required in the subsequent window: a decline to genuine zero remains assessable. Zero/sparse references below support remain unassessable, with activation observations available through history review. Short-window sensitivity retains the same active-month minimum and therefore has stricter proportional support. Known blind spots and applicability restrictions must accompany findings.
-# 
+#
 # For valid positive references: candidate = evidence AND absolute difference > multiplier * reference AAD AND absolute difference >= absolute bound AND relative difference >= relative bound. At zero or negative references, or below the positive reference floor, percentage output is unavailable and magnitude uses the absolute bound. Constant adequately supported references have AAD zero without an artificial epsilon. Variability equality fails; magnitude equality passes.
-# 
+#
 # AAD is an established descriptive scale measure ([NIST](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm)); these detection gates are project-specific. Adjacent-window/peak principles follow [Truong et al., author version, section 5.2.1](https://arxiv.org/html/1801.00718v2). Pilot/scenario separation follows [Morris et al. (2019)](https://doi.org/10.1002/sim.8086). Six local observations do not establish stable long-run behaviour or remove seasonality.
-# 
+#
 
 # In[1]:
 
@@ -84,9 +84,9 @@ repository_root = CONFIG.data_dir.parent.parent
 
 
 # ### Definition-only helpers
-# 
+#
 # Tagged library cells contain imports and function definitions only. Software tests may extract these definitions and call them on invented fixtures. They never execute analytical orchestration cells. Arithmetic retains Decimal values; binary floats are used only for plotting. Authored source fingerprints exclude saved outputs and execution counters.
-# 
+#
 
 # In[2]:
 
@@ -618,13 +618,14 @@ def reject_symlink_path(path):
         raise ValueError('Symlink paths are not supported')
 
 def verify_fingerprints(root, entries):
+    from config.publication_integrity import file_identity_matches
     for entry in entries:
         relative = Path(entry['FILE'])
         if relative.is_absolute() or '..' in relative.parts:
             raise ValueError('Invalid input fingerprint path')
         path = Path(root) / relative
         reject_symlink_path(path)
-        if not path.is_file() or sha256_file(path) != entry['SHA256']:
+        if not path.is_file() or not file_identity_matches(root, path, entry['SHA256']):
             raise ValueError('Input fingerprint mismatch: '+relative.as_posix())
 
 def verify_manifest(directory):
@@ -1381,7 +1382,7 @@ CASE_REVIEWS = {'case-f424c07e78dcf7291501a7aa': {'status': 'ambiguous',
                                             'interpretation as a structural shift. No post-comparison months '
                                             'are observed: follow-up is unavailable, not evidence against '
                                             'continuation. Do not infer churn, a permanent lower level or '
-                                            'original ERP monetary trends.',
+                                            'monetary trends outside the transformed examples.',
                                    'manual_observation': ''}}
 validate_config(DETECTION_CONFIG)
 show_table(pd.DataFrame([{"PARAMETER":key,"VALUE":str(value),"STATUS":PARAMETER_STATUS}
@@ -1389,11 +1390,11 @@ show_table(pd.DataFrame([{"PARAMETER":key,"VALUE":str(value),"STATUS":PARAMETER_
 
 
 # ## 4 Execution
-# 
+#
 # ### 4.1 Verify the canonical handoff and development boundary - P3.01
-# 
+#
 # Inputs remain unchanged. Source/specification and reservation mismatches stop for investigation; do not delete/recreate evidence. Nonexistent or incomplete calendar months are not silently removed. The detector also rejects non-development roles at its own boundary.
-# 
+#
 
 # In[10]:
 
@@ -1416,15 +1417,15 @@ display(Markdown(f"Verified Phase 2 `{EXPECTED_PHASE2_RUN_ID}`. Development only
 
 
 # ### 4.2 Compare and consolidate - P3.02-P3.13
-# 
+#
 # Within a pair, windows are adjacent and disjoint. Only full windows are enumerated. Different roll positions share observations; they are not independent replications. Counts and complete totals are summed; window averages are total/count. Relative change uses a positive, sufficiently large reference only.
-# 
+#
 # Each qualifying metric comparison is retained. Consolidation chooses the largest absolute count contrast first when present, otherwise the largest absolute money contrast; earliest boundary breaks ties. This priority is a convention, not a combined score. Members stay within the configured anchor radius, and shared dimensions cannot reverse direction within a group. Nearby distinct changes may remain ambiguous. Supporting boundary ranges are not confidence intervals or proven start/end dates.
-# 
+#
 # Each primary feature uses its strongest qualifying comparison linked to the event, or the event-anchor comparison as descriptive context when that metric did not qualify for the event. Consequently count and money feature rows can use different windows; their actual comparison IDs and dates are retained. The average, plots and order-review summaries describe the event anchor windows. Do not combine feature values from different windows as one count-total-average identity. ANCHOR_STATUS is a retained field name for the selected feature comparison status: detected means a qualifying member of this event; detected_other_event marks a qualifying comparison linked to a different event and used here only as context.
-# 
+#
 # Follow-up starts after each feature's comparison window. Only a fully observed disjoint window and a qualifying metric comparison linked to this event can support an additional contrast in the same direction. Missing/end-truncated follow-up stays unassessable. No continuous persistence, exact onset, recovery or completed duration is inferred.
-# 
+#
 
 # In[11]:
 
@@ -1449,11 +1450,11 @@ display(fig); plt.close(fig)
 
 
 # ### 4.3 Limited development checks - P3.08/P3.15
-# 
+#
 # The following controlled pilot cases are invented, independently described scenarios. Their event counts are diagnostic outputs, not performance scores or automatic acceptance targets. The offsetting scenario makes average-only omissions visible. Single-large-month cases are retained for review; they need not represent a sustained change.
-# 
+#
 # Only three alternative development settings are run: three-month windows, and AAD multipliers 1.5/2.5. Strongest additional-metric contrasts determine the joined direction; observed opposing detections remain explicitly flagged. Monthly absolute bounds remain in the same units; the shorter window reduces the corresponding window-total bound. Do not select settings by highest/lowest count. Inspect applicability, scenario failures, event timing and selected histories, then record a scientific rationale. The final Phase 6 benchmark and held-out histories remain separate.
-# 
+#
 
 # In[12]:
 
@@ -1468,17 +1469,17 @@ show_table(TABLES["calibration_events"], PREVIEW_ROWS)
 
 
 # ### 4.4 Taxonomy-development collection and order review - P3.14/P3.16/P3.17
-# 
+#
 # A bounded deterministic selection uses dimension/direction combinations, large relative changes, B/quality restrictions, limited follow-up, opposing detections and histories without automatic events, including insufficient-evidence histories. Concentration of at least half the absolute eligible value in one order is a case-selection prompt, not an exclusion or detection threshold. Customer caps prevent dominance. Full histories, orders and quality are exported for selected customers. The selection is purposive and does not estimate type prevalence or guarantee every relevant pattern is covered. Stable-ID ordering resolves ties deterministically; the initially suggested additional random component was not adopted. The purpose is case diversity rather than representative sampling.
-# 
+#
 # Inspect concentration, sparse activity, missing/unknown eligibility, B contributions, recurrence, borderline thresholds, grouping and currency use. The full candidate register is never filtered to match expected types. Record unsupported diversity or omitted difficult cases in taxonomy_readiness; manual observations remain explicitly manual.
-# 
+#
 # CASE_REVIEWS records analyst-assisted case observations and researcher acceptance in Section 3; its statuses are separate from automatic detection and do not establish verified true positives. A changed configuration may change case IDs and require new review. Monetary concentration uses absolute amounts so cancellation cannot create a misleading share. Its selection marker covers the complete eligible customer-currency history; order_review_evidence and plots use the event anchor windows (the full history for a case without an event). A history-level B/quality or concentration marker need not apply to a particular event window. limited_followup applies only to qualifying member metrics with unassessable follow-up, not to an unqualified descriptive dimension. No leave-one-large-order-out detector sensitivity is claimed; original orders remain in the adopted population, and concentration is a review diagnostic. Cross-currency counts are context only and withhold a complete value if any contributing known currency is unavailable.
-# 
+#
 # Selection first reserves one available case per broad group: count-only, money-only and combined automatic candidates, assessable histories without detection, and wholly unassessable histories. Only then are finer review reasons and remaining slots filled, subject to the customer cap. This prevents detailed automatic reasons from crowding out required comparison cases. Missing groups must be reported as unavailable evidence, not silently interpreted as absent behaviour.
-# 
+#
 # When selection changes, reconcile_case_reviews transfers only exact matching CASE_ID reviews. The case_review_reconciliation table retains reviews for cases no longer selected as not_selected; newly selected cases remain selected_unreviewed. They are exported with their supporting evidence for inspection. Such cases prevent phase completion even if the earlier researcher-confirmation flag remains set. No retired review is reassigned to a new case or silently discarded.
-# 
+#
 
 # In[13]:
 
@@ -1507,11 +1508,11 @@ for case in TABLES["cases"].head(MAX_CASE_FIGURES).itertuples(index=False):
 
 
 # ## 5 Validation of results
-# 
+#
 # ### P3.09-P3.18 - software, provenance and run invariants
-# 
+#
 # Technical fixtures do not establish empirical method validity. Input agreement, event links, development membership, denominators and complete-window handling are checked separately. No p-values, precision, recall or F1 are computed for unlabeled empirical histories. New analytical decisions require renewed review, even if software checks pass.
-# 
+#
 
 # In[14]:
 
@@ -1539,39 +1540,39 @@ show_table(TABLES["synthetic_validation"],20)
 
 
 # ## 6 Findings and decisions
-# 
+#
 # ### Accepted method and review provenance
-# 
+#
 # The researcher accepted the method, numerical settings and documented restrictions on 2026-12-10. Section 3 records three parameter-retention decisions, four substantive review summaries and analyst-authored observations for the selected collection and retained historical cases. Codex inspected the saved example-data evidence; researcher acceptance is documented separately. This was not an independent second review or a detection-accuracy evaluation. The current run identifier and computed completion status are supplied by the generated run record and checklist, not by historical review prose.
-# 
-# The observations below are a reviewed snapshot from run `20261210T130114Z-17419830`; detailed case inspection was based on the unchanged measurements in run `20261210T124413Z-f904f6a1`. They are manually documented findings and must be revisited if inputs, methods or the selected collection change. They describe the ERP-structured example data: monetary randomization does not preserve original monetary ranks or trends, so these changes do not demonstrate original ERP monetary behaviour.
-# 
+#
+# The observations below are a reviewed snapshot from run `20261210T130114Z-17419830`; detailed case inspection was based on the unchanged measurements in run `20261210T124413Z-f904f6a1`. They are manually documented findings and must be revisited if inputs, methods or the selected collection change. They describe the ERP-structured example data: monetary randomization does not preserve original monetary ranks or trends, so these changes do not demonstrate purchasing behaviour outside the transformed examples.
+#
 # ### Findings and applicability
-# 
+#
 # - There were 71 original qualifying metric comparisons and 30 consolidated candidate events in 27 of 312 customers in the method-development subset: 8 count-only, 8 money-only and 14 combined events. These counts do not establish precision, recall or population prevalence.
 # - Of 4,056 full window pairs, 53 had a detection, 522 had two assessable dimensions without a detection, 417 had partial assessability without a detection, and 3,064 (75.5%) were wholly unassessable. At history level, 27 had events, 107 had at least one assessable comparison without an event, and 178 were wholly unassessable. Insufficient reference activity/order support dominates the restrictions; unassessable histories must not be labelled stable.
 # - AAD multipliers 1.5, 2 and 2.5 with 6+6 months produced 47, 30 and 19 events. This documents consequential sensitivity, not which setting is optimal. The 3+3 configuration produced 118 events but also changes proportional reference support, consolidation radius and the window-total implication of monthly magnitude limits. It is not a one-factor comparison or evidence of better detection. The retained 6+6 design and multiplier 2 are explicit operational choices, supported by the limited checks and accepted with these restrictions. The nominal money minimum is a pragmatic safeguard rather than an economically validated materiality boundary.
 # - The reviewed collection contained 12 cases from 12 customers across all five available broad groups: 10 reviewed, one ambiguous and one insufficient-evidence case. Available monthly counts and totals reconciled to selected eligible orders. The remaining 20 register candidates were not individually adjudicated; selected-case review is the declared procedure.
 # - Only one history in the method-development subset uses GBP, and all selected cases use EUR. Empirical adequacy of the GBP monetary threshold is unestablished. Sparse/zero-reference restrictions, standalone average-shift omissions, limited follow-up, recurring-pattern uncertainty and unresolved B-amount semantics accompany the handoff.
-# 
+#
 # ### Interpretation of selected cases
-# 
+#
 # The cessation case CU739899618669 has 31 reference orders in Jan-Jun 2025 and zero subsequent orders in Jul-Dec 2025, with no later observed orders. This supports cessation within the observed currency history, not verified churn or a customer motive. For CU559774782528, a detected fall is followed by a rebound and a later opposite-direction candidate; follow-up does not support a sustained lower level.
-# 
+#
 # The pure money candidate CU699179840824 declines from 419526.12 to 51335.96 EUR across its two six-month windows. Count also declines (seven to three orders) but fails its variability criterion. One dimension is sufficient even though the other dimension also changes descriptively. Money follow-up is unsupported. CU842519755465 has five orders in 24 months and no assessable full window pair; its final three consecutive active months are a manually noticed pattern only. CU510459112971 has four assessable count comparisons without qualification and no assessable monetary comparison; it cannot establish stability.
-# 
+#
 # ### Phase 4 handoff and revision rules
-# 
+#
 # Use the complete candidate register, original links, feature evidence and reviewed collection for exploratory taxonomy construction. Preserve candidate timing uncertainty, review status, manually noticed observations and all applicability restrictions. Candidate dimensions are not final taxonomy types; keep candidates that do not fit anticipated types. Missing diversity is not evidence that a type does not exist.
-# 
+#
 # The retained detector is not the full later-phase method freeze. Changes to inputs, numerical settings, detection, consolidation or selected cases require justification, versioning and the relevant verification/review. Record retained or revised settings in CALIBRATION_DECISIONS; reconcile CASE_REVIEWS against the generated collection; unmatched historical reviews remain in case_review_reconciliation and do not approve newly selected cases. Regenerated outputs receive their actual new run record. Do not edit completed export manifests to make them match revised source. Freeze taxonomy, assignment and description rules before final evaluation; the reserved evidence and predeclared B-exclusion sensitivity remain later work.
-# 
+#
 # ### Additional selected-case inspection: run 20261210T134904Z-921f11dd
-# 
+#
 # The corrected selection introduced case-c50567667645c68aad15e895 (CU602478734397) and retired one previously reviewed case from the current collection. Exact-match reviews were retained, the retired review remained in case_review_reconciliation, and the introduced case initially kept the completion criterion false. All 17 code cells completed without error; the source fingerprint, 22 input hashes, 73 manifest entries and 17 reusable-artifact references matched at inspection.
-# 
+#
 # The additional case has six reference orders in Oct 2025-Mar 2026 and one subsequent order in Apr-Sep 2026 (-83.33%). Its count contrast passes the declared gates. The monetary contrast is assessable but does not pass its variability criterion. The subsequent average is based on one order; no later follow-up months exist. All 24 monthly counts and totals reconcile with the ten eligible orders in the full selected history. CASE_REVIEWS now records this analyst inspection without transferring a retired review or changing the accepted detection settings. The unselected historical review is preserved; no new candidate or taxonomy type is introduced by this review.
-# 
+#
 
 # In[15]:
 
@@ -1586,22 +1587,22 @@ display(Markdown(f"Parameter status: **{PARAMETER_STATUS}**; researcher confirma
 
 
 # ## 7 Exports and report
-# 
+#
 # Publish through configured roots only. Reusable linked CSV/Parquet/schema evidence belongs under CONFIG.data_dir / processed/phase3_evidence/current. The complete review/report bundle belongs under CONFIG.output_dir / phase3/current. The candidate tables in both locations have identical bytes. Each reusable run reference identifies its matching report by run ID, so current and archive locations do not create stale report links. The reusable run reference and report run record bind configuration, source fingerprint and upstream versions.
-# 
+#
 # CSV is UTF-8/semicolon with dates, exact Decimal text and empty missing fields. Explicit Arrow schemas preserve empty/all-null columns, identifiers, nulls and monetary precision; every export is reloaded and compared. The entire reusable/current bundles are staged, verified and replaced with rollback for ordinary replacement errors. No filesystem-wide atomicity or concurrent-writer safety is claimed.
-# 
+#
 # No Phase 1/2 files are written. Archive creation is manual, never an automatic fallback. Supported user-run commands after reviewing a run:
-# 
+#
 # ```bash
 # .venv/bin/python -B setup/archive_snapshot.py --target phase3-outputs
 # .venv/bin/python -B setup/archive_snapshot.py --target phase3-evidence
 # ```
-# 
+#
 # Use --overwrite only when deliberately replacing an existing snapshot. Preserve both targets for a coherent review snapshot. Agent execution does not create empirical results, snapshots, docsite output or raw mirrors.
-# 
+#
 # If a decimal column exceeds Arrow decimal256 fixed-scale capacity, it is stored losslessly as text with `logical_type=decimal-text` in Parquet field metadata and the schema sidecar. `read_typed` verifies both formats and restores Decimal values, including their original exponent. Downstream consumers must use this reader or explicitly honour the logical type; a plain Parquet read returns text for such fields. Detection arithmetic and thresholds are unaffected.
-# 
+#
 
 # In[16]:
 
@@ -1625,15 +1626,15 @@ display(Markdown(f"Output directory: `{artifact_directory.relative_to(repository
 
 
 # ## 8 Completion and handoff
-# 
+#
 # ### P3.19 - evidence and researcher confirmation
-# 
+#
 # The six framework criteria are linked below to the checks, calibration documentation and case review. The verified run cited in Section 6 met them and had researcher confirmation. The generated checklist below remains authoritative for each execution: publication alone is insufficient, and zero events are not by themselves a failure. Record usable or explicitly restricted taxonomy evidence without requiring a target event count.
-# 
+#
 # **Execution after revisions:** save the source, choose the project interpreter, restart the kernel and Run All. For unchanged reviewed inputs and cases, retain the recorded acceptance. If selected IDs or evidence change, reconcile the review records and any affected conclusions before confirming that execution. A changed selection does not abort evidence publication: matching reviews are retained, historical unselected reviews are documented in case_review_reconciliation, and new cases remain unreviewed. The completion checklist remains false until the selected cases have substantive review notes; do not copy retired reviews onto new case IDs.
-# 
+#
 # **Phase 4 input:** detection_specification.json, events, event_links, comparisons, feature_evidence and cases, plus selected profile/order/context evidence and the reviewed report. Preserve actual feature-window dates, event links, review provenance and quality limits. Twenty unselected candidates in the reviewed snapshot remain unreviewed without becoming additional Phase 3 review requirements. Taxonomy design and final detection/assignment/description freeze, independent event matching and evaluation remain subsequent work.
-# 
+#
 
 # In[17]:
 
@@ -1643,4 +1644,3 @@ display(completion)
 display(Markdown(f"**Phase 3 completion supported: {published_record['phase_complete']}**. "
     "Technical verification, empirical calibration, researcher review and final evaluation release are distinct. "
     f"[Open report]({report_link})"))
-

@@ -11,7 +11,662 @@
         <a class="back-link" href="../index.html" target="_self"><span aria-hidden="true">&larr;</span> Documentation overview</a>
     </nav>
     <main>
-        
+        <div align="center">
+<h1 id="glossary">Glossary</h1>
+<p>Preferred English and German terminology for the bachelor's thesis and its implementation. Definitions describe the meaning used in this project. German terms provide consistent wording for the thesis.</p>
+</div>
+<hr />
+<p>Read these definitions alongside the <a href="bachelor_thesis_project_plan.docs.project.html" target="_self">project plan</a>, <a href="data_description.docs.project.html" target="_self">data description</a>, <a href="fuucce_framework.docs.framework.html" target="_self">FUUCCE framework</a>, <a href="taxonomy_overview.outputs.exports.phase4.current.html" target="_self">released taxonomy</a> and <a href="reproduce_analysis.docs.setup.html" target="_self">reproduction guide</a>. The <a href="phase6_report.outputs.exports.phase6.current.html" target="_self">Phase 6 report</a> records the evaluation findings and their limits.</p>
+<p>Entries are alphabetised by their preferred English term. Each concept has one preferred English and German term; use these terms consistently in project prose. Parentheses identify abbreviations or implementation identifiers. Retain the original wording of fixed titles and quotations. Literature concepts are identified explicitly so their inclusion does not imply implementation. Paired entries distinguish related concepts rather than offering interchangeable terms.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Term (en.)</strong></th>
+<th><strong>Term (de.)</strong></th>
+<th><strong>Definition</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute change</td>
+<td>Absolute Änderung</td>
+<td>Signed difference between comparison and reference monthly means, in orders/month or currency/month. <code>ABSOLUTE_CHANGE</code> retains the sign; magnitude thresholds use its nonnegative absolute value.</td>
+</tr>
+<tr>
+<td>Activity decrease (<code>ACT_DOWN</code>)</td>
+<td>Aktivitätsrückgang</td>
+<td>Qualified decrease in eligible orders per month under the released criteria and documented customer-currency windows. It does not by itself establish churn or persistence.</td>
+</tr>
+<tr>
+<td>Activity increase (<code>ACT_UP</code>)</td>
+<td>Aktivitätsanstieg</td>
+<td>Qualified increase in eligible orders per month. It does not establish shorter inter-order intervals, increased quantities or permanent customer growth.</td>
+</tr>
+<tr>
+<td>Adjudication</td>
+<td>Nachträgliche Klärung</td>
+<td>Resolution of disagreements after automatic results have been disclosed. These judgments remain separate from the initial reference and its primary evaluation scores.</td>
+</tr>
+<tr>
+<td>Ambiguous assignment</td>
+<td>Mehrdeutige Typenzuordnung</td>
+<td>An assignment with an unresolved interpretation or conflict requiring explicit review. Compatible labels across different dimensions are not inherently ambiguous.</td>
+</tr>
+<tr>
+<td>Analytical eligibility</td>
+<td>Eignung für den analytischen Einschluss</td>
+<td>Whether an order meets the documented inclusion rules for the shared analytical population. Keep eligible, excluded and unresolved orders distinct from technical representation and measure availability.</td>
+</tr>
+<tr>
+<td>Anchor comparison</td>
+<td>Repräsentativer Vergleich</td>
+<td>Comparison selected to anchor a consolidated event. Count changes take priority when available; each measure retains its own representative windows, which can differ from the anchor.</td>
+</tr>
+<tr>
+<td>Artifact manifest</td>
+<td>Artefaktmanifest</td>
+<td>Inventory of published files with recorded paths, sizes and hashes. Agreement verifies recorded file integrity; it does not regenerate results or establish scientific validity.</td>
+</tr>
+<tr>
+<td>Assessability</td>
+<td>Beurteilbarkeit</td>
+<td>Whether the necessary valid observations and evidence support a particular measure or comparison. Count and monetary assessability can differ within the same customer-month or event.</td>
+</tr>
+<tr>
+<td>Average absolute deviation (AAD)</td>
+<td>Mittlere absolute Abweichung</td>
+<td>Arithmetic mean of absolute deviations from the reference mean. The detector uses it as a local variability measure; it is neither median absolute deviation nor standard deviation.</td>
+</tr>
+<tr>
+<td>Average net order value (<code>AVGORDERNETVALUE</code>)</td>
+<td>Durchschnittlicher Nettoauftragswert je Auftrag</td>
+<td>Complete total net order value divided by positive order count. Recompute broader-period averages from totals and counts. Undefined at zero orders; descriptive rather than an independent detection trigger.</td>
+</tr>
+<tr>
+<td>B2B wholesale</td>
+<td>B2B-Großhandel</td>
+<td>Wholesale business between companies (business-to-business). This study examines customer orders in the example wholesale setting, without establishing purchases from other suppliers.</td>
+</tr>
+<tr>
+<td>Benchmark</td>
+<td>Kontrollierte Vergleichsuntersuchung</td>
+<td>Fixed set of generated scenarios and repeated histories used to assess the frozen detector. Its scenario-specific results do not establish universal or representative customer-population performance.</td>
+</tr>
+<tr>
+<td>Blinding</td>
+<td>Verblindung</td>
+<td>Withholding specified automatic results while forming initial judgments. It limits exposure to those outputs but does not remove the reviewer's knowledge of or involvement in method development.</td>
+</tr>
+<tr>
+<td>Change candidate</td>
+<td>Veränderungskandidat</td>
+<td>Operationally qualifying potential change retained by detection with its supporting comparisons. A candidate is not automatically an independently confirmed true event or a taxonomy label.</td>
+</tr>
+<tr>
+<td>Change detection</td>
+<td>Veränderungserkennung</td>
+<td>Identification of qualifying differences between periods within a customer-currency history. Count or total-value evidence can trigger detection; taxonomy assignment and description generation are subsequent tasks.</td>
+</tr>
+<tr>
+<td>Change event</td>
+<td>Veränderungsereignis</td>
+<td>Event-level representation of a potential behavioural change, linked to comparisons and evidence. Consolidated timing does not establish a single exact onset shared by every measure.</td>
+</tr>
+<tr>
+<td>Change-point detection (CPD)</td>
+<td>Änderungspunkterkennung</td>
+<td>Literature concept concerning changes in the model underlying a time series. It informs the study; the implemented window comparator does not promise exact change-point localisation.</td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Typenzuordnung</td>
+<td>Application of released type criteria to supplied event evidence. It is separate from taxonomy development and event detection; isolated reference classification does not rerun detection.</td>
+</tr>
+<tr>
+<td>Codebook</td>
+<td>Typencodebuch</td>
+<td>Versioned operational specification of type meanings, evidence requirements, conditions, units, relationships and limits. It documents the taxonomy and supports its executable application.</td>
+</tr>
+<tr>
+<td>Comparison window</td>
+<td>Vergleichsfenster</td>
+<td>Later interval compared with the reference window. The primary detector uses the immediately following six complete calendar months, with no minimum subsequent-order count.</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>Vollständigkeit</td>
+<td>Proportion of applicable required information items communicated correctly and fully. Text and linked evidence are assessed separately; partially communicated items receive no binary completeness credit.</td>
+</tr>
+<tr>
+<td>Comprehensibility</td>
+<td>Verständlichkeit</td>
+<td>Extent to which intended users understand a description. Factual checks and traceable rules do not establish this property; the study has no user study demonstrating it.</td>
+</tr>
+<tr>
+<td>Computational replay</td>
+<td>Rechnerische Wiederholung</td>
+<td>Re-execution from fixed inputs, predecessor publications, software and retained reviews, with a stated output-comparison target. Reusing judgments does not constitute a new independent review.</td>
+</tr>
+<tr>
+<td>Condition trace</td>
+<td>Bedingungsprotokoll</td>
+<td>Recorded operands, operators and outcomes of executed assignment conditions, linking a decision to its actual evidence. Technical conformity does not establish empirical validity.</td>
+</tr>
+<tr>
+<td>Controlled scenario</td>
+<td>Kontrolliertes Szenario</td>
+<td>Specified data-generating configuration for an independently constructed synthetic history, including known changes or no-change controls. It is distinct from transformed ERP-faithful example data.</td>
+</tr>
+<tr>
+<td>CRISP-DM</td>
+<td>CRISP-DM-Referenzmodell</td>
+<td>Cross-Industry Standard Process for Data Mining. A literature reference for iterative analytical work; FUUCCE defines this project's specific phases and commitments.</td>
+</tr>
+<tr>
+<td>Criteria outcome</td>
+<td>Kriterienergebnis</td>
+<td>Result of testing a type definition: <code>criteria_met</code> (erfüllt), <code>criteria_not_met</code> (nicht erfüllt), <code>indeterminate</code> (nicht bestimmbar) or <code>not_applicable</code> (nicht anwendbar). These are evidence/decision outcomes, not behavioural types.</td>
+</tr>
+<tr>
+<td>Customer-currency history</td>
+<td>Kunden-Währungs-Historie</td>
+<td>Time-ordered profiles of one customer in one transaction currency. Separate currency histories do not by themselves establish the customer's overall purchasing activity across currencies.</td>
+</tr>
+<tr>
+<td>Customer master data</td>
+<td>Kundenstammdaten</td>
+<td>Customer identifiers and industry assignments used for enrichment. Membership in the current extract does not establish historically valid industry membership for every observation month.</td>
+</tr>
+<tr>
+<td>Data leakage</td>
+<td>Datenleckage</td>
+<td>Use of evaluation information to develop or tune the method being evaluated. Customer reservation and staged disclosure reduce specific exposure risks; prior knowledge and remaining dependencies must still be reported.</td>
+</tr>
+<tr>
+<td>Data lineage</td>
+<td>Datenherkunft und Verarbeitungskette</td>
+<td>Recorded relationships among source inputs, transformations, versions and published outputs. These records support tracing a result to the evidence and implementation that produced it.</td>
+</tr>
+<tr>
+<td>Data stages: raw, interim, processed</td>
+<td>Datenstufen: Rohdaten, Zwischenstand, Analysedaten</td>
+<td>Raw preserves source extracts and lookups; interim holds validated enriched order rows; processed provides monthly profiles and later reusable phase evidence. Their schemas and purposes differ.</td>
+</tr>
+<tr>
+<td>Data-to-text generation</td>
+<td>Datenbasierte Textgenerierung</td>
+<td>Production of textual descriptions from structured data and evidence. The implemented method uses templates and explicit rules; it does not infer customer motives.</td>
+</tr>
+<tr>
+<td>Descriptor</td>
+<td>Beschreibendes Merkmal</td>
+<td>Supporting characterisation such as average order value, magnitude, timing or follow-up. A descriptor is not automatically a separate taxonomy dimension or change type.</td>
+</tr>
+<tr>
+<td>Development evidence</td>
+<td>Entwicklungsevidenz</td>
+<td>Histories, comparisons and selected cases available for method construction, calibration and review. Agreement on these cases does not replace evaluation on separately reserved evidence.</td>
+</tr>
+<tr>
+<td>Dimension</td>
+<td>Dimension</td>
+<td>Aspect of change distinguished by the taxonomy: ordering activity or recorded net order value. Both may change together; they are not statistically independent confirmations.</td>
+</tr>
+<tr>
+<td>Enterprise resource planning (ERP)</td>
+<td>Betriebliche Ressourcenplanung (ERP)</td>
+<td>Integrated enterprise-system context for operational order records. The study uses ERP-faithful example data with documented sales-order fields, not every ERP module or the whole customer relationship.</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Evaluation</td>
+<td>Assessment of detection, taxonomy applicability, automatic assignment and descriptions against evidence appropriate to each claim. Component-specific limitations remain explicit even when the analytical phase is completed.</td>
+</tr>
+<tr>
+<td>Event consolidation</td>
+<td>Ereigniszusammenführung</td>
+<td>Bounded grouping of nearby direction-compatible qualifying comparisons around a representative. Original comparison links remain available; grouping does not prove simultaneous onset or uninterrupted persistence.</td>
+</tr>
+<tr>
+<td>Event matching</td>
+<td>Ereignisabgleich</td>
+<td>One-to-one matching of detected and reference events within a history. The evaluation maximises valid matches, then minimises temporal distance and resolves ties deterministically.</td>
+</tr>
+<tr>
+<td>Exact match</td>
+<td>Vollständige Übereinstimmung der Typenmenge</td>
+<td>Equality of automatic and reference positive-type sets on evaluable events. Distinguish the matching count from its proportion; agreement on empty sets does not establish positive-type accuracy.</td>
+</tr>
+<tr>
+<td>Example data</td>
+<td>Transformierte Beispieldaten</td>
+<td>ERP-faithful example inputs further transformed with setup/create_example_dataset.py, using consistently replaced identifiers and randomised amounts. Monetary signs, zeros and missingness are preserved; original monetary rankings and trends are not. Replay uses the fixed versioned files.</td>
+</tr>
+<tr>
+<td>Explainability</td>
+<td>Erklärbarkeit</td>
+<td>Ability to account for observed changes and type assignments through measurements, periods, criteria and limits. Here it concerns data and decisions, without explaining real-world causes or customer motives.</td>
+</tr>
+<tr>
+<td>F1 score</td>
+<td>F1-Maß</td>
+<td>Harmonic combination of precision and recall: <code>2TP / (2TP + FP + FN)</code>. It depends on the specified matching/reference task; zero denominators remain undefined.</td>
+</tr>
+<tr>
+<td>Factual claim</td>
+<td>Tatsachenbehauptung</td>
+<td>Individually checkable assertion in a description, including numerical, temporal and categorical statements. Correctness requires support from the relevant evidence and appropriate qualification.</td>
+</tr>
+<tr>
+<td>Factual correctness</td>
+<td>Sachliche Richtigkeit</td>
+<td>Proportion of assessed factual claims judged correct and source-supported. It assesses those claims, without establishing that every required item is present or the description is useful.</td>
+</tr>
+<tr>
+<td>False-alarm rate</td>
+<td>Fehlalarmrate</td>
+<td>Frequency of false detections relative to a stated exposure, such as observed history-years in ordinary null controls. This is not automatically the false-positive proportion among negative cases.</td>
+</tr>
+<tr>
+<td>False negative (FN)</td>
+<td>Falsch-negatives Ergebnis</td>
+<td>Reference-positive event or type missed by the evaluated component. State whether counting detection matches or type assignments; unresolved evidence must not silently become a negative label.</td>
+</tr>
+<tr>
+<td>False positive (FP)</td>
+<td>Falsch-positives Ergebnis</td>
+<td>Unmatched detection or unsupported positive type assignment under the defined reference. Additional detections are not proven false alarms when example-history references are incomplete.</td>
+</tr>
+<tr>
+<td>FineSurE</td>
+<td>FineSurE-Ansatz zur Zusammenfassungsevaluation</td>
+<td>Fine-grained Summarization Evaluation, a literature reference for distinguishing source faithfulness and completeness. The study adapts these concepts; it does not run the original FineSurE evaluator.</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Nachbeobachtung</td>
+<td>Additional subsequent observations used to reassess an aggregate contrast against the original reference. The three-month follow-up is not required for type assignment and does not prove continuous persistence.</td>
+</tr>
+<tr>
+<td>FUUCCE framework</td>
+<td>FUUCCE-Rahmenwerk</td>
+<td>Project-specific workflow: Familiarise and assess; Use data and prepare profiles; Uncover and characterise changes; Construct the taxonomy; Classify and explain; Evaluate and discuss. It operationalises the project plan.</td>
+</tr>
+<tr>
+<td>Git Large File Storage (Git LFS)</td>
+<td>Git-Speichererweiterung für große Dateien</td>
+<td>Mechanism storing tracked file contents separately while Git records pointer files. A reproducible download must contain or retrieve the actual contents needed for the selected revision.</td>
+</tr>
+<tr>
+<td>Ground truth</td>
+<td>Grundwahrheit</td>
+<td>Known targets supplied by a controlled data-generating mechanism. For manually assessed histories, prefer qualified reference events or assignments; researcher judgments and development probes are not objective ground truth.</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>Übergabepaket</td>
+<td>Versioned evidence, decisions, schemas, restrictions and release information required by a later phase. Downstream notebooks verify specific predecessor identities rather than accepting arbitrary replacement runs.</td>
+</tr>
+<tr>
+<td>Held-out evidence</td>
+<td>Zurückgehaltene Evaluationsevidenz</td>
+<td>Customer histories reserved before development exploration, keeping each customer's currencies together. In the public study these are transformed example histories; reservation does not establish independent reviewers or observations.</td>
+</tr>
+<tr>
+<td>Implied label</td>
+<td>Implizierte Typkennzeichnung</td>
+<td>Parent label following from a subtype relationship. <code>ACT_ZERO</code> implies <code>ACT_DOWN</code>; direct parent criteria are also evaluated, while redundant parent wording may be suppressed in display.</td>
+</tr>
+<tr>
+<td>Independence</td>
+<td>Unabhängigkeit</td>
+<td>Property that must name its object: data reservation, reference formation, reviewer independence or statistical independence. One form does not establish the others; measures and overlapping comparisons remain dependent.</td>
+</tr>
+<tr>
+<td>Independent replication</td>
+<td>Unabhängige Replikation</td>
+<td>Separately conducted investigation of whether findings hold beyond the original execution, with its independence and evidence specified. Replaying retained judgments or republishing an existing benchmark does not establish such replication.</td>
+</tr>
+<tr>
+<td>Industry</td>
+<td>Branche</td>
+<td>Customer-context attribute used in grouped summaries. A known industry or aggregate industry change is not a prerequisite for examining an otherwise eligible customer history.</td>
+</tr>
+<tr>
+<td>Interpretability</td>
+<td>Interpretierbarkeit</td>
+<td>Extent to which type meanings and the decision mechanism can be understood. Explicit definitions and rules support interpretation; they do not establish user comprehension or empirical validity by themselves.</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Typkennzeichnung</td>
+<td>Identifier expressing an assigned type, such as <code>ACT_UP</code>. Distinguish the identifier from the underlying type definition and from technical evidence or review statuses.</td>
+</tr>
+<tr>
+<td>Local variability</td>
+<td>Lokale Schwankung</td>
+<td>Variation among the monthly reference observations, operationalised with AAD. Six observed months do not establish a stable long-run distribution or eliminate seasonality.</td>
+</tr>
+<tr>
+<td>Lockfile</td>
+<td>Abhängigkeits-Lockdatei</td>
+<td>Committed <code>uv.lock</code> recording resolved software dependencies. Use it with the matching <code>pyproject.toml</code> and interpreter requirements; it does not preserve analytical inputs or historical operating-system details.</td>
+</tr>
+<tr>
+<td>Matching tolerance</td>
+<td>Zeitliche Abgleichstoleranz</td>
+<td>Maximum permitted temporal distance in event matching; the primary evaluation uses inclusive ±2 months. The ±1/±3 sensitivities change scoring, not detected events.</td>
+</tr>
+<tr>
+<td>Mathematical dependence of measures</td>
+<td>Rechnerische Abhängigkeit der Kennzahlen</td>
+<td>For complete values and positive count, average equals total divided by count. Changes in count, total and average therefore do not provide three independent confirmations.</td>
+</tr>
+<tr>
+<td>Meta-characteristic</td>
+<td>Meta-Charakteristik</td>
+<td>Overarching purpose guiding taxonomy distinctions. Here it concerns differences in observable behavioural dimensions between documented periods at the focal wholesaler.</td>
+</tr>
+<tr>
+<td>Minimum evidence</td>
+<td>Mindestbeleglage</td>
+<td>Required coverage, assessable values, active reference months and reference orders for a comparison. Evidence minima differ between count and money; no subsequent-order minimum blocks decreases to zero.</td>
+</tr>
+<tr>
+<td>Minimum magnitude</td>
+<td>Mindeststärke</td>
+<td>Required change in orders/month or currency/month and, where applicable, relative to a sufficiently positive reference. These study settings are not validated universal business-materiality limits.</td>
+</tr>
+<tr>
+<td>Missing value</td>
+<td>Fehlender Wert</td>
+<td>Value absent from an input field. Distinguish missing amounts from recorded zeros; an eligible order with a missing amount still contributes to order count.</td>
+</tr>
+<tr>
+<td>Monte Carlo standard error (MCSE)</td>
+<td>Monte-Carlo-Standardfehler</td>
+<td>Simulation uncertainty of an estimated mean due to finite realisations. Here the mean realisation-level recall uses its sample standard deviation divided by the square root of the assessable-realisation count.</td>
+</tr>
+<tr>
+<td>Monthly customer-currency profile</td>
+<td>Monatsprofil</td>
+<td>One row per <code>CUSTOMER_ID</code>, <code>PERIODSTART</code> and <code>TRANSACTIONCURRENCY</code>, carrying the three core measures and linked context/quality. A calendar month is the basic aggregation unit.</td>
+</tr>
+<tr>
+<td>Multi-label assignment</td>
+<td>Mehrfachzuordnung</td>
+<td>Assignment of several compatible change types to an event. Labels may coexist across dimensions or through a subtype relationship; this does not imply supervised machine learning.</td>
+</tr>
+<tr>
+<td>Non-assignment</td>
+<td>Nichtzuordnung</td>
+<td>Outcome in which no type is assigned because criteria fail, evidence is insufficient or the event lies beyond the taxonomy's scope. It is not an additional behavioural type.</td>
+</tr>
+<tr>
+<td>Non-detection</td>
+<td>Keine Erkennung</td>
+<td>Assessable comparison without a qualifying detected change. Keep it separate from an unassessable comparison; neither establishes that all aspects of purchasing behaviour are unchanged.</td>
+</tr>
+<tr>
+<td>Null control</td>
+<td>Kontrolle ohne vorgegebene Veränderung</td>
+<td>Generated history without an imposed reference change, used to examine false detections under specified conditions. Ordinary stationary controls remain separate from seasonal or isolated-large-order stress cases.</td>
+</tr>
+<tr>
+<td>Observation coverage</td>
+<td>Beobachtungsabdeckung</td>
+<td>Evidence that the relevant interval is observed. First and last recorded orders do not define its boundaries; unknown coverage cannot be interpreted as zero activity.</td>
+</tr>
+<tr>
+<td>Observation unit and granularity</td>
+<td>Beobachtungseinheit und Granularität</td>
+<td>Entity represented by an observation and its level of detail. Source item rows, unique orders and monthly customer-currency profiles have different units/granularities and must not be counted interchangeably.</td>
+</tr>
+<tr>
+<td>Observed zero activity</td>
+<td>Beobachtete Nullaktivität</td>
+<td>No eligible orders within established coverage and resolved eligibility. Count and total are zero, while average is undefined. Currency-specific absence does not prove overall customer inactivity.</td>
+</tr>
+<tr>
+<td>Operational significance</td>
+<td>Operational definierte Signifikanz</td>
+<td>Project-specific conjunction of sufficient evidence, deviation beyond local usual variability and justified minimum magnitude. It does not establish hypothesis-test significance or independently validated economic importance.</td>
+</tr>
+<tr>
+<td>Order count (<code>ORDERCOUNT</code>)</td>
+<td>Auftragsanzahl</td>
+<td>Number of distinct eligible orders in the stated customer, currency and period. It counts orders once, not repeated item rows or purchased quantities.</td>
+</tr>
+<tr>
+<td>Order header and order item</td>
+<td>Auftragskopf und Auftragsposition</td>
+<td>Header attributes describe an order; item rows describe its positions and can repeat header values. Count each order and its stored header amount once after consistency checks.</td>
+</tr>
+<tr>
+<td>Ordering activity</td>
+<td>Bestellaktivität</td>
+<td>Behavioural dimension operationalised through eligible order counts or orders per month. It does not independently measure inter-order rhythm, quantities or purchases from other suppliers.</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Fortbestehen einer Veränderung</td>
+<td>Continued change over a stated interval. A six-month aggregate contrast or supported follow-up alone does not establish uninterrupted persistence or continuation beyond observation.</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>Precision</td>
+<td><code>TP / (TP + FP)</code>: proportion of positive detections or assignments supported by the specified matching/reference rules. Always state the component and denominator; zero denominators remain undefined.</td>
+</tr>
+<tr>
+<td>Processing status and rejection status</td>
+<td>Bearbeitungsstatus und Absagestatus</td>
+<td>Different ERP status families: processing progress versus rejection of an order. Interpret codes with their field names; processing <code>B</code> and rejection <code>B</code> have different meanings. Neither proves delivery.</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Untersuchungsprotokoll</td>
+<td>Fixed specification of evaluation procedures, scenarios, seeds, sampling, matching and staged reviews. The internally confirmed Phase 6 protocol is not a claim of public preregistration.</td>
+</tr>
+<tr>
+<td>Purchasing behaviour</td>
+<td>Kaufverhalten</td>
+<td>Behaviour operationalised through recorded ordering activity and nominal net order values at the focal wholesaler. It excludes unobserved purchases elsewhere, customer motives and the entirety of corporate procurement behaviour.</td>
+</tr>
+<tr>
+<td>Purchasing behaviour change</td>
+<td>Kaufverhaltensveränderung</td>
+<td>Temporal difference in the observed behavioural dimensions. Detection requires the operational significance criteria; a difference alone does not establish churn, causes or a permanent customer characteristic.</td>
+</tr>
+<tr>
+<td>Realisation</td>
+<td>Realisierung</td>
+<td>One generated history under a controlled scenario configuration. The final benchmark uses 200 realisations per configuration; these differ from saved staged publication runs.</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>Recall</td>
+<td><code>TP / (TP + FN)</code>: proportion of reference-positive events or type assignments recovered by the evaluated component. Reference scope and assessability determine its meaning; zero denominators remain undefined.</td>
+</tr>
+<tr>
+<td>Recorded net order value</td>
+<td>Aufgezeichneter Nettoauftragswert</td>
+<td>Net amount stored at order-header level and used under the adopted policy. It is not automatically realised revenue, delivered value, margin or an inflation-adjusted monetary measure.</td>
+</tr>
+<tr>
+<td>Recorded-value policy</td>
+<td>Regel zur Verwendung gespeicherter Auftragswerte</td>
+<td>Otherwise eligible <code>OR</code> orders with rejection status <code>A</code> or <code>B</code> enter all three measures with stored amounts unchanged; <code>C</code> is excluded. The meaning of partially rejected <code>B</code> amounts remains unknown.</td>
+</tr>
+<tr>
+<td>Reference event and reference assignment</td>
+<td>Referenzereignis und Referenzzuordnung</td>
+<td>Expected event or type judgment formed for a particular evaluation task from scenario construction or staged manual assessment. Development probes and automatic outputs are not independent ground truth.</td>
+</tr>
+<tr>
+<td>Reference window</td>
+<td>Referenzfenster</td>
+<td>Earlier comparison interval establishing the baseline and local variability. The primary detector uses six complete calendar months and requires defined reference support.</td>
+</tr>
+<tr>
+<td>Relative change</td>
+<td>Relative Änderung</td>
+<td>Signed change divided by a positive reference value. The detector applies its relative magnitude condition only at or above the specified positive reference floor; absent ratios are not zero.</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Reproduzierbarkeit</td>
+<td>Ability to obtain specified results from documented, fixed inputs, software and procedures. State the reproduction target and comparison criteria; integrity checks alone do not demonstrate a complete analytical replay.</td>
+</tr>
+<tr>
+<td>Required information item</td>
+<td>Erforderliche Informationseinheit</td>
+<td>Case-specific content expected in a description or its linked evidence, defined for completeness assessment. Information in a table is not automatically information communicated in the text.</td>
+</tr>
+<tr>
+<td>Review seal and receipt</td>
+<td>Prüfversiegelung und Freigabenachweis</td>
+<td>Preserved review-form bytes and a receipt identifying their content/bindings. They support exact reuse of accepted judgments; they do not create a new blind review or prove the judgments correct.</td>
+</tr>
+<tr>
+<td>RFM model</td>
+<td>RFM-Modell</td>
+<td>Recency, Frequency, Monetary: a literature model of transaction recency, count and cumulative value. The study draws on frequency/value concepts without implementing a complete RFM segmentation.</td>
+</tr>
+<tr>
+<td>Run and publication</td>
+<td>Ausführungslauf und Veröffentlichung</td>
+<td>A notebook execution and its saved output state. Phase 6 retains staged runs with source/review bindings; its 17 publications are not 17 independent experiments or benchmark replications.</td>
+</tr>
+<tr>
+<td>Sales order</td>
+<td>Auftrag</td>
+<td>ERP document identified by <code>SALESORDER</code>, represented once in the enriched order table. Its presence does not establish delivery, payment or realised revenue.</td>
+</tr>
+<tr>
+<td>Sensitivity analysis</td>
+<td>Sensitivitätsanalyse</td>
+<td>Separate assessment of consequences of selected alternative settings or policies. Different event counts alone do not identify an optimal setting or establish performance; primary frozen results remain identifiable.</td>
+</tr>
+<tr>
+<td>SHAP</td>
+<td>SHAP-Verfahren zur Merkmalsattribution</td>
+<td>SHapley Additive exPlanations, discussed in the literature for attributing model outputs to features. The implemented explanations instead expose measured differences and rule decisions; SHAP is not used.</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>Archivierte Momentaufnahme</td>
+<td>Deliberately retained phase state. Reusable evidence snapshots preserve bytes; report snapshots may rebase links and update manifests, so they are not universally byte-identical replacements for pinned <code>current/</code> inputs.</td>
+</tr>
+<tr>
+<td>Source faithfulness</td>
+<td>Quellentreue</td>
+<td>Support of a description's assertions by its linked source evidence, including faithful numbers, periods and qualifications. The evaluation combines this requirement with factual correctness.</td>
+</tr>
+<tr>
+<td>Source identity</td>
+<td>Quellidentität</td>
+<td>Fingerprints of the source state bound to an execution. Phase 6 distinguishes actual implementation identity from pinned reconstructed evidence identity; a hash cannot recover unavailable historical source bytes.</td>
+</tr>
+<tr>
+<td>Subtype</td>
+<td>Untertyp</td>
+<td>More specific type whose definition implies a parent type. <code>ACT_ZERO</code> is a subtype of <code>ACT_DOWN</code>; retain the logical relationship even when display omits redundant parent wording.</td>
+</tr>
+<tr>
+<td>Taxonomy</td>
+<td>Taxonomie</td>
+<td>Project's documented structure of event-level change types, dimensions and relationships. It intentionally permits compatible labels and non-assignment, without claiming exhaustive coverage or literal fulfilment of every literature condition.</td>
+</tr>
+<tr>
+<td>Taxonomy development</td>
+<td>Taxonomieentwicklung</td>
+<td>Iterative development of substantive change types using conceptual reasoning and development cases. Distinguish this process from applying the resulting definitions through classification.</td>
+</tr>
+<tr>
+<td>Technical representation</td>
+<td>Technische Repräsentierbarkeit</td>
+<td>Whether source records can form a consistently identifiable order record. A technically representable record can still be analytically excluded, unresolved or incomplete for monetary assessment.</td>
+</tr>
+<tr>
+<td>Template-based description</td>
+<td>Vorlagenbasierte Beschreibung</td>
+<td>English text generated deterministically from structured evidence and explicit templates, with measurements, assigned types, rationale and limits. AI assistance in developing the code is a separate matter.</td>
+</tr>
+<tr>
+<td>Test fixture</td>
+<td>Erfundener Testdatenbestand</td>
+<td>Independently invented records or temporary structures with specified expectations for software checks. Fixtures are distinct from ERP-faithful example histories and the final controlled evaluation benchmark.</td>
+</tr>
+<tr>
+<td>Total net order value (<code>TOTALORDERNETVALUE</code>)</td>
+<td>Gesamter Nettoauftragswert</td>
+<td>Sum of stored header amounts once per eligible order in the stated period/currency. Missing required amounts withhold the complete total; preserved partial contributions are not a complete sum.</td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td>Rückverfolgbarkeit</td>
+<td>Ability to follow a claim or decision to its evidence, actual comparison windows, rules and versioned provenance. This supports an inspectable account of the analysis without demonstrating user comprehension.</td>
+</tr>
+<tr>
+<td>Transaction currency (<code>TRANSACTIONCURRENCY</code>)</td>
+<td>Transaktionswährung</td>
+<td>Currency in which the recorded order amounts are expressed. Monetary EUR and GBP histories remain separate; thresholds of the same numeral are not exchange-rate-equivalent values.</td>
+</tr>
+<tr>
+<td>True positive (TP)</td>
+<td>Richtig-positives Ergebnis</td>
+<td>Detection matched to a reference event, or positive type assignment agreeing with a determinate positive reference. State which component and matching/reference rules supply the count.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Veränderungstyp</td>
+<td>Defined distinction within the taxonomy, applied to an event rather than a permanent customer category. The released codebook contains four directional types and the zero-order subtype.</td>
+</tr>
+<tr>
+<td>Unavailable value</td>
+<td>Nicht verfügbarer Wert</td>
+<td>Required analytical value withheld because its prerequisites are incomplete, for example missing amounts or unresolved order eligibility. Observed partial contributions do not substitute for a complete assessable total or average.</td>
+</tr>
+<tr>
+<td>Unresolved eligibility</td>
+<td>Ungeklärter analytischer Einschluss</td>
+<td>Order status for which inclusion cannot be decided under the rules. Affected complete monthly measures remain unavailable; unresolved eligibility is not treated as either exclusion or zero activity.</td>
+</tr>
+<tr>
+<td>Usefulness</td>
+<td>Praktischer Nutzen</td>
+<td>Benefit of descriptions for intended tasks and users. Factual correctness, completeness or successful execution alone do not demonstrate it; no user study establishes it here.</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Validierung</td>
+<td>Term requiring an explicit object and criterion, such as data validity, implementation conformity or empirical suitability. A technical validation check must not be interpreted as universal methodological validation.</td>
+</tr>
+<tr>
+<td>Value decrease (<code>VAL_DOWN</code>)</td>
+<td>Wertrückgang</td>
+<td>Qualified decrease in recorded total net order value per month in the documented customer-currency comparison. It is not a type for average-value changes or realised-revenue decline.</td>
+</tr>
+<tr>
+<td>Value increase (<code>VAL_UP</code>)</td>
+<td>Wertanstieg</td>
+<td>Qualified increase in recorded total net order value per month. Amount randomisation limits economic interpretation, and the type does not establish increased profitability or a customer motive.</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Technische Überprüfung</td>
+<td>Checking specified properties such as schemas, arithmetic, rule outcomes, round trips or file hashes. Passing technical checks does not establish independent empirical performance or usefulness.</td>
+</tr>
+<tr>
+<td>Zero-order subtype (<code>ACT_ZERO</code>)</td>
+<td>Nullauftrags-Untertyp</td>
+<td>Qualified activity decrease with exactly zero eligible orders throughout the complete comparison half-year. A shorter ordering pause, missing evidence or currency-specific absence alone does not establish churn.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="bibliography">Bibliography</h2>
+<p>See <a href="bibliography.docs.literature.html" target="_self">docs/literature/bibliography.md</a>.</p>
     </main>
 </body>
 </html>
