@@ -7,6 +7,7 @@ import ast
 from decimal import Decimal as D
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -15,6 +16,8 @@ import pandas as pd
 
 
 NOTEBOOK = Path(__file__).resolve().parents[2] / "src/notebooks/003_U_phase_notebook.ipynb"
+# Definition-only helpers use the same explicit config import root as notebooks.
+sys.path.insert(0, str(NOTEBOOK.parents[1]))
 
 
 def load_helpers():

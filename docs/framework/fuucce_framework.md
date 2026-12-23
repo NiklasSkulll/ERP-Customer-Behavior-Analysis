@@ -95,6 +95,8 @@
 
 ## Overview of the FUUCCE framework
 
+The published implementation uses ERP-faithful example data further transformed with [setup/create_example_dataset.py](setup/create_example_dataset.py). References to the focal wholesaler describe the modelled business setting; the published findings concern those example histories and separately controlled scenarios.
+
 The **FUUCCE framework** operationalises the [thesis project plan](docs/project/bachelor_thesis_project_plan.md), the source of truth for research objectives, scope and evaluation strategy, through six phases: familiarising with and assessing the data, preparing customer profiles, uncovering and characterising changes, constructing a change taxonomy, classifying and explaining events, and evaluating the findings.
 
 It defines the core activities, expected outputs and completion criteria for a reproducible workflow, prioritising a complete core analysis before optional extensions. Development proceeds iteratively, while the final evaluation uses separate evidence to assess the individual components and the complete workflow.
@@ -169,7 +171,7 @@ Record unusual values as investigation flags. Neither a large order amount nor a
 
 Reserve evidence for final evaluation before inspecting individual behavioural patterns to select comparison windows, thresholds or taxonomy types.
 
-Customer-level separation is the starting option for held-out real histories. Where a customer has orders in several currencies, keep all of that customer's currency histories in the same partition. If temporal separation is chosen instead, address shared observations, overlapping comparison windows and the resulting limits on independence.
+Customer-level separation is the starting option for held-out example histories. Where a customer has orders in several currencies, keep all of that customer's currency histories in the same partition. If temporal separation is chosen instead, address shared observations, overlapping comparison windows and the resulting limits on independence.
 
 General structural checks may cover the full extracts. Behavioural exploration used to develop analytical rules must use the declared development evidence. Record any previous exposure to reserved cases that limits their independence.
 
@@ -863,7 +865,7 @@ Prioritise correct assignments and accurate, complete descriptions before adding
 
 Evaluate change detection, taxonomy applicability, automatic type assignment and generated descriptions using the procedures established in the project plan.
 
-The evaluation combines controlled cases, held-out real customer histories and a limited sensitivity analysis. It examines the components separately and their interaction within the complete workflow.
+The evaluation combines controlled cases, held-out example customer histories and a limited sensitivity analysis. It examines the components separately and their interaction within the complete workflow.
 
 The main output is an evidence-based assessment of the research questions, including successful results, errors, uncertainty and limitations. Evaluation does not require favourable findings or complete assignment coverage.
 
@@ -874,7 +876,7 @@ The main output is an evidence-based assessment of the research questions, inclu
 - The fixed detection procedure, preparation rules and feature definitions.
 - The versioned taxonomy, assignment implementation and parameter configuration.
 - Description templates and verification results from Phase 5.
-- Controlled evaluation scenarios and reserved real customer histories.
+- Controlled evaluation scenarios and reserved example customer histories.
 - Records of development exposure and case-selection procedures.
 - The main research question, four sub-questions and agreed evaluation scope.
 
@@ -918,11 +920,11 @@ Apply the fixed detection and event-consolidation procedure. Match detected and 
 
 Report undefined ratios explicitly when their denominators are zero. Accompany scores with counts, scenario characteristics and the numbers of excluded, unassessable or technically failed histories.
 
-Do not automatically treat real histories as no-change controls. If changes are injected into real backgrounds, additional detections may reflect pre-existing changes. Only calculate precision or false-alarm measures where the reference information supports those judgements.
+Do not automatically treat example histories as no-change controls. If changes are injected into example backgrounds, additional detections may reflect pre-existing changes. Only calculate precision or false-alarm measures where the reference information supports those judgements.
 
 #### 6.3.3 Assess taxonomy applicability
 
-Examine a documented selection of held-out real cases against the fixed taxonomy. Include straightforward patterns, combined changes, borderline cases and events with insufficient evidence or no assignment. Record the selection rationale and both customer and event counts.
+Examine a documented selection of held-out example cases against the fixed taxonomy. Include straightforward patterns, combined changes, borderline cases and events with insufficient evidence or no assignment. Record the selection rationale and both customer and event counts.
 
 **Assess:**
 - whether the observed patterns can be represented within the declared scope.
@@ -969,7 +971,7 @@ These measures adapt the evaluation dimensions discussed by Song et al. (2024). 
 
 #### 6.3.6 Examine the complete workflow and sensitivity
 
-Process selected held-out customer histories through detection, automatic assignment and description generation. Reuse the real-case collection where appropriate. Complete any blinded assignment review before revealing the corresponding automatic results.
+Process selected held-out customer histories through detection, automatic assignment and description generation. Reuse the example-case collection where appropriate. Complete any blinded assignment review before revealing the corresponding automatic results.
 
 Examine how earlier errors or uncertainty affect later outputs. Include missed changes or false detections only where the reference evidence supports those judgements. Perform a limited sensitivity analysis using the alternatives specified in the protocol. Prioritise consequential choices such as comparison-window length, detection thresholds or assignment thresholds.
 
@@ -989,12 +991,12 @@ Connect each sub-question to its findings, supporting evidence and limitations.
 
 | **Sub-question**         | **Evaluation contribution**                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| **SQ1 - Detection**      | Detection performance and failure conditions under the evaluated scenarios and available real-case evidence. |
+| **SQ1 - Detection**      | Detection performance and failure conditions under the evaluated scenarios and available example-case evidence. |
 | **SQ2 - Taxonomy**       | Supported distinctions, combinations, representational gaps and scope restrictions.                          |
 | **SQ3 - Classification** | Agreement with reference assignments, type-specific errors and unresolved outcomes.                          |
 | **SQ4 - Descriptions**   | Factual correctness, completeness and traceability to measurements and assignment criteria.                  |
 
-Use these findings to answer the main research question. Distinguish the developed taxonomy, implemented procedure and empirical results. Discuss limitations arising from the observation window, customer selection, sparse activity, data quality, scenario assumptions, reviewer availability and the single-company context.
+Use these findings to answer the main research question. Distinguish the developed taxonomy, implemented procedure and empirical results. Discuss limitations arising from the observation window, customer selection, sparse activity, data quality, scenario assumptions, reviewer availability and the single example business setting.
 
 If evaluation prompts a correction, preserve the original results and document the revision. Reassessment using the same cases is development-informed. An independent reassessment requires suitable unused evidence.
 
@@ -1003,7 +1005,7 @@ If evaluation prompts a correction, preserve the original results and document t
 **Produce:**
 1. **Evaluation protocol:** Claims, evidence roles, sampling, matching, metrics and fixed configurations.
 2. **Controlled benchmark results:** Scenario definitions, reference events, scores and relevant uncertainty.
-3. **Real-case assessment:** Taxonomy findings, assignment comparisons and description checks.
+3. **Example-case assessment:** Taxonomy findings, assignment comparisons and description checks.
 4. **Complete-workflow and sensitivity findings:** Error propagation, alternative-setting results and failure cases.
 5. **Research-question assessment:** Supported conclusions, limitations and unresolved questions.
 

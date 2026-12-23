@@ -105,7 +105,7 @@ Sub-questions are used rather than formal hypotheses because the thesis develops
 >- **UF4 - Erklärbare Beschreibung:** _Inwieweit geben die erzeugten Beschreibungen die erkannten Veränderungen und die Gründe ihrer Typenzuordnung sachlich korrekt, vollständig und anhand der zugrunde liegenden Daten nachvollziehbar wieder?_
 
 **Evaluation of the sub-questions (see [6 Evaluation strategy](#6-evaluation-strategy)):**
-- **SQ1:** Precision, recall, F1 score, and false positives in controlled cases. Supplemented by real-case analyses and sensitivity analyses.
+- **SQ1:** Precision, recall, F1 score, and false positives in controlled cases. Supplemented by example-case analyses and sensitivity analyses.
 - **SQ2:** Examination of type definitions and their applicability to held-out cases, including overlaps and uncovered patterns.
 - **SQ3:** Consistency with reference classifications, key metrics per type, and transparent presentation of ambiguous or unclassified cases.
 - **SQ4:** Verification of correctness and completeness, as well as the relationship between statements, measured values, and classification criteria.
@@ -118,13 +118,13 @@ Data preparation and feature selection provide the methodological foundation for
 
 ## 2 Brief description of the topic
 
-This bachelor's thesis investigates which types of significant changes in customer purchasing behaviour can be automatically detected, classified and explainably described using ERP sales order data from a B2B wholesaler. The investigation covers a 24-month observation window and is limited to changes in ordering activity and recorded net order values observable from sales order headers. Customer industry information provides context for grouped summaries. Product, assortment, quantity and discount analyses are outside the selected scope.
+This bachelor's thesis investigates which types of significant changes in customer purchasing behaviour can be automatically detected, classified and explainably described using ERP-faithful sales order example data representing a B2B wholesaler. The published example data are further transformed with [setup/create_example_dataset.py](setup/create_example_dataset.py). The investigation covers a 24-month observation window and is limited to changes in ordering activity and recorded net order values observable from sales order headers. Customer industry information provides context for grouped summaries. Product, assortment, quantity and discount analyses are outside the selected scope.
 
 The analytical basis consists of an enriched table with one row per order and monthly profiles with one row per customer, calendar month and transaction currency. The core measures are order count, total net order value and average net order value. Reference and comparison windows may span several months, depending on the available ordering activity and the evidence required for detection.
 
 Exploration proceeds from the overall data inventory and monthly company-level summaries to industry summaries, customer histories and individual change events. This sequence structures data understanding and presentation; customer-level detection is not restricted to customers in groups with conspicuous aggregate changes. Comparisons use a documented analytical order population, while the inventory also reports orders excluded or unresolved for analytical purposes.
 
-The intended contribution is an evaluated approach combining an interpretable taxonomy, reproducible automatic classification and descriptions traceable to the underlying data. Evaluation addresses detection, taxonomy suitability, assignment quality and description correctness and completeness using controlled cases, held-out real customer histories and selected sensitivity analyses. The findings describe recorded ordering behaviour with the focal company, within the examined dimensions. They do not establish behavioural causes, actual purchases from other suppliers or realised revenue.
+The intended contribution is an evaluated approach combining an interpretable taxonomy, reproducible automatic classification and descriptions traceable to the underlying data. Evaluation addresses detection, taxonomy suitability, assignment quality and description correctness and completeness using controlled cases, held-out example customer histories and selected sensitivity analyses. The findings describe recorded ordering behaviour in the example business setting, within the examined dimensions. They do not establish behavioural causes, actual purchases from other suppliers or realised revenue.
 
 ---
 
@@ -189,10 +189,10 @@ Evaluation is required for the minimum complete investigation.
 
 **It will combine:**
 - controlled cases with known changes and suitable no-change cases to assess detection performance and false alarms.
-- a manageable selection of held-out real customer histories to examine type suitability, assignment plausibility and description correctness, including ambiguous and unsuccessful cases.
+- a manageable selection of held-out example customer histories to examine type suitability, assignment plausibility and description correctness, including ambiguous and unsuccessful cases.
 - a limited sensitivity analysis of consequential choices, such as comparison windows, thresholds or an analytically plausible alternative eligibility treatment.
 
-Cases used for final evaluation will be separated from those used to develop the taxonomy and tune the approach. Controlled-case performance does not, by itself, demonstrate performance or usefulness on real customer histories.
+Cases used for final evaluation will be separated from those used to develop the taxonomy and tune the approach. Controlled-case performance does not, by itself, demonstrate performance or usefulness on example customer histories.
 
 Without a user study, description assessment concerns factual correctness, completeness and traceability. It does not establish demonstrated comprehensibility or usefulness for sales staff.
 
@@ -230,7 +230,7 @@ The thesis follows an exploratory development process followed by a separate eva
 | **3. Detect and characterise changes**      | Compare suitable reference and subsequent windows. Assess usual variability, magnitude, evidence and temporal extent, then consolidate repeated detections of the same event.                             | Change events with comparison values, decision evidence and limitations.                         |
 | **4. Develop the taxonomy**                 | Examine development events and conceptual and domain-informed distinctions. Define supported types and combinations.                                                                                      | A documented taxonomy with reproducible assignment criteria.                                     |
 | **5. Automate assignment and descriptions** | Implement the type rules and generate descriptions from measurements, applied criteria and source evidence.                                                                                               | Classified and explained events, including ambiguous or unassigned outcomes.                     |
-| **6. Evaluate and discuss**                 | Evaluate the fixed components and selected complete customer histories using controlled cases, held-out real cases and limited sensitivity analyses.                                                      | Evidence of performance, applicability, errors and limitations.                                  |
+| **6. Evaluate and discuss**                 | Evaluate the fixed components and selected complete customer histories using controlled cases, held-out example cases and limited sensitivity analyses.                                                      | Evidence of performance, applicability, errors and limitations.                                  |
 
 The exploratory presentation moves from the data inventory to overall monthly trends, industry summaries, customer histories and individual events. Counts and values for the analytical population are distinguished from summaries of all recorded source orders. Individual customer changes may offset one another in aggregate; therefore, a conspicuous company-level or industry-level change is not a prerequisite for customer-level detection.
 
@@ -280,12 +280,12 @@ The evaluation design combines established metrics with project-specific assessm
 
 **The evaluation will use:**
 - **Controlled cases:** Time series with known changes and suitable no-change controls, covering different change magnitudes, behavioural dimensions and combinations.
-- **Held-out real cases:** Customer histories and change events not used to develop the taxonomy or tune the approach.
+- **Held-out example cases:** Customer histories and change events not used to develop the taxonomy or tune the approach.
 - **Selected sensitivity scenarios:** Variations of consequential analytical choices to examine the stability of the findings.
 
 The controlled scenarios will be informed by observed data characteristics without being restricted to cases that directly reproduce the detection rules. They will cover the selected count and net-value dimensions, combined changes, sparse activity, isolated large orders and suitable no-change controls with ordinary variation. Generated counts, totals and averages must remain mathematically consistent. A profile-level generator is sufficient; a complete ERP simulator is not required.
 
-Unmodified real histories are not automatically treated as no-change controls. When changes are injected into real histories, additional detections cannot automatically be counted as false positives because the original histories may contain unknown changes. Quantitative detection scores will therefore be calculated only where the reference information supports the required judgements.
+Unmodified example histories are not automatically treated as no-change controls. When changes are injected into example histories, additional detections cannot automatically be counted as false positives because the original histories may contain unknown changes. Quantitative detection scores will therefore be calculated only where the reference information supports the required judgements.
 
 The separation of development and evaluation data, case-selection procedures and reference construction will be documented before the final evaluation.
 
@@ -322,7 +322,7 @@ System abstentions will not be silently excluded from classification scores wher
 
 If reference review is performed by the thesis author alone, the resulting potential for reviewer bias will be acknowledged. An additional reviewer is an optional extension.
 
-In addition to the separate component assessments, selected held-out customer histories will be processed through the complete sequence of change detection, automatic type assignment and description generation. These case analyses will examine how errors or uncertainty in earlier steps affect subsequent assignments and descriptions, including missed changes, false detections and unassigned events where the available reference evidence supports such judgements. The findings will be reported as part of the planned real-case analyses.
+In addition to the separate component assessments, selected held-out customer histories will be processed through the complete sequence of change detection, automatic type assignment and description generation. These case analyses will examine how errors or uncertainty in earlier steps affect subsequent assignments and descriptions, including missed changes, false detections and unassigned events where the available reference evidence supports such judgements. The findings will be reported as part of the planned example-case analyses.
 
 ### 6.4 Taxonomy evaluation
 
@@ -355,7 +355,7 @@ These measures assess correspondence with the evidence and required content. Wit
 
 ### 6.6 Reporting, sensitivity and interpretation
 
-Evaluation results will be reported with their denominators, case-selection basis and relevant scenario characteristics. Controlled and real-case findings will remain distinguishable.
+Evaluation results will be reported with their denominators, case-selection basis and relevant scenario characteristics. Controlled and example-case findings will remain distinguishable.
 
 A limited sensitivity analysis will examine selected thresholds or comparison periods and, where consequential and interpretable, an alternative order-eligibility treatment. The primary configuration will be fixed before final evaluation. Alternative settings will be reported separately rather than selected retrospectively to maximise the final scores.
 

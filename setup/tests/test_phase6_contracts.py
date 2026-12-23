@@ -256,10 +256,24 @@ class CoreContracts(unittest.TestCase):
             notebook.parent.mkdir(parents=True);notebook.write_text(NOTEBOOK.read_text())
             record=root/repair.relative_to(ROOT);record.parent.mkdir(parents=True)
             record.write_text(repair.read_text())
+            editorial=root/'docs/project/2026-12-23-publication-editorial-map.json'
+            editorial.write_text((ROOT/editorial.relative_to(root)).read_text())
             legacy='829fb85f6823589e2ad46ab99ce54a2b5034b074aa0e53cc6233f198842cbbb1'
             self.assertEqual(self.ns['evidence_implementation_hash'](root),legacy)
             self.assertNotEqual(self.ns['implementation_hash'](root),legacy)
             clean=notebook.read_text()
+            # Mode and saved display changes still respect the established
+            # implementation scope; the final review has its own binding.
+            data=json.loads(clean)
+            for cell in data['cells']:
+                if cell['cell_type']=='code' and "MODE = 'final'" in ''.join(cell['source']):
+                    cell['source']=[''.join(cell['source']).replace("MODE = 'final'", "MODE = 'readiness'")]
+                    cell['outputs']=[];cell['execution_count']=None
+                    break
+            else:self.fail('Saved mode missing from fixture')
+            notebook.write_text(json.dumps(data))
+            self.assertEqual(self.ns['evidence_implementation_hash'](root),legacy)
+            notebook.write_text(clean)
             for name in ['run_benchmark','evaluation_helpers','reference_classification','generate_history','classification_scores','stage_state','execute_stage','publish_stage','publish_result','report_text','publication_complete','evaluation_protocol','evidence_implementation_hash']:
                 data=json.loads(clean)
                 for cell in data['cells']:

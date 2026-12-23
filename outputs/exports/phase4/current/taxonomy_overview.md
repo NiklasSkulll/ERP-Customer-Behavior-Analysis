@@ -10,7 +10,7 @@ ACT_UP / ACT_DOWN describe ordering rate; ACT_ZERO specialises ACT_DOWN. VAL_UP 
 
 Average order value, magnitude, timing, concentration and follow-up are descriptors. Missing evidence, review ambiguity and quality restrictions are separate statuses.
 
-Examples are ERP-structured example data. Monetary randomization does not preserve original ERP monetary trends. Empirical support is EUR-only; GBP adequacy is not established.
+Examples are ERP-structured example data. Monetary randomization does not preserve monetary trends outside the transformed examples. Empirical support is EUR-only; GBP adequacy is not established.
 
 The structure adapts Nickerson et al. (2013) and Kundisch et al. (2022). It is deliberately non-exhaustive; no theoretical saturation, general detection performance or demonstrated stakeholder usefulness is claimed.
 

@@ -55,7 +55,7 @@ I read AI-generated text and code before adopting it and requested detailed expl
 
 I ran the AI-assisted scripts and notebooks myself, inspected their outputs and analysed the resulting data and findings. I compared the results with the underlying data, the documented calculation rules and the intended analytical steps, and revised the code where necessary. I also read the generated code and requested detailed explanations to understand how it works.
 
-AI tools were provided with example datasets, project documentation and analyses of the example data. Original company ERP data were not provided to these tools; access to those data remained with me. Findings from example data must not be presented as findings from the original company data.
+AI tools were provided with example datasets, project documentation and analyses of the example data. The published datasets are ERP-faithful example data further transformed with setup/create_example_dataset.py. Findings are limited to these examples and the separately documented controlled evaluation scenarios.
 
 I decide which suggestions to adopt, revise or reject. I remain responsible for source selection and citation accuracy, the correctness of incorporated code and text, the interpretation of analytical results and the final contents of this repository. AI tools are not authors of the project.
 

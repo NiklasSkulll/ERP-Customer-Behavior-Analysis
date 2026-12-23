@@ -50,7 +50,7 @@ A qualifying decrease in eligible orders per month, including a possible decline
 
 A qualifying increase in recorded eligible net order value per month within one currency.
 
-**Boundary:** Not realised revenue, profitability, price, quantity, or original ERP monetary trends.
+**Boundary:** Not realised revenue, profitability, price, quantity, or monetary trends outside the transformed examples.
 
 **Required evidence:** Verified Phase 3 membership and comparison gates; no additional follow-up requirement. Strongest qualifying comparison linked to this event, retaining its actual 6+6 complete-month dates.
 

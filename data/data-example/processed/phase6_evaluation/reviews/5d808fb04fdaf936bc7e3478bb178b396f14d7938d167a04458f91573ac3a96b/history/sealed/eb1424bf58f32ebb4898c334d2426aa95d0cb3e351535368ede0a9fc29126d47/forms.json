@@ -93,7 +93,7 @@
     "REVIEWER_INVOLVEMENT": "The agent also contributed to the Phase 6 implementation and knows the methodology. Blindness applies to specific automatic results; no independent external assessment.",
     "REFERENCE_SCOPE": "One temporally localizable temporary interruption; not a complete event reference. Individual peaks, individual drops and insufficiently substantiated changes remain observations in the notes.",
     "NO_EVENT_INTERPRETATION": "No recorded event means there is no sufficiently clear positive reference in this review, not demonstrated stability or complete absence of events.",
-    "INFERENCE_LIMITS": "Reference agreement must be reported as an AI-assisted assessment. It does not replace independent human ground truth and establishes neither sensitivity/precision for all real events nor user comprehensibility. Monetary values in the example data are randomized and must be described as recorded net order values.",
+    "INFERENCE_LIMITS": "Reference agreement must be reported as an AI-assisted assessment. It does not replace independent human ground truth and establishes neither sensitivity/precision for all events in the example histories nor user comprehensibility. Monetary values in the example data are randomized and must be described as recorded net order values.",
     "SEAL_STATE": "Unsealed review file; technical sealing will be performed exclusively by a subsequent user run. This note describes the state at the time of writing, not a later receipt status."
   }
 }

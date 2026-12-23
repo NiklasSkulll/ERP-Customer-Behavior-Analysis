@@ -147,9 +147,11 @@ _"Which types of significant purchase behavior changes among B2B wholesale custo
 >
 > - "Welche Typen signifikanter Kaufverhaltensveränderungen lassen sich bei B2B-Großhandelskunden anhand von ERP-Auftragsdaten automatisch erkennen, klassifizieren und erklärbar beschreiben?"
 
+**Publication note:** The data-related wording below was editorially aligned with the published ERP-faithful example-data scope; it is not a verbatim transcript of the historical prompt.
+
 **Relevant subquestions include:**
-- Which dimensions of purchase behavior show meaningful changes in real ERP data?
-- Which ERP-derived features best describe a customer's purchase behavior?
+- Which dimensions of purchase behavior show meaningful changes in ERP-faithful example data?
+- Which features from ERP-structured orders best describe a customer's purchase behavior?
 - Which detection approach, particularly Change Point Detection or time-window-based profile comparison, identifies changes earlier and with fewer false alarms?
 - Can detected changes be assigned to interpretable and sales-relevant change types?
 - Which feature dimensions contribute most strongly to a detected change?

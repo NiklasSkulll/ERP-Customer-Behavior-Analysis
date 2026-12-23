@@ -238,7 +238,7 @@ read_only: false
 initial_prompt: |
   This repository supports a bachelor's thesis on detecting,
   classifying and explaining changes in B2B wholesale customers'
-  purchasing behavior using ERP-derived time series.
+  purchasing behavior using ERP-structured order time series.
 
   Session workflow:
   - Read AGENTS.md first, then the newest HANDOVER.md entry in full,
